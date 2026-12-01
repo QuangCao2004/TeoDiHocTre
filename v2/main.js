@@ -1,0 +1,168 @@
+import { GameEngine } from '../engine/index.js';
+import { schoolFrontScene, schoolBackScene } from './assets/schoolScene.js';
+import { teoActor, principalActor, guardActor, authorFoxActor } from './assets/actors.js';
+import { registerSchoolNPCs } from './assets/npcsAdapter.js';
+
+import { level1 } from './levels/level1.js';
+import { level2 } from './levels/level2.js';
+import { level3 } from './levels/level3.js';
+import { level4 } from './levels/level4.js';
+import { level5 } from './levels/level5.js';
+import { level6 } from './levels/level6.js';
+import { level7 } from './levels/level7.js';
+import { level8 } from './levels/level8.js';
+import { level9 } from './levels/level9.js';
+import { level10 } from './levels/level10.js';
+import { level11 } from './levels/level11.js';
+import { level12 } from './levels/level12.js';
+import { level13 } from './levels/level13.js';
+import { level14 } from './levels/level14.js';
+import { level15 } from './levels/level15.js';
+import { level16 } from './levels/level16.js';
+import { level17 } from './levels/level17.js';
+import { level18 } from './levels/level18.js';
+import { level19 } from './levels/level19.js';
+import { level20 } from './levels/level20.js';
+// Giữ lại file levelBonus.js & levelShowcase.js trong v2/levels/ để tái sử dụng cơ chế sau, tạm ẩn khỏi bản public
+// import { levelBonus } from './levels/levelBonus.js';
+// import { levelShowcase } from './levels/levelShowcase.js';
+
+const engine = new GameEngine({
+  title: 'Tèo Đi Học Trễ (TrollKit v2)',
+  storageKey: 'trollkit_teo_completed',
+  debug: false,
+  hintInstant: false,
+  antiTamper: {
+    enabled: true,
+    actorId: 'author_fox',
+    authorName: 'Cáo Tác Giả'
+  },
+  menu: {
+    enabled: true,
+    kicker: '🤡 GAME GIẢI ĐỐ TROLL',
+    title: 'Tèo Đi Học Trễ',
+    subtitle: '7h15 cổng đóng rồi! Giúp Tèo lách qua Thầy Hiệu Trưởng để vào lớp.',
+    cast: ['teo', 'guard', 'principal'],
+    characters: [
+      {
+        actorId: 'teo',
+        name: 'Tèo',
+        role: 'Học sinh',
+        desc: 'Chuyên gia đi học trễ lúc 7h15, đầu óc đầy mưu hèn kế bẩn để lách cổng trường.'
+      },
+      {
+        actorId: 'principal',
+        name: 'Thầy Hiệu Trưởng',
+        role: 'Hiệu trưởng',
+        desc: 'Cầm thước gỗ canh cổng chuẩn từng giây, rất dễ bị Tèo troll cho đau bụng hoặc lú.'
+      },
+      {
+        actorId: 'guard',
+        name: 'Bác Bảo Vệ',
+        role: 'Bảo vệ',
+        desc: 'Ngồi trong chốt bảo vệ từ sáng tới chiều. Không ai rõ bác ở trường vì lý do gì, chỉ thấy lúc nào cũng vô tri...'
+      },
+      {
+        actorId: 'author_fox',
+        name: 'Cáo',
+        role: '???',
+        desc: 'Ủa tự nhiên đâu ra con cáo đeo kính quấn khăn trong game đi học trễ vậy? Chơi đàng hoàng hết game cũng không bao giờ gặp đâu... trừ khi bạn định làm chuyện gì đó mờ ám 🤡'
+      },
+      {
+        actorId: 'male_student',
+        name: 'Nam Sinh',
+        role: 'Học sinh',
+        desc: 'Bạn cùng trường đi học đúng giờ, đôi khi bị vạ lây vì mấy trò của Tèo.'
+      },
+      {
+        actorId: 'female_student',
+        name: 'Nữ Sinh',
+        role: 'Học sinh',
+        desc: 'Học sinh gương mẫu trước cổng trường, chứng kiến bao pha tấu hài.'
+      },
+      {
+        actorId: 'history_geo',
+        name: 'Cô Sử- Địa',
+        role: 'Giáo viên',
+        desc: 'Cầm bản đồ và sách giáo khoa đi ngang cổng trường.'
+      },
+      {
+        actorId: 'pe_teacher',
+        name: 'Thầy Thể Dục',
+        role: 'Giáo viên',
+        desc: 'Đeo còi, thể lực tràn đầy, sẵn sàng cho chạy 10 vòng sân.'
+      },
+      {
+        actorId: 'civic_teacher',
+        name: 'Cô GDCD',
+        role: 'Giáo viên',
+        desc: 'Chuyên gia đạo đức và nội quy học đường.'
+      },
+      {
+        actorId: 'canteen_aunt',
+        name: 'Cô Căn Tin',
+        role: 'Nhân viên trường',
+        desc: 'Người nắm giữ nguồn lương thực tối thượng của trường.'
+      },
+      {
+        actorId: 'street_vendor',
+        name: 'Cô Xiên Bẩn',
+        role: 'Bán hàng cổng trường',
+        desc: 'Chuyên bán xiên nướng, tương ớt địa ngục trước cổng trường.'
+      },
+      {
+        actorId: 'police',
+        name: 'Chú Công An',
+        role: 'Khách mời',
+        desc: 'Xuất hiện khi trật tự trước cổng trường có biến.'
+      },
+      {
+        actorId: 'firefighter',
+        name: 'Chú Cứu Hỏa',
+        role: 'Khách mời',
+        desc: 'Sẵn sàng ứng cứu mỗi khi có sự cố cháy nổ bất thường.'
+      }
+    ]
+  }
+});
+
+engine
+  .registerScene('school_front', schoolFrontScene)
+  .registerScene('school_back', schoolBackScene)
+  .registerActor('teo', teoActor)
+  .registerActor('principal', principalActor)
+  .registerActor('guard', guardActor)
+  .registerActor('author_fox', authorFoxActor);
+
+registerSchoolNPCs(engine);
+
+const ALL_LEVELS = [
+  level1,
+  level2,
+  level3,
+  level4,
+  level5,
+  level6,
+  level7,
+  level8,
+  level9,
+  level10,
+  level11,
+  level12,
+  level13,
+  level14,
+  level15,
+  level16,
+  level17,
+  level18,
+  level19,
+  level20
+  // levelBonus,
+  // levelShowcase
+];
+
+ALL_LEVELS.forEach(lvl => engine.registerLevel(lvl));
+
+engine.mount(document.getElementById('game-root'));
+
+window.TrollKitDemo = engine;

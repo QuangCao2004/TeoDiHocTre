@@ -1,0 +1,44 @@
+import * as maleStudent from './npcs/male-student.js';
+import * as femaleStudent from './npcs/female-student.js';
+import * as historyGeo from './npcs/history-geo-teacher.js';
+import * as peTeacher from './npcs/pe-teacher.js';
+import * as civicTeacher from './npcs/civic-teacher.js';
+import * as police from './npcs/police.js';
+import * as firefighter from './npcs/firefighter.js';
+import * as canteenAunt from './npcs/canteen-aunt.js';
+import * as streetVendor from './npcs/street-vendor.js';
+
+const ALL_NPCS = [
+  maleStudent,
+  femaleStudent,
+  historyGeo,
+  peTeacher,
+  civicTeacher,
+  police,
+  firefighter,
+  canteenAunt,
+  streetVendor
+];
+
+/**
+ * Registers all 9 polished school NPC blueprints directly onto TrollKit as first-class Actors.
+ */
+export function registerSchoolNPCs(engine) {
+  ALL_NPCS.forEach(({ id, template }) => {
+    engine.registerActor(id, {
+      defaultPos: { left: '50%', bottom: '13%' },
+      defaultSize: {
+        width: 'clamp(96px, 9.6vw, 136px)',
+        height: 'clamp(138px, 13.8vw, 194px)'
+      },
+      defaultZ: 10,
+      defaultMood: 'normal',
+      svg: template.svg,
+      moods: template.moods || {
+        normal: { text: template.defaultText || '' }
+      }
+    });
+  });
+
+  return ALL_NPCS.map(n => n.id);
+}
