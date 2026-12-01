@@ -1,5 +1,6 @@
 import { GameEngine } from '../engine/index.js';
 import { schoolFrontScene, schoolBackScene } from './assets/schoolScene.js';
+import { schoolStreetScene } from './assets/schoolStreetScene.js';
 import { teoActor, principalActor, guardActor, authorFoxActor } from './assets/actors.js';
 import { registerSchoolNPCs } from './assets/npcsAdapter.js';
 
@@ -23,6 +24,10 @@ import { level17 } from './levels/level17.js';
 import { level18 } from './levels/level18.js';
 import { level19 } from './levels/level19.js';
 import { level20 } from './levels/level20.js';
+import { level21 } from './levels/level21.js';
+import { level22 } from './levels/level22.js';
+import { level23 } from './levels/level23.js';
+import { level24 } from './levels/level24.js';
 // Giữ lại file levelBonus.js & levelShowcase.js trong v2/levels/ để tái sử dụng cơ chế sau, tạm ẩn khỏi bản public
 // import { levelBonus } from './levels/levelBonus.js';
 // import { levelShowcase } from './levels/levelShowcase.js';
@@ -121,6 +126,12 @@ const engine = new GameEngine({
         name: 'Chú Cứu Hỏa',
         role: 'Khách mời',
         desc: 'Sẵn sàng ứng cứu mỗi khi có sự cố cháy nổ bất thường.'
+      },
+      {
+        actorId: 'mr_john',
+        name: 'Mr. John',
+        role: 'Giáo viên Tiếng Anh',
+        desc: 'Thầy giáo người Anh tóc bạch kim mới tới Việt Nam, rất thích học văn hóa tôn trọng cấp trên... và rất dễ bị Tèo dụ 🤡'
       }
     ]
   }
@@ -129,6 +140,7 @@ const engine = new GameEngine({
 engine
   .registerScene('school_front', schoolFrontScene)
   .registerScene('school_back', schoolBackScene)
+  .registerScene('school_street', schoolStreetScene)
   .registerActor('teo', teoActor)
   .registerActor('principal', principalActor)
   .registerActor('guard', guardActor)
@@ -156,7 +168,11 @@ const ALL_LEVELS = [
   level17,
   level18,
   level19,
-  level20
+  level20,
+  level21,
+  level22,
+  level23,
+  level24
   // levelBonus,
   // levelShowcase
 ];

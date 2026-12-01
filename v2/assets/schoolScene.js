@@ -281,7 +281,7 @@ export const schoolFrontScene = {
         </g>
 
         <!-- Đồng hồ mặt tiền có vạch giờ -->
-        <g>
+        <g id="school-clock">
           <circle cx="620" cy="232" r="29" fill="#f59e0b" stroke="#0f172a" stroke-width="3" />
           <circle cx="620" cy="232" r="24" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" />
           <g stroke="#334155" stroke-width="2" stroke-linecap="round">

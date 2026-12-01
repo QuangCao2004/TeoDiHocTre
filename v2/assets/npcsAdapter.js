@@ -7,6 +7,7 @@ import * as police from './npcs/police.js';
 import * as firefighter from './npcs/firefighter.js';
 import * as canteenAunt from './npcs/canteen-aunt.js';
 import * as streetVendor from './npcs/street-vendor.js';
+import * as mrJohn from './npcs/mr-john.js';
 
 const ALL_NPCS = [
   maleStudent,
@@ -17,7 +18,8 @@ const ALL_NPCS = [
   police,
   firefighter,
   canteenAunt,
-  streetVendor
+  streetVendor,
+  mrJohn
 ];
 
 /**
