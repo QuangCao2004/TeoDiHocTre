@@ -7,6 +7,8 @@ import * as police from './npcs/police.js';
 import * as firefighter from './npcs/firefighter.js';
 import * as canteenAunt from './npcs/canteen-aunt.js';
 import * as streetVendor from './npcs/street-vendor.js';
+import * as mrJohn from './npcs/mr-john.js';
+import * as scienceTeacher from './npcs/science-teacher.js';
 
 const ALL_NPCS = [
   maleStudent,
@@ -17,11 +19,13 @@ const ALL_NPCS = [
   police,
   firefighter,
   canteenAunt,
-  streetVendor
+  streetVendor,
+  mrJohn,
+  scienceTeacher
 ];
 
 /**
- * Registers all 9 polished school NPC blueprints directly onto TrollKit as first-class Actors.
+ * Registers all 11 polished school NPC blueprints directly onto TrollKit as first-class Actors.
  */
 export function registerSchoolNPCs(engine) {
   ALL_NPCS.forEach(({ id, template }) => {

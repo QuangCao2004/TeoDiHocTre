@@ -96,7 +96,7 @@ export const level16 = {
       <div class="bsod-code">
         Error Code: ERR_DIMENSION_OVERFLOW_R3<br>
         Module: TeoDiHocTre_2D_Engine.js<br>
-        Reason: Tèo vừa được ánh xạ lên 3D làm sập card đồ họa SVG... 🤡
+        Reason: Tèo vừa được ánh xạ lên 3D làm sập card đồ họa SVG...
       </div>
     `;
     ctx.overlay(bsodEl);

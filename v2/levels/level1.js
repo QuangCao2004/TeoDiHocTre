@@ -1,5 +1,5 @@
 export const level1 = {
-  id: 'level1',
+  id: 'level_1',
   title: 'Màn 1: Cổng Đóng Rồi!',
   hint: 'Tìm cách giúp Tèo vào trường khi đã 07:05...',
   hints: [
