@@ -211,7 +211,7 @@ export const schoolStreetScene = {
     <!-- Nội thất bên trong tiệm photo -->
     <rect x="372" y="368" width="266" height="172" fill="#334155" />
     <!-- Kệ đựng ram giấy A4 phía sau -->
-    <g stroke="#0f172a" stroke-width="2">
+    <g id="paper-shelf" class="interactive-prop" stroke="#0f172a" stroke-width="2">
       <rect x="382" y="384" width="96" height="90" fill="#475569" />
       <line x1="382" y1="414" x2="478" y2="414" stroke="#0f172a" stroke-width="2.5" />
       <line x1="382" y1="444" x2="478" y2="444" stroke="#0f172a" stroke-width="2.5" />
@@ -263,7 +263,8 @@ export const schoolStreetScene = {
       <rect x="478" y="402" width="76" height="10" rx="2" fill="#94a3b8" stroke="#0f172a" stroke-width="2.5" />
 
       <!-- Chồng giấy A4 trắng đặt trên góc máy -->
-      <g id="paper-stack">
+      <g id="paper-stack" class="interactive-prop">
+        <rect x="400" y="514" width="50" height="30" rx="2" fill="transparent" stroke="none" />
         <rect x="404" y="518" width="42" height="22" rx="2" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" />
         <line x1="406" y1="524" x2="444" y2="524" stroke="#cbd5e1" stroke-width="1.5" />
         <line x1="406" y1="530" x2="444" y2="530" stroke="#cbd5e1" stroke-width="1.5" />

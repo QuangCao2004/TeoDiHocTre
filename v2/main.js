@@ -28,6 +28,12 @@ import { level21 } from './levels/level21.js';
 import { level22 } from './levels/level22.js';
 import { level23 } from './levels/level23.js';
 import { level24 } from './levels/level24.js';
+import { level25 } from './levels/level25.js';
+import { level26 } from './levels/level26.js';
+import { level27 } from './levels/level27.js';
+import { level28 } from './levels/level28.js';
+import { level29 } from './levels/level29.js';
+import { level30 } from './levels/level30.js';
 // Giữ lại file levelBonus.js & levelShowcase.js trong v2/levels/ để tái sử dụng cơ chế sau, tạm ẩn khỏi bản public
 // import { levelBonus } from './levels/levelBonus.js';
 // import { levelShowcase } from './levels/levelShowcase.js';
@@ -53,7 +59,7 @@ const engine = new GameEngine({
         actorId: 'teo',
         name: 'Tèo',
         role: 'Học sinh',
-        desc: 'Chuyên gia đi học trễ lúc 7h15, đầu óc đầy mưu hèn kế bẩn để lách cổng trường.'
+        desc: 'Chuyên gia đi trễ lúc 7h15, đầu óc đầy mưu hèn kế bẩn để lách cổng trường.'
       },
       {
         actorId: 'principal',
@@ -65,13 +71,13 @@ const engine = new GameEngine({
         actorId: 'guard',
         name: 'Bác Bảo Vệ',
         role: 'Bảo vệ',
-        desc: 'Ngồi trong chốt bảo vệ từ sáng tới chiều. Không ai rõ bác ở trường vì lý do gì, chỉ thấy lúc nào cũng vô tri...'
+        desc: 'Ngồi chốt từ sáng tới chiều, không rõ lý do ở trường nhưng lúc nào cũng vô tri...'
       },
       {
         actorId: 'author_fox',
         name: 'Cáo',
         role: '???',
-        desc: 'Ủa tự nhiên đâu ra con cáo đeo kính quấn khăn trong game đi học trễ vậy? Chơi đàng hoàng hết game cũng không bao giờ gặp đâu... trừ khi bạn định làm chuyện gì đó mờ ám 🤡'
+        desc: 'Chơi đàng hoàng hết game không bao giờ gặp đâu... trừ khi bạn định làm gì đó mờ ám 🤡'
       },
       {
         actorId: 'male_student',
@@ -87,7 +93,7 @@ const engine = new GameEngine({
       },
       {
         actorId: 'history_geo',
-        name: 'Cô Sử- Địa',
+        name: 'Cô Sử - Địa',
         role: 'Giáo viên',
         desc: 'Cầm bản đồ và sách giáo khoa đi ngang cổng trường.'
       },
@@ -113,13 +119,13 @@ const engine = new GameEngine({
         actorId: 'street_vendor',
         name: 'Cô Xiên Bẩn',
         role: 'Bán hàng cổng trường',
-        desc: 'Chuyên bán xiên nướng, tương ớt địa ngục trước cổng trường.'
+        desc: 'Chuyên bán xiên nướng và tương ớt địa ngục trước cổng trường.'
       },
       {
         actorId: 'police',
         name: 'Chú Công An',
         role: 'Khách mời',
-        desc: 'Xuất hiện khi trật tự trước cổng trường có biến.'
+        desc: 'Xuất hiện mỗi khi trật tự trước cổng trường có biến.'
       },
       {
         actorId: 'firefighter',
@@ -130,8 +136,14 @@ const engine = new GameEngine({
       {
         actorId: 'mr_john',
         name: 'Mr. John',
-        role: 'Giáo viên Tiếng Anh',
-        desc: 'Thầy giáo người Anh tóc bạch kim mới tới Việt Nam, rất thích học văn hóa tôn trọng cấp trên... và rất dễ bị Tèo dụ 🤡'
+        role: 'Giáo viên',
+        desc: 'Thầy giáo người Anh thích học văn hóa tôn trọng cấp trên... nên rất dễ bị Tèo dụ 🤡'
+      },
+      {
+        actorId: 'science_teacher',
+        name: 'Thầy KHTN',
+        role: 'Giáo viên',
+        desc: 'Mặc blouse trắng, tay cầm ống nghiệm và nam châm — chuyên gia giải thích mọi pha tấu hài bằng định luật Vật lý.'
       }
     ]
   }
@@ -172,12 +184,44 @@ const ALL_LEVELS = [
   level21,
   level22,
   level23,
-  level24
+  level24,
+  level25,
+  level26,
+  level27,
+  level28,
+  level29,
+  level30
   // levelBonus,
   // levelShowcase
 ];
 
 ALL_LEVELS.forEach(lvl => engine.registerLevel(lvl));
+
+// Migrate legacy level IDs ('level1', 'level4') to unified 'level_<n>' format
+try {
+  const raw = localStorage.getItem(engine.storageKey);
+  if (raw) {
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed)) {
+      const legacyMap = { level1: 'level_1', level4: 'level_4' };
+      let migrated = false;
+      const normalized = [
+        ...new Set(
+          parsed.map(id => {
+            if (legacyMap[id]) {
+              migrated = true;
+              return legacyMap[id];
+            }
+            return id;
+          })
+        )
+      ];
+      if (migrated) {
+        localStorage.setItem(engine.storageKey, JSON.stringify(normalized));
+      }
+    }
+  }
+} catch {}
 
 engine.mount(document.getElementById('game-root'));
 

@@ -1,5 +1,5 @@
 export const level4 = {
-  id: 'level4',
+  id: 'level_4',
   title: 'Màn 4: Trà Đá Vô Tri',
   hint: 'Cổng khóa, Thầy đang khát nước. Nhặt đồ bỏ vào túi rồi dùng thử xem!',
   hints: [
