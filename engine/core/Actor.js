@@ -90,6 +90,9 @@ export class Actor {
           e.stopPropagation();
           this._rt.bus.emit('debug:click', `actor:${this.id}`);
           eligible.forEach(h => h.handler(e));
+        } else if (selected && (this._clickHandlers.length > 0 || this._useHandlers.length > 0)) {
+          e.stopPropagation();
+          this._rt.bus.emit('inventory:mismatch', { item: selected, target: this.id });
         }
       },
       { signal: this._rt.timeline.signal }

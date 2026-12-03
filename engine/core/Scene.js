@@ -41,6 +41,9 @@ class Hotspot {
           e.stopPropagation();
           this._rt.bus.emit('debug:click', `hotspot:${this.selector}`);
           eligible.forEach(h => h.handler(e));
+        } else if (selected && (this._clickHandlers.length > 0 || this._useHandlers.length > 0)) {
+          e.stopPropagation();
+          this._rt.bus.emit('inventory:mismatch', { item: selected, target: this.selector });
         }
       },
       { signal: this._rt.timeline.signal }

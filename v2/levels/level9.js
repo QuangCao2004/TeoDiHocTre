@@ -38,7 +38,7 @@ export const level9 = {
     const principal = ctx.actor('principal');
 
     scene.setState('gateOpen', true);
-    hud.setBadge('⏰ 06:40 (SỚM!)', { variant: 'success' });
+    hud.setBadge('⏰ 06:40 (SỚM!)', { variant: 'success', date: 'Thứ 4, 14/09/20XX' });
 
     // 8 NPC: 7 người đứng sẵn quanh sân + Cô Canteen trốn trong bụi cây!
     const specs = [

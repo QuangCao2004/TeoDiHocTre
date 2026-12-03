@@ -50,7 +50,10 @@ export const level13 = {
 
     scene.setState('gloomyMode', true);
     scene.setState('gateOpen', false);
-    hud.setBadge('🕯️ T6 NGÀY 13 - 07:13', { variant: 'danger' });
+    hud.setBadge('⏰ 07:13 (TRỄ!)', {
+      variant: 'danger',
+      date: 'Thứ 6, 13/06/20XX'
+    });
 
     const lightningEl = document.createElement('div');
     lightningEl.id = 'lightning-overlay';

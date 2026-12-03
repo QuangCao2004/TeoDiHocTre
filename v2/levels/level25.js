@@ -45,9 +45,10 @@ export const level25 = {
 
     scene.setState('gateOpen', false);
     scene.setState('icedTeaVisible', true);
-    hud.setBadge('⏰ 08:00 (TRỄ CỨNG!)', {
+    hud.setBadge('⏰ 08:00 (TRỄ!)', {
       variant: 'danger',
-      title: 'Đồng hồ đã khóa GPS'
+      title: 'Đồng hồ đã khóa GPS',
+      date: 'Thứ 6, 07/02/20XX'
     });
 
     const loseWithDrama = (teoMood, teoLine, principalMood, principalLine, title, desc, { zap = false } = {}) => {

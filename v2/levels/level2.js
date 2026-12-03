@@ -38,7 +38,7 @@ export const level2 = {
     ctx.state.pickedLadder = false;
 
     scene.setState('gateOpen', false);
-    hud.setBadge('⏰ 07:10 (TRỄ!)', { variant: 'danger' });
+    hud.setBadge('⏰ 07:10 (TRỄ!)', { variant: 'danger', date: 'Thứ 3, 06/09/20XX' });
 
     const leftWallSpot = scene.hotspot('#left-wall');
     const leftWallEl = leftWallSpot.el;

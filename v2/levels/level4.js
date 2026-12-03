@@ -40,7 +40,7 @@ export const level4 = {
 
     scene.setState('gateOpen', false);
     scene.setState('icedTeaVisible', true);
-    hud.setBadge('⏰ 07:20 (TRỄ!)', { variant: 'danger' });
+    hud.setBadge('⏰ 07:20 (TRỄ!)', { variant: 'danger', date: 'Thứ 5, 08/09/20XX' });
 
     // 1. Nhặt Ly trà đá trên bệ cửa sổ chốt bảo vệ
     scene.hotspot('#iced-tea').makeCollectible(

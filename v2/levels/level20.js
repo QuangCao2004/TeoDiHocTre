@@ -57,7 +57,7 @@ export const level20 = {
       .setState('hasBread', false)
       .setState('faceVisible', true);
 
-    hud.setBadge('📝 THI CUỐI KỲ - 06:30', { variant: 'success' });
+    hud.setBadge('⏰ 06:30 (SỚM!)', { variant: 'success', date: 'Thứ 2, 22/12/20XX' });
 
     // 2 bạn học sinh & Cô Canteen đứng trước cổng (gọn trên vỉa hè an toàn)
     const maleStudent = ctx.spawn('male_student', {

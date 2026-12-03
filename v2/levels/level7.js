@@ -45,7 +45,7 @@ export const level7 = {
     ctx.state.searchedTrash = false;
 
     scene.setState('gateOpen', true);
-    hud.setBadge('⏰ 07:35 (TRỄ!)', { variant: 'danger' });
+    hud.setBadge('⏰ 07:35 (TRỄ!)', { variant: 'danger', date: 'Thứ 2, 12/09/20XX' });
 
     ctx.onCleanup(() => {
       teo.el.classList.remove('imaginary', 'upside-down');

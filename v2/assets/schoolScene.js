@@ -992,19 +992,6 @@ export const schoolBackScene = {
         <rect x="993" y="302" width="40" height="12" rx="2" fill="#ca8a04" stroke="#0f172a" stroke-width="3" />
       </g>
 
-      <!-- Camera giám sát cổng sau -->
-      <g id="back-camera">
-        <path d="M766 310 L766 296 L758 296" fill="none" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M762 304 Q750 308 754 298" fill="none" stroke="#334155" stroke-width="2" />
-        <g transform="rotate(15 765 290)">
-          <rect x="746" y="281" width="36" height="17" rx="4" fill="#f8fafc" stroke="#0f172a" stroke-width="3" />
-          <path d="M744 281 L786 281 L782 276 L748 276 Z" fill="#cbd5e1" stroke="#0f172a" stroke-width="2" />
-          <rect x="778" y="284" width="6" height="11" rx="1.5" fill="#1e293b" stroke="#0f172a" stroke-width="2" />
-          <circle cx="781" cy="288" r="1.5" fill="#38bdf8" />
-        </g>
-        <circle cx="779" cy="293" r="3.5" fill="#ef4444" stroke="#0f172a" stroke-width="1" />
-      </g>
-
       <!-- Biển CỔNG SAU -->
       <g>
         <rect x="766" y="274" width="248" height="40" rx="8" fill="#1e293b" stroke="#0f172a" stroke-width="4" />
@@ -1012,6 +999,19 @@ export const schoolBackScene = {
         <text x="890" y="300" text-anchor="middle" fill="#fde047" font-family="'Segoe UI', sans-serif" font-size="18" font-weight="900">
           CỔNG SAU (LỐI PHỤ)
         </text>
+      </g>
+
+      <!-- Camera giám sát cổng sau (gắn bên trái biển, chĩa xuống quan sát sân sau) -->
+      <g id="back-camera">
+        <path d="M766 291 L754 291 L750 286" fill="none" stroke="#0f172a" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M765 296 Q756 303 752 293" fill="none" stroke="#334155" stroke-width="2" stroke-linecap="round" />
+        <g transform="rotate(-22 740 286)">
+          <rect x="723" y="278" width="33" height="16" rx="4" fill="#f8fafc" stroke="#0f172a" stroke-width="2.8" />
+          <path d="M719 278 L758 278 L755 273 L722 273 Z" fill="#cbd5e1" stroke="#0f172a" stroke-width="2" stroke-linejoin="round" />
+          <rect x="717" y="281" width="6" height="10" rx="1.5" fill="#1e293b" stroke="#0f172a" stroke-width="2" />
+          <circle cx="720" cy="285" r="1.5" fill="#38bdf8" />
+          <circle cx="730" cy="283" r="2.2" fill="#ef4444" stroke="#0f172a" stroke-width="0.9" />
+        </g>
       </g>
 
       <!-- Khu vực tập kết rác -->

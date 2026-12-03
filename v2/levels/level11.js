@@ -39,7 +39,7 @@ export const level11 = {
     // Màn 11: Cổng trước đóng sầm, không có Bảo vệ hay Hiệu trưởng
     scene.setState('gateOpen', false);
     guard.setVisible(false);
-    hud.setBadge('⏰ 07:50 (TRỄ!)', { variant: 'danger' });
+    hud.setBadge('⏰ 07:50 (TRỄ!)', { variant: 'danger', date: 'Thứ 6, 16/09/20XX' });
 
     // Vùng mép phải để gắn Mũi Tên chuyển cảnh
     const rightZoneEl = document.createElement('div');

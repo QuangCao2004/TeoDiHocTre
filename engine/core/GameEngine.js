@@ -111,6 +111,11 @@ export class GameEngine {
       this._debugState.moods[id] = mood;
       this._renderDebug();
     });
+    this.bus.on('inventory:mismatch', () => {
+      if (this._finished || this._inMenu) return;
+      this.sfx.click();
+      this.inventory.flashMismatch(fn => this._runTrusted(fn));
+    });
   }
 
   registerScene(id, sceneDef) {
@@ -137,24 +142,35 @@ export class GameEngine {
 
         <div class="tk-debug-box ${this.debugEnabled ? 'show' : ''}"></div>
 
+        <div class="tk-nav-group">
+          <button type="button" class="tk-btn tk-btn-util tk-nav-toggle" title="Thu gọn" aria-expanded="true">▲</button>
+          <div class="tk-nav-items">
+            ${this._menuConfig?.enabled ? '<button type="button" class="tk-btn tk-btn-menu" title="Về Menu chính">🏠 Menu</button>' : ''}
+            <button type="button" class="tk-btn tk-btn-levels" title="Chọn màn chơi">🗺️ Chọn màn</button>
+            <button type="button" class="tk-btn tk-btn-restart" title="Chơi lại màn này">🔄 Chơi lại</button>
+          </div>
+        </div>
+
         <div class="tk-banner">
-          ${this._menuConfig?.enabled ? '<button type="button" class="tk-btn tk-btn-menu" title="Về Menu chính">🏠 Menu</button>' : ''}
-          <span class="tk-level-title"></span>
-          <span class="tk-level-hint"></span>
-          <button type="button" class="tk-btn tk-btn-levels">🗺️ Chọn màn</button>
-          <button type="button" class="tk-btn tk-btn-restart">🔄 Chơi lại</button>
-          <button type="button" class="tk-btn tk-btn-mute" title="Bật/Tắt âm thanh">${this.sfx.muted ? '🔇' : '🔊'}</button>
-          <button type="button" class="tk-btn tk-btn-debug" title="Bật/Tắt Debug">🐞</button>
+          <div class="tk-banner-mission">
+            <span class="tk-level-title"></span>
+            <span class="tk-level-hint"></span>
+          </div>
+          <div class="tk-banner-utils">
+            <button type="button" class="tk-btn tk-btn-util tk-btn-mute" title="Bật/Tắt âm thanh">${this.sfx.muted ? '🔇' : '🔊'}</button>
+            <button type="button" class="tk-btn tk-btn-util tk-btn-debug" title="Bật/Tắt Debug">🐞</button>
+          </div>
         </div>
 
         <div class="tk-hud-badge" style="display:none;"></div>
         <div class="tk-hint-root" style="display:none;">
           <button type="button" class="tk-hint-btn" title="Gợi ý (Hint)" aria-label="Gợi ý">
             <span class="tk-hint-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.8 10.65c.78.64 1.3 1.48 1.52 2.35h4.56c.22-.87.74-1.71 1.52-2.35A6 6 0 0 0 12 3Z" fill="#fef08a" stroke="#0f172a" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </span>
+            <span class="tk-hint-text">Gợi ý</span>
             <span class="tk-hint-badge"></span>
           </button>
           <div class="tk-hint-popover" role="dialog" aria-label="Gợi ý màn chơi">
@@ -257,6 +273,7 @@ export class GameEngine {
     this._badgeEl = rootEl.querySelector('.tk-hud-badge');
     this._hintRootEl = rootEl.querySelector('.tk-hint-root');
     this._hintBtnEl = rootEl.querySelector('.tk-hint-btn');
+    this._hintTextEl = rootEl.querySelector('.tk-hint-text');
     this._hintBadgeEl = rootEl.querySelector('.tk-hint-badge');
     this._hintPopoverEl = rootEl.querySelector('.tk-hint-popover');
     this._hintPointersEl = rootEl.querySelector('.tk-hint-pointers');
@@ -271,6 +288,19 @@ export class GameEngine {
     this.inventory.mount(this._stageEl);
 
     // Wire chrome buttons
+    const navGroupEl = rootEl.querySelector('.tk-nav-group');
+    const navToggleBtn = rootEl.querySelector('.tk-nav-toggle');
+    navToggleBtn?.addEventListener('click', e => {
+      e.stopPropagation();
+      this.sfx.click();
+      this._runTrusted(() => {
+        const collapsed = navGroupEl.classList.toggle('collapsed');
+        this._stageEl.classList.toggle('tk-nav-collapsed', collapsed);
+        navToggleBtn.textContent = collapsed ? '☰' : '▲';
+        navToggleBtn.setAttribute('aria-expanded', String(!collapsed));
+        navToggleBtn.title = collapsed ? 'Mở Menu / Chọn màn / Chơi lại' : 'Thu gọn';
+      });
+    });
     rootEl.querySelector('.tk-btn-restart').addEventListener('click', () => {
       this.sfx.click();
       this.loadLevel(this._currentIndex);
@@ -409,6 +439,34 @@ export class GameEngine {
     window.addEventListener('resize', () => {
       if (this.#hintPointersActive && !this._finished) {
         this.#renderHintPointers(true);
+      }
+    });
+
+    // Click empty stage, right-click, or press Escape to deselect held inventory item
+    const clearHeldItem = () => {
+      if (this._finished || this._inMenu || !this.inventory.getSelected()) return;
+      this.sfx.click();
+      this._runTrusted(() => this.inventory.clearSelection());
+    };
+    this._stageEl.addEventListener('click', e => {
+      if (
+        e.target.closest(
+          '.tk-inventory, .tk-banner, .tk-nav-group, .tk-hint-root, .tk-modal, .tk-hud-badge, .tk-btn, button, input, select, textarea, a, [role="button"], .tk-actor'
+        )
+      ) {
+        return;
+      }
+      clearHeldItem();
+    });
+    this._stageEl.addEventListener('contextmenu', e => {
+      if (!this._finished && !this._inMenu && this.inventory.getSelected()) {
+        e.preventDefault();
+        clearHeldItem();
+      }
+    });
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        clearHeldItem();
       }
     });
 
@@ -881,7 +939,7 @@ export class GameEngine {
     this._continueEl.classList.add('show');
     const timer = setTimeout(() => {
       const onStageClick = e => {
-        if (e.target.closest('.tk-banner')) return;
+        if (e.target.closest('.tk-banner, .tk-nav-group')) return;
         this._clearPendingContinue();
         this._resultModalEl.classList.add('show');
       };
@@ -965,7 +1023,9 @@ export class GameEngine {
     this._activeTimeline = timeline;
 
     this._rootEl.querySelector('.tk-level-title').textContent = levelDef.title;
-    this._rootEl.querySelector('.tk-level-hint').textContent = levelDef.hint || '';
+    const hintEl = this._rootEl.querySelector('.tk-level-hint');
+    hintEl.textContent = levelDef.hint || '';
+    hintEl.title = levelDef.hint || '';
     document.title = `${levelDef.title} — ${this.title}`;
 
     this._debugState = {
@@ -1014,11 +1074,18 @@ export class GameEngine {
     };
 
     const hud = {
-      setBadge: (text, { variant = 'danger', title = '' } = {}) => {
-        this._badgeEl.textContent = text;
-        this._badgeEl.className = `tk-hud-badge tk-badge-${variant}`;
-        this._badgeEl.title = title;
-        this._badgeEl.style.display = 'block';
+      setBadge: (text, { variant = 'danger', title = '', date = '' } = {}) => {
+        this._runTrusted(() => {
+          if (date) {
+            this._badgeEl.innerHTML = `<span class="tk-badge-time">${this._escapeHtml(text)}</span><span class="tk-badge-date">📅 ${this._escapeHtml(date)}</span>`;
+            this._badgeEl.className = `tk-hud-badge tk-badge-${variant} has-date`;
+          } else {
+            this._badgeEl.textContent = text;
+            this._badgeEl.className = `tk-hud-badge tk-badge-${variant}`;
+          }
+          this._badgeEl.title = title;
+          this._badgeEl.style.display = 'block';
+        });
       },
       onBadgeClick: handler => {
         this._badgeEl.style.cursor = 'pointer';
@@ -1068,6 +1135,7 @@ export class GameEngine {
       finish: () => {
         this._finished = true;
         this.#hideHintVisuals();
+        this.inventory.clearSelection();
       },
       isFinished: () => this._finished,
       shakeStage: async (duration = 380) => {
@@ -1080,11 +1148,13 @@ export class GameEngine {
       win: (title, desc) => {
         this._finished = true;
         this.#hideHintVisuals();
+        this.inventory.clearSelection();
         this._showResult(true, title, desc);
       },
       lose: (title, desc) => {
         this._finished = true;
         this.#hideHintVisuals();
+        this.inventory.clearSelection();
         this._showResult(false, title, desc);
       }
     };
@@ -1291,12 +1361,15 @@ export class GameEngine {
       this._hintBtnEl.classList.toggle('open', this.#hintOpen);
 
       if (allUnlocked) {
+        if (this._hintTextEl) this._hintTextEl.textContent = 'Chỉ chỗ';
         this._hintBadgeEl.textContent = '🎯';
         this._hintBtnEl.title = 'Gợi ý cuối đã mở (Chỉ chỗ)';
       } else if (cooldownSec > 0) {
+        if (this._hintTextEl) this._hintTextEl.textContent = 'Gợi ý';
         this._hintBadgeEl.textContent = `${cooldownSec}s`;
         this._hintBtnEl.title = `Đợi ${cooldownSec}s để mở Hint ${state.unlockedCount + 1}`;
       } else {
+        if (this._hintTextEl) this._hintTextEl.textContent = 'Gợi ý';
         this._hintBadgeEl.textContent = `${state.unlockedCount + 1}/${total}`;
         this._hintBtnEl.title = `Mở Hint ${state.unlockedCount + 1}/${total}`;
       }

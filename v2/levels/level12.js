@@ -58,7 +58,7 @@ export const level12 = {
 
     ctx.scene.setState('gateOpen', false);
     principal.setVisible(false);
-    hud.setBadge('⏰ 07:55 (TRỄ!)', { variant: 'danger' });
+    hud.setBadge('⏰ 07:55 (TRỄ!)', { variant: 'danger', date: 'Thứ 7, 17/09/20XX' });
 
     const guardLines = [
       '... (Vô tri như mọi ngày)',

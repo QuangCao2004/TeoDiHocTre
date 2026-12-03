@@ -57,7 +57,7 @@ export const level24 = {
       .setState('outsideMode', false)
       .setState('hasBread', false)
       .setState('faceVisible', true);
-    hud.setBadge('⏰ 07:45 (TRỄ!)', { variant: 'danger' });
+    hud.setBadge('⏰ 07:45 (TRỄ!)', { variant: 'danger', date: 'Thứ 5, 06/02/20XX' });
 
     const clockEl = backdropEl.querySelector('#school-clock');
     const gateEl = backdropEl.querySelector('#gate-doors');

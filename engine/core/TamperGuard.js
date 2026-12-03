@@ -159,7 +159,7 @@ export class TamperGuard {
     if (!(node instanceof Element)) return false;
     if (
       node.matches?.(
-        '.tk-stage, .tk-backdrop, .tk-actors-layer, .tk-actor, .tk-actor-visual, .tk-banner, .tk-inventory, .tk-main-menu, .tk-menu-card, .tk-menu-actions, .tk-result-modal, .tk-level-select-modal, .tk-characters-modal, .tk-settings-modal, #school-svg, #gate-group, #guardhouse'
+        '.tk-stage, .tk-backdrop, .tk-actors-layer, .tk-actor, .tk-actor-visual, .tk-banner, .tk-nav-group, .tk-inventory, .tk-main-menu, .tk-menu-card, .tk-menu-actions, .tk-result-modal, .tk-level-select-modal, .tk-characters-modal, .tk-settings-modal, #school-svg, #gate-group, #guardhouse'
       )
     ) {
       return true;

@@ -48,7 +48,10 @@ export const level27 = {
     const guard = ctx.actor('guard');
 
     scene.setState('gateOpen', true);
-    hud.setBadge('📊 P(Qua)=0.01%', { variant: 'danger', title: 'Xác suất lọt qua Thầy Hiệu Trưởng' });
+    hud.setBadge('⏰ 07:40 (TRỄ!)', {
+      variant: 'danger',
+      date: 'Thứ 2, 17/02/20XX'
+    });
 
     let chartOpen = false;
     let taggedOutlier = null; // null | 'teo' | 'principal'
@@ -63,13 +66,25 @@ export const level27 = {
     const toolbarEl = document.createElement('div');
     toolbarEl.id = 'stats-toolbar';
     toolbarEl.innerHTML = `
-      <span class="stat-label">📊 XSTK:</span>
-      <button type="button" class="stat-btn" data-act="roll">🎲 Roll (0.01%)</button>
-      <button type="button" class="stat-btn" data-act="lln">📈 Luật Số Lớn (n=1000)</button>
-      <button type="button" class="stat-btn" data-act="chart">📊 Biểu Đồ Chuẩn</button>
-      <button type="button" class="stat-btn stat-btn-clean" data-act="clean">🧹 Loại bỏ Outlier</button>
+      <div class="stats-toolbar-head">
+        <span class="stat-label">📊 XSTK:</span>
+        <span id="stats-prob-pill" class="stat-prob-pill is-danger" title="Xác suất lọt qua Thầy Hiệu Trưởng">P(Qua) = 0.01%</span>
+      </div>
+      <div class="stats-toolbar-actions">
+        <button type="button" class="stat-btn" data-act="roll">🎲 Roll (0.01%)</button>
+        <button type="button" class="stat-btn" data-act="lln">📈 Luật Số Lớn (n=1000)</button>
+        <button type="button" class="stat-btn" data-act="chart">📊 Biểu Đồ Chuẩn</button>
+        <button type="button" class="stat-btn stat-btn-clean" data-act="clean">🧹 Loại bỏ Outlier</button>
+      </div>
     `;
     ctx.overlay(toolbarEl);
+    const probPillEl = toolbarEl.querySelector('#stats-prob-pill');
+    const setProbPill = (text, isSuccess = false) => {
+      if (!probPillEl) return;
+      probPillEl.textContent = text;
+      probPillEl.classList.toggle('is-success', isSuccess);
+      probPillEl.classList.toggle('is-danger', !isSuccess);
+    };
 
     // Panel Biểu Đồ Phân Phối Chuẩn (Bell Curve)
     const chartEl = document.createElement('div');
@@ -212,11 +227,11 @@ export const level27 = {
 
       teo.setMood('troll', 'Thử vận may 0.01% coi sao... ĐANG ROLL... 🎲');
       ctx.run(async () => {
-        hud.setBadge('🎲 Rolling: 47.2%...', { variant: 'danger' });
+        setProbPill('🎲 Rolling: 47.2%...');
         await ctx.wait(280);
-        hud.setBadge('🎲 Rolling: 0.08%...', { variant: 'danger' });
+        setProbPill('🎲 Rolling: 0.08%...');
         await ctx.wait(280);
-        hud.setBadge('🎲 KẾT QUẢ: TRƯỢT (99.99%)', { variant: 'danger' });
+        setProbPill('🎲 TRƯỢT (99.99%)');
         sfx.zap();
         await ctx.shakeStage(240);
 
@@ -241,7 +256,7 @@ export const level27 = {
 
       teo.setMood('troll', 'Áp dụng Luật Số Lớn chạy thử 1.000 lần luôn!! 📈');
       ctx.run(async () => {
-        hud.setBadge('📈 n=1000: 0/1000 thành công', { variant: 'danger' });
+        setProbPill('📈 n=1000: 0/1000');
         await ctx.wait(650);
         await ctx.shakeStage(320);
 
@@ -299,7 +314,7 @@ export const level27 = {
       chartOpen = false;
       syncChartUI();
       sfx.zap();
-      hud.setBadge('🧹 ĐÃ LỌC OUTLIER (+9.8σ)', { variant: 'success' });
+      setProbPill('🧹 ĐÃ LỌC OUTLIER → P(Qua) = 100%', true);
 
       principal.setMood(
         'dizzy',

@@ -265,7 +265,7 @@ export const level26 = {
       rightBtn.style.display = 'none';
     };
 
-    hud.setBadge('⏰ 07:35 (TRỄ!)', { variant: 'danger' });
+    hud.setBadge('⏰ 07:35 (TRỄ!)', { variant: 'danger', date: 'Thứ 7, 08/02/20XX' });
 
     // Công thức ghép đồ (Crafting)
     // 1. Cục Tẩy Tròn + Tương Ớt -> Con Dấu Tương Ớt

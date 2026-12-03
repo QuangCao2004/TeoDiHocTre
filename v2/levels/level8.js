@@ -50,7 +50,7 @@ export const level8 = {
     let mergedState = null; // 'hui' (会) | 'xiu' (休) | 'shan' (闪) | 'xian' (闲) | null
 
     scene.setState('gateOpen', false);
-    hud.setBadge('⏰ 07:40 (TRỄ!)', { variant: 'danger' });
+    hud.setBadge('⏰ 07:40 (TRỄ!)', { variant: 'danger', date: 'Thứ 3, 13/09/20XX' });
 
     const gateEl = backdropEl.querySelector('#gate-doors');
     const cloudEl = backdropEl.querySelector('#sky-cloud-1');

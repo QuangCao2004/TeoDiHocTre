@@ -66,7 +66,7 @@ export const level18 = {
     // Buổi sáng sớm (06:50), cổng MỞ SẴN nhưng Thầy thù dai chỉ chặn riêng Tèo!
     scene.setState('gateOpen', true);
     guard.setState('outsideMode', false).setState('hasBread', false);
-    hud.setBadge('⏰ 06:50 (SỚM!)', { variant: 'success' });
+    hud.setBadge('⏰ 06:50 (SỚM!)', { variant: 'success', date: 'Thứ 6, 20/10/20XX' });
 
     // Có sẵn Tương Đen trong túi đồ để đánh lạc hướng!
     inventory.add({

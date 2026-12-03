@@ -71,7 +71,7 @@ export const level14 = {
     const guard = ctx.actor('guard');
 
     scene.setState('gateOpen', true);
-    hud.setBadge('💻 07:59 (TLE!)', { variant: 'danger' });
+    hud.setBadge('⏰ 07:59 (TRỄ!)', { variant: 'danger', date: 'Thứ 2, 16/10/20XX' });
 
     ctx.onCleanup(() => principal.el.classList.remove('boss-lag'));
 

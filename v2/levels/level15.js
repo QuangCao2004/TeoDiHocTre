@@ -53,7 +53,7 @@ export const level15 = {
     const guard = ctx.actor('guard');
 
     ctx.scene.setState('gateOpen', true);
-    hud.setBadge('👓 08:00 (TRỄ!)', { variant: 'danger' });
+    hud.setBadge('⏰ 08:00 (TRỄ!)', { variant: 'danger', date: 'Thứ 3, 17/10/20XX' });
 
     let currentScene = 'front';
     const found = {

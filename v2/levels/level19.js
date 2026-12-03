@@ -68,9 +68,9 @@ export const level19 = {
 
     const updateClock = () => {
       if (minutes < 60) {
-        hud.setBadge(`⏰ 06:${minutes} (SỚM!)`, { variant: 'success' });
+        hud.setBadge(`⏰ 06:${minutes} (SỚM!)`, { variant: 'success', date: 'Thứ 7, 21/10/20XX' });
       } else {
-        hud.setBadge('⏰ 07:00 (TRỄ!)', { variant: 'danger' });
+        hud.setBadge('⏰ 07:00 (TRỄ!)', { variant: 'danger', date: 'Thứ 7, 21/10/20XX' });
       }
     };
     updateClock();

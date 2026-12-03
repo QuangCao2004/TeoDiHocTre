@@ -25,16 +25,19 @@ export class Inventory {
     this._barEl = document.createElement('div');
     this._barEl.className = 'tk-inventory';
     this._barEl.innerHTML = `
+      <div class="tk-inv-holding-tip" aria-live="polite"></div>
       <div class="tk-inv-header">
         <span class="tk-inv-title">🎒 Túi đồ</span>
-        <span class="tk-inv-status">Chọn món để dùng</span>
+        <span class="tk-inv-status">Nhặt đồ ngoài sân để bỏ vào túi</span>
       </div>
       <div class="tk-inv-items"></div>
     `;
     stageEl.appendChild(this._barEl);
 
+    this._holdingTipEl = this._barEl.querySelector('.tk-inv-holding-tip');
     this._itemsEl = this._barEl.querySelector('.tk-inv-items');
     this._statusEl = this._barEl.querySelector('.tk-inv-status');
+    this._mismatchTimer = null;
     this.render();
   }
 
@@ -43,7 +46,32 @@ export class Inventory {
     this._selectedId = null;
     this._forcedVisible = null;
     this._recipes = [];
+    if (this._mismatchTimer) {
+      clearTimeout(this._mismatchTimer);
+      this._mismatchTimer = null;
+    }
+    this._barEl?.classList.remove('tk-inv-mismatch');
     this.render();
+  }
+
+  flashMismatch(runTrusted = null) {
+    if (!this._barEl || !this.getSelected()) return;
+    if (this._mismatchTimer) clearTimeout(this._mismatchTimer);
+    this._barEl.classList.remove('tk-inv-mismatch');
+    void this._barEl.offsetWidth;
+    this._barEl.classList.add('tk-inv-mismatch');
+    if (this._holdingTipEl) {
+      this._holdingTipEl.textContent = '❌ Không dùng món này ở đây được! (Bấm nền trống để bỏ chọn)';
+    }
+    this._mismatchTimer = setTimeout(() => {
+      this._mismatchTimer = null;
+      const cleanup = () => {
+        this._barEl?.classList.remove('tk-inv-mismatch');
+        this.render();
+      };
+      if (typeof runTrusted === 'function') runTrusted(cleanup);
+      else cleanup();
+    }, 1100);
   }
 
   setVisible(visible) {
@@ -82,6 +110,11 @@ export class Inventory {
   }
 
   clearSelection() {
+    if (this._mismatchTimer) {
+      clearTimeout(this._mismatchTimer);
+      this._mismatchTimer = null;
+    }
+    this._barEl?.classList.remove('tk-inv-mismatch');
     if (this._selectedId !== null) {
       this._selectedId = null;
       this.render();
@@ -104,6 +137,11 @@ export class Inventory {
   }
 
   _handleSlotClick(clickedId) {
+    if (this._mismatchTimer) {
+      clearTimeout(this._mismatchTimer);
+      this._mismatchTimer = null;
+    }
+    this._barEl?.classList.remove('tk-inv-mismatch');
     if (this._selectedId && this._selectedId !== clickedId) {
       const recipe = this._findRecipe(this._selectedId, clickedId);
       if (recipe) {
@@ -144,10 +182,25 @@ export class Inventory {
       const canCombine = selected && this._items.some(i => i.id !== selected.id && this._findRecipe(selected.id, i.id));
       if (selected) {
         this._statusEl.textContent = canCombine
-          ? `Đang cầm: ${selected.name} (✨ Có thể ghép!)`
+          ? `Đang cầm: ${selected.name} (✨ Bấm món xanh để ghép!)`
           : `Đang cầm: ${selected.name}`;
+      } else if (this._items.length === 0) {
+        this._statusEl.textContent = 'Nhặt đồ ngoài sân để bỏ vào túi';
       } else {
-        this._statusEl.textContent = 'Bấm để chọn món';
+        this._statusEl.textContent = 'Bấm vào món để chọn dùng';
+      }
+    }
+
+    if (this._holdingTipEl) {
+      if (selected) {
+        const canCombine = this._items.some(i => i.id !== selected.id && this._findRecipe(selected.id, i.id));
+        this._holdingTipEl.textContent = canCombine
+          ? `✋ Đang cầm ${selected.name} — Bấm món viền xanh để ghép, hoặc bấm mục tiêu ngoài sân`
+          : `✋ Đang cầm ${selected.name} — Bấm lên nhân vật / đồ vật để dùng (ESC để bỏ)`;
+        this._holdingTipEl.classList.add('show');
+      } else {
+        this._holdingTipEl.textContent = '';
+        this._holdingTipEl.classList.remove('show');
       }
     }
 

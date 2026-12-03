@@ -262,7 +262,7 @@ export const level28 = {
     switchBtn.textContent = '⬅️ Phố Cổng Trường';
     ctx.overlay(switchBtn);
 
-    hud.setBadge('⏰ 07:20 (TRỄ!)', { variant: 'danger' });
+    hud.setBadge('⏰ 07:20 (TRỄ!)', { variant: 'danger', date: 'Thứ 2, 10/03/20XX' });
 
     // Công thức bẫy: Trà Tắc + Tương Ớt -> Trà Tắc Siêu Cay (làm Thầy Thể Dục đau bụng chạy mất!)
     inventory.registerRecipe(
@@ -439,7 +439,7 @@ export const level28 = {
       ctx.finish();
       switchBtn.style.display = 'none';
       boardTagEl.style.display = 'none';
-      hud.setBadge('⏰ 07:20 (SỚM 10 PHÚT!)', { variant: 'success' });
+      hud.setBadge('⏰ 07:20 (SỚM!)', { variant: 'success', date: 'Thứ 2, 10/03/20XX' });
 
       teo.setMood('troll', 'Thưa thầy, mới 07:20 mà Bảng Nội Quy ghi 07:30 mới vào lớp ạ! 📜🤡');
       ctx.run(async () => {

@@ -42,7 +42,7 @@ export const level30 = {
     const teo = ctx.actor('teo');
     const principal = ctx.actor('principal');
 
-    hud.setBadge('✏️ MÀN CUỐI: VẼ ĐƯỜNG', { variant: 'danger' });
+    hud.setBadge('⏰ 09:30 (TRỄ!)', { variant: 'danger', date: 'Thứ 4, 12/03/20XX' });
 
     // Bảng Top-Down tối giản phủ lên stage
     const boardEl = document.createElement('div');
