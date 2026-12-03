@@ -20,13 +20,22 @@ export const teoActor = {
     sleep: { faceId: 'teo-sleep', text: 'Zzz... Ngủ luôn khỏi học... Khò...' }
   },
 
+  states: {
+    hideBackpack(el, hidden) {
+      const bp = el.querySelector('#teo-backpack');
+      if (bp) bp.style.display = hidden ? 'none' : 'block';
+    }
+  },
+
   svg: `
     <svg viewBox="0 0 160 210" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
       <ellipse cx="82" cy="198" rx="36" ry="8" fill="rgba(0,0,0,0.22)" />
 
       <!-- Cặp sách -->
-      <rect x="30" y="96" width="32" height="48" rx="8" fill="#ea580c" stroke="#0f172a" stroke-width="3.5" />
-      <rect x="34" y="102" width="22" height="14" rx="4" fill="#fb923c" stroke="#0f172a" stroke-width="2.5" />
+      <g id="teo-backpack">
+        <rect x="30" y="96" width="32" height="48" rx="8" fill="#ea580c" stroke="#0f172a" stroke-width="3.5" />
+        <rect x="34" y="102" width="22" height="14" rx="4" fill="#fb923c" stroke="#0f172a" stroke-width="2.5" />
+      </g>
 
       <!-- Chân & Giày -->
       <path d="M68 152 L64 188" stroke="#1e3a8a" stroke-width="13" stroke-linecap="round" />
