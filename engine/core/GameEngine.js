@@ -203,7 +203,7 @@ export class GameEngine {
               </div>
             </div>
           </div>
-          <button type="button" class="tk-menu-version" title="Xem hướng dẫn cập nhật phiên bản mới">🏷️ Version ${this._escapeHtml(this._menuConfig?.version || 'P2.1.2')}</button>
+          <button type="button" class="tk-menu-version" title="Xem hướng dẫn cập nhật phiên bản mới">🏷️ Version ${this._escapeHtml(this._menuConfig?.version || 'P2.2.0')}</button>
         </div>
 
         <div class="tk-modal tk-result-modal">
@@ -306,7 +306,7 @@ export class GameEngine {
         <div class="tk-modal tk-update-modal">
           <div class="tk-modal-card tk-info-card">
             <div class="tk-level-select-header">
-              <h2>🔄 Cập nhật bản mới (${this._escapeHtml(this._menuConfig?.version || 'P2.1.2')})</h2>
+              <h2>🔄 Cập nhật bản mới (${this._escapeHtml(this._menuConfig?.version || 'P2.2.0')})</h2>
               <button type="button" class="tk-btn tk-close-update">✖ Đóng</button>
             </div>
             <div class="tk-info-list">
@@ -617,9 +617,9 @@ export class GameEngine {
       if (playBtn) {
         const nextIdx = this._levels.findIndex(l => !done.has(l.id));
         if (doneCount > 0 && nextIdx >= 0) {
-          playBtn.textContent = `▶ Tiếp tục (Màn ${nextIdx + 1})`;
+          playBtn.textContent = `▶ Tiếp tục (Màn ${this._getLevelNum(nextIdx)})`;
         } else if (doneCount === total && total > 0) {
-          playBtn.textContent = '▶ Chơi lại từ Màn 1';
+          playBtn.textContent = `▶ Chơi lại từ Màn ${this._getLevelNum(0)}`;
         } else {
           playBtn.textContent = '▶ Chơi ngay';
         }
@@ -960,6 +960,13 @@ export class GameEngine {
     this._tamperWatchObserver.observe(overlay, { attributes: true, attributeFilter: ['style', 'class', 'hidden'] });
   }
 
+  _getLevelNum(idx) {
+    const lvl = this._levels[idx];
+    if (lvl && lvl.num !== undefined) return lvl.num;
+    const zeroOffset = this._levels.some(l => l.num === 0) ? 1 : 0;
+    return idx + 1 - zeroOffset;
+  }
+
   _getCompletedSet() {
     try {
       return new Set(JSON.parse(localStorage.getItem(this.storageKey) || '[]'));
@@ -987,7 +994,7 @@ export class GameEngine {
       if (done.has(lvl.id)) btn.classList.add('completed');
 
       btn.innerHTML = `
-        <span class="tk-tile-num">${idx + 1}</span>
+        <span class="tk-tile-num">${this._getLevelNum(idx)}</span>
         <span class="tk-tile-title">${lvl.title}</span>
         <span class="tk-tile-badge">${done.has(lvl.id) ? '✅ Đã qua' : '▶ Chơi'}</span>
       `;
@@ -1131,7 +1138,7 @@ export class GameEngine {
     document.title = `${levelDef.title} — ${this.title}`;
 
     this._debugState = {
-      level: `${idx + 1} (${levelDef.id})`,
+      level: `${this._getLevelNum(idx)} (${levelDef.id})`,
       status: 'playing',
       lastClick: 'none',
       inv: 'empty',

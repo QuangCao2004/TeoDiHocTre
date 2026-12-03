@@ -1,9 +1,11 @@
 import { GameEngine } from '../engine/index.js';
 import { schoolFrontScene, schoolBackScene } from './assets/schoolScene.js';
 import { schoolStreetScene } from './assets/schoolStreetScene.js';
+import { teoBedroomScene } from './assets/teoBedroomScene.js';
 import { teoActor, principalActor, guardActor, authorFoxActor } from './assets/actors.js';
 import { registerSchoolNPCs } from './assets/npcsAdapter.js';
 
+import { level0 } from './levels/level0.js';
 import { level1 } from './levels/level1.js';
 import { level2 } from './levels/level2.js';
 import { level3 } from './levels/level3.js';
@@ -34,6 +36,16 @@ import { level27 } from './levels/level27.js';
 import { level28 } from './levels/level28.js';
 import { level29 } from './levels/level29.js';
 import { level30 } from './levels/level30.js';
+import { level31 } from './levels/level31.js';
+import { level32 } from './levels/level32.js';
+import { level33 } from './levels/level33.js';
+import { level34 } from './levels/level34.js';
+import { level35 } from './levels/level35.js';
+import { level36 } from './levels/level36.js';
+import { level37 } from './levels/level37.js';
+import { level38 } from './levels/level38.js';
+import { level39 } from './levels/level39.js';
+import { level40 } from './levels/level40.js';
 // Giữ lại file levelBonus.js & levelShowcase.js trong v2/levels/ để tái sử dụng cơ chế sau, tạm ẩn khỏi bản public
 // import { levelBonus } from './levels/levelBonus.js';
 // import { levelShowcase } from './levels/levelShowcase.js';
@@ -50,7 +62,7 @@ const engine = new GameEngine({
   },
   menu: {
     enabled: true,
-    version: 'P2.1.2',
+    version: 'P2.2.0',
     kicker: '🤡 GAME GIẢI ĐỐ TROLL',
     title: 'Tèo Đi Học Trễ',
     subtitle: '7h15 cổng đóng rồi! Giúp Tèo lách qua Thầy Hiệu Trưởng để vào lớp.',
@@ -145,6 +157,12 @@ const engine = new GameEngine({
         name: 'Thầy KHTN',
         role: 'Giáo viên',
         desc: 'Mặc blouse trắng, tay cầm ống nghiệm và nam châm — chuyên gia giải thích mọi pha tấu hài bằng định luật Vật lý.'
+      },
+      {
+        actorId: 'cn_vlogger',
+        name: 'A Kiệt (Vlogger)',
+        role: 'Khách mời',
+        desc: 'Idol Vlogger gốc Trung Hoa cầm gậy livestream + micro đi khắp phố, toàn bắn tiếng Trung khiến người nghe hoang mang tột độ... nhưng cực dễ bị Tèo lợi dụng để troll Thầy Hiệu Trưởng 🤡'
       }
     ]
   }
@@ -154,6 +172,7 @@ engine
   .registerScene('school_front', schoolFrontScene)
   .registerScene('school_back', schoolBackScene)
   .registerScene('school_street', schoolStreetScene)
+  .registerScene('teo_bedroom', teoBedroomScene)
   .registerActor('teo', teoActor)
   .registerActor('principal', principalActor)
   .registerActor('guard', guardActor)
@@ -162,6 +181,7 @@ engine
 registerSchoolNPCs(engine);
 
 const ALL_LEVELS = [
+  level0,
   level1,
   level2,
   level3,
@@ -191,7 +211,17 @@ const ALL_LEVELS = [
   level27,
   level28,
   level29,
-  level30
+  level30,
+  level31,
+  level32,
+  level33,
+  level34,
+  level35,
+  level36,
+  level37,
+  level38,
+  level39,
+  level40
   // levelBonus,
   // levelShowcase
 ];

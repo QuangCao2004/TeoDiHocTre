@@ -9,6 +9,7 @@ import * as canteenAunt from './npcs/canteen-aunt.js';
 import * as streetVendor from './npcs/street-vendor.js';
 import * as mrJohn from './npcs/mr-john.js';
 import * as scienceTeacher from './npcs/science-teacher.js';
+import * as cnVlogger from './npcs/cn-vlogger.js';
 
 const ALL_NPCS = [
   maleStudent,
@@ -21,7 +22,8 @@ const ALL_NPCS = [
   canteenAunt,
   streetVendor,
   mrJohn,
-  scienceTeacher
+  scienceTeacher,
+  cnVlogger
 ];
 
 /**
