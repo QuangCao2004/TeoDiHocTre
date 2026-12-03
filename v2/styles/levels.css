@@ -1,24 +1,11 @@
-/* Chữ H có thể kéo thành thang ở Màn 2 */
+/* Chữ H biến thành thang ở Màn 2 & Màn 12 */
 #ladder-h {
   position: absolute;
-  color: transparent;
-  font-family: 'Segoe UI', sans-serif;
-  font-weight: 900;
-  line-height: 1;
-  cursor: grab;
-  z-index: 25;
+  z-index: 3;
   display: flex;
   align-items: center;
   justify-content: center;
   user-select: none;
-  touch-action: none;
-}
-
-#ladder-h.dragging {
-  color: #fef08a;
-  cursor: grabbing;
-  transform: scale(1.4);
-  text-shadow: 2px 2px 0 #0f172a;
 }
 
 #ladder-h.as-ladder {
@@ -27,7 +14,7 @@
   align-items: center;
   justify-content: center;
   font-size: 0 !important;
-  z-index: 9;
+  z-index: 3;
   cursor: default;
   background:
     linear-gradient(#facc15, #facc15) left center / 10px 100% no-repeat,
@@ -42,30 +29,6 @@
   border-left: 3px solid #0f172a;
   border-right: 3px solid #0f172a;
   box-shadow: 3px 3px 0 rgba(15, 23, 42, 0.35);
-}
-
-/* Chữ i in nghiêng có thể kéo ở Màn 7 */
-#imaginary-i {
-  position: absolute;
-  color: transparent;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-style: italic;
-  font-weight: 900;
-  line-height: 1;
-  cursor: grab;
-  z-index: 26;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  user-select: none;
-  touch-action: none;
-}
-
-#imaginary-i.dragging {
-  color: #38bdf8;
-  cursor: grabbing;
-  transform: scale(1.65);
-  text-shadow: 0 0 12px rgba(56, 189, 248, 0.8), 2px 2px 0 #0f172a;
 }
 
 .tk-actor-teo.imaginary {
@@ -125,6 +88,29 @@
   display: block;
 }
 
+#hanzi-drag-tip {
+  position: absolute;
+  top: 108px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(15, 23, 42, 0.88);
+  color: #fef08a;
+  border: 2px solid #facc15;
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 26;
+  display: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.tk-stage.hanzi-mode #hanzi-drag-tip {
+  display: block;
+}
+
 .hanzi-card {
   position: absolute;
   display: flex;
@@ -150,6 +136,25 @@
 .hanzi-card.draggable {
   cursor: grab;
   z-index: 28;
+  transition: transform 0.14s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.hanzi-card.draggable::after {
+  content: '✥';
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 900;
+  color: #94a3b8;
+  pointer-events: none;
+}
+
+.hanzi-card.draggable:hover {
+  transform: translateY(-4px) scale(1.06);
+  background: #fef9c3;
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.75), 5px 5px 0 #0f172a;
 }
 
 .hanzi-card.dragging {
@@ -157,6 +162,29 @@
   transform: scale(1.16);
   background: #fef08a;
   z-index: 32;
+  transition: none;
+}
+
+.hanzi-card.merge-candidate {
+  border-color: #16a34a;
+  background: #dcfce7;
+  animation: hanziMergeGlow 0.95s infinite ease-in-out;
+}
+
+.hanzi-card.merge-candidate.merge-hover {
+  transform: scale(1.14);
+  background: #bbf7d0;
+  border-color: #15803d;
+  box-shadow: 0 0 26px rgba(34, 197, 94, 0.95), 4px 4px 0 #0f172a;
+}
+
+@keyframes hanziMergeGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.45), 0 0 16px rgba(34, 197, 94, 0.75), 4px 4px 0 #0f172a;
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(74, 222, 128, 0.8), 0 0 28px rgba(34, 197, 94, 0.95), 4px 4px 0 #0f172a;
+  }
 }
 
 .hanzi-card.merged-hui {
@@ -165,6 +193,10 @@
   color: #b91c1c;
   transform: scale(1.15);
   box-shadow: 0 0 22px rgba(250, 204, 21, 0.85), 4px 4px 0 #0f172a;
+}
+
+.hanzi-card.merged-hui::after {
+  display: none;
 }
 
 #teo-cloud {
@@ -704,12 +736,18 @@
 
 #mouse-hole {
   position: absolute;
-  left: 52%;
+  left: 51%;
   bottom: 24.5%;
-  width: 58px;
-  height: 36px;
+  width: 82px;
+  height: 54px;
   cursor: pointer;
   z-index: 9;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+#mouse-hole:hover {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 8px rgba(254, 240, 138, 0.85));
 }
 
 #bsod-overlay {
@@ -1024,17 +1062,26 @@
   top: 62px;
   left: 50%;
   transform: translateX(-50%);
+  max-width: calc(100vw - 280px);
   display: flex;
+  flex-direction: column;
   align-items: center;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
+  gap: 6px;
   background: rgba(15, 23, 42, 0.92);
   border: 2.5px solid #334155;
   border-radius: 14px;
-  padding: 7px 12px;
+  padding: 8px 14px;
   z-index: 35;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+.stats-toolbar-head,
+.stats-toolbar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 #stats-toolbar .stat-label {
@@ -1042,6 +1089,27 @@
   font-weight: 900;
   color: #fde047;
   margin-right: 2px;
+}
+
+.stat-prob-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 2px solid #0f172a;
+  font-size: 0.78rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.stat-prob-pill.is-danger {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.stat-prob-pill.is-success {
+  background: #dcfce7;
+  color: #15803d;
 }
 
 #stats-toolbar .stat-btn {
@@ -1077,7 +1145,7 @@
 
 #stats-chart-panel {
   position: absolute;
-  top: 118px;
+  top: 156px;
   left: 50%;
   transform: translateX(-50%);
   width: min(470px, 92vw);

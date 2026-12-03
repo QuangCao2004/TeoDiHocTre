@@ -45,7 +45,7 @@ export const level3 = {
     const guard = ctx.actor('guard');
 
     scene.setState('gateOpen', true);
-    hud.setBadge('⏰ 07:15 (TRỄ!)', { variant: 'danger' });
+    hud.setBadge('⏰ 07:15 (TRỄ!)', { variant: 'danger', date: 'Thứ 4, 07/09/20XX' });
 
     ctx.state.searchedBush = false;
     ctx.state.hasRoundabout = false;

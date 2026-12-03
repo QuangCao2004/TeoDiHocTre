@@ -37,6 +37,7 @@ export function registerSchoolNPCs(engine) {
       },
       defaultZ: 10,
       defaultMood: 'normal',
+      autoHideInitialSpeech: true,
       svg: template.svg,
       moods: template.moods || {
         normal: { text: template.defaultText || '' }

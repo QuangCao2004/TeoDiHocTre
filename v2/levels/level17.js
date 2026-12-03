@@ -56,7 +56,7 @@ export const level17 = {
       .setState('hasBread', false)
       .setState('faceVisible', true);
 
-    hud.setBadge('🤖 08:10 (TRỄ!)', { variant: 'danger' });
+    hud.setBadge('⏰ 08:10 (TRỄ!)', { variant: 'danger', date: 'Thứ 5, 19/10/20XX' });
 
     // Tạo Máy quét FaceID gắn ngay trụ cổng
     const scannerEl = document.createElement('div');

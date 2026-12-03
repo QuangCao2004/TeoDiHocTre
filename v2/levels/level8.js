@@ -50,7 +50,7 @@ export const level8 = {
     let mergedState = null; // 'hui' (会) | 'xiu' (休) | 'shan' (闪) | 'xian' (闲) | null
 
     scene.setState('gateOpen', false);
-    hud.setBadge('⏰ 07:40 (TRỄ!)', { variant: 'danger' });
+    hud.setBadge('⏰ 07:40 (TRỄ!)', { variant: 'danger', date: 'Thứ 3, 13/09/20XX' });
 
     const gateEl = backdropEl.querySelector('#gate-doors');
     const cloudEl = backdropEl.querySelector('#sky-cloud-1');
@@ -69,6 +69,12 @@ export const level8 = {
     toggleBtn.type = 'button';
     toggleBtn.textContent = '🈶 Biến thành Tiếng Trung';
     ctx.overlay(toggleBtn);
+
+    // Gợi ý trực quan khi đang ở chế độ Chiết tự tiếng Trung
+    const hanziTip = document.createElement('div');
+    hanziTip.id = 'hanzi-drag-tip';
+    hanziTip.textContent = '✋ Kéo & thả chữ Hán vào chữ phát sáng để ghép!';
+    ctx.overlay(hanziTip);
 
     // Lớp chữ Hán: 云, 人, 师, 木, 门 (chữ nào cũng kéo được!)
     const hanziLayer = document.createElement('div');
@@ -229,7 +235,7 @@ export const level8 = {
           woodBlockEl.style.top = `${gRect.top - stageRect.top + gRect.height * 0.25}px`;
           woodBlockEl.style.width = `${gRect.width + 36}px`;
           woodBlockEl.style.height = `${gRect.height * 0.65}px`;
-          woodBlockEl.style.zIndex = '9';
+          woodBlockEl.style.zIndex = '3';
           woodBlockEl.style.pointerEvents = 'none';
           woodBlockEl.innerHTML = `
             <svg viewBox="0 0 280 130" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
@@ -260,6 +266,32 @@ export const level8 = {
     });
 
     // Kéo-thả bất kỳ chữ Hán nào
+    const MERGE_PAIRS = [
+      ['云', '人'],
+      ['人', '木'],
+      ['门', '人'],
+      ['门', '木']
+    ];
+    const isPair = (c1, c2, a, b) => (c1 === a && c2 === b) || (c1 === b && c2 === a);
+    const canMerge = (c1, c2) => MERGE_PAIRS.some(([a, b]) => isPair(c1, c2, a, b));
+
+    function clearMergeHighlights() {
+      allCards.forEach(c => c.classList.remove('merge-candidate', 'merge-hover'));
+    }
+
+    function findOverlappingTarget(card) {
+      const cRect = card.getBoundingClientRect();
+      return (
+        allCards.find(other => {
+          if (other === card || other.style.display === 'none') return false;
+          const r = other.getBoundingClientRect();
+          const overlapX = Math.max(0, Math.min(cRect.right, r.right) - Math.max(cRect.left, r.left));
+          const overlapY = Math.max(0, Math.min(cRect.bottom, r.bottom) - Math.max(cRect.top, r.top));
+          return overlapX > 20 && overlapY > 20;
+        }) || null
+      );
+    }
+
     let draggingCard = null;
     let offsetX = 0;
     let offsetY = 0;
@@ -274,6 +306,14 @@ export const level8 = {
         const rect = card.getBoundingClientRect();
         offsetX = e.clientX - rect.left;
         offsetY = e.clientY - rect.top;
+
+        clearMergeHighlights();
+        const ch = card.dataset.char;
+        allCards.forEach(other => {
+          if (other !== card && other.style.display !== 'none' && canMerge(ch, other.dataset.char)) {
+            other.classList.add('merge-candidate');
+          }
+        });
       });
 
       ctx.on(card, 'pointermove', e => {
@@ -281,21 +321,30 @@ export const level8 = {
         const stageRect = stageEl.getBoundingClientRect();
         card.style.left = `${e.clientX - stageRect.left - offsetX}px`;
         card.style.top = `${e.clientY - stageRect.top - offsetY}px`;
+
+        const hovered = findOverlappingTarget(card);
+        allCards.forEach(other => {
+          const isMatch =
+            other === hovered && canMerge(card.dataset.char, other.dataset.char);
+          other.classList.toggle('merge-hover', isMatch);
+        });
       });
+
+      const cancelDrag = () => {
+        if (draggingCard !== card) return;
+        draggingCard = null;
+        clearMergeHighlights();
+        resetCardPos(card);
+      };
+      ctx.on(card, 'pointercancel', cancelDrag);
 
       ctx.on(card, 'pointerup', () => {
         if (draggingCard !== card || ctx.isFinished()) return;
         draggingCard = null;
         card.classList.remove('dragging');
+        clearMergeHighlights();
 
-        const cRect = card.getBoundingClientRect();
-        const target = allCards.find(other => {
-          if (other === card || other.style.display === 'none') return false;
-          const r = other.getBoundingClientRect();
-          const overlapX = Math.max(0, Math.min(cRect.right, r.right) - Math.max(cRect.left, r.left));
-          const overlapY = Math.max(0, Math.min(cRect.bottom, r.bottom) - Math.max(cRect.top, r.top));
-          return overlapX > 20 && overlapY > 20;
-        });
+        const target = findOverlappingTarget(card);
 
         if (!target) {
           resetCardPos(card);
@@ -304,39 +353,43 @@ export const level8 = {
 
         const c1 = card.dataset.char;
         const c2 = target.dataset.char;
-        const isPair = (a, b) => (c1 === a && c2 === b) || (c1 === b && c2 === a);
+        const pair = (a, b) => isPair(c1, c2, a, b);
 
-        if (isPair('云', '人')) {
+        if (pair('云', '人')) {
           // 云 + 人 = 会!
           mergedState = 'hui';
           hzCloud.style.display = 'none';
           hzTeo.textContent = '会';
           hzTeo.title = '会 (Người cưỡi mây!) - Bấm Convert lại!';
           hzTeo.classList.add('merged-hui');
+          hanziTip.textContent = '✨ Ghép thành 会 rồi! Bấm "🇻🇳 Convert lại Tiếng Việt"';
           resetCardPos(hzTeo);
-        } else if (isPair('人', '木')) {
+        } else if (pair('人', '木')) {
           // 人 + 木 = 休 (Ngủ luôn!)
           mergedState = 'xiu';
           hzTree.style.display = 'none';
           hzTeo.textContent = '休';
           hzTeo.title = '休 (Nghỉ ngơi/Ngủ) - Bấm Convert lại xem!';
           hzTeo.classList.add('merged-hui');
+          hanziTip.textContent = '✨ Ghép thành 休 rồi! Bấm "🇻🇳 Convert lại Tiếng Việt"';
           resetCardPos(hzTeo);
-        } else if (isPair('门', '人')) {
+        } else if (pair('门', '人')) {
           // 门 + 人 = 闪 (Lóe sáng!)
           mergedState = 'shan';
           hzTeo.style.display = 'none';
           hzGate.textContent = '闪';
           hzGate.title = '闪 (Lóe sáng!) - Bấm Convert lại xem!';
           hzGate.classList.add('merged-hui');
+          hanziTip.textContent = '✨ Ghép thành 闪 rồi! Bấm "🇻🇳 Convert lại Tiếng Việt"';
           resetCardPos(hzGate);
-        } else if (isPair('门', '木')) {
+        } else if (pair('门', '木')) {
           // 门 + 木 = 闲 (Nhàn rỗi!)
           mergedState = 'xian';
           hzTree.style.display = 'none';
           hzGate.textContent = '闲';
           hzGate.title = '闲 (Nhàn rỗi!) - Bấm Convert lại xem!';
           hzGate.classList.add('merged-hui');
+          hanziTip.textContent = '✨ Ghép thành 闲 rồi! Bấm "🇻🇳 Convert lại Tiếng Việt"';
           resetCardPos(hzGate);
         } else if (c1 === '师' || c2 === '师') {
           // Bẫy troll liên quan tới Thầy (师)

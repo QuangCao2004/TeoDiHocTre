@@ -127,9 +127,10 @@ export const level23 = {
       .setState('outsideMode', false)
       .setState('hasBread', false)
       .setState('faceVisible', true);
-    hud.setBadge('⏰ 13:30 (TRỄ 30P!)', {
+    hud.setBadge('⏰ 13:30 (TRỄ!)', {
       variant: 'danger',
-      title: 'Đồng hồ gắn keo 502 chống tua giờ!'
+      title: 'Đồng hồ gắn keo 502 chống tua giờ!',
+      date: 'Thứ 4, 05/02/20XX'
     });
 
     // Bẫy troll 1: Bấm đồng hồ HUD -> Bị Thầy bắt bài Màn 1!

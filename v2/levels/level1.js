@@ -26,7 +26,8 @@ export const level1 = {
     scene.setState('gateOpen', false);
     hud.setBadge('⏰ 07:05 (TRỄ!)', {
       variant: 'danger',
-      title: 'Đồng hồ báo giờ vào lớp'
+      title: 'Đồng hồ báo giờ vào lớp',
+      date: 'Thứ 2, 05/09/20XX'
     });
 
     // 1. Bẫy Troll: Cổng / ổ khóa giật điện 220V
@@ -97,7 +98,8 @@ export const level1 = {
       sfx.clock();
       hud.setBadge('⏰ 06:55 (SỚM!)', {
         variant: 'success',
-        title: 'Sớm hẳn 10 phút!'
+        title: 'Sớm hẳn 10 phút!',
+        date: 'Thứ 2, 05/09/20XX'
       });
 
       principal.setMood('dizzy', 'Ủa... mới 6h55 mà?! Thầy nhìn nhầm à?');

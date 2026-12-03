@@ -47,7 +47,7 @@ export const level5 = {
 
     scene.setState('gateOpen', true);
     scene.setState('nightMode', false);
-    hud.setBadge('⏰ 07:25 (TRỄ!)', { variant: 'danger' });
+    hud.setBadge('⏰ 07:25 (TRỄ!)', { variant: 'danger', date: 'Thứ 6, 09/09/20XX' });
 
     ctx.state.sunPickedUp = false;
 

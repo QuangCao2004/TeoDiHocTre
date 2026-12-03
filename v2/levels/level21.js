@@ -107,7 +107,7 @@ export const level21 = {
       .setState('outsideMode', false)
       .setState('hasBread', false)
       .setState('faceVisible', true);
-    hud.setBadge('⏰ 07:10 (TRỄ!)', { variant: 'danger' });
+    hud.setBadge('⏰ 07:10 (TRỄ!)', { variant: 'danger', date: 'Thứ 2, 03/02/20XX' });
 
     // Bác Bảo Vệ luôn ngồi ở chốt cổng trường — cho manh mối về Phố Cổng Trường bên trái
     const guardLines = [

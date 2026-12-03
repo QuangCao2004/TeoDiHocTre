@@ -60,7 +60,7 @@ export const level10 = {
 
     scene.setState('gateOpen', true);
     principal.setVisible(false);
-    hud.setBadge('⏰ 07:45 (TRỄ!)', { variant: 'danger' });
+    hud.setBadge('⏰ 07:45 (TRỄ!)', { variant: 'danger', date: 'Thứ 5, 15/09/20XX' });
 
     ctx.onCleanup(() => {
       stageEl.classList.remove('cb-green', 'cb-red', 'cb-blue');

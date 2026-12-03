@@ -42,7 +42,7 @@ const engine = new GameEngine({
   title: 'Tèo Đi Học Trễ (TrollKit v2)',
   storageKey: 'trollkit_teo_completed',
   debug: false,
-  hintInstant: false,
+  hintInstant: true,
   antiTamper: {
     enabled: true,
     actorId: 'author_fox',
@@ -50,6 +50,7 @@ const engine = new GameEngine({
   },
   menu: {
     enabled: true,
+    version: 'P2.1.2',
     kicker: '🤡 GAME GIẢI ĐỐ TROLL',
     title: 'Tèo Đi Học Trễ',
     subtitle: '7h15 cổng đóng rồi! Giúp Tèo lách qua Thầy Hiệu Trưởng để vào lớp.',
@@ -221,7 +222,7 @@ try {
       }
     }
   }
-} catch {}
+} catch { }
 
 engine.mount(document.getElementById('game-root'));
 

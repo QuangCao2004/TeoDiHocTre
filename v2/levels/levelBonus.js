@@ -27,7 +27,7 @@ export const levelBonus = {
 
     scene.setState('gateOpen', false);
     scene.setState('icedTeaVisible', true);
-    hud.setBadge('⏰ 07:30 (TRỄ CỰC ĐỘ!)', { variant: 'danger' });
+    hud.setBadge('⏰ 07:30 (TRỄ!)', { variant: 'danger', date: 'Thứ 7, 01/04/20XX' });
 
     // Đăng ký công thức ghép đồ: Trà đá + Vỏ chuối -> Trà Sữa Chuối
     inventory.registerRecipe(

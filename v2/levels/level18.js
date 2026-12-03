@@ -3,10 +3,10 @@ export const level18 = {
   title: 'Màn 18: Gánh Hàng Rong Sáng Sớm',
   hint: '06:50 sớm quá! Kiếm món gì từ Cô Bán Hàng Rong làm Thầy đau bụng chạy vào WC?',
   hints: [
-    'Lấy Xiên Bẩn từ Cô Bán Hàng Rong, nhưng chỉ được xịt sốt đúng 1 lần! Chọn nhầm Tương Đen hay Tương Cà là Thầy ăn ngon lành luôn đó.',
-    'Thử lục Thùng Rác xanh để tìm chai Tương Ớt hết hạn từ năm 2010! Rồi chọn nó bấm vào Cô Bán Hàng Rong để rưới lên xiên.',
+    'Lấy Xiên Bẩn từ Cô Bán Hàng Rong, nhưng chỉ có 1 que để ghép sốt đúng 1 lần! Chọn nhầm Tương Đen hay Tương Cà là Thầy ăn ngon lành luôn đó.',
+    'Thử lục Thùng Rác xanh để tìm chai Tương Ớt hết hạn từ năm 2010! Sau đó ghép trực tiếp Tương Ớt 2010 với Xiên Bẩn ngay trong túi đồ.',
     {
-      text: '1) Bấm Cô Bán Hàng Rong lấy Xiên Bẩn.\n2) Bấm Thùng Rác lấy Tương Ớt 2010 🌶️.\n3) Chọn Tương Ớt bấm vào Cô Bán Hàng Rong để tạo Xiên Địa Ngục 🔥.\n4) Đưa Xiên Địa Ngục cho Thầy!',
+      text: '1) Bấm Cô Bán Hàng Rong lấy Xiên Bẩn.\n2) Bấm Thùng Rác lấy Tương Ớt 2010 🌶️.\n3) Trong túi đồ, chọn Tương Ớt 2010 rồi bấm ghép với Xiên Bẩn để tạo Xiên Địa Ngục 🔥.\n4) Đưa Xiên Địa Ngục cho Thầy!',
       getTargets: ctx => {
         const s = ctx.state.getHintState?.() || {};
         if (!s.tookSkewers) {
@@ -15,11 +15,14 @@ export const level18 = {
         if (!s.tookChili) {
           return [{ el: '#trash-can', label: '2️⃣ Lấy Tương Ớt 2010' }];
         }
-        if (!s.spicedUp) {
-          if (ctx.inventory.getSelected()?.id === 'tuong_ot') {
-            return [{ el: s.vendorEl, label: '3️⃣ Rưới sốt lên xiên!' }];
+        if (!ctx.inventory.has('xien_dia_nguc')) {
+          if (ctx.inventory.has('xien_ban') && ctx.inventory.has('tuong_ot')) {
+            if (ctx.inventory.getSelected()?.id === 'tuong_ot') {
+              return [{ selector: '.tk-inv-slot[data-item-id="xien_ban"]', label: '3️⃣ Ghép với Xiên Bẩn!' }];
+            }
+            return [{ selector: '.tk-inv-slot[data-item-id="tuong_ot"]', label: '3️⃣ Chọn Tương Ớt 2010' }];
           }
-          return [{ selector: '.tk-inv-slot[data-item-id="tuong_ot"]', label: '3️⃣ Chọn Tương Ớt 2010' }];
+          return [];
         }
         if (ctx.inventory.getSelected()?.id === 'xien_dia_nguc') {
           return [{ el: ctx.actor('principal')?.el, label: '4️⃣ Mời Thầy ăn!' }];
@@ -63,7 +66,7 @@ export const level18 = {
     // Buổi sáng sớm (06:50), cổng MỞ SẴN nhưng Thầy thù dai chỉ chặn riêng Tèo!
     scene.setState('gateOpen', true);
     guard.setState('outsideMode', false).setState('hasBread', false);
-    hud.setBadge('⏰ 06:50 (SỚM!)', { variant: 'success' });
+    hud.setBadge('⏰ 06:50 (SỚM!)', { variant: 'success', date: 'Thứ 6, 20/10/20XX' });
 
     // Có sẵn Tương Đen trong túi đồ để đánh lạc hướng!
     inventory.add({
@@ -105,8 +108,8 @@ export const level18 = {
         if (tookSkewers) {
           vendor.say(
             spicedUp
-              ? 'Xiên đó xịt sốt rồi, cô hết xiên khác rồi nha con!'
-              : 'Cô chỉ còn 1 xiên thôi, kiếm đúng loại sốt rưới lên (chỉ xịt được 1 lần)!'
+              ? 'Xiên đó trộn sốt rồi, cô hết xiên khác rồi nha con!'
+              : 'Cô chỉ còn đúng 1 xiên đó thôi, tự ghép với đúng loại sốt trong túi đồ nha!'
           );
           return;
         }
@@ -115,10 +118,10 @@ export const level18 = {
           id: 'xien_ban',
           name: 'Xiên Bẩn',
           icon: '🍢',
-          desc: 'Xiên bẩn nóng hổi (chỉ được xịt sốt đúng 1 lần!)'
+          desc: 'Xiên bẩn nóng hổi (chỉ ghép được với 1 loại sốt trong túi!)'
         });
-        vendor.say('Xiên bẩn đây con! Chỉ xịt được 1 loại sốt thôi đó nha~');
-        teo.say('Xin được que Xiên Bẩn rồi! Chọn sốt nào rưới lên mới đau bụng đây ta? 🍢');
+        vendor.say('Xiên bẩn đây con! Chỉ có 1 que thôi, tự chọn sốt ghép trong túi đồ nha~');
+        teo.say('Xin được que Xiên Bẩn rồi! Chọn sốt ghép với Xiên Bẩn trong túi đồ xem sao 🍢');
       },
       { allowWithItem: true }
     );
@@ -161,58 +164,69 @@ export const level18 = {
       { allowWithItem: true }
     );
 
-    // 3. Xịt sốt lên Xiên Bẩn qua Cô Bán Hàng Rong (chỉ được xịt ĐÚNG 1 LẦN!)
+    // 3. Công thức ghép đồ trong túi: Xiên Bẩn + 1 loại sốt (chỉ ghép được ĐÚNG 1 LẦN vì Xiên Bẩn bị tiêu hao!)
     const SAUCES = {
       tuong_den: {
         resultId: 'xien_tuong_den',
         name: 'Xiên Tương Đen',
         icon: '🍡',
         desc: 'Xiên bẩn tẩm tương đen ngọt lịm',
-        vendorSay: 'Rưới Tương Đen ngọt lịm luôn! Hết xiên rồi nha con~',
-        teoSay: 'Xiên tương đen thơm quá... nhưng liệu thầy có đau bụng không ta? 🍡'
+        teoSay: 'Ghép thành Xiên Tương Đen thơm quá... nhưng liệu thầy có đau bụng không ta? 🍡'
       },
       tuong_ca: {
         resultId: 'xien_tuong_ca',
         name: 'Xiên Tương Cà',
         icon: '🍢',
         desc: 'Xiên bẩn tẩm tương cà bổ dưỡng',
-        vendorSay: 'Rưới Tương Cà chua ngọt nè! Hết lượt xịt rồi nha con~',
-        teoSay: 'Xiên tương cà đẹp mắt ghê... đem mời Thầy thử xem 🍢'
+        teoSay: 'Ghép thành Xiên Tương Cà đẹp mắt ghê... đem mời Thầy thử xem 🍢'
       },
       tuong_ot: {
         resultId: 'xien_dia_nguc',
         name: 'Xiên Địa Ngục',
         icon: '🔥',
         desc: 'Xiên bẩn tẩm tương ớt hết hạn 2010 — uy lực cực mạnh!',
-        vendorSay: 'Rưới đẫm tương ớt 2010 luôn nè con! Ai ăn vô chạy thẳng WC 🤡',
-        teoSay: 'Có Xiên Địa Ngục rồi! Mời Thầy Hiệu Trưởng thưởng thức thôi 🔥🤡'
+        teoSay: 'Ghép được Xiên Địa Ngục rồi! Mời Thầy Hiệu Trưởng thưởng thức thôi 🔥🤡'
       }
     };
 
-    vendor.onUse(['tuong_den', 'tuong_ca', 'tuong_ot'], item => {
-      if (!tookSkewers) {
-        vendor.say('Con lấy xiên bẩn trước đi rồi cô rưới sốt lên cho!');
+    Object.entries(SAUCES).forEach(([sauceId, cfg]) => {
+      inventory.registerRecipe(
+        'xien_ban',
+        sauceId,
+        {
+          id: cfg.resultId,
+          name: cfg.name,
+          icon: cfg.icon,
+          desc: cfg.desc
+        },
+        () => {
+          spicedUp = true;
+          if (cfg.resultId === 'xien_dia_nguc') {
+            teo.setMood('troll', cfg.teoSay);
+          } else {
+            teo.say(cfg.teoSay);
+          }
+        }
+      );
+    });
+
+    vendor.onUse(
+      ['tuong_den', 'tuong_ca', 'tuong_ot'],
+      () => {
+        if (!tookSkewers) {
+          vendor.say('Con bấm cô lấy Xiên Bẩn trước đi rồi tự ghép sốt trong túi đồ nha!');
+        } else if (inventory.has('xien_ban')) {
+          vendor.say('Cô đưa xiên rồi đó, con bấm chọn sốt rồi bấm ghép thẳng với Xiên Bẩn trong túi đồ đi! 🎒');
+        } else {
+          vendor.say('Con trộn sốt xong rồi mà, cô hết xiên khác rồi nha con!');
+        }
         return false;
-      }
-      if (spicedUp || !inventory.has('xien_ban')) {
-        vendor.say('Chỉ được xịt đúng 1 lần lên cây xiên duy nhất thôi con ơi!');
-        return false;
-      }
-      spicedUp = true;
-      const cfg = SAUCES[item.id];
-      inventory.remove('xien_ban');
-      inventory.add({
-        id: cfg.resultId,
-        name: cfg.name,
-        icon: cfg.icon,
-        desc: cfg.desc
-      });
-      vendor.say(cfg.vendorSay);
-      if (cfg.resultId === 'xien_dia_nguc') {
-        teo.setMood('troll', cfg.teoSay);
-      } else {
-        teo.say(cfg.teoSay);
-      }
+      },
+      { consume: false }
+    );
+
+    vendor.onWrongItem(() => {
+      vendor.say('Xiên cô phát rồi nha, con tự ghép trong túi đồ hoặc đem mời Thầy thử xem~');
     });
 
     // 4. Bẫy Troll: Cho Học sinh ăn Xiên thường / Tương Đen / Tương Cà -> mất đồ (Xiên Địa Ngục thì từ chối!)
@@ -320,7 +334,7 @@ export const level18 = {
 
         ctx.win(
           '🎉 QUA MÀN 18!',
-          'Nhờ Cô Bán Hàng Rong rưới tương ớt 2010 lên Xiên Bẩn tiễn Thầy vào WC — Tèo ung dung vào trường 🤡'
+          'Ghép Tương Ớt 2010 với Xiên Bẩn thành Xiên Địa Ngục tiễn Thầy vào WC — Tèo ung dung vào trường 🤡'
         );
       });
     });

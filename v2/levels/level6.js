@@ -48,7 +48,7 @@ export const level6 = {
     scene.setState('gateOpen', false);
     guard.setState('outsideMode', true);
     guard.setState('hasRadio', true);
-    hud.setBadge('⏰ 07:30 (TRỄ!)', { variant: 'danger' });
+    hud.setBadge('⏰ 07:30 (TRỄ!)', { variant: 'danger', date: 'Thứ 7, 10/09/20XX' });
 
     ctx.state.pickedRadio = false;
 

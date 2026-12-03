@@ -281,7 +281,7 @@ export const level29 = {
     switchBtn.textContent = '⬅️ Phố Cổng Trường';
     ctx.overlay(switchBtn);
 
-    hud.setBadge('⏰ 09:00 (RA CHƠI)', { variant: 'danger' });
+    hud.setBadge('⏰ 09:00 (TRỄ!)', { variant: 'danger', date: 'Thứ 3, 11/03/20XX' });
 
     // Công thức bẫy: Trà Tắc + Tương Ớt -> Trà Tắc Siêu Cay
     inventory.registerRecipe(
