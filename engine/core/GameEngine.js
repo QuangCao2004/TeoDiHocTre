@@ -194,13 +194,16 @@ export class GameEngine {
             <div class="tk-menu-progress"></div>
             <div class="tk-menu-actions">
               <button type="button" class="tk-btn tk-btn-primary tk-menu-btn-main tk-menu-play">▶ Chơi ngay</button>
+              <button type="button" class="tk-btn tk-menu-levels" style="justify-content:center;">🗺️ Chọn màn</button>
               <div class="tk-menu-sub-actions">
                 <button type="button" class="tk-btn tk-menu-characters">👥 Nhân vật</button>
                 <button type="button" class="tk-btn tk-menu-settings">⚙️ Cài đặt</button>
+                <button type="button" class="tk-btn tk-menu-guide">📖 Hướng dẫn</button>
+                <button type="button" class="tk-btn tk-menu-update">🔄 Bản cũ?</button>
               </div>
-              <button type="button" class="tk-btn tk-menu-levels" style="justify-content:center;">🗺️ Chọn màn</button>
             </div>
           </div>
+          <button type="button" class="tk-menu-version" title="Xem hướng dẫn cập nhật phiên bản mới">🏷️ Version ${this._escapeHtml(this._menuConfig?.version || 'P2.1.2')}</button>
         </div>
 
         <div class="tk-modal tk-result-modal">
@@ -264,6 +267,60 @@ export class GameEngine {
             <p class="tk-setting-note">Tạm thời mới có chỉnh âm thanh thôi, mấy tính năng khác đang trên đường tới lớp 🤡</p>
           </div>
         </div>
+
+        <div class="tk-modal tk-guide-modal">
+          <div class="tk-modal-card tk-info-card">
+            <div class="tk-level-select-header">
+              <h2>📖 Hướng dẫn chơi</h2>
+              <button type="button" class="tk-btn tk-close-guide">✖ Đóng</button>
+            </div>
+            <div class="tk-info-list">
+              <div class="tk-info-box">
+                <div class="tk-info-title">🎯 Mục tiêu</div>
+                <p>Giúp Tèo lách qua cổng trường và qua mặt Thầy Hiệu Trưởng để vào lớp. Đừng ngại thử những cách vô lý nhất — đây là game troll! 🤡</p>
+              </div>
+              <div class="tk-info-box">
+                <div class="tk-info-title">👆 Tương tác với màn chơi</div>
+                <p>Bấm vào đồ vật, biển báo, bụi cây, thùng rác, đồng hồ hoặc nhân vật trên sân. Một số màn có thêm nút chuyển cảnh hoặc thanh công cụ ở phía trên.</p>
+              </div>
+              <div class="tk-info-box">
+                <div class="tk-info-title">🎒 Dùng &amp; Ghép đồ trong túi</div>
+                <p><b>• Dùng đồ (2 bước):</b> Bấm chọn món trong túi → rồi bấm lên nhân vật hoặc đồ vật ngoài sân. Bấm nền trống, chuột phải hoặc <code>ESC</code> để bỏ chọn.<br><b>• Ghép đồ:</b> Khi đang cầm 1 món mà món khác phát sáng <b>viền xanh</b>, bấm vào món đó để ghép thành đồ mới!</p>
+              </div>
+              <div class="tk-info-box">
+                <div class="tk-info-title">💡 Khi bị bí đường</div>
+                <p>Bấm nút <b>💡 Gợi ý</b> ở góc trên bên phải để mở lần lượt 3 gợi ý (chờ 10 giây mỗi lượt; gợi ý cuối sẽ chỉ thẳng chỗ bấm trên màn hình 🎯).</p>
+              </div>
+              <div class="tk-info-box tk-info-warn">
+                <div class="tk-info-title">📱 Chơi trên Điện thoại?</div>
+                <p>Đừng nghĩ tới chuyện chơi trên điện thoại (nhất là màn hình dọc) nha 🤡 Game được thiết kế riêng cho <b>PC / Laptop (màn hình ngang)</b> — mở điện thoại là bay mất cổng trường hoặc bấm không tới đó!</p>
+              </div>
+              <div class="tk-info-box tk-info-warn">
+                <div class="tk-info-title">🦊 Cảnh báo nhẹ</div>
+                <p>Đừng mở DevTools xóa cổng hay sửa HTML/CSS ăn gian nha... có người canh đó 🤡</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tk-modal tk-update-modal">
+          <div class="tk-modal-card tk-info-card">
+            <div class="tk-level-select-header">
+              <h2>🔄 Cập nhật bản mới (${this._escapeHtml(this._menuConfig?.version || 'P2.1.2')})</h2>
+              <button type="button" class="tk-btn tk-close-update">✖ Đóng</button>
+            </div>
+            <div class="tk-info-list">
+              <div class="tk-info-box">
+                <div class="tk-info-title">🌐 Nếu bạn chơi trên Web (bị kẹt cache bản cũ)</div>
+                <p>Hãy <b>Hard Reload</b> để trình duyệt tải lại code mới nhất:<br>• <b>Windows / Linux:</b> Nhấn <code>Ctrl + Shift + R</code> hoặc <code>Ctrl + F5</code><br>• <b>macOS:</b> Nhấn <code>Cmd + Shift + R</code><br>• <b>Điện thoại:</b> Khỏi thử luôn cho khỏe, chuyển qua máy tính chơi cho mượt nha 🤡</p>
+              </div>
+              <div class="tk-info-box">
+                <div class="tk-info-title">💻 Nếu bạn chơi bản Download / Local</div>
+                <p>• <b>Biết dùng Git:</b> Mở terminal trong thư mục game và chạy <code>git pull</code> để lấy bản mới nhất về.<br>• <b>Không rành Git:</b> Xóa hẳn thư mục / file game cũ đi rồi tải lại bộ file mới về chơi lại cho sạch sẽ 🤡</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     `;
 
@@ -284,6 +341,8 @@ export class GameEngine {
     this._levelSelectModalEl = rootEl.querySelector('.tk-level-select-modal');
     this._charactersModalEl = rootEl.querySelector('.tk-characters-modal');
     this._settingsModalEl = rootEl.querySelector('.tk-settings-modal');
+    this._guideModalEl = rootEl.querySelector('.tk-guide-modal');
+    this._updateModalEl = rootEl.querySelector('.tk-update-modal');
 
     this.inventory.mount(this._stageEl);
 
@@ -377,6 +436,31 @@ export class GameEngine {
     rootEl.querySelector('.tk-menu-settings')?.addEventListener('click', () => {
       this.sfx.click();
       this.openSettings();
+    });
+    rootEl.querySelector('.tk-menu-guide')?.addEventListener('click', () => {
+      this.sfx.click();
+      this.openGuide();
+    });
+    const openUpdateHandler = () => {
+      this.sfx.click();
+      this.openUpdateInfo();
+    };
+    rootEl.querySelector('.tk-menu-update')?.addEventListener('click', openUpdateHandler);
+    rootEl.querySelector('.tk-menu-version')?.addEventListener('click', openUpdateHandler);
+
+    rootEl.querySelector('.tk-close-guide')?.addEventListener('click', () => {
+      this.sfx.click();
+      this.closeGuide();
+    });
+    this._guideModalEl?.addEventListener('click', e => {
+      if (e.target === this._guideModalEl) this.closeGuide();
+    });
+    rootEl.querySelector('.tk-close-update')?.addEventListener('click', () => {
+      this.sfx.click();
+      this.closeUpdateInfo();
+    });
+    this._updateModalEl?.addEventListener('click', e => {
+      if (e.target === this._updateModalEl) this.closeUpdateInfo();
     });
 
     rootEl.querySelector('.tk-close-characters')?.addEventListener('click', () => {
@@ -496,6 +580,8 @@ export class GameEngine {
       this.closeLevelSelect();
       this.closeCharacters();
       this.closeSettings();
+      this.closeGuide();
+      this.closeUpdateInfo();
       document.title = this.title;
 
       const castEl = this._mainMenuEl?.querySelector('.tk-menu-cast');
@@ -616,6 +702,22 @@ export class GameEngine {
 
   closeSettings() {
     this._settingsModalEl?.classList.remove('show');
+  }
+
+  openGuide() {
+    this._guideModalEl?.classList.add('show');
+  }
+
+  closeGuide() {
+    this._guideModalEl?.classList.remove('show');
+  }
+
+  openUpdateInfo() {
+    this._updateModalEl?.classList.add('show');
+  }
+
+  closeUpdateInfo() {
+    this._updateModalEl?.classList.remove('show');
   }
 
   _clearTamperOverlay() {

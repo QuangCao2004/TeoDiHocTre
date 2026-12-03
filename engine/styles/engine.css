@@ -860,6 +860,82 @@ html, body {
   box-shadow: 3px 3px 0 #0f172a;
 }
 
+.tk-menu-version {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 2.5px solid #0f172a;
+  background: rgba(15, 23, 42, 0.9);
+  color: #fde047;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  box-shadow: 3px 3px 0 #0f172a;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.tk-menu-version:hover {
+  transform: translateY(-2px);
+  background: #0f172a;
+}
+
+/* ==================== Guide & Update Info Modals ==================== */
+.tk-info-card {
+  width: min(560px, 94vw);
+  max-height: 86vh;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+}
+
+.tk-info-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  padding-right: 2px;
+}
+
+.tk-info-box {
+  background: #f8fafc;
+  border: 2.5px solid #0f172a;
+  border-radius: 14px;
+  padding: 10px 13px;
+  box-shadow: 2px 2px 0 #0f172a;
+}
+
+.tk-info-box.tk-info-warn {
+  background: #fef9c3;
+}
+
+.tk-info-title {
+  font-size: 0.9rem;
+  font-weight: 900;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.tk-info-box p {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: #334155;
+  font-weight: 600;
+}
+
+.tk-info-box code {
+  background: #e2e8f0;
+  color: #0f172a;
+  padding: 1px 6px;
+  border-radius: 5px;
+  border: 1px solid #cbd5e1;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
 /* ==================== Characters Gallery Modal ==================== */
 .tk-characters-card {
   width: min(820px, 94vw);
