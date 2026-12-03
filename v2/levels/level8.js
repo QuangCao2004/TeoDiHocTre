@@ -1,25 +1,40 @@
 export const level8 = {
   id: 'level_8',
-  title: 'Màn 8: Chiết Tự Tiếng Trung',
-  hint: 'Thử bấm nút biến thành Tiếng Trung rồi ghép chữ xem sao!',
+  title: {
+    vi: 'Màn 8: Chiết Tự Tiếng Trung',
+    en: 'Level 8: Hanzi Character Fusion'
+  },
+  hint: {
+    vi: 'Thử bấm nút biến thành Tiếng Trung rồi ghép chữ xem sao!',
+    en: 'Try hitting the Hanzi mode button at the top and fusing the characters together!'
+  },
   hints: [
-    'Bấm nút đỏ "🈶 Biến thành Tiếng Trung" ở phía trên để biến cảnh vật và nhân vật thành các chữ Hán có thể kéo ghép!',
-    'Cẩn thận đừng ghép chữ 门 (Cổng) hay 师 (Thầy)! Hãy ghép 人 (Tèo) với 云 (Mây) để thành chữ 会, rồi Convert lại Tiếng Việt.',
     {
-      text: '1) Bấm "🈶 Biến thành Tiếng Trung".\n2) Kéo chữ 云 (Mây) ghép với chữ 人 (Tèo) thành 会.\n3) Bấm "🇻🇳 Convert lại Tiếng Việt" để Tèo cưỡi mây bay qua cổng!',
+      vi: 'Bấm nút đỏ "🈶 Biến thành Tiếng Trung" ở phía trên để biến cảnh vật và nhân vật thành các chữ Hán có thể kéo ghép!',
+      en: 'Click the red "🈶 Switch to Hanzi" button at the top to turn objects and characters into draggable Chinese characters!'
+    },
+    {
+      vi: 'Cẩn thận đừng ghép chữ 门 (Cổng) hay 师 (Thầy)! Hãy ghép 人 (Tèo) với 云 (Mây) để thành chữ 会, rồi Convert lại Tiếng Việt.',
+      en: "Careful not to fuse 门 (Gate) or 师 (Principal)! Fuse 人 (Person/Tèo) with 云 (Cloud) to form 会, then convert back!"
+    },
+    {
+      text: {
+        vi: '1) Bấm "🈶 Biến thành Tiếng Trung".\n2) Kéo chữ 云 (Mây) ghép với chữ 人 (Tèo) thành 会.\n3) Bấm "🇻🇳 Convert lại Tiếng Việt" để Tèo cưỡi mây bay qua cổng!',
+        en: '1) Click "🈶 Switch to Hanzi".\n2) Drag 云 (Cloud) onto 人 (Tèo) to fuse them into 会.\n3) Click "🔤 Convert back to English" so Tèo rides a cloud right over the gate!'
+      },
       getTargets: ctx => {
         const isHanzi = ctx.stageEl.classList.contains('hanzi-mode');
         const teoChar = ctx.stageEl.querySelector('#hz-teo')?.textContent;
         if (teoChar === '会' && isHanzi) {
-          return [{ el: '#hanzi-toggle-btn', label: '3️⃣ Convert lại Tiếng Việt!' }];
+          return [{ el: '#hanzi-toggle-btn', label: ctx.L('3️⃣ Convert lại Tiếng Việt!', '3️⃣ Convert back to English!') }];
         }
         if (isHanzi) {
           return [
-            { el: '#hz-cloud', label: '2️⃣ Kéo 云 (Mây)' },
-            { el: '#hz-teo', label: '2️⃣ Ghép vào 人 (Tèo)' }
+            { el: '#hz-cloud', label: ctx.L('2️⃣ Kéo 云 (Mây)', '2️⃣ Drag 云 (Cloud)') },
+            { el: '#hz-teo', label: ctx.L('2️⃣ Ghép vào 人 (Tèo)', '2️⃣ Drop onto 人 (Tèo)') }
           ];
         }
-        return [{ el: '#hanzi-toggle-btn', label: '1️⃣ Bấm biến Tiếng Trung' }];
+        return [{ el: '#hanzi-toggle-btn', label: ctx.L('1️⃣ Bấm biến Tiếng Trung', '1️⃣ Switch to Hanzi') }];
       }
     }
   ],
@@ -31,18 +46,24 @@ export const level8 = {
       bottom: '13%',
       zIndex: 10,
       mood: 'confused',
-      speech: 'Cổng đóng, thầy canh... ủa có nút gì ở trên kìa?!'
+      speech: {
+        vi: 'Cổng đóng, thầy canh... ủa có nút gì ở trên kìa?!',
+        en: "Gate's shut, Principal's watching... wait, what's that button up there?!"
+      }
     },
     principal: {
       left: '67%',
       bottom: '13%',
       mood: 'strict',
-      speech: 'Đứng đó đi em! Đừng hòng bay qua cổng!'
+      speech: {
+        vi: 'Đứng đó đi em! Đừng hòng bay qua cổng!',
+        en: "Stay right there! Don't even dream of flying over the gate!"
+      }
     }
   },
 
   setup(ctx) {
-    const { scene, hud, sfx, stageEl, backdropEl } = ctx;
+    const { scene, hud, sfx, stageEl, backdropEl, L } = ctx;
     const teo = ctx.actor('teo');
     const principal = ctx.actor('principal');
 
@@ -50,7 +71,7 @@ export const level8 = {
     let mergedState = null; // 'hui' (会) | 'xiu' (休) | 'shan' (闪) | 'xian' (闲) | null
 
     scene.setState('gateOpen', false);
-    hud.setBadge('⏰ 07:40 (TRỄ!)', { variant: 'danger', date: 'Thứ 3, 13/09/20XX' });
+    hud.setBadge(L('⏰ 07:40 (TRỄ!)', '⏰ 07:40 (LATE!)'), { variant: 'danger', date: L('Thứ 3, 13/09/20XX', 'Tue, 13/09/20XX') });
 
     const gateEl = backdropEl.querySelector('#gate-doors');
     const cloudEl = backdropEl.querySelector('#sky-cloud-1');
@@ -67,24 +88,27 @@ export const level8 = {
     const toggleBtn = document.createElement('button');
     toggleBtn.id = 'hanzi-toggle-btn';
     toggleBtn.type = 'button';
-    toggleBtn.textContent = '🈶 Biến thành Tiếng Trung';
+    toggleBtn.textContent = L('🈶 Biến thành Tiếng Trung', '🈶 Switch to Hanzi');
     ctx.overlay(toggleBtn);
 
     // Gợi ý trực quan khi đang ở chế độ Chiết tự tiếng Trung
     const hanziTip = document.createElement('div');
     hanziTip.id = 'hanzi-drag-tip';
-    hanziTip.textContent = '✋ Kéo & thả chữ Hán vào chữ phát sáng để ghép!';
+    hanziTip.textContent = L(
+      '✋ Kéo & thả chữ Hán vào chữ phát sáng để ghép!',
+      '✋ Drag & drop a Hanzi tile onto a glowing tile to fuse!'
+    );
     ctx.overlay(hanziTip);
 
     // Lớp chữ Hán: 云, 人, 师, 木, 门 (chữ nào cũng kéo được!)
     const hanziLayer = document.createElement('div');
     hanziLayer.id = 'hanzi-layer';
     hanziLayer.innerHTML = `
-      <div id="hz-cloud" class="hanzi-card draggable" data-char="云" style="left: 24%; top: 14%;" title="云 (Mây)">云</div>
-      <div id="hz-tree" class="hanzi-card draggable" data-char="木" style="left: 11%; top: 38%;" title="木 (Cây)">木</div>
-      <div id="hz-teo" class="hanzi-card draggable" data-char="人" style="left: 17%; top: 66%;" title="人 (Tèo)">人</div>
-      <div id="hz-boss" class="hanzi-card draggable" data-char="师" style="left: 69%; top: 62%;" title="师 (Thầy)">师</div>
-      <div id="hz-gate" class="hanzi-card draggable" data-char="门" style="left: 78%; top: 46%;" title="门 (Cổng)">门</div>
+      <div id="hz-cloud" class="hanzi-card draggable" data-char="云" style="left: 24%; top: 14%;" title="${L('云 (Mây)', '云 (Cloud)')}">云</div>
+      <div id="hz-tree" class="hanzi-card draggable" data-char="木" style="left: 11%; top: 38%;" title="${L('木 (Cây)', '木 (Tree)')}">木</div>
+      <div id="hz-teo" class="hanzi-card draggable" data-char="人" style="left: 17%; top: 66%;" title="${L('人 (Tèo)', '人 (Tèo / Person)')}">人</div>
+      <div id="hz-boss" class="hanzi-card draggable" data-char="师" style="left: 69%; top: 62%;" title="${L('师 (Thầy)', '师 (Principal)')}">师</div>
+      <div id="hz-gate" class="hanzi-card draggable" data-char="门" style="left: 78%; top: 46%;" title="${L('门 (Cổng)', '门 (Gate)')}">门</div>
     `;
     ctx.overlay(hanziLayer);
 
@@ -145,7 +169,9 @@ export const level8 = {
       isHanzi = !isHanzi;
       stageEl.classList.toggle('hanzi-mode', isHanzi);
       toggleBtn.classList.toggle('is-hanzi', isHanzi);
-      toggleBtn.textContent = isHanzi ? '🇻🇳 Convert lại Tiếng Việt' : '🈶 Biến thành Tiếng Trung';
+      toggleBtn.textContent = isHanzi
+        ? L('🇻🇳 Convert lại Tiếng Việt', '🔤 Convert back to English')
+        : L('🈶 Biến thành Tiếng Trung', '🈶 Switch to Hanzi');
 
       if (isHanzi && !mergedState) {
         requestAnimationFrame(syncHanziPositions);
@@ -166,19 +192,28 @@ export const level8 = {
         `;
         teo.el.appendChild(cloudMountEl);
 
-        teo.setMood('troll', '人 + 云 = 会! Tèo cưỡi Cân Đẩu Vân vào lớp đây ☁️🤡');
+        teo.setMood(
+          'troll',
+          L(
+            '人 + 云 = 会! Tèo cưỡi Cân Đẩu Vân vào lớp đây ☁️🤡',
+            '人 + 云 = 会! Riding the Nimbus Cloud straight into class ☁️🤡'
+          )
+        );
 
         ctx.run(async () => {
           await ctx.wait(450);
           teo.setPos({ zIndex: 22 });
           await teo.moveTo({ bottom: '48%', duration: 1000 });
-          principal.setMood('dizzy', 'Ủa?! Nó biết cưỡi mây bay qua đầu mình luôn hả?! 🤯');
+          principal.setMood('dizzy', L('Ủa?! Nó biết cưỡi mây bay qua đầu mình luôn hả?! 🤯', 'Wait?! He can ride a cloud straight over my head?! 🤯'));
           await teo.moveTo({ left: '76%', duration: 2200 });
           teo.setPos({ zIndex: 0 });
           await teo.fadeOut(800);
           ctx.win(
-            '🎉 QUA MÀN 8!',
-            'Ghép 云 (Mây) + 人 (Người) thành 会 rồi Convert lại để Tèo cưỡi mây bay qua cổng — quá đỉnh 🤡'
+            L('🎉 QUA MÀN 8!', '🎉 LEVEL 8 CLEARED!'),
+            L(
+              'Ghép 云 (Mây) + 人 (Người) thành 会 rồi Convert lại để Tèo cưỡi mây bay qua cổng — quá đỉnh 🤡',
+              'Fused 云 (Cloud) + 人 (Person) into 会 and converted back so Tèo could cloud-surf right over the gate 🤡'
+            )
           );
         });
       } else if (!isHanzi && mergedState === 'xiu') {
@@ -186,14 +221,17 @@ export const level8 = {
         ctx.finish();
         toggleBtn.disabled = true;
 
-        teo.setMood('sleep', 'Zzz... Tựa gốc cây ngủ luôn, khỏi đi học... Khò...');
-        principal.setMood('troll', 'Tốt! Trễ học mà còn ngủ luôn ngoài cổng, ở nhà luôn đi em 🤡');
+        teo.setMood('sleep', L('Zzz... Tựa gốc cây ngủ luôn, khỏi đi học... Khò...', 'Zzz... Leaning on the tree for a nap, school can wait... Snore...'));
+        principal.setMood('troll', L('Tốt! Trễ học mà còn ngủ luôn ngoài cổng, ở nhà luôn đi em 🤡', 'Nice! Already late and napping by the gate—just go home 🤡'));
 
         ctx.run(async () => {
           await ctx.wait(1400);
           ctx.lose(
-            '😴 NGỦ LUÔN NGOÀI CỔNG!',
-            '人 + 木 = 休 (Nghỉ ngơi) — Tèo lăn ra ngủ khò khò quên luôn việc vào lớp 🤡'
+            L('😴 NGỦ LUÔN NGOÀI CỔNG!', '😴 SLEPT AT THE GATE!'),
+            L(
+              '人 + 木 = 休 (Nghỉ ngơi) — Tèo lăn ra ngủ khò khò quên luôn việc vào lớp 🤡',
+              '人 + 木 = 休 (Rest) — Tèo crashed out under the tree and forgot all about class 🤡'
+            )
           );
         });
       } else if (!isHanzi && mergedState === 'shan') {
@@ -208,14 +246,17 @@ export const level8 = {
         void teo.el.offsetHeight;
         teo.el.classList.add('teo-flash');
 
-        teo.setMood('cry', 'Á á 门 + 人 = 闪!! Phát sáng như bóng đèn luôn ⚡💡😭');
-        principal.setMood('troll', 'Chui thẳng vô cổng 220V làm gì cho sáng rực vậy em 🤡');
+        teo.setMood('cry', L('Á á 门 + 人 = 闪!! Phát sáng như bóng đèn luôn ⚡💡😭', 'Ow ow 门 + 人 = 闪!! Glowing like a human lightbulb ⚡💡😭'));
+        principal.setMood('troll', L('Chui thẳng vô cổng 220V làm gì cho sáng rực vậy em 🤡', 'Why squeeze straight into a 220V gate just to glow 🤡'));
 
         ctx.run(async () => {
           await ctx.wait(1450);
           ctx.lose(
-            '⚡ LÓE SÁNG NHƯ ĐÈN PHA!',
-            '门 + 人 = 闪 (Lóe sáng) — Tèo kẹt ngay cổng điện 220V phát sáng chói lòa luôn 🤡'
+            L('⚡ LÓE SÁNG NHƯ ĐÈN PHA!', '⚡ BLINDING FLASHLIGHT!'),
+            L(
+              '门 + 人 = 闪 (Lóe sáng) — Tèo kẹt ngay cổng điện 220V phát sáng chói lòa luôn 🤡',
+              '门 + 人 = 闪 (Flash) — Tèo got stuck inside the 220V gate glowing like a floodlight 🤡'
+            )
           );
         });
       } else if (!isHanzi && mergedState === 'xian') {
@@ -252,14 +293,17 @@ export const level8 = {
           ctx.overlay(woodBlockEl);
         }
 
-        principal.setMood('troll', '门 + 木 = 闲! Nay thầy rảnh rỗi đóng cửa nghỉ sớm luôn, về đi em 🤡');
-        teo.setMood('cry', 'Ủa cây gỗ chặn luôn cổng rồi sao vô!! 😭');
+        principal.setMood('troll', L('门 + 木 = 闲! Nay thầy rảnh rỗi đóng cửa nghỉ sớm luôn, về đi em 🤡', '门 + 木 = 闲! Feeling idle today—gate stays barred, go home kid 🤡'));
+        teo.setMood('cry', L('Ủa cây gỗ chặn luôn cổng rồi sao vô!! 😭', 'Wait, the tree literally barred the gate shut—how do I get in!! 😭'));
 
         ctx.run(async () => {
           await ctx.wait(1350);
           ctx.lose(
-            '🪵 CÀI THEN NHÀN RỖI!',
-            '门 + 木 = 闲 (Nhàn rỗi) — Dùng cây chặn luôn cổng trường, thầy nghỉ khỏe khỏi cho ai vào 🤡'
+            L('🪵 CÀI THEN NHÀN RỖI!', '🪵 BARRED FOR LEISURE!'),
+            L(
+              '门 + 木 = 闲 (Nhàn rỗi) — Dùng cây chặn luôn cổng trường, thầy nghỉ khỏe khỏi cho ai vào 🤡',
+              '门 + 木 = 闲 (Idle) — Wedged a whole tree through the gate so The Principal can take the day off 🤡'
+            )
           );
         });
       }
@@ -360,36 +404,36 @@ export const level8 = {
           mergedState = 'hui';
           hzCloud.style.display = 'none';
           hzTeo.textContent = '会';
-          hzTeo.title = '会 (Người cưỡi mây!) - Bấm Convert lại!';
+          hzTeo.title = L('会 (Người cưỡi mây!) - Bấm Convert lại!', '会 (Cloud-rider!) - Click Convert back!');
           hzTeo.classList.add('merged-hui');
-          hanziTip.textContent = '✨ Ghép thành 会 rồi! Bấm "🇻🇳 Convert lại Tiếng Việt"';
+          hanziTip.textContent = L('✨ Ghép thành 会 rồi! Bấm "🇻🇳 Convert lại Tiếng Việt"', '✨ Fused into 会! Click "🔤 Convert back to English"');
           resetCardPos(hzTeo);
         } else if (pair('人', '木')) {
           // 人 + 木 = 休 (Ngủ luôn!)
           mergedState = 'xiu';
           hzTree.style.display = 'none';
           hzTeo.textContent = '休';
-          hzTeo.title = '休 (Nghỉ ngơi/Ngủ) - Bấm Convert lại xem!';
+          hzTeo.title = L('休 (Nghỉ ngơi/Ngủ) - Bấm Convert lại xem!', '休 (Rest / Sleep) - Click Convert back!');
           hzTeo.classList.add('merged-hui');
-          hanziTip.textContent = '✨ Ghép thành 休 rồi! Bấm "🇻🇳 Convert lại Tiếng Việt"';
+          hanziTip.textContent = L('✨ Ghép thành 休 rồi! Bấm "🇻🇳 Convert lại Tiếng Việt"', '✨ Fused into 休! Click "🔤 Convert back to English"');
           resetCardPos(hzTeo);
         } else if (pair('门', '人')) {
           // 门 + 人 = 闪 (Lóe sáng!)
           mergedState = 'shan';
           hzTeo.style.display = 'none';
           hzGate.textContent = '闪';
-          hzGate.title = '闪 (Lóe sáng!) - Bấm Convert lại xem!';
+          hzGate.title = L('闪 (Lóe sáng!) - Bấm Convert lại xem!', '闪 (Flash!) - Click Convert back!');
           hzGate.classList.add('merged-hui');
-          hanziTip.textContent = '✨ Ghép thành 闪 rồi! Bấm "🇻🇳 Convert lại Tiếng Việt"';
+          hanziTip.textContent = L('✨ Ghép thành 闪 rồi! Bấm "🇻🇳 Convert lại Tiếng Việt"', '✨ Fused into 闪! Click "🔤 Convert back to English"');
           resetCardPos(hzGate);
         } else if (pair('门', '木')) {
           // 门 + 木 = 闲 (Nhàn rỗi!)
           mergedState = 'xian';
           hzTree.style.display = 'none';
           hzGate.textContent = '闲';
-          hzGate.title = '闲 (Nhàn rỗi!) - Bấm Convert lại xem!';
+          hzGate.title = L('闲 (Nhàn rỗi!) - Bấm Convert lại xem!', '闲 (Idle!) - Click Convert back!');
           hzGate.classList.add('merged-hui');
-          hanziTip.textContent = '✨ Ghép thành 闲 rồi! Bấm "🇻🇳 Convert lại Tiếng Việt"';
+          hanziTip.textContent = L('✨ Ghép thành 闲 rồi! Bấm "🇻🇳 Convert lại Tiếng Việt"', '✨ Fused into 闲! Click "🔤 Convert back to English"');
           resetCardPos(hzGate);
         } else if (c1 === '师' || c2 === '师') {
           // Bẫy troll liên quan tới Thầy (师)
@@ -398,15 +442,18 @@ export const level8 = {
           isHanzi = false;
           stageEl.classList.remove('hanzi-mode');
           toggleBtn.classList.remove('is-hanzi');
-          toggleBtn.textContent = '🈶 Biến thành Tiếng Trung';
+          toggleBtn.textContent = L('🈶 Biến thành Tiếng Trung', '🈶 Switch to Hanzi');
 
-          principal.setMood('rage', 'Đụng vô chữ 师 của thầy hả?! Lên phòng hội đồng!!');
+          principal.setMood('rage', L('Đụng vô chữ 师 của thầy hả?! Lên phòng hội đồng!!', 'Messing with my 师 tile?! Straight to the discipline office!!'));
           teo.setMood('panic');
           ctx.run(async () => {
             await ctx.wait(900);
             ctx.lose(
-              '🤬 ĐỤNG NHẦM THẦY RỒI!',
-              'Ghép bậy vô chữ 师 là Thầy tóm cổ liền đó em 🤡'
+              L('🤬 ĐỤNG NHẦM THẦY RỒI!', '🤬 WRONG TILE TO POKE!'),
+              L(
+                'Ghép bậy vô chữ 师 là Thầy tóm cổ liền đó em 🤡',
+                'Drag anything onto 师 and The Principal catches you instantly 🤡'
+              )
             );
           });
         } else if (c1 === '门' || c2 === '门') {
@@ -416,16 +463,19 @@ export const level8 = {
           isHanzi = false;
           stageEl.classList.remove('hanzi-mode');
           toggleBtn.classList.remove('is-hanzi');
-          toggleBtn.textContent = '🈶 Biến thành Tiếng Trung';
+          toggleBtn.textContent = L('🈶 Biến thành Tiếng Trung', '🈶 Switch to Hanzi');
 
           sfx.zap();
           ctx.shakeStage();
-          teo.setMood('cry', 'Á á chữ 门 vẫn có điện 220V!! ⚡');
+          teo.setMood('cry', L('Á á chữ 门 vẫn có điện 220V!! ⚡', 'Ow ow the 门 tile STILL has 220V!! ⚡'));
           ctx.run(async () => {
             await ctx.wait(850);
             ctx.lose(
-              '⚡ CỔNG CHỮ HÁN VẪN GIẬT!',
-              'Dù biến thành chữ 门 thì cổng vẫn có điện 220V đó em 🤡'
+              L('⚡ CỔNG CHỮ HÁN VẪN GIẬT!', '⚡ EVEN THE HANZI GATE SHOCKS!'),
+              L(
+                'Dù biến thành chữ 门 thì cổng vẫn có điện 220V đó em 🤡',
+                'Even as the character 门, the gate still packs 220V 🤡'
+              )
             );
           });
         } else {
@@ -440,12 +490,15 @@ export const level8 = {
       ctx.finish();
       sfx.zap();
       ctx.shakeStage();
-      teo.setMood('cry', 'Á á cổng có điện 220V!! ⚡');
+      teo.setMood('cry', L('Á á cổng có điện 220V!! ⚡', 'Ow ow the gate has 220V!! ⚡'));
       ctx.run(async () => {
         await ctx.wait(650);
         ctx.lose(
-          '⚡ BỊ GIẬT ĐIỆN!',
-          'Cổng vẫn có điện 220V, thử bấm nút tiếng Trung ở trên coi 🤡'
+          L('⚡ BỊ GIẬT ĐIỆN!', '⚡ ELECTROCUTED!'),
+          L(
+            'Cổng vẫn có điện 220V, thử bấm nút tiếng Trung ở trên coi 🤡',
+            'Still 220V—try clicking the Hanzi button up top instead 🤡'
+          )
         );
       });
     };
@@ -456,13 +509,16 @@ export const level8 = {
     principal.onClick(() => {
       if (isHanzi) return;
       ctx.finish();
-      principal.setMood('rage', 'Đứng lại! Không có phép bay qua đâu!');
+      principal.setMood('rage', L('Đứng lại! Không có phép bay qua đâu!', "Halt! You don't have permission to fly over!"));
       teo.setMood('panic');
       ctx.run(async () => {
         await ctx.wait(650);
         ctx.lose(
-          '🤬 BỊ TÓM RỒI!',
-          'Đi bộ qua mặt Thầy là ăn biên bản ngay 🤡'
+          L('🤬 BỊ TÓM RỒI!', '🤬 BUSTED!'),
+          L(
+            'Đi bộ qua mặt Thầy là ăn biên bản ngay 🤡',
+            'Walking past The Principal gets you an instant write-up 🤡'
+          )
         );
       });
     });

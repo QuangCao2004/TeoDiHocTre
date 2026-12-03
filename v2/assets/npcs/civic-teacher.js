@@ -1,11 +1,11 @@
 export const id = "civic_teacher";
 
 export const template = {
-  defaultText: 'Đi học đúng giờ là công dân tốt!',
+  defaultText: { vi: 'Đi học đúng giờ là công dân tốt!', en: 'Arriving on time makes a model citizen!' },
   moods: {
-    normal: { faceId: 'civic_teacher-normal', text: 'Đi học đúng giờ là công dân tốt!' },
-    shock: { faceId: 'civic_teacher-shock', text: 'Vi phạm nội quy công khai trước mặt cô luôn hả?!' },
-    troll: { faceId: 'civic_teacher-troll', text: 'Chép phạt 100 lần bài Đạo đức nhé em 🤡' }
+    normal: { faceId: 'civic_teacher-normal', text: { vi: 'Đi học đúng giờ là công dân tốt!', en: 'Arriving on time makes a model citizen!' } },
+    shock: { faceId: 'civic_teacher-shock', text: { vi: 'Vi phạm nội quy công khai trước mặt cô luôn hả?!', en: 'Breaking school rules right in front of me?!' } },
+    troll: { faceId: 'civic_teacher-troll', text: { vi: 'Chép phạt 100 lần bài Đạo đức nhé em 🤡', en: 'Copy the Ethics chapter 100 times as punishment 🤡' } }
   },
   svg: `
     <svg viewBox="0 0 150 220" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">

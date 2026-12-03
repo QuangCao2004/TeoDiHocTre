@@ -13,11 +13,11 @@ export const teoActor = {
   defaultMood: 'confused',
 
   moods: {
-    confused: { faceId: 'teo-confused', text: 'Ủa cổng đóng rồi hả?!' },
-    panic: { faceId: 'teo-panic', text: 'Á! Thầy hiệu trưởng kìa!!', animClass: 'tk-panic' },
-    troll: { faceId: 'teo-troll', text: 'Hehe, kế hoạch hoàn hảo 🤡' },
-    cry: { faceId: 'teo-cry', text: 'Huhu bị lừa nữa rồi!!' },
-    sleep: { faceId: 'teo-sleep', text: 'Zzz... Ngủ luôn khỏi học... Khò...' }
+    confused: { faceId: 'teo-confused', text: { vi: 'Ủa cổng đóng rồi hả?!', en: 'Wait, the gate is shut already?!' } },
+    panic: { faceId: 'teo-panic', text: { vi: 'Á! Thầy hiệu trưởng kìa!!', en: 'Yikes! The Principal!!' }, animClass: 'tk-panic' },
+    troll: { faceId: 'teo-troll', text: { vi: 'Hehe, kế hoạch hoàn hảo 🤡', en: 'Hehe, flawless plan 🤡' } },
+    cry: { faceId: 'teo-cry', text: { vi: 'Huhu bị lừa nữa rồi!!', en: 'Boohoo, trolled again!!' } },
+    sleep: { faceId: 'teo-sleep', text: { vi: 'Zzz... Ngủ luôn khỏi học... Khò...', en: 'Zzz... Skipping class to sleep... Snore...' } }
   },
 
   states: {
@@ -125,10 +125,10 @@ export const principalActor = {
   defaultMood: 'strict',
 
   moods: {
-    strict: { faceId: 'boss-strict', text: 'Trò Tèo! Mấy giờ rồi?!', headColor: '#fed7aa' },
-    rage: { faceId: 'boss-rage', text: 'VÀO PHÒNG HỘI ĐỒNG NGAY!!', animClass: 'tk-rage', headColor: '#fca5a5' },
-    troll: { faceId: 'boss-troll', text: 'Đóng cổng rồi, về ngủ đi em 🤡', headColor: '#fed7aa' },
-    dizzy: { faceId: 'boss-dizzy', text: 'Ơ... sao nó vào được hay vậy?!', headColor: '#fed7aa' }
+    strict: { faceId: 'boss-strict', text: { vi: 'Trò Tèo! Mấy giờ rồi?!', en: 'Tèo! Do you know what time it is?!' }, headColor: '#fed7aa' },
+    rage: { faceId: 'boss-rage', text: { vi: 'VÀO PHÒNG HỘI ĐỒNG NGAY!!', en: 'TO THE PRINCIPAL\'S OFFICE NOW!!' }, animClass: 'tk-rage', headColor: '#fca5a5' },
+    troll: { faceId: 'boss-troll', text: { vi: 'Đóng cổng rồi, về ngủ đi em 🤡', en: 'Gate\'s closed, go back to bed kid 🤡' }, headColor: '#fed7aa' },
+    dizzy: { faceId: 'boss-dizzy', text: { vi: 'Ơ... sao nó vào được hay vậy?!', en: 'Wait... how did he get in?!' }, headColor: '#fed7aa' }
   },
 
   onMoodChange(el, moodKey, cfg) {
@@ -232,9 +232,9 @@ export const guardActor = {
   autoHideInitialSpeech: true,
 
   moods: {
-    blank: { faceId: 'guard-blank', text: '... (Vô tri)' },
-    sleep: { faceId: 'guard-sleep', text: 'Zzz... Khò...' },
-    stare: { faceId: 'guard-stare', text: 'Nhìn gì? Trễ rồi.' }
+    blank: { faceId: 'guard-blank', text: { vi: '... (Vô tri)', en: '... (Head empty)' } },
+    sleep: { faceId: 'guard-sleep', text: { vi: 'Zzz... Khò...', en: 'Zzz... Snore...' } },
+    stare: { faceId: 'guard-stare', text: { vi: 'Nhìn gì? Trễ rồi.', en: 'What are you looking at? You\'re late.' } }
   },
 
   states: {
@@ -424,9 +424,9 @@ export const authorFoxActor = {
   defaultMood: 'smug',
 
   moods: {
-    smug: { faceId: 'fox-smug', text: 'Á à! Bắt quả tang mở DevTools rồi nha bạn ơi 🦊🤡' },
-    caught: { faceId: 'fox-caught', text: 'Tưởng xoá đồ là qua được game của tui hả?! 🦊🚨' },
-    rage: { faceId: 'fox-rage', text: 'ĐỪNG CÓ HÒNG HACK DEVTOOLS!! RESET MÀN NGAY!! 🦊🔥', animClass: 'tk-rage' }
+    smug: { faceId: 'fox-smug', text: { vi: 'Á à! Bắt quả tang mở DevTools rồi nha bạn ơi 🦊🤡', en: 'Aha! Caught you opening DevTools red-handed 🦊🤡' } },
+    caught: { faceId: 'fox-caught', text: { vi: 'Tưởng xoá đồ là qua được game của tui hả?! 🦊🚨', en: 'Think deleting elements gets you past my game?! 🦊🚨' } },
+    rage: { faceId: 'fox-rage', text: { vi: 'ĐỪNG CÓ HÒNG HACK DEVTOOLS!! RESET MÀN NGAY!! 🦊🔥', en: 'DON\'T EVEN THINK ABOUT HACKING DEVTOOLS!! RESETTING LEVEL!! 🦊🔥' }, animClass: 'tk-rage' }
   },
 
   svg: `

@@ -1,12 +1,24 @@
 export const level36 = {
   id: 'level_36',
-  title: 'Màn 36: Shipper Hỏa Tốc',
-  hint: '07:25 rồi! Thầy chặn cứng học sinh đi trễ, nhưng hình như Thầy đang ngóng anh Shipper giao Trà Tắc thì phải... 🛵🥤',
+  title: { vi: 'Màn 36: Shipper Hỏa Tốc', en: 'Level 36: Express Delivery Rider' },
+  hint: {
+    vi: '07:25 rồi! Thầy chặn cứng học sinh đi trễ, nhưng hình như Thầy đang ngóng anh Shipper giao Trà Tắc thì phải... 🛵🥤',
+    en: "It's 7:25 AM! The Principal is blocking all late students, yet he seems to be waiting for a delivery rider with Kumquat Tea... 🛵🥤"
+  },
   hints: [
-    'Nếu giữ nguyên mặt học sinh mà mang Trà Tắc tới thì Thầy nhận ra ngay! Hãy sang "⬅️ Phố Cổng Trường" kiếm đồ cải trang thành Shipper trước (đừng lấy nhầm Xiên Bẩn hay pha Tương Ớt nha!).',
-    'Ở Phố Cổng Trường: 1) Lấy Bộ Đồ Shipper (#m36-shipper-gear) bỏ quên trước Quán Net mặc cho Tèo. 2) Lấy Trà Tắc (#kumquat-tea) và Túi Giao Hàng (#stationery-shelves) ghép trong túi thành Đơn Trà Tắc.',
     {
-      text: '1) Sang Phố: nhặt Bộ Đồ Shipper (#m36-shipper-gear), Trà Tắc (#kumquat-tea) và Túi Giao Hàng (#stationery-shelves).\n2) Mặc Bộ Đồ Shipper lên Tèo, và ghép Trà Tắc + Túi Giao Hàng -> Đơn Trà Tắc.\n3) Về Cổng Trường đưa Đơn Trà Tắc cho Thầy Hiệu Trưởng!',
+      vi: 'Nếu giữ nguyên mặt học sinh mà mang Trà Tắc tới thì Thầy nhận ra ngay! Hãy sang "⬅️ Phố Cổng Trường" kiếm đồ cải trang thành Shipper trước (đừng lấy nhầm Xiên Bẩn hay pha Tương Ớt nha!).',
+      en: 'If you bring Kumquat Tea with your student face showing, he\'ll bust you instantly! Head to "⬅️ School Street" to find a delivery uniform disguise first (and don\'t grab Street Skewers or mix in Chili Sauce!).'
+    },
+    {
+      vi: 'Ở Phố Cổng Trường: 1) Lấy Bộ Đồ Shipper (#m36-shipper-gear) bỏ quên trước Quán Net mặc cho Tèo. 2) Lấy Trà Tắc (#kumquat-tea) và Túi Giao Hàng (#stationery-shelves) ghép trong túi thành Đơn Trà Tắc.',
+      en: 'On School Street: 1) Grab the Delivery Uniform (#m36-shipper-gear) left in front of the Cyber Cafe and put it on Tèo. 2) Grab Kumquat Tea (#kumquat-tea) and Delivery Bag (#stationery-shelves), then combine them into a Kumquat Tea Order.'
+    },
+    {
+      text: {
+        vi: '1) Sang Phố: nhặt Bộ Đồ Shipper (#m36-shipper-gear), Trà Tắc (#kumquat-tea) và Túi Giao Hàng (#stationery-shelves).\n2) Mặc Bộ Đồ Shipper lên Tèo, và ghép Trà Tắc + Túi Giao Hàng -> Đơn Trà Tắc.\n3) Về Cổng Trường đưa Đơn Trà Tắc cho Thầy Hiệu Trưởng!',
+        en: '1) On the Street: grab Delivery Uniform (#m36-shipper-gear), Kumquat Tea (#kumquat-tea), and Delivery Bag (#stationery-shelves).\n2) Put the Delivery Uniform on Tèo, and combine Kumquat Tea + Delivery Bag -> Kumquat Tea Order.\n3) Return to the School Gate and deliver the Kumquat Tea Order to the Principal!'
+      },
       getTargets: ctx => {
         const s = ctx.state.getHintState?.() || {};
         const inv = ctx.inventory;
@@ -14,42 +26,42 @@ export const level36 = {
         if (!s.disguised) {
           if (!inv.has('do_shipper')) {
             if (s.currentScene !== 'street') {
-              return [{ el: '#scene-switch-btn', label: '1️⃣ Sang Phố kiếm đồ Shipper' }];
+              return [{ el: '#scene-switch-btn', label: ctx.L('1️⃣ Sang Phố kiếm đồ Shipper', '1️⃣ Go to Street for Delivery gear') }];
             }
-            return [{ el: s.gearEl, label: '1️⃣ Nhặt Bộ Đồ Shipper!' }];
+            return [{ el: s.gearEl, label: ctx.L('1️⃣ Nhặt Bộ Đồ Shipper!', '1️⃣ Pick up Delivery Uniform!') }];
           }
           if (inv.getSelected()?.id !== 'do_shipper') {
-            return [{ selector: '.tk-inv-slot[data-item-id="do_shipper"]', label: '1️⃣ Chọn Bộ Đồ Shipper' }];
+            return [{ selector: '.tk-inv-slot[data-item-id="do_shipper"]', label: ctx.L('1️⃣ Chọn Bộ Đồ Shipper', '1️⃣ Select Delivery Uniform') }];
           }
-          return [{ el: ctx.actor('teo')?.el, label: '1️⃣ Mặc lên người Tèo!' }];
+          return [{ el: ctx.actor('teo')?.el, label: ctx.L('1️⃣ Mặc lên người Tèo!', '1️⃣ Put it on Tèo!') }];
         }
 
         if (!inv.has('don_tra_tac')) {
           if (!inv.has('tra_tac')) {
             if (s.currentScene !== 'street') {
-              return [{ el: '#scene-switch-btn', label: '2️⃣ Sang Phố lấy Trà Tắc' }];
+              return [{ el: '#scene-switch-btn', label: ctx.L('2️⃣ Sang Phố lấy Trà Tắc', '2️⃣ Go to Street for Kumquat Tea') }];
             }
-            return [{ el: '#kumquat-tea', label: '2️⃣ Lấy Trà Tắc' }];
+            return [{ el: '#kumquat-tea', label: ctx.L('2️⃣ Lấy Trà Tắc', '2️⃣ Grab Kumquat Tea') }];
           }
           if (!inv.has('tui_ship')) {
             if (s.currentScene !== 'street') {
-              return [{ el: '#scene-switch-btn', label: '2️⃣ Sang Phố lấy Túi Giao Hàng' }];
+              return [{ el: '#scene-switch-btn', label: ctx.L('2️⃣ Sang Phố lấy Túi Giao Hàng', '2️⃣ Go to Street for Delivery Bag') }];
             }
-            return [{ el: '#stationery-shelves', label: '2️⃣ Lấy Túi Giao Hàng' }];
+            return [{ el: '#stationery-shelves', label: ctx.L('2️⃣ Lấy Túi Giao Hàng', '2️⃣ Grab Delivery Bag') }];
           }
           if (inv.getSelected()?.id === 'tra_tac') {
-            return [{ selector: '.tk-inv-slot[data-item-id="tui_ship"]', label: '2️⃣ Ghép với Túi Giao Hàng!' }];
+            return [{ selector: '.tk-inv-slot[data-item-id="tui_ship"]', label: ctx.L('2️⃣ Ghép với Túi Giao Hàng!', '2️⃣ Combine with Delivery Bag!') }];
           }
-          return [{ selector: '.tk-inv-slot[data-item-id="tra_tac"]', label: '2️⃣ Chọn Trà Tắc để ghép' }];
+          return [{ selector: '.tk-inv-slot[data-item-id="tra_tac"]', label: ctx.L('2️⃣ Chọn Trà Tắc để ghép', '2️⃣ Select Kumquat Tea to pack') }];
         }
 
         if (s.currentScene !== 'front') {
-          return [{ el: '#scene-switch-btn', label: '3️⃣ Về Cổng Trường giao hàng!' }];
+          return [{ el: '#scene-switch-btn', label: ctx.L('3️⃣ Về Cổng Trường giao hàng!', '3️⃣ Return to Gate & deliver!') }];
         }
         if (inv.getSelected()?.id !== 'don_tra_tac') {
-          return [{ selector: '.tk-inv-slot[data-item-id="don_tra_tac"]', label: '3️⃣ Chọn Đơn Trà Tắc' }];
+          return [{ selector: '.tk-inv-slot[data-item-id="don_tra_tac"]', label: ctx.L('3️⃣ Chọn Đơn Trà Tắc', '3️⃣ Select Kumquat Tea Order') }];
         }
-        return [{ el: ctx.actor('principal')?.el, label: '3️⃣ Giao cho Thầy!' }];
+        return [{ el: ctx.actor('principal')?.el, label: ctx.L('3️⃣ Giao cho Thầy!', '3️⃣ Deliver to the Principal!') }];
       }
     }
   ],
@@ -58,26 +70,35 @@ export const level36 = {
   actors: {
     guard: {
       mood: 'blank',
-      speech: 'Thầy mới đặt ly Trà Tắc bên Phố á... hễ thấy Shipper mặc đồ xanh bưng đơn tới là Thầy mở cổng liền 🛵'
+      speech: {
+        vi: 'Thầy mới đặt ly Trà Tắc bên Phố á... hễ thấy Shipper mặc đồ xanh bưng đơn tới là Thầy mở cổng liền 🛵',
+        en: 'The Principal just ordered a Kumquat Tea from the street... the second a green-jacketed delivery rider shows up, he opens the gate 🛵'
+      }
     },
     teo: {
       left: '16%',
       bottom: '13%',
       zIndex: 10,
       mood: 'confused',
-      speech: 'Cổng khóa điện rồi mà Thầy lại đang đợi Shipper giao Trà Tắc... cơ hội ngàn vàng để cải trang nè!! 🤡🛵'
+      speech: {
+        vi: 'Cổng khóa điện rồi mà Thầy lại đang đợi Shipper giao Trà Tắc... cơ hội ngàn vàng để cải trang nè!! 🤡🛵',
+        en: "The gate is electrified, yet the Principal's waiting on a Kumquat Tea delivery... golden opportunity for a disguise!! 🤡🛵"
+      }
     },
     principal: {
       left: '66%',
       bottom: '13%',
       zIndex: 11,
       mood: 'strict',
-      speech: '07:25 rồi Tèo! Đứng ngoài đó đi... Ủa anh Shipper Trà Tắc của mình sao giờ này chưa tới nhỉ?! 📱🥤'
+      speech: {
+        vi: '07:25 rồi Tèo! Đứng ngoài đó đi... Ủa anh Shipper Trà Tắc của mình sao giờ này chưa tới nhỉ?! 📱🥤',
+        en: "07:25 already, Tèo! Stay outside... Wait, where is my Kumquat Tea delivery guy?! 📱🥤"
+      }
     }
   },
 
   setup(ctx) {
-    const { hud, sfx, inventory } = ctx;
+    const { hud, sfx, inventory, L } = ctx;
     const teo = ctx.actor('teo');
     const principal = ctx.actor('principal');
     const guard = ctx.actor('guard');
@@ -103,9 +124,18 @@ export const level36 = {
     vendor.setVisible(false);
 
     const vendorLines = [
-      'Thầy Hiệu Trưởng mới đặt 1 ly Trà Tắc mát lạnh á — đừng có pha tương ớt vô phá đơn nha con 🍋',
-      'Ông anh Shipper nãy vừa ghé lấy đơn xong chạy vô Quán Net gõ game bỏ quên luôn mũ với áo khoác ngoài cửa kìa 🤡',
-      'Xiên bẩn là cô bán riêng, Thầy không có đặt xiên bẩn đâu nha!'
+      L(
+        'Thầy Hiệu Trưởng mới đặt 1 ly Trà Tắc mát lạnh á — đừng có pha tương ớt vô phá đơn nha con 🍋',
+        'The Principal just ordered an ice-cold Kumquat Tea — don\'t ruin it with chili sauce kiddo 🍋'
+      ),
+      L(
+        'Ông anh Shipper nãy vừa ghé lấy đơn xong chạy vô Quán Net gõ game bỏ quên luôn mũ với áo khoác ngoài cửa kìa 🤡',
+        'That delivery guy ran straight into the Cyber Cafe to game and left his helmet and jacket right outside the door 🤡'
+      ),
+      L(
+        'Xiên bẩn là cô bán riêng, Thầy không có đặt xiên bẩn đâu nha!',
+        "Street skewers are separate—the Principal definitely didn't order any skewers!"
+      )
     ];
     let vendorIdx = 0;
     vendor.onClick(
@@ -120,7 +150,7 @@ export const level36 = {
     // Đạo cụ Bộ Đồ Shipper (mũ bảo hiểm + áo khoác xanh) bỏ quên trước Quán Net
     const gearEl = document.createElement('div');
     gearEl.id = 'm36-shipper-gear';
-    gearEl.title = 'Bộ đồ Shipper bỏ quên trước Quán Net';
+    gearEl.title = L('Bộ đồ Shipper bỏ quên trước Quán Net', 'Delivery uniform left outside the Cyber Cafe');
     gearEl.innerHTML = `
       <svg viewBox="0 0 90 90" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
         <ellipse cx="45" cy="82" rx="32" ry="6" fill="rgba(0,0,0,0.22)" />
@@ -175,7 +205,7 @@ export const level36 = {
     switchBtn.id = 'scene-switch-btn';
     switchBtn.type = 'button';
     switchBtn.className = 'is-left';
-    switchBtn.textContent = '⬅️ Phố Cổng Trường';
+    switchBtn.textContent = L('⬅️ Phố Cổng Trường', '⬅️ School Street');
     ctx.overlay(switchBtn);
 
     ctx.onCleanup(() => {
@@ -192,12 +222,18 @@ export const level36 = {
       'tui_ship',
       {
         id: 'don_tra_tac',
-        name: 'Đơn Trà Tắc',
+        name: L('Đơn Trà Tắc', 'Kumquat Tea Order'),
         icon: '🛍️',
-        desc: 'Đơn Trà Tắc đóng gói chuẩn chỉ để giao cho Thầy Hiệu Trưởng!'
+        desc: L(
+          'Đơn Trà Tắc đóng gói chuẩn chỉ để giao cho Thầy Hiệu Trưởng!',
+          'Properly packed Kumquat Tea order ready for delivery to the Principal!'
+        )
       },
       () => {
-        teo.setMood('troll', 'Đóng gói chuẩn chỉ như Shipper chuyên nghiệp luôn! 🛍️🤡');
+        teo.setMood(
+          'troll',
+          L('Đóng gói chuẩn chỉ như Shipper chuyên nghiệp luôn! 🛍️🤡', 'Packed like a certified pro delivery rider! 🛍️🤡')
+        );
       }
     );
 
@@ -207,12 +243,20 @@ export const level36 = {
       'tuong_ot',
       {
         id: 'tra_tac_cay',
-        name: 'Trà Tắc Cay',
+        name: L('Trà Tắc Cay', 'Spicy Kumquat Tea'),
         icon: '🌶️',
-        desc: 'Trà tắc pha tương ớt địa ngục — giao nhầm cho Thầy là toang!'
+        desc: L(
+          'Trà tắc pha tương ớt địa ngục — giao nhầm cho Thầy là toang!',
+          'Kumquat tea spiked with hellfire chili — deliver this and you\'re toast!'
+        )
       },
       () => {
-        teo.say('Ủa lỡ pha tương ớt vô trà tắc luôn rồi... giao cho Thầy coi chừng lộ mặt nha! 🌶️😬');
+        teo.say(
+          L(
+            'Ủa lỡ pha tương ớt vô trà tắc luôn rồi... giao cho Thầy coi chừng lộ mặt nha! 🌶️😬',
+            'Uh oh, I actually mixed chili sauce into the tea... delivering this might blow my cover! 🌶️😬'
+          )
+        );
       }
     );
 
@@ -222,12 +266,20 @@ export const level36 = {
       'tui_ship',
       {
         id: 'don_xien_ban',
-        name: 'Đơn Xiên Bẩn',
+        name: L('Đơn Xiên Bẩn', 'Skewer Order'),
         icon: '🍢',
-        desc: 'Đóng gói đẹp lắm... nhưng Thầy có đặt xiên bẩn đâu?!'
+        desc: L(
+          'Đóng gói đẹp lắm... nhưng Thầy có đặt xiên bẩn đâu?!',
+          'Neatly packed... except the Principal never ordered street skewers?!'
+        )
       },
       () => {
-        teo.say('Đóng gói xiên bẩn gọn gàng phết... nhưng hình như Thầy đặt Trà Tắc cơ mà? 🤔');
+        teo.say(
+          L(
+            'Đóng gói xiên bẩn gọn gàng phết... nhưng hình như Thầy đặt Trà Tắc cơ mà? 🤔',
+            "Packed the skewers nicely... wait, didn't the Principal order Kumquat Tea? 🤔"
+          )
+        );
       }
     );
 
@@ -239,11 +291,19 @@ export const level36 = {
       gearEl.style.display = 'none';
       inventory.add({
         id: 'do_shipper',
-        name: 'Đồ Shipper',
+        name: L('Đồ Shipper', 'Delivery Uniform'),
         icon: '🪖',
-        desc: 'Mũ bảo hiểm + áo khoác xanh Shipper — mặc lên người Tèo để che mặt!'
+        desc: L(
+          'Mũ bảo hiểm + áo khoác xanh Shipper — mặc lên người Tèo để che mặt!',
+          'Helmet + green delivery jacket — put it on Tèo to hide his face!'
+        )
       });
-      teo.say('Chôm được bộ đồ Shipper che mặt rồi! Dùng lên người Tèo thử xem 🪖🛵');
+      teo.say(
+        L(
+          'Chôm được bộ đồ Shipper che mặt rồi! Dùng lên người Tèo thử xem 🪖🛵',
+          'Yoinked the Delivery Uniform! Try using it on Tèo 🪖🛵'
+        )
+      );
     });
 
     // Dùng Đồ Shipper lên Tèo -> Biến hình thành Shipper!
@@ -252,14 +312,26 @@ export const level36 = {
       disguised = true;
       sfx.combine();
       syncDisguise();
-      teo.setMood('troll', 'Áo xanh + mũ che mặt uy tín 100%! Giờ chỉ cần mang đúng Đơn Trà Tắc đi giao cho Thầy thôi 🛵🤡');
+      teo.setMood(
+        'troll',
+        L(
+          'Áo xanh + mũ che mặt uy tín 100%! Giờ chỉ cần mang đúng Đơn Trà Tắc đi giao cho Thầy thôi 🛵🤡',
+          'Green jacket + face-shield helmet, 100% legit! Now just deliver the right Kumquat Tea Order to the Principal 🛵🤡'
+        )
+      );
     });
 
     // Bẫy đưa đồ cho Bác Bảo Vệ
     const guardLines = [
-      'Thầy Hiệu Trưởng đang đợi anh Shipper giao Trà Tắc đó cháu... 🗿',
-      'Không mặc đồ Shipper che mặt mà đi giao là Thầy nhận ra ngay cái mặt đi trễ của cháu liền á!',
-      'Nghe bảo ông anh Shipper bỏ quên áo với mũ ngay trước Quán Net bên Phố kìa.'
+      L('Thầy Hiệu Trưởng đang đợi anh Shipper giao Trà Tắc đó cháu... 🗿', 'The Principal is waiting on his Kumquat Tea delivery guy... 🗿'),
+      L(
+        'Không mặc đồ Shipper che mặt mà đi giao là Thầy nhận ra ngay cái mặt đi trễ của cháu liền á!',
+        "If you deliver without a delivery helmet hiding your face, he'll recognize your tardy mug instantly!"
+      ),
+      L(
+        'Nghe bảo ông anh Shipper bỏ quên áo với mũ ngay trước Quán Net bên Phố kìa.',
+        'Heard the delivery rider left his jacket and helmet right outside the Cyber Cafe on the Street.'
+      )
     ];
     let guardIdx = 0;
     guard.onClick(() => {
@@ -269,7 +341,12 @@ export const level36 = {
     });
     guard.onWrongItem(item => {
       if (currentScene !== 'front' || ctx.isFinished()) return;
-      guard.say(`Tui không đặt ${item.name} đâu, ông Hiệu Trưởng ngoài cổng kia mới đặt đồ uống á 🗿`);
+      guard.say(
+        L(
+          `Tui không đặt ${item.name} đâu, ông Hiệu Trưởng ngoài cổng kia mới đặt đồ uống á 🗿`,
+          `I didn't order ${item.name}—the Principal by the gate is the one waiting on a drink 🗿`
+        )
+      );
     });
 
     // Hàm thua chung tại cổng
@@ -290,18 +367,27 @@ export const level36 = {
       if (currentScene !== 'front' || ctx.isFinished()) return;
       if (disguised) {
         loseAtFront(
-          'Dạ em chào Thầy... à quên chào anh ạ! 😭',
-          'Mặc đồ Shipper mà không cầm đơn hàng gì hết?! Bỏ mũ ra — Á À TÈO HẢ?! 🤬📏',
-          '🛵 SHIPPER TAY KHÔNG!',
-          'Mặc đồ Shipper mà tới tay không không cầm Đơn Trà Tắc thì Thầy kiểm tra mặt ngay 🤡'
+          L('Dạ em chào Thầy... à quên chào anh ạ! 😭', 'Good morning Sir... oops, I mean Sir Customer! 😭'),
+          L(
+            'Mặc đồ Shipper mà không cầm đơn hàng gì hết?! Bỏ mũ ra — Á À TÈO HẢ?! 🤬📏',
+            'Wearing a delivery uniform with ZERO order in hand?! Helmet off — AHA, TÈO?! 🤬📏'
+          ),
+          L('🛵 SHIPPER TAY KHÔNG!', '🛵 EMPTY-HANDED RIDER!'),
+          L(
+            'Mặc đồ Shipper mà tới tay không không cầm Đơn Trà Tắc thì Thầy kiểm tra mặt ngay 🤡',
+            'Showing up in a delivery uniform without the Kumquat Tea Order makes him inspect your face right away 🤡'
+          )
         );
         return;
       }
       loseAtFront(
-        'Thầy ơi cho em vô đi mà 😭',
-        'Không là không! Thầy còn đang bận đợi anh Shipper tới nữa!! 📏',
-        '📏 BỊ THẦY TỪ CHỐI!',
-        'Đi tay không tới năn nỉ thì Thầy không mở cổng đâu — thử cải trang thành Shipper giao đúng món Thầy đặt xem 🤡'
+        L('Thầy ơi cho em vô đi mà 😭', 'Sir, please let me in 😭'),
+        L('Không là không! Thầy còn đang bận đợi anh Shipper tới nữa!! 📏', "No means no! I'm busy waiting for my delivery rider!! 📏"),
+        L('📏 BỊ THẦY TỪ CHỐI!', '📏 DENIED AT THE GATE!'),
+        L(
+          'Đi tay không tới năn nỉ thì Thầy không mở cổng đâu — thử cải trang thành Shipper giao đúng món Thầy đặt xem 🤡',
+          "Begging empty-handed won't open the gate—disguise yourself as a delivery rider and bring what he ordered 🤡"
+        )
       );
     });
 
@@ -309,10 +395,16 @@ export const level36 = {
     // 1. Đưa trực tiếp Bộ Đồ Shipper cho Thầy
     principal.onUse('do_shipper', () => {
       loseAtFront(
-        'Á lỡ đưa luôn áo với mũ Shipper cho Thầy rồi 😭',
-        'Đưa thầy mũ bảo hiểm với áo khoác làm gì?! Định rủ thầy chạy xe ôm hả Tèo?! 🤬',
-        '🪖 ĐƯA NHẦM NGƯỜI!',
-        'Bộ Đồ Shipper dùng để mặc lên người Tèo che mặt chứ ai lại đi tặng Thầy Hiệu Trưởng 🤡'
+        L('Á lỡ đưa luôn áo với mũ Shipper cho Thầy rồi 😭', 'Oops, I handed the delivery jacket and helmet straight to the Principal 😭'),
+        L(
+          'Đưa thầy mũ bảo hiểm với áo khoác làm gì?! Định rủ thầy chạy xe ôm hả Tèo?! 🤬',
+          'Why hand me a helmet and jacket?! Trying to recruit me as a rideshare driver, Tèo?! 🤬'
+        ),
+        L('🪖 ĐƯA NHẦM NGƯỜI!', '🪖 WRONG RECIPIENT!'),
+        L(
+          'Bộ Đồ Shipper dùng để mặc lên người Tèo che mặt chứ ai lại đi tặng Thầy Hiệu Trưởng 🤡',
+          'The Delivery Uniform is for disguising Tèo, not gifting to the Principal 🤡'
+        )
       );
     });
 
@@ -320,30 +412,48 @@ export const level36 = {
     principal.onUse('tra_tac_cay', () => {
       sfx.zap();
       loseAtFront(
-        'Á chết cha lỡ pha tương ớt vô đơn của Thầy rồi!! 😱🌶️',
-        'KHỤ... CAY XÉ HỌNG!! DÁM PHA TƯƠNG ỚT VÔ TRÀ TẮC HẢ?! LỘT MŨ BẢO HIỂM RA NGAY!! 🤬🔥',
-        '🌶️ BOM HÀNG TƯƠNG ỚT!',
-        'Đừng có pha tương ớt vô đơn của khách — Thầy uống thử phát là lật mặt nạ ra liền 🤡'
+        L('Á chết cha lỡ pha tương ớt vô đơn của Thầy rồi!! 😱🌶️', 'Uh oh, I spiked his order with chili sauce!! 😱🌶️'),
+        L(
+          'KHỤ... CAY XÉ HỌNG!! DÁM PHA TƯƠNG ỚT VÔ TRÀ TẮC HẢ?! LỘT MŨ BẢO HIỂM RA NGAY!! 🤬🔥',
+          'COUGH... MY THROAT IS BURNING!! CHILI IN MY KUMQUAT TEA?! OFF WITH THAT HELMET!! 🤬🔥'
+        ),
+        L('🌶️ BOM HÀNG TƯƠNG ỚT!', '🌶️ CHILI SABOTAGE!'),
+        L(
+          'Đừng có pha tương ớt vô đơn của khách — Thầy uống thử phát là lật mặt nạ ra liền 🤡',
+          "Don't spike the customer's drink with chili—one sip and he rips your helmet straight off 🤡"
+        )
       );
     });
 
     // 3. Giao nhầm Xiên Bẩn / Đơn Xiên Bẩn / Tương Ớt / Giấy Photo
     principal.onUse(['xien_que', 'don_xien_ban', 'tuong_ot', 'giay_trang'], item => {
       loseAtFront(
-        `Á giao nhầm ${item.name} cho Thầy rồi!! 😭`,
-        `Tôi đặt TRÀ TẮC chứ có đặt ${item.name} đâu?! Nhìn dáng quen quen... TÈO HẢ CON?! 🤬📏`,
-        '📦 GIAO NHẦM MÓN!',
-        `Thầy Hiệu Trưởng chỉ đặt Trà Tắc (đóng gói trong Túi Giao Hàng) chứ không đặt ${item.name} 🤡`
+        L(`Á giao nhầm ${item.name} cho Thầy rồi!! 😭`, `Ack, delivered the wrong item (${item.name})!! 😭`),
+        L(
+          `Tôi đặt TRÀ TẮC chứ có đặt ${item.name} đâu?! Nhìn dáng quen quen... TÈO HẢ CON?! 🤬📏`,
+          `I ordered KUMQUAT TEA, not ${item.name}?! Wait, that posture... IS THAT YOU, TÈO?! 🤬📏`
+        ),
+        L('📦 GIAO NHẦM MÓN!', '📦 WRONG DELIVERY!'),
+        L(
+          `Thầy Hiệu Trưởng chỉ đặt Trà Tắc (đóng gói trong Túi Giao Hàng) chứ không đặt ${item.name} 🤡`,
+          `The Principal only ordered Kumquat Tea (packed in a Delivery Bag), not ${item.name} 🤡`
+        )
       );
     });
 
     // 4. Đưa ly Trà Tắc trần (chưa đóng Túi Giao Hàng)
     principal.onUse('tra_tac', () => {
       loseAtFront(
-        'Ơ chưa kịp bỏ vô túi giao hàng đã đưa luôn rồi!! 😭',
-        'Ly trà tắc trần trụi từ xe xiên bẩn kia chứ Shipper nào giao kiểu này?! TÈO ĐÚNG KHÔNG?! 🤬📏',
-        '🥤 CHƯA ĐÓNG GÓI ĐƠN!',
-        'Phải lấy Túi Giao Hàng ở Nhà Sách ghép với Trà Tắc thành Đơn Trà Tắc chuẩn chỉnh thì Thầy mới tin 🤡'
+        L('Ơ chưa kịp bỏ vô túi giao hàng đã đưa luôn rồi!! 😭', 'Oops, handed it over without packing it in a delivery bag!! 😭'),
+        L(
+          'Ly trà tắc trần trụi từ xe xiên bẩn kia chứ Shipper nào giao kiểu này?! TÈO ĐÚNG KHÔNG?! 🤬📏',
+          'An unpacked cup straight from the skewer cart—what kind of rider delivers like this?! TÈO?! 🤬📏'
+        ),
+        L('🥤 CHƯA ĐÓNG GÓI ĐƠN!', '🥤 UNPACKED ORDER!'),
+        L(
+          'Phải lấy Túi Giao Hàng ở Nhà Sách ghép với Trà Tắc thành Đơn Trà Tắc chuẩn chỉnh thì Thầy mới tin 🤡',
+          'Grab the Delivery Bag from the Bookstore and combine it with Kumquat Tea so it looks like a real order 🤡'
+        )
       );
     });
 
@@ -353,10 +463,16 @@ export const level36 = {
 
       if (!disguised) {
         loseAtFront(
-          'Á quên mặc đồ Shipper che mặt lại rồi!! 😱',
-          'Ủa?! Bưng túi trà tắc y như Shipper... mà cái mặt kia là THẰNG TÈO CHỨ AI?! ĐỨNG LẠI!! 🤬📏',
-          '🤡 LỘ MẶT RỒI!',
-          'Cầm đúng Đơn Trà Tắc rồi nhưng quên mặc Bộ Đồ Shipper che mặt thì Thầy nhận ra ngay tức khắc 🤡'
+          L('Á quên mặc đồ Shipper che mặt lại rồi!! 😱', 'Ack, I forgot to put on the delivery disguise to hide my face!! 😱'),
+          L(
+            'Ủa?! Bưng túi trà tắc y như Shipper... mà cái mặt kia là THẰNG TÈO CHỨ AI?! ĐỨNG LẠI!! 🤬📏',
+            'Huh?! Holding a delivery bag like a rider... with TÈO\'S FACE?! FREEZE RIGHT THERE!! 🤬📏'
+          ),
+          L('🤡 LỘ MẶT RỒI!', '🤡 BLOWN COVER!'),
+          L(
+            'Cầm đúng Đơn Trà Tắc rồi nhưng quên mặc Bộ Đồ Shipper che mặt thì Thầy nhận ra ngay tức khắc 🤡',
+            'You had the right Kumquat Tea Order, but forgot the Delivery Uniform to cover your face 🤡'
+          )
         );
         return;
       }
@@ -367,10 +483,19 @@ export const level36 = {
       sfx.win();
       principal.setMood(
         'troll',
-        'À anh Shipper Trà Tắc tới rồi hả?! Vất vả quá, mời anh đi thẳng vô phòng Giám Hiệu giúp thầy nhé!! 🛵✨'
+        L(
+          'À anh Shipper Trà Tắc tới rồi hả?! Vất vả quá, mời anh đi thẳng vô phòng Giám Hiệu giúp thầy nhé!! 🛵✨',
+          'Ah, my Kumquat Tea rider is here?! Thanks for the hustle—please head straight inside to the Principal\'s office!! 🛵✨'
+        )
       );
       ctx.scene.setState('gateOpen', true);
-      teo.setMood('troll', 'Dạ em cảm ơn "khách VIP"!! *Cười thầm sau lớp kính mũ bảo hiểm* 🤡🛵');
+      teo.setMood(
+        'troll',
+        L(
+          'Dạ em cảm ơn "khách VIP"!! *Cười thầm sau lớp kính mũ bảo hiểm* 🤡🛵',
+          'Thank you kindly, "VIP customer"!! *Snickers behind helmet visor* 🤡🛵'
+        )
+      );
 
       ctx.run(async () => {
         await ctx.wait(1050);
@@ -381,8 +506,11 @@ export const level36 = {
         disguiseEl.style.opacity = '0';
         await teo.fadeOut(450);
         ctx.win(
-          '🛵 GIAO HÀNG THÀNH CÔNG!',
-          'Cải trang thành Shipper che kín mặt rồi bưng đúng Đơn Trà Tắc — Thầy Hiệu Trưởng tự tay mở toang cổng mời Tèo vào tận trong sân trường luôn 🤡🥤'
+          L('🛵 GIAO HÀNG THÀNH CÔNG!', '🛵 SPECIAL DELIVERY COMPLETE!'),
+          L(
+            'Cải trang thành Shipper che kín mặt rồi bưng đúng Đơn Trà Tắc — Thầy Hiệu Trưởng tự tay mở toang cổng mời Tèo vào tận trong sân trường luôn 🤡🥤',
+            'Full delivery disguise plus the exact Kumquat Tea Order—the Principal personally opened the gate and invited Tèo straight onto campus 🤡🥤'
+          )
         );
       });
     });
@@ -402,11 +530,17 @@ export const level36 = {
         switchBtn.style.display = 'none';
         sfx.zap();
         ctx.shakeStage();
-        teo.setMood('cry', 'Á á cổng khóa có điện 220V!! ⚡');
-        principal.setMood('rage', 'Còn sờ cổng nữa hả?!');
+        teo.setMood('cry', L('Á á cổng khóa có điện 220V!! ⚡', 'Ow ow, the gate has 220V!! ⚡'));
+        principal.setMood('rage', L('Còn sờ cổng nữa hả?!', 'Still touching the gate?!'));
         ctx.run(async () => {
           await ctx.wait(750);
-          ctx.lose('⚡ CỔNG ĐIỆN 220V!', 'Cổng sắt vẫn có điện 220V — phải để Thầy tự mở cổng mời Shipper vào chứ 🤡');
+          ctx.lose(
+            L('⚡ CỔNG ĐIỆN 220V!', '⚡ 220V ELECTRIC GATE!'),
+            L(
+              'Cổng sắt vẫn có điện 220V — phải để Thầy tự mở cổng mời Shipper vào chứ 🤡',
+              'The iron gate still has 220V—make the Principal open it himself to welcome the delivery rider 🤡'
+            )
+          );
         });
       };
 
@@ -415,22 +549,37 @@ export const level36 = {
 
       ctx.scene.hotspot('#rules-board').onClick(() => {
         if (currentScene !== 'front' || ctx.isFinished()) return;
-        teo.say('Nội quy ghi cấm học sinh đi trễ... nhưng đâu có cấm Shipper giao trà tắc đâu 🤡');
+        teo.say(
+          L(
+            'Nội quy ghi cấm học sinh đi trễ... nhưng đâu có cấm Shipper giao trà tắc đâu 🤡',
+            "Rules ban late students... doesn't say anything about banning Kumquat Tea delivery riders 🤡"
+          )
+        );
       });
 
       ctx.scene.hotspot('#trash-can').onClick(() => {
         if (currentScene !== 'front' || ctx.isFinished()) return;
-        teo.say('Thùng rác trống trơn, sang Phố Cổng Trường tìm đồ Shipper đi!');
+        teo.say(
+          L(
+            'Thùng rác trống trơn, sang Phố Cổng Trường tìm đồ Shipper đi!',
+            'Trash can is empty—go check School Street for delivery gear!'
+          )
+        );
       });
 
       ctx.scene.hotspot('#left-wall').onClick(() => {
         if (currentScene !== 'front' || ctx.isFinished()) return;
-        teo.say('Thầy đứng sát bên rồi, leo tường là bị túm chân kéo xuống liền!');
+        teo.say(
+          L(
+            'Thầy đứng sát bên rồi, leo tường là bị túm chân kéo xuống liền!',
+            "He's standing right next to it—climb the wall and he'll yank you down by the ankle!"
+          )
+        );
       });
 
       ctx.scene.hotspot('#foreground-bushes').onClick(() => {
         if (currentScene !== 'front' || ctx.isFinished()) return;
-        teo.say('Không trốn vào bụi cây được đâu!');
+        teo.say(L('Không trốn vào bụi cây được đâu!', "Can't hide in those bushes!"));
       });
     }
 
@@ -454,11 +603,19 @@ export const level36 = {
           ctx.scene.hotspot('#kumquat-tea').setVisible(false);
           inventory.add({
             id: 'tra_tac',
-            name: 'Trà Tắc',
+            name: L('Trà Tắc', 'Kumquat Tea'),
             icon: '🥤',
-            desc: 'Trà tắc Thầy Hiệu Trưởng đặt — kiếm thêm Túi Giao Hàng để đóng gói!'
+            desc: L(
+              'Trà tắc Thầy Hiệu Trưởng đặt — kiếm thêm Túi Giao Hàng để đóng gói!',
+              'The Kumquat Tea the Principal ordered — find a Delivery Bag to pack it up!'
+            )
           });
-          teo.say('Lấy được ly Trà Tắc rồi! Kiếm thêm Túi Giao Hàng ở Nhà Sách nữa cho giống đơn thật 🥤');
+          teo.say(
+            L(
+              'Lấy được ly Trà Tắc rồi! Kiếm thêm Túi Giao Hàng ở Nhà Sách nữa cho giống đơn thật 🥤',
+              'Got the Kumquat Tea! Now grab a Delivery Bag at the Bookstore so it looks like a real order 🥤'
+            )
+          );
         },
         { allowWithItem: true }
       );
@@ -470,11 +627,19 @@ export const level36 = {
           ctx.scene.hotspot('#skewer-tray').setVisible(false);
           inventory.add({
             id: 'xien_que',
-            name: 'Xiên Bẩn',
+            name: L('Xiên Bẩn', 'Street Skewer'),
             icon: '🍢',
-            desc: 'Xiên bẩn 5k — coi chừng bẫy giao nhầm món cho Thầy nha!'
+            desc: L(
+              'Xiên bẩn 5k — coi chừng bẫy giao nhầm món cho Thầy nha!',
+              '5k street skewer — careful, delivering the wrong item to the Principal is a trap!'
+            )
           });
-          teo.say('Nhặt được cây Xiên Bẩn... khoan, Thầy đặt Trà Tắc hay Xiên Bẩn ấy nhỉ? 🤔');
+          teo.say(
+            L(
+              'Nhặt được cây Xiên Bẩn... khoan, Thầy đặt Trà Tắc hay Xiên Bẩn ấy nhỉ? 🤔',
+              'Picked up a Street Skewer... wait, did he order Kumquat Tea or Skewers? 🤔'
+            )
+          );
         },
         { allowWithItem: true }
       );
@@ -486,11 +651,19 @@ export const level36 = {
           ctx.scene.hotspot('#chili-bottle').setVisible(false);
           inventory.add({
             id: 'tuong_ot',
-            name: 'Tương Ớt',
+            name: L('Tương Ớt', 'Chili Sauce'),
             icon: '🌶️',
-            desc: 'Tương ớt địa ngục — pha vô đồ uống của khách là ăn gậy liền!'
+            desc: L(
+              'Tương ớt địa ngục — pha vô đồ uống của khách là ăn gậy liền!',
+              "Hellfire chili sauce — spike the customer's drink and you're done for!"
+            )
           });
-          teo.say('Lấy chai Tương Ớt chi vậy ta... đừng có nghịch dại pha vô trà tắc nha 🌶️🤡');
+          teo.say(
+            L(
+              'Lấy chai Tương Ớt chi vậy ta... đừng có nghịch dại pha vô trà tắc nha 🌶️🤡',
+              'Why did I grab Chili Sauce... better not do anything stupid like pouring it into the tea 🌶️🤡'
+            )
+          );
         },
         { allowWithItem: true }
       );
@@ -499,17 +672,25 @@ export const level36 = {
         () => {
           if (currentScene !== 'street' || ctx.isFinished()) return;
           if (tookBag) {
-            teo.say('Lấy Túi Giao Hàng rồi đó!');
+            teo.say(L('Lấy Túi Giao Hàng rồi đó!', 'Already grabbed the Delivery Bag!'));
             return;
           }
           tookBag = true;
           inventory.add({
             id: 'tui_ship',
-            name: 'Túi Giao Hàng',
+            name: L('Túi Giao Hàng', 'Delivery Bag'),
             icon: '🛍️',
-            desc: 'Túi giấy có quai xách + tem dán đơn hàng — ghép với Trà Tắc để đóng đơn!'
+            desc: L(
+              'Túi giấy có quai xách + tem dán đơn hàng — ghép với Trà Tắc để đóng đơn!',
+              'Paper bag with handles + order receipt sticker — combine with Kumquat Tea to pack it!'
+            )
           });
-          teo.say('Lấy được Túi Giao Hàng ở Nhà Sách rồi! Ghép với 🥤 Trà Tắc trong túi đi 🛍️');
+          teo.say(
+            L(
+              'Lấy được Túi Giao Hàng ở Nhà Sách rồi! Ghép với 🥤 Trà Tắc trong túi đi 🛍️',
+              'Got the Delivery Bag from the Bookstore! Combine it with 🥤 Kumquat Tea in your inventory 🛍️'
+            )
+          );
         },
         { allowWithItem: true }
       );
@@ -521,11 +702,11 @@ export const level36 = {
           ctx.scene.hotspot('#paper-stack').setVisible(false);
           inventory.add({
             id: 'giay_trang',
-            name: 'Giấy Trắng',
+            name: L('Giấy Trắng', 'Blank Paper'),
             icon: '📄',
-            desc: 'Tờ giấy trắng A4 — không phải hóa đơn Shipper đâu!'
+            desc: L('Tờ giấy trắng A4 — không phải hóa đơn Shipper đâu!', 'A blank A4 sheet — not a delivery receipt!')
           });
-          teo.say('Nhặt tờ giấy trắng... chẳng làm đơn Shipper được đâu!');
+          teo.say(L('Nhặt tờ giấy trắng... chẳng làm đơn Shipper được đâu!', "Picked up blank paper... can't make a delivery order out of this!"));
         },
         { allowWithItem: true }
       );
@@ -535,20 +716,26 @@ export const level36 = {
         ctx.finish();
         switchBtn.style.display = 'none';
         sfx.zap();
-        teo.setMood('troll', 'Thôi vô Quán Net ngồi chung với ông anh Shipper luôn cho mát... 🤡🎮');
+        teo.setMood(
+          'troll',
+          L('Thôi vô Quán Net ngồi chung với ông anh Shipper luôn cho mát... 🤡🎮', 'Might as well join that delivery rider inside the Cyber Cafe A/C... 🤡🎮')
+        );
         ctx.run(async () => {
           await teo.moveTo({ left: '14%', duration: 900 });
           await teo.fadeOut(350);
           ctx.lose(
-            '🎮 CÚP HỌC NGỒI NET!',
-            'Vô Quán Net rủ ông anh Shipper đánh game luôn hả? Thầy gọi phụ huynh tới đón cả hai bây giờ 🤡'
+            L('🎮 CÚP HỌC NGỒI NET!', '🎮 DITCHED FOR THE CYBER CAFE!'),
+            L(
+              'Vô Quán Net rủ ông anh Shipper đánh game luôn hả? Thầy gọi phụ huynh tới đón cả hai bây giờ 🤡',
+              'Joined the delivery rider to play games at the Cyber Cafe? The Principal is calling your parents right now 🤡'
+            )
           );
         });
       });
 
       ctx.scene.hotspot('#photocopier').onClick(() => {
         if (currentScene !== 'street' || ctx.isFinished()) return;
-        teo.say('Máy photo không in ra ly trà tắc được đâu!');
+        teo.say(L('Máy photo không in ra ly trà tắc được đâu!', "A photocopier can't print a cup of kumquat tea!"));
       });
     }
 
@@ -559,18 +746,21 @@ export const level36 = {
         currentScene = 'street';
         ctx.setScene('school_street');
         switchBtn.className = 'is-right is-street-return';
-        switchBtn.textContent = '➡️ Về Cổng Trường';
+        switchBtn.textContent = L('➡️ Về Cổng Trường', '➡️ Back to Gate');
         wireStreetScene();
       } else {
         currentScene = 'front';
         ctx.setScene('school_front');
         switchBtn.className = 'is-left';
-        switchBtn.textContent = '⬅️ Phố Cổng Trường';
+        switchBtn.textContent = L('⬅️ Phố Cổng Trường', '⬅️ School Street');
         wireFrontScene();
       }
     });
 
-    hud.setBadge('⏰ 07:25 (TRỄ!)', { variant: 'danger', date: 'Thứ 5, 26/03/20XX' });
+    hud.setBadge(L('⏰ 07:25 (TRỄ!)', '⏰ 07:25 (LATE!)'), {
+      variant: 'danger',
+      date: L('Thứ 5, 26/03/20XX', 'Thu, 26/03/20XX')
+    });
     wireFrontScene();
   }
 };

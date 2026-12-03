@@ -1,23 +1,38 @@
 export const level24 = {
   id: 'level_24',
-  title: 'Màn 24: Ngữ Pháp Tiếng Pháp',
-  hint: 'Thử bấm nút Tiếng Pháp ở trên rồi đổi giới tính (♂️ / ♀️) đồ vật xem sao!',
+  title: {
+    vi: 'Màn 24: Ngữ Pháp Tiếng Pháp',
+    en: 'Level 24: French Grammar Magic'
+  },
+  hint: {
+    vi: 'Thử bấm nút Tiếng Pháp ở trên rồi đổi giới tính (♂️ / ♀️) đồ vật xem sao!',
+    en: 'Try clicking the French button at the top and swapping the grammatical gender (♂️ / ♀️) of objects!'
+  },
   hints: [
-    'Bấm nút "🇫🇷 Biến thành Tiếng Pháp" phía trên! Trong tiếng Pháp, mỗi đồ vật có giống đực (♂️ le) hoặc giống cái (♀️ la) — đổi giống là đổi thành thứ khác đó.',
-    'Đừng đổi Cổng (la porte -> le port), Chốt bảo vệ (le poste -> la poste), Bảng nội quy (le livre -> la livre) hay Trà đá (le vase -> la vase)! Hãy nhìn lên Đồng hồ trên mái trường...',
     {
-      text: '1) Bấm "🇫🇷 Biến thành Tiếng Pháp".\n2) Bấm thẻ Đồng hồ ("♀️ la pendule") để đổi thành giống đực ("♂️ le pendule" — Con lắc thôi miên!).\n3) Bấm "🇻🇳 Convert lại Tiếng Việt" để thôi miên Thầy Hiệu Trưởng mở cổng!',
+      vi: 'Bấm nút "🇫🇷 Biến thành Tiếng Pháp" phía trên! Trong tiếng Pháp, mỗi đồ vật có giống đực (♂️ le) hoặc giống cái (♀️ la) — đổi giống là đổi thành thứ khác đó.',
+      en: 'Click "🇫🇷 Switch to French" at the top! In French, nouns have masculine (♂️ le) or feminine (♀️ la) gender—swapping gender turns an object into something else.'
+    },
+    {
+      vi: 'Đừng đổi Cổng (la porte -> le port), Chốt bảo vệ (le poste -> la poste), Bảng nội quy (le livre -> la livre) hay Trà đá (le vase -> la vase)! Hãy nhìn lên Đồng hồ trên mái trường...',
+      en: 'Don\'t swap the Gate (la porte -> le port), Guardhouse (le poste -> la poste), Rulebook (le livre -> la livre), or Iced Tea (le vase -> la vase)! Look up at the School Clock...'
+    },
+    {
+      text: {
+        vi: '1) Bấm "🇫🇷 Biến thành Tiếng Pháp".\n2) Bấm thẻ Đồng hồ ("♀️ la pendule") để đổi thành giống đực ("♂️ le pendule" — Con lắc thôi miên!).\n3) Bấm "🇻🇳 Convert lại Tiếng Việt" để thôi miên Thầy Hiệu Trưởng mở cổng!',
+        en: '1) Click "🇫🇷 Switch to French".\n2) Click the Clock card ("♀️ la pendule") to flip it to masculine ("♂️ le pendule" — a Hypnotic Pendulum!).\n3) Click "🇬🇧 Convert back" to hypnotize The Principal into opening the gate!'
+      },
       getTargets: ctx => {
         const isFrench = ctx.stageEl.classList.contains('french-mode');
         const clockCard = ctx.stageEl.querySelector('#fr-clock');
         const isClockSwapped = clockCard?.dataset.gender === 'male';
         if (isFrench && isClockSwapped) {
-          return [{ el: '#french-toggle-btn', label: '3️⃣ Convert lại Tiếng Việt!' }];
+          return [{ el: '#french-toggle-btn', label: ctx.L('3️⃣ Convert lại Tiếng Việt!', '3️⃣ Convert back!') }];
         }
         if (isFrench) {
-          return [{ el: '#fr-clock', label: '2️⃣ Đổi Đồng hồ sang ♂️!' }];
+          return [{ el: '#fr-clock', label: ctx.L('2️⃣ Đổi Đồng hồ sang ♂️!', '2️⃣ Flip Clock to ♂️!') }];
         }
-        return [{ el: '#french-toggle-btn', label: '1️⃣ Bấm biến Tiếng Pháp' }];
+        return [{ el: '#french-toggle-btn', label: ctx.L('1️⃣ Bấm biến Tiếng Pháp', '1️⃣ Switch to French') }];
       }
     }
   ],
@@ -25,26 +40,35 @@ export const level24 = {
   actors: {
     guard: {
       mood: 'blank',
-      speech: 'Le poste là chốt bảo vệ... đổi qua giống cái là thành cái gì á? 🤔'
+      speech: {
+        vi: 'Le poste là chốt bảo vệ... đổi qua giống cái là thành cái gì á? 🤔',
+        en: '"Le poste" means guardhouse... what does it turn into if you swap it to feminine? 🤔'
+      }
     },
     teo: {
       left: '16%',
       bottom: '13%',
       zIndex: 10,
       mood: 'confused',
-      speech: 'Chỉ có mỗi Cổng Trước, Thầy đứng canh cứng ngắc... ủa có nút Tiếng Pháp kìa?! 🇫🇷'
+      speech: {
+        vi: 'Chỉ có mỗi Cổng Trước, Thầy đứng canh cứng ngắc... ủa có nút Tiếng Pháp kìa?! 🇫🇷',
+        en: 'Only the Front Gate, and The Principal is watching like a hawk... wait, why is there a French button?! 🇫🇷'
+      }
     },
     principal: {
       left: '67%',
       bottom: '13%',
       zIndex: 11,
       mood: 'strict',
-      speech: 'Màn này chỉ có Cổng Trước thôi em! Khỏi chạy đi đâu hết!!'
+      speech: {
+        vi: 'Màn này chỉ có Cổng Trước thôi em! Khỏi chạy đi đâu hết!!',
+        en: 'Only the Front Gate exists this level! Nowhere left to run!!'
+      }
     }
   },
 
   setup(ctx) {
-    const { scene, hud, sfx, stageEl, backdropEl } = ctx;
+    const { scene, hud, sfx, stageEl, backdropEl, L } = ctx;
     const teo = ctx.actor('teo');
     const principal = ctx.actor('principal');
     const guard = ctx.actor('guard');
@@ -57,7 +81,7 @@ export const level24 = {
       .setState('outsideMode', false)
       .setState('hasBread', false)
       .setState('faceVisible', true);
-    hud.setBadge('⏰ 07:45 (TRỄ!)', { variant: 'danger', date: 'Thứ 5, 06/02/20XX' });
+    hud.setBadge(L('⏰ 07:45 (TRỄ!)', '⏰ 07:45 (LATE!)'), { variant: 'danger', date: L('Thứ 5, 06/02/20XX', 'Thu, 06/02/20XX') });
 
     const clockEl = backdropEl.querySelector('#school-clock');
     const gateEl = backdropEl.querySelector('#gate-doors');
@@ -71,9 +95,9 @@ export const level24 = {
 
     // Bác Bảo Vệ ngồi chốt
     const guardLines = [
-      'Trong tiếng Pháp, giống đực là ♂️ (le), giống cái là ♀️ (la) á...',
-      'Nghe đồn "la pendule" là đồng hồ, còn "le pendule" là con lắc thôi miên 🌀',
-      'Đừng đổi tui thành "la poste" nha, tui lười đi giao bưu phẩm lắm...'
+      L('Trong tiếng Pháp, giống đực là ♂️ (le), giống cái là ♀️ (la) á...', 'In French, masculine is ♂️ (le) and feminine is ♀️ (la)...'),
+      L('Nghe đồn "la pendule" là đồng hồ, còn "le pendule" là con lắc thôi miên 🌀', 'Rumor has it "la pendule" is a clock, while "le pendule" is a hypnosis pendulum 🌀'),
+      L('Đừng đổi tui thành "la poste" nha, tui lười đi giao bưu phẩm lắm...', 'Please don\'t turn me into "la poste", I\'m way too lazy to deliver mail...')
     ];
     let guardIdx = 0;
     guard.onClick(() => {
@@ -86,7 +110,7 @@ export const level24 = {
     const toggleBtn = document.createElement('button');
     toggleBtn.id = 'french-toggle-btn';
     toggleBtn.type = 'button';
-    toggleBtn.textContent = '🇫🇷 Biến thành Tiếng Pháp';
+    toggleBtn.textContent = L('🇫🇷 Biến thành Tiếng Pháp', '🇫🇷 Switch to French');
     ctx.overlay(toggleBtn);
 
     // Cấu hình 6 danh từ có cặp đồng âm khác giới tính (♂️ / ♀️) trong tiếng Pháp!
@@ -97,7 +121,7 @@ export const level24 = {
         baseGender: 'female',
         maleWord: 'le pendule',
         femaleWord: 'la pendule',
-        baseSub: 'Đồng hồ trường',
+        baseSub: L('Đồng hồ trường', 'School clock'),
         swappedSub: '??? (♂️ le pendule)',
         minTop: 146
       },
@@ -107,7 +131,7 @@ export const level24 = {
         baseGender: 'male',
         maleWord: 'le poste',
         femaleWord: 'la poste',
-        baseSub: 'Chốt bảo vệ',
+        baseSub: L('Chốt bảo vệ', 'Guardhouse'),
         swappedSub: '??? (♀️ la poste)',
         minTop: 146
       },
@@ -117,7 +141,7 @@ export const level24 = {
         baseGender: 'male',
         maleWord: 'le livre',
         femaleWord: 'la livre',
-        baseSub: 'Sách nội quy',
+        baseSub: L('Sách nội quy', 'Rulebook'),
         swappedSub: '??? (♀️ la livre)',
         minTop: 146
       },
@@ -127,7 +151,7 @@ export const level24 = {
         baseGender: 'male',
         maleWord: 'le vase',
         femaleWord: 'la vase',
-        baseSub: 'Ly trà đá',
+        baseSub: L('Ly trà đá', 'Iced tea glass'),
         swappedSub: '??? (♀️ la vase)',
         minTop: 146
       },
@@ -137,7 +161,7 @@ export const level24 = {
         baseGender: 'female',
         maleWord: 'le port',
         femaleWord: 'la porte',
-        baseSub: 'Cổng trường',
+        baseSub: L('Cổng trường', 'School gate'),
         swappedSub: '??? (♂️ le port)',
         minTop: 146
       },
@@ -147,7 +171,7 @@ export const level24 = {
         baseGender: 'male',
         maleWord: 'le garçon',
         femaleWord: 'la fille',
-        baseSub: 'Cậu bé Tèo',
+        baseSub: L('Cậu bé Tèo', 'Tèo the boy'),
         swappedSub: '??? (♀️ la fille)',
         minTop: 146
       }
@@ -156,7 +180,7 @@ export const level24 = {
     const frenchLayer = document.createElement('div');
     frenchLayer.id = 'french-layer';
     frenchLayer.innerHTML = `
-      <div id="french-legend">Quy ước: ♂️ Giống đực (le) &nbsp;|&nbsp; ♀️ Giống cái (la) — Bấm để đổi giới tính rồi Convert lại!</div>
+      <div id="french-legend">${L('Quy ước: ♂️ Giống đực (le) &nbsp;|&nbsp; ♀️ Giống cái (la) — Bấm để đổi giới tính rồi Convert lại!', 'Rule: ♂️ Masculine (le) &nbsp;|&nbsp; ♀️ Feminine (la) — Click to swap gender, then Convert back!')}</div>
     `;
 
     const cards = cardSpecs.map(spec => {
@@ -264,7 +288,9 @@ export const level24 = {
       isFrench = !isFrench;
       stageEl.classList.toggle('french-mode', isFrench);
       toggleBtn.classList.toggle('is-french', isFrench);
-      toggleBtn.textContent = isFrench ? '🇻🇳 Convert lại Tiếng Việt' : '🇫🇷 Biến thành Tiếng Pháp';
+      toggleBtn.textContent = isFrench
+        ? L('🇻🇳 Convert lại Tiếng Việt', '🇬🇧 Convert back to English')
+        : L('🇫🇷 Biến thành Tiếng Pháp', '🇫🇷 Switch to French');
 
       if (isFrench) {
         requestAnimationFrame(syncFrenchPositions);
@@ -309,13 +335,13 @@ export const level24 = {
 
         sfx.zap();
         ctx.shakeStage();
-        teo.setMood('cry', 'Á á la porte -> le port!! Cổng biến thành BẾN CẢNG ngập nước dính điện 220V rồi!! ⚡⚓');
-        principal.setMood('rage', 'Biến cổng trường thành bến cảng hả?! Giật tung tóc cả đám luôn!!');
+        teo.setMood('cry', L('Á á la porte -> le port!! Cổng biến thành BẾN CẢNG ngập nước dính điện 220V rồi!! ⚡⚓', 'Ow! la porte -> le port!! The gate turned into a flooded SEAPORT wired with 220V!! ⚡⚓'));
+        principal.setMood('rage', L('Biến cổng trường thành bến cảng hả?! Giật tung tóc cả đám luôn!!', 'Turning the school gate into a seaport?! You fried all of us!!'));
         ctx.run(async () => {
           await ctx.wait(1350);
           ctx.lose(
-            '⚓ BIẾN CỔNG THÀNH BẾN CẢNG!',
-            'la porte (♀️ Cổng) → le port (♂️ Cảng biển) — Nước biển tràn vào cổng 220V giật tê tái luôn 🤡'
+            L('⚓ BIẾN CỔNG THÀNH BẾN CẢNG!', '⚓ GATE BECAME A SEAPORT!'),
+            L('la porte (♀️ Cổng) → le port (♂️ Cảng biển) — Nước biển tràn vào cổng 220V giật tê tái luôn 🤡', 'la porte (♀️ Gate) → le port (♂️ Seaport) — Seawater flooded the 220V gate and zapped everyone 🤡')
           );
         });
         return;
@@ -340,17 +366,17 @@ export const level24 = {
         postSign.style.fontWeight = '900';
         postSign.style.fontSize = '0.78rem';
         postSign.style.zIndex = '3';
-        postSign.textContent = '📮 BƯU ĐIỆN';
+        postSign.textContent = L('📮 BƯU ĐIỆN', '📮 POST OFFICE');
         ctx.overlay(postSign);
 
-        guard.setMood('stare', 'Chốt thành Bưu Điện rồi! Tiện tay gửi hỏa tốc Giấy Mời Phụ Huynh về nhà Tèo luôn 📮🤡');
-        principal.setMood('troll', 'Tuyệt vời! Ship ngay giấy mời phụ huynh cho thầy!');
-        teo.setMood('cry', 'Á tự biến chốt bảo vệ thành bưu điện gửi giấy mời cho mình luôn!! 😭📮');
+        guard.setMood('stare', L('Chốt thành Bưu Điện rồi! Tiện tay gửi hỏa tốc Giấy Mời Phụ Huynh về nhà Tèo luôn 📮🤡', 'My booth is a Post Office now! Might as well express-mail a Parent Summons straight to Tèo\'s house 📮🤡'));
+        principal.setMood('troll', L('Tuyệt vời! Ship ngay giấy mời phụ huynh cho thầy!', 'Splendid! Express-ship that parent summons for me!'));
+        teo.setMood('cry', L('Á tự biến chốt bảo vệ thành bưu điện gửi giấy mời cho mình luôn!! 😭📮', 'Oh no, I turned the guardhouse into a post office just to mail myself a detention letter!! 😭📮'));
         ctx.run(async () => {
           await ctx.wait(1450);
           ctx.lose(
-            '📮 CHUYỂN PHÁT NHANH GIẤY MỜI!',
-            'le poste (♂️ Chốt gác) → la poste (♀️ Bưu điện) — Bác Bảo Vệ tiện tay ship hỏa tốc Giấy Mời Phụ Huynh về nhà Tèo luôn 🤡'
+            L('📮 CHUYỂN PHÁT NHANH GIẤY MỜI!', '📮 EXPRESS-MAILED PARENT SUMMONS!'),
+            L('le poste (♂️ Chốt gác) → la poste (♀️ Bưu điện) — Bác Bảo Vệ tiện tay ship hỏa tốc Giấy Mời Phụ Huynh về nhà Tèo luôn 🤡', 'le poste (♂️ Guardhouse) → la poste (♀️ Post office) — The Guard happily express-shipped a Parent Summons home to Tèo 🤡')
           );
         });
         return;
@@ -382,13 +408,13 @@ export const level24 = {
         `;
         ctx.overlay(moneyFx);
 
-        principal.setMood('rage', 'Biến Bảng Nội Quy thành tiền Bảng Anh để hối lộ thầy hả?! Vào sổ đầu bài!! 💷');
-        teo.setMood('cry', 'Á thầy không nhận ngoại tệ huhu 😭');
+        principal.setMood('rage', L('Biến Bảng Nội Quy thành tiền Bảng Anh để hối lộ thầy hả?! Vào sổ đầu bài!! 💷', 'Turning the Rulebook into British Pounds to bribe me?! Straight into the detention log!! 💷'));
+        teo.setMood('cry', L('Á thầy không nhận ngoại tệ huhu 😭', 'Ack, he doesn\'t accept foreign currency 😭'));
         ctx.run(async () => {
           await ctx.wait(1350);
           ctx.lose(
-            '💷 HỐI LỘ NGOẠI TỆ!',
-            'le livre (♂️ Sách) → la livre (♀️ Đồng Bảng Anh) — Đổi bảng nội quy thành tiền hối lộ bị Thầy bắt tại trận 🤡'
+            L('💷 HỐI LỘ NGOẠI TỆ!', '💷 FOREIGN CURRENCY BRIBERY!'),
+            L('le livre (♂️ Sách) → la livre (♀️ Đồng Bảng Anh) — Đổi bảng nội quy thành tiền hối lộ bị Thầy bắt tại trận 🤡', 'le livre (♂️ Book) → la livre (♀️ Pound sterling) — Caught red-handed turning the rulebook into bribe money 🤡')
           );
         });
         return;
@@ -411,18 +437,18 @@ export const level24 = {
         mudFx.style.justifyContent = 'center';
         mudFx.style.color = '#fef3c7';
         mudFx.style.fontWeight = '900';
-        mudFx.textContent = '💩 BÙN LẦY';
+        mudFx.textContent = L('💩 BÙN LẦY', '💩 MUD PUDDLE');
         ctx.overlay(mudFx);
 
         sfx.zap();
         ctx.shakeStage();
-        principal.setMood('rage', 'Đống bùn lầy bắn dơ hết bộ vest Hiệu Trưởng của thầy rồi!! ĐỨNG LẠI!!');
-        teo.setMood('cry', 'Ôi biến ly trà đá thành bùn lầy bắn trúng thầy luôn 😭');
+        principal.setMood('rage', L('Đống bùn lầy bắn dơ hết bộ vest Hiệu Trưởng của thầy rồi!! ĐỨNG LẠI!!', 'That mud puddle ruined my Principal suit!! FREEZE RIGHT THERE!!'));
+        teo.setMood('cry', L('Ôi biến ly trà đá thành bùn lầy bắn trúng thầy luôn 😭', 'Oops, turned the iced tea glass into mud and splashed him 😭'));
         ctx.run(async () => {
           await ctx.wait(1350);
           ctx.lose(
-            '🟤 BÙN LẦY BẮN TUNG TÓE!',
-            'le vase (♂️ Cái ly/bình) → la vase (♀️ Bùn lầy) — Làm dơ hết áo vest Thầy Hiệu Trưởng là ăn đòn chắc luôn 🤡'
+            L('🟤 BÙN LẦY BẮN TUNG TÓE!', '🟤 MUD SPLATTER DISASTER!'),
+            L('le vase (♂️ Cái ly/bình) → la vase (♀️ Bùn lầy) — Làm dơ hết áo vest Thầy Hiệu Trưởng là ăn đòn chắc luôn 🤡', 'le vase (♂️ Glass/vase) → la vase (♀️ Mud/silt) — Splashing mud all over The Principal\'s suit is an instant defeat 🤡')
           );
         });
         return;
@@ -440,13 +466,13 @@ export const level24 = {
         bowEl.textContent = '🎀';
         teo.el.appendChild(bowEl);
 
-        teo.setMood('troll', 'Đeo nơ thành nữ sinh rồi nè! Chắc thầy không nhận ra đâu 🎀🤡');
-        principal.setMood('troll', 'Gắn cái nơ hồng mà tưởng thầy không nhận ra cái mặt Tèo hả em?! Đứng ngoài đó!! 🤡');
+        teo.setMood('troll', L('Đeo nơ thành nữ sinh rồi nè! Chắc thầy không nhận ra đâu 🎀🤡', 'Put on a bow and turned into a schoolgirl! No way he recognizes me now 🎀🤡'));
+        principal.setMood('troll', L('Gắn cái nơ hồng mà tưởng thầy không nhận ra cái mặt Tèo hả em?! Đứng ngoài đó!! 🤡', 'Slapping on a pink bow doesn\'t hide your face, Tèo!! Stay outside!! 🤡'));
         ctx.run(async () => {
           await ctx.wait(1400);
           ctx.lose(
-            '🎀 ĐỔI GIỚI TÍNH VẪN LỘ!',
-            'le garçon → la fille — Thắt nơ hồng rồi mà cái mặt đi học trễ vẫn y nguyên nha Tèo 🤡'
+            L('🎀 ĐỔI GIỚI TÍNH VẪN LỘ!', '🎀 BOW DISGUISE BLOWN!'),
+            L('le garçon → la fille — Thắt nơ hồng rồi mà cái mặt đi học trễ vẫn y nguyên nha Tèo 🤡', 'le garçon → la fille — Pink bow or not, that\'s still the same tardy face, Tèo 🤡')
           );
         });
         return;
@@ -472,10 +498,10 @@ export const level24 = {
         ctx.overlay(pendulum);
 
         sfx.clock();
-        teo.setMood('troll', 'la pendule (Đồng hồ) -> le pendule (Con lắc thôi miên)!! Nhìn kỹ lên đồng hồ kìa Thầy 🌀🇫🇷🤡');
+        teo.setMood('troll', L('la pendule (Đồng hồ) -> le pendule (Con lắc thôi miên)!! Nhìn kỹ lên đồng hồ kìa Thầy 🌀🇫🇷🤡', 'la pendule (Clock) -> le pendule (Hypnosis pendulum)!! Look closely at the clock, sir 🌀🇫🇷🤡'));
         ctx.run(async () => {
           await ctx.wait(700);
-          principal.setMood('dizzy', 'Ủa... con lắc đung đưa... buồn ngủ quá... Tèo đi học đúng giờ... mở cổng... 🌀');
+          principal.setMood('dizzy', L('Ủa... con lắc đung đưa... buồn ngủ quá... Tèo đi học đúng giờ... mở cổng... 🌀', 'Huh... swinging pendulum... so sleepy... Tèo is on time... open gate... 🌀'));
           scene.setState('gateOpen', true);
           await ctx.wait(1100);
 
@@ -484,8 +510,8 @@ export const level24 = {
           await teo.fadeOut(650);
 
           ctx.win(
-            '🎉 QUA MÀN 24!',
-            'la pendule (♀️ Đồng hồ) → le pendule (♂️ Con lắc thôi miên) — Đúng chuẩn ngữ pháp Tiếng Pháp: chỉ cần đổi giới tính là biến thành thứ khác để thôi miên Thầy Hiệu Trưởng mở cổng luôn 🇫🇷🌀🤡'
+            L('🎉 QUA MÀN 24!', '🎉 LEVEL 24 CLEARED!'),
+            L('la pendule (♀️ Đồng hồ) → le pendule (♂️ Con lắc thôi miên) — Đúng chuẩn ngữ pháp Tiếng Pháp: chỉ cần đổi giới tính là biến thành thứ khác để thôi miên Thầy Hiệu Trưởng mở cổng luôn 🇫🇷🌀🤡', 'la pendule (♀️ Clock) → le pendule (♂️ Hypnosis pendulum) — Pure French grammar magic: swap one grammatical gender and hypnotize The Principal into opening the gate 🇫🇷🌀🤡')
           );
         });
       }
@@ -497,12 +523,12 @@ export const level24 = {
       ctx.finish();
       sfx.zap();
       ctx.shakeStage();
-      teo.setMood('cry', 'Á á cổng trường vẫn có điện 220V!! ⚡');
+      teo.setMood('cry', L('Á á cổng trường vẫn có điện 220V!! ⚡', 'Ow! The school gate is still 220V!! ⚡'));
       ctx.run(async () => {
         await ctx.wait(650);
         ctx.lose(
-          '⚡ VẪN BỊ GIẬT ĐIỆN!',
-          'Cổng vẫn 220V — thử bấm nút Tiếng Pháp ở trên xem 🤡'
+          L('⚡ VẪN BỊ GIẬT ĐIỆN!', '⚡ ZAPPED AGAIN!'),
+          L('Cổng vẫn 220V — thử bấm nút Tiếng Pháp ở trên xem 🤡', 'Gate is still 220V—try clicking the French button at the top 🤡')
         );
       });
     };
@@ -513,13 +539,13 @@ export const level24 = {
     principal.onClick(() => {
       if (isFrench || ctx.isFinished()) return;
       ctx.finish();
-      principal.setMood('rage', 'Màn này chỉ có Cổng Trước thôi, hết đường chạy rồi em!!');
+      principal.setMood('rage', L('Màn này chỉ có Cổng Trước thôi, hết đường chạy rồi em!!', 'Only the Front Gate this level—nowhere to run!!'));
       teo.setMood('panic');
       ctx.run(async () => {
         await ctx.wait(650);
         ctx.lose(
-          '🤬 HẾT ĐƯỜNG TRỐN!',
-          'Màn 24 không có Phố Cổng Trường đâu — phải tận dụng nút Tiếng Pháp ở trên kìa 🤡'
+          L('🤬 HẾT ĐƯỜNG TRỐN!', '🤬 NOWHERE TO HIDE!'),
+          L('Màn 24 không có Phố Cổng Trường đâu — phải tận dụng nút Tiếng Pháp ở trên kìa 🤡', 'No School Street in Level 24—use the French button at the top instead 🤡')
         );
       });
     });

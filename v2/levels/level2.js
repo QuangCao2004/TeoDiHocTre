@@ -1,20 +1,35 @@
 export const level2 = {
   id: 'level_2',
-  title: 'Màn 2: Không Có Thầy Nhưng...',
-  hint: 'Cổng vẫn khóa, Thầy đi vắng rồi. Leo vào bằng cách nào?',
+  title: {
+    vi: 'Màn 2: Không Có Thầy Nhưng...',
+    en: 'Level 2: No Principal, Yet...'
+  },
+  hint: {
+    vi: 'Cổng vẫn khóa, Thầy đi vắng rồi. Leo vào bằng cách nào?',
+    en: "The gate is still locked and The Principal is away. How do you climb in?"
+  },
   hints: [
-    'Cổng sắt vẫn có điện 220V nên đừng đụng vào! Không vào qua cổng được thì chỉ có cách trèo bức tường bên trái thôi.',
-    'Tìm một chữ cái trên tấm biển "TRƯỜNG THCS TROLL" trông giống hệt cái thang, bấm để bóc bỏ vào túi đồ!',
     {
-      text: '1) Bấm vào chữ "H" trong chữ "THCS" trên biển trường để nhặt Thang Chữ H vào túi.\n2) Chọn Thang Chữ H trong túi rồi bấm lên Bức Tường Trái (#left-wall) để bắc thang trèo vào!',
+      vi: 'Cổng sắt vẫn có điện 220V nên đừng đụng vào! Không vào qua cổng được thì chỉ có cách trèo bức tường bên trái thôi.',
+      en: "The iron gate is still wired with 220V, so don't touch it! If the gate's a no-go, the only way in is over the left wall."
+    },
+    {
+      vi: 'Tìm một chữ cái trên tấm biển "TRƯỜNG THCS TROLL" trông giống hệt cái thang, bấm để bóc bỏ vào túi đồ!',
+      en: 'Spot a letter on the "TRƯỜNG THCS TROLL" school sign that looks just like a ladder, and click to pluck it into your inventory!'
+    },
+    {
+      text: {
+        vi: '1) Bấm vào chữ "H" trong chữ "THCS" trên biển trường để nhặt Thang Chữ H vào túi.\n2) Chọn Thang Chữ H trong túi rồi bấm lên Bức Tường Trái (#left-wall) để bắc thang trèo vào!',
+        en: '1) Click the letter "H" in "THCS" on the school sign to collect the H-Ladder.\n2) Select the H-Ladder in your inventory, then click the Left Wall (#left-wall) to climb over!'
+      },
       getTargets: ctx => {
         if (!ctx.state.pickedLadder && !ctx.inventory.has('thang_h')) {
-          return [{ el: '#sign-letter-h', label: '1️⃣ Bấm lấy chữ H' }];
+          return [{ el: '#sign-letter-h', label: ctx.L('1️⃣ Bấm lấy chữ H', '1️⃣ Grab letter H') }];
         }
         if (ctx.inventory.getSelected()?.id !== 'thang_h') {
-          return [{ selector: '.tk-inv-slot[data-item-id="thang_h"]', label: '2️⃣ Chọn Thang Chữ H' }];
+          return [{ selector: '.tk-inv-slot[data-item-id="thang_h"]', label: ctx.L('2️⃣ Chọn Thang Chữ H', '2️⃣ Select H-Ladder') }];
         }
-        return [{ el: '#left-wall', label: '2️⃣ Bắc lên tường trái!' }];
+        return [{ el: '#left-wall', label: ctx.L('2️⃣ Bắc lên tường trái!', '2️⃣ Place on left wall!') }];
       }
     }
   ],
@@ -26,19 +41,22 @@ export const level2 = {
       left: '14%',
       bottom: '13%',
       mood: 'confused',
-      speech: 'Hôm nay không có thầy... nhưng cổng vẫn khóa!'
+      speech: {
+        vi: 'Hôm nay không có thầy... nhưng cổng vẫn khóa!',
+        en: "No Principal today... yet the gate's still locked!"
+      }
     }
   },
 
   setup(ctx) {
-    const { scene, hud, sfx, stageEl, inventory } = ctx;
+    const { scene, hud, sfx, stageEl, inventory, L } = ctx;
     const teo = ctx.actor('teo');
     const guard = ctx.actor('guard');
 
     ctx.state.pickedLadder = false;
 
     scene.setState('gateOpen', false);
-    hud.setBadge('⏰ 07:10 (TRỄ!)', { variant: 'danger', date: 'Thứ 3, 06/09/20XX' });
+    hud.setBadge(L('⏰ 07:10 (TRỄ!)', '⏰ 07:10 (LATE!)'), { variant: 'danger', date: L('Thứ 3, 06/09/20XX', 'Tue, 06/09/20XX') });
 
     const leftWallSpot = scene.hotspot('#left-wall');
     const leftWallEl = leftWallSpot.el;
@@ -51,12 +69,15 @@ export const level2 = {
       ctx.finish();
       sfx.zap();
       ctx.shakeStage();
-      teo.setMood('cry', 'Á á cổng vẫn có điện 220V!! ⚡');
+      teo.setMood('cry', L('Á á cổng vẫn có điện 220V!! ⚡', 'Ow ow the gate STILL has 220V!! ⚡'));
       ctx.run(async () => {
         await ctx.wait(650);
         ctx.lose(
-          '⚡ VẪN BỊ GIẬT!',
-          'Đã bảo cổng có điện mà cứ bấm hoài, kiếm đường khác đi em 🤡'
+          L('⚡ VẪN BỊ GIẬT!', '⚡ SHOCKED AGAIN!'),
+          L(
+            'Đã bảo cổng có điện mà cứ bấm hoài, kiếm đường khác đi em 🤡',
+            'Told you the gate is electrified and you still clicked it—find another way in 🤡'
+          )
         );
       });
     };
@@ -67,7 +88,7 @@ export const level2 = {
     // 2. Bác Bảo Vệ: Kệ bảo vệ (chỉ để cho vui)
     guard.onClick(
       () => {
-        guard.say('... (Vô tri)');
+        guard.say(L('... (Vô tri)', '... (Deadpan)'));
       },
       { allowWithItem: true }
     );
@@ -80,18 +101,31 @@ export const level2 = {
         if (signH) signH.style.opacity = '0';
         inventory.add({
           id: 'thang_h',
-          name: 'Thang Chữ H',
+          name: L('Thang Chữ H', 'H-Ladder'),
           icon: '🪜',
-          desc: 'Chữ H bóc từ biển trường, đặt lên tường để trèo!'
+          desc: L(
+            'Chữ H bóc từ biển trường, đặt lên tường để trèo!',
+            'Letter H plucked from the school sign—prop it against a wall to climb!'
+          )
         });
-        teo.say('Ơ chữ H bóc ra bỏ túi được kìa?! Dùng lên đâu bây giờ ta 🪜');
+        teo.say(
+          L(
+            'Ơ chữ H bóc ra bỏ túi được kìa?! Dùng lên đâu bây giờ ta 🪜',
+            'Whoa, I can peel the letter H straight into my pocket?! Where should I use it 🪜'
+          )
+        );
       },
       { allowWithItem: true }
     );
 
     // 4. Bấm tường tay không -> Gợi ý nhẹ; Dùng Thang Chữ H lên Bức Tường Trái -> Qua màn!
     leftWallSpot.onClick(() => {
-      teo.say('Tường cao quá không trèo tay không được! Kiếm cái gì làm thang xem 🤔');
+      teo.say(
+        L(
+          'Tường cao quá không trèo tay không được! Kiếm cái gì làm thang xem 🤔',
+          "Wall's way too high to climb bare-handed! Gotta find something to use as a ladder 🤔"
+        )
+      );
     });
 
     leftWallSpot.onUse('thang_h', () => {
@@ -115,7 +149,7 @@ export const level2 = {
       ladderEl.style.height = `${wallRect.height + 22}px`;
       ctx.overlay(ladderEl);
 
-      teo.setMood('troll', 'Chữ H làm thang quá hợp lý 🤡');
+      teo.setMood('troll', L('Chữ H làm thang quá hợp lý 🤡', 'Letter H as a ladder? Pure genius 🤡'));
 
       // Tèo cười troll một nhịp -> Đi tới chân thang -> Leo từ từ lên tường -> Nhảy vào sân trường!
       ctx.run(async () => {
@@ -131,8 +165,11 @@ export const level2 = {
         await ctx.wait(700);
 
         ctx.win(
-          '🎉 QUA MÀN 2!',
-          'Bóc chữ H từ "THCS" bỏ túi làm thang trèo tường — đỉnh cao tư duy 🤡'
+          L('🎉 QUA MÀN 2!', '🎉 LEVEL 2 CLEARED!'),
+          L(
+            'Bóc chữ H từ "THCS" bỏ túi làm thang trèo tường — đỉnh cao tư duy 🤡',
+            'Peeled the "H" off the school sign to use as a wall ladder — peak brainpower 🤡'
+          )
         );
       });
     });

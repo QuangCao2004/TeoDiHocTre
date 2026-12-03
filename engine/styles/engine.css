@@ -882,6 +882,72 @@ html, body {
   background: #0f172a;
 }
 
+.tk-menu-contact {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: calc(100% - 170px);
+}
+
+.tk-contact-label {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 2.5px solid #0f172a;
+  background: rgba(255, 255, 255, 0.94);
+  color: #0f172a;
+  font-size: 0.76rem;
+  font-weight: 900;
+  box-shadow: 3px 3px 0 #0f172a;
+}
+
+.tk-contact-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 2.5px solid #0f172a;
+  background: rgba(15, 23, 42, 0.9);
+  color: #f8fafc;
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 3px 3px 0 #0f172a;
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+.tk-contact-pill:hover {
+  transform: translateY(-2px);
+  background: #0f172a;
+}
+
+.tk-contact-pill.tk-contact-discord .tk-contact-icon {
+  color: #818cf8;
+}
+
+.tk-contact-pill.tk-contact-email .tk-contact-icon {
+  color: #f87171;
+}
+
+.tk-contact-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.tk-contact-pill.is-copied {
+  background: #16a34a;
+  color: #ffffff;
+}
+
 /* ==================== Guide & Update Info Modals ==================== */
 .tk-info-card {
   width: min(560px, 94vw);
@@ -1108,6 +1174,24 @@ html, body {
   font-weight: 600;
   text-align: center;
   font-style: italic;
+}
+
+.tk-lang-switch {
+  display: inline-flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.tk-lang-btn {
+  padding: 5px 10px;
+  font-size: 0.82rem;
+  background: #fff;
+  color: #0f172a;
+}
+
+.tk-lang-btn.active {
+  background: #fde047;
+  color: #0f172a;
 }
 
 /* ==================== Hint Button, Popover & Target Pointers ==================== */

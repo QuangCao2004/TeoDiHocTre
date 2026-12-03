@@ -1,21 +1,36 @@
 export const level27 = {
   id: 'level_27',
-  title: 'Màn 27: Thống Kê Trường Học',
-  hint: 'Xác suất qua cổng là 0.01%... đừng trông chờ nhân phẩm, thử phân tích dữ liệu Thống Kê coi! 📊',
+  title: {
+    vi: 'Màn 27: Thống Kê Trường Học',
+    en: 'Level 27: Schoolyard Statistics'
+  },
+  hint: {
+    vi: 'Xác suất qua cổng là 0.01%... đừng trông chờ nhân phẩm, thử phân tích dữ liệu Thống Kê coi! 📊',
+    en: 'Gate pass probability is 0.01%... forget RNG luck, try analyzing the Statistics data! 📊'
+  },
   hints: [
-    'Nút "🎲 Roll (0.01%)" là hàng bịp 100% thua đó! Chạy "📈 Luật Số Lớn (n=1000)" cũng vô ích vì 0 × 1000 vẫn bằng 0.',
-    'Bấm "📊 Biểu Đồ Chuẩn" trên thanh XSTK để soi độ lệch chuẩn (z-score) của từng người trong sân! Có một người lệch chuẩn tới +9.8σ (Outlier) làm méo toàn bộ dữ liệu...',
     {
-      text: '1) Bấm "📊 Biểu Đồ Chuẩn".\n2) Bấm chọn chấm đỏ "Thầy Hiệu Trưởng (+9.8σ)" trên biểu đồ để đánh dấu Outlier.\n3) Bấm "🧹 Loại bỏ Outlier" để xóa nhiễu Thầy Hiệu Trưởng khỏi sân trường!',
+      vi: 'Nút "🎲 Roll (0.01%)" là hàng bịp 100% thua đó! Chạy "📈 Luật Số Lớn (n=1000)" cũng vô ích vì 0 × 1000 vẫn bằng 0.',
+      en: 'The "🎲 Roll (0.01%)" button is rigged to fail 100%! Running "📈 Law of Large Numbers (n=1000)" is also useless since 0 × 1000 is still 0.'
+    },
+    {
+      vi: 'Bấm "📊 Biểu Đồ Chuẩn" trên thanh XSTK để soi độ lệch chuẩn (z-score) của từng người trong sân! Có một người lệch chuẩn tới +9.8σ (Outlier) làm méo toàn bộ dữ liệu...',
+      en: 'Click "📊 Normal Distribution" on the STATS bar to inspect everyone\'s z-score! Someone is a massive +9.8σ Outlier skewing the entire dataset...'
+    },
+    {
+      text: {
+        vi: '1) Bấm "📊 Biểu Đồ Chuẩn".\n2) Bấm chọn chấm đỏ "Thầy Hiệu Trưởng (+9.8σ)" trên biểu đồ để đánh dấu Outlier.\n3) Bấm "🧹 Loại bỏ Outlier" để xóa nhiễu Thầy Hiệu Trưởng khỏi sân trường!',
+        en: '1) Click "📊 Normal Distribution".\n2) Click the red dot "Principal (+9.8σ)" on the chart to tag the Outlier.\n3) Click "🧹 Remove Outlier" to scrub The Principal from the schoolyard dataset!'
+      },
       getTargets: ctx => {
         const s = ctx.state.getHintState?.() || {};
         if (s.taggedOutlier === 'principal') {
-          return [{ el: '.stat-btn[data-act="clean"]', label: '3️⃣ Bấm Loại bỏ Outlier!' }];
+          return [{ el: '.stat-btn[data-act="clean"]', label: ctx.L('3️⃣ Bấm Loại bỏ Outlier!', '3️⃣ Click Remove Outlier!') }];
         }
         if (!s.chartOpen) {
-          return [{ el: '.stat-btn[data-act="chart"]', label: '1️⃣ Mở Biểu Đồ Chuẩn' }];
+          return [{ el: '.stat-btn[data-act="chart"]', label: ctx.L('1️⃣ Mở Biểu Đồ Chuẩn', '1️⃣ Open Normal Distribution') }];
         }
-        return [{ el: '#stat-dot-principal', label: '2️⃣ Đánh dấu Outlier (+9.8σ)' }];
+        return [{ el: '#stat-dot-principal', label: ctx.L('2️⃣ Đánh dấu Outlier (+9.8σ)', '2️⃣ Tag Outlier (+9.8σ)') }];
       }
     }
   ],
@@ -23,34 +38,43 @@ export const level27 = {
   actors: {
     guard: {
       mood: 'blank',
-      speech: 'Độ lệch chuẩn của tui là 0.0σ... vô tri đúng chuẩn trung bình.'
+      speech: {
+        vi: 'Độ lệch chuẩn của tui là 0.0σ... vô tri đúng chuẩn trung bình.',
+        en: 'My standard deviation is 0.0σ... clueless right at the exact mean.'
+      }
     },
     teo: {
       left: '16%',
       bottom: '13%',
       zIndex: 10,
       mood: 'confused',
-      speech: 'Cổng mở toang mà bảng thống kê ghi P(Qua) = 0.01%... có mùi bịp rồi nha 🤔📊'
+      speech: {
+        vi: 'Cổng mở toang mà bảng thống kê ghi P(Qua) = 0.01%... có mùi bịp rồi nha 🤔📊',
+        en: 'The gate\'s wide open yet the stats say P(Pass) = 0.01%... smells rigged 🤔📊'
+      }
     },
     principal: {
       left: '67%',
       bottom: '13%',
       zIndex: 11,
       mood: 'strict',
-      speech: 'Theo số liệu thống kê, xác suất em qua mắt thầy là 0.01% (làm tròn từ 0%) nha em! 📏'
+      speech: {
+        vi: 'Theo số liệu thống kê, xác suất em qua mắt thầy là 0.01% (làm tròn từ 0%) nha em! 📏',
+        en: 'Statistically, your odds of getting past me are 0.01% (rounded up from 0%)! 📏'
+      }
     }
   },
 
   setup(ctx) {
-    const { scene, hud, sfx, stageEl } = ctx;
+    const { scene, hud, sfx, stageEl, L } = ctx;
     const teo = ctx.actor('teo');
     const principal = ctx.actor('principal');
     const guard = ctx.actor('guard');
 
     scene.setState('gateOpen', true);
-    hud.setBadge('⏰ 07:40 (TRỄ!)', {
+    hud.setBadge(L('⏰ 07:40 (TRỄ!)', '⏰ 07:40 (LATE!)'), {
       variant: 'danger',
-      date: 'Thứ 2, 17/02/20XX'
+      date: L('Thứ 2, 17/02/20XX', 'Mon, 17/02/20XX')
     });
 
     let chartOpen = false;
@@ -67,14 +91,14 @@ export const level27 = {
     toolbarEl.id = 'stats-toolbar';
     toolbarEl.innerHTML = `
       <div class="stats-toolbar-head">
-        <span class="stat-label">📊 XSTK:</span>
-        <span id="stats-prob-pill" class="stat-prob-pill is-danger" title="Xác suất lọt qua Thầy Hiệu Trưởng">P(Qua) = 0.01%</span>
+        <span class="stat-label">${L('📊 XSTK:', '📊 STATS:')}</span>
+        <span id="stats-prob-pill" class="stat-prob-pill is-danger" title="${L('Xác suất lọt qua Thầy Hiệu Trưởng', 'Probability of sneaking past The Principal')}">${L('P(Qua) = 0.01%', 'P(Pass) = 0.01%')}</span>
       </div>
       <div class="stats-toolbar-actions">
         <button type="button" class="stat-btn" data-act="roll">🎲 Roll (0.01%)</button>
-        <button type="button" class="stat-btn" data-act="lln">📈 Luật Số Lớn (n=1000)</button>
-        <button type="button" class="stat-btn" data-act="chart">📊 Biểu Đồ Chuẩn</button>
-        <button type="button" class="stat-btn stat-btn-clean" data-act="clean">🧹 Loại bỏ Outlier</button>
+        <button type="button" class="stat-btn" data-act="lln">${L('📈 Luật Số Lớn (n=1000)', '📈 Law of Large Numbers (n=1000)')}</button>
+        <button type="button" class="stat-btn" data-act="chart">${L('📊 Biểu Đồ Chuẩn', '📊 Normal Distribution')}</button>
+        <button type="button" class="stat-btn stat-btn-clean" data-act="clean">${L('🧹 Loại bỏ Outlier', '🧹 Remove Outlier')}</button>
       </div>
     `;
     ctx.overlay(toolbarEl);
@@ -91,19 +115,19 @@ export const level27 = {
     chartEl.id = 'stats-chart-panel';
     chartEl.innerHTML = `
       <div class="stats-chart-head">
-        <span>📈 Phân Phối Độ Gắt &amp; Đi Trễ (Bell Curve)</span>
-        <button type="button" class="stats-chart-close" aria-label="Đóng biểu đồ">✖</button>
+        <span>${L('📈 Phân Phối Độ Gắt &amp; Đi Trễ (Bell Curve)', '📈 Strictness &amp; Tardiness Distribution (Bell Curve)')}</span>
+        <button type="button" class="stats-chart-close" aria-label="${L('Đóng biểu đồ', 'Close chart')}">✖</button>
       </div>
-      <div class="stats-chart-sub">Bấm vào một điểm dữ liệu trên biểu đồ để gắn nhãn <b>Outlier</b> trước khi lọc nhiễu!</div>
+      <div class="stats-chart-sub">${L('Bấm vào một điểm dữ liệu trên biểu đồ để gắn nhãn <b>Outlier</b> trước khi lọc nhiễu!', 'Click a data point on the chart to tag an <b>Outlier</b> before cleaning the data!')}</div>
       <div class="stats-chart-svg-wrap">
         <svg viewBox="0 0 460 195" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
           <!-- Vùng bình thường (-3σ .. +3σ) -->
           <rect x="42" y="22" width="276" height="128" rx="6" fill="rgba(56, 189, 248, 0.12)" stroke="#94a3b8" stroke-dasharray="4 3" />
-          <text x="180" y="38" text-anchor="middle" fill="#0369a1" font-size="10.5" font-weight="800">Vùng Bình Thường (|z| ≤ 3σ)</text>
+          <text x="180" y="38" text-anchor="middle" fill="#0369a1" font-size="10.5" font-weight="800">${L('Vùng Bình Thường (|z| ≤ 3σ)', 'Normal Range (|z| ≤ 3σ)')}</text>
 
           <!-- Vùng Outlier (> +3σ) -->
           <rect x="326" y="22" width="118" height="128" rx="6" fill="rgba(239, 68, 68, 0.12)" stroke="#ef4444" stroke-dasharray="4 3" />
-          <text x="385" y="38" text-anchor="middle" fill="#dc2626" font-size="10.5" font-weight="900">⚠️ Vùng Outlier</text>
+          <text x="385" y="38" text-anchor="middle" fill="#dc2626" font-size="10.5" font-weight="900">${L('⚠️ Vùng Outlier', '⚠️ Outlier Zone')}</text>
 
           <!-- Đường trục ngang -->
           <line x1="26" y1="150" x2="444" y2="150" stroke="#0f172a" stroke-width="2.5" />
@@ -120,7 +144,7 @@ export const level27 = {
           <!-- Điểm 1: Bác Bảo Vệ (0.0σ) -->
           <g id="stat-dot-guard" class="stat-dot" role="button">
             <circle cx="180" cy="126" r="10" fill="#38bdf8" stroke="#0f172a" stroke-width="2.5" />
-            <text x="180" y="109" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="800">Bảo Vệ (0σ)</text>
+            <text x="180" y="109" text-anchor="middle" fill="#0f172a" font-size="10" font-weight="800">${L('Bảo Vệ (0σ)', 'Guard (0σ)')}</text>
           </g>
 
           <!-- Điểm 2: Tèo (+0.4σ) -->
@@ -132,12 +156,12 @@ export const level27 = {
           <!-- Điểm 3: Thầy Hiệu Trưởng (+9.8σ - OUTLIER!) -->
           <g id="stat-dot-principal" class="stat-dot is-outlier" role="button">
             <circle cx="396" cy="136" r="12" fill="#ef4444" stroke="#0f172a" stroke-width="3" />
-            <text x="388" y="114" text-anchor="middle" fill="#b91c1c" font-size="10.5" font-weight="900">Hiệu Trưởng</text>
-            <text x="396" y="184" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="900">(Độ gắt: 9999!)</text>
+            <text x="388" y="114" text-anchor="middle" fill="#b91c1c" font-size="10.5" font-weight="900">${L('Hiệu Trưởng', 'Principal')}</text>
+            <text x="396" y="184" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="900">${L('(Độ gắt: 9999!)', '(Strictness: 9999!)')}</text>
           </g>
         </svg>
       </div>
-      <div class="stats-chart-status">Chưa gắn nhãn Outlier nào.</div>
+      <div class="stats-chart-status">${L('Chưa gắn nhãn Outlier nào.', 'No Outlier tagged yet.')}</div>
     `;
     ctx.overlay(chartEl);
 
@@ -163,8 +187,8 @@ export const level27 = {
     ctx.on(dotGuard, 'click', () => {
       if (ctx.isFinished()) return;
       sfx.click();
-      statusEl.textContent = '❌ Bác Bảo Vệ (0.0σ) chuẩn mực tuyệt đối — hệ thống không cho xóa điểm trung bình!';
-      guard.say('Tui 0.0σ tròn trĩnh luôn, sao mà làm Outlier được 🤔');
+      statusEl.textContent = L('❌ Bác Bảo Vệ (0.0σ) chuẩn mực tuyệt đối — hệ thống không cho xóa điểm trung bình!', '❌ Security Guard (0.0σ) is dead-on average — system refuses to delete the mean!');
+      guard.say(L('Tui 0.0σ tròn trĩnh luôn, sao mà làm Outlier được 🤔', 'I\'m a flat 0.0σ, how could I ever be an Outlier 🤔'));
     });
 
     ctx.on(dotTeo, 'click', () => {
@@ -173,10 +197,10 @@ export const level27 = {
       taggedOutlier = taggedOutlier === 'teo' ? null : 'teo';
       syncChartUI();
       if (taggedOutlier === 'teo') {
-        statusEl.textContent = '⚠️ Đã gắn nhãn Outlier: Tèo (+0.4σ) — Khoan, tự đánh dấu mình hả?!';
-        teo.say('Ủa tự đánh dấu mình là Outlier luôn hả... có ổn không vậy?! 😰');
+        statusEl.textContent = L('⚠️ Đã gắn nhãn Outlier: Tèo (+0.4σ) — Khoan, tự đánh dấu mình hả?!', '⚠️ Tagged Outlier: Tèo (+0.4σ) — Wait, tagging yourself?!');
+        teo.say(L('Ủa tự đánh dấu mình là Outlier luôn hả... có ổn không vậy?! 😰', 'Wait, tagging MYSELF as the Outlier... is this really a good idea?! 😰'));
       } else {
-        statusEl.textContent = 'Chưa gắn nhãn Outlier nào.';
+        statusEl.textContent = L('Chưa gắn nhãn Outlier nào.', 'No Outlier tagged yet.');
       }
     });
 
@@ -186,10 +210,10 @@ export const level27 = {
       taggedOutlier = taggedOutlier === 'principal' ? null : 'principal';
       syncChartUI();
       if (taggedOutlier === 'principal') {
-        statusEl.textContent = '🎯 Đã gắn nhãn Outlier: Thầy Hiệu Trưởng (+9.8σ)! Bấm "🧹 Loại bỏ Outlier" để lọc nhiễu!';
-        teo.setMood('troll', 'Bắt quả tang rồi!! Độ gắt của Thầy lệch tới +9.8σ — bấm "🧹 Loại bỏ Outlier" đi!! 📊🤡');
+        statusEl.textContent = L('🎯 Đã gắn nhãn Outlier: Thầy Hiệu Trưởng (+9.8σ)! Bấm "🧹 Loại bỏ Outlier" để lọc nhiễu!', '🎯 Tagged Outlier: Principal (+9.8σ)! Click "🧹 Remove Outlier" to clean the data!');
+        teo.setMood('troll', L('Bắt quả tang rồi!! Độ gắt của Thầy lệch tới +9.8σ — bấm "🧹 Loại bỏ Outlier" đi!! 📊🤡', 'Caught in 4K!! His strictness is +9.8σ off the charts — hit "🧹 Remove Outlier"!! 📊🤡'));
       } else {
-        statusEl.textContent = 'Chưa gắn nhãn Outlier nào.';
+        statusEl.textContent = L('Chưa gắn nhãn Outlier nào.', 'No Outlier tagged yet.');
       }
     });
 
@@ -199,13 +223,13 @@ export const level27 = {
       ctx.finish();
       chartOpen = false;
       syncChartUI();
-      principal.setMood('rage', 'Xác suất đi bộ thẳng qua mặt thầy là tròn trĩnh 0.00% nha em!! 📏');
-      teo.setMood('cry', 'Chưa gì đã rơi vô vùng bác bỏ rồi 😭');
+      principal.setMood('rage', L('Xác suất đi bộ thẳng qua mặt thầy là tròn trĩnh 0.00% nha em!! 📏', 'Odds of strolling straight past me are a flat 0.00%!! 📏'));
+      teo.setMood('cry', L('Chưa gì đã rơi vô vùng bác bỏ rồi 😭', 'Already fell into the rejection region 😭'));
       ctx.run(async () => {
         await ctx.wait(750);
         ctx.lose(
-          '📏 P(QUA) = 0.00%!',
-          'Thầy đứng canh ngay cửa — xông thẳng qua không cần toán học là thua chắc 🤡'
+          L('📏 P(QUA) = 0.00%!', '📏 P(PASS) = 0.00%!'),
+          L('Thầy đứng canh ngay cửa — xông thẳng qua không cần toán học là thua chắc 🤡', 'The Principal is guarding the doorway—charging straight in without math guarantees defeat 🤡')
         );
       });
     };
@@ -214,7 +238,7 @@ export const level27 = {
 
     guard.onClick(() => {
       if (ctx.isFinished()) return;
-      guard.say('Tui 0.0σ vô tri thôi... còn ông Hiệu Trưởng kia gắt lệch chuẩn quá trời luôn 🤔');
+      guard.say(L('Tui 0.0σ vô tri thôi... còn ông Hiệu Trưởng kia gắt lệch chuẩn quá trời luôn 🤔', 'I\'m just a clueless 0.0σ... whereas The Principal over there is wildly off-standard 🤔'));
     });
 
     // Nút 1: Roll Gacha 0.01% -> CODE CỨNG 100% KHÔNG BAO GIỜ RA!
@@ -225,23 +249,23 @@ export const level27 = {
       syncChartUI();
       sfx.click();
 
-      teo.setMood('troll', 'Thử vận may 0.01% coi sao... ĐANG ROLL... 🎲');
+      teo.setMood('troll', L('Thử vận may 0.01% coi sao... ĐANG ROLL... 🎲', 'Testing my 0.01% luck... ROLLING... 🎲'));
       ctx.run(async () => {
-        setProbPill('🎲 Rolling: 47.2%...');
+        setProbPill(L('🎲 Rolling: 47.2%...', '🎲 Rolling: 47.2%...'));
         await ctx.wait(280);
-        setProbPill('🎲 Rolling: 0.08%...');
+        setProbPill(L('🎲 Rolling: 0.08%...', '🎲 Rolling: 0.08%...'));
         await ctx.wait(280);
-        setProbPill('🎲 TRƯỢT (99.99%)');
+        setProbPill(L('🎲 TRƯỢT (99.99%)', '🎲 MISSED (99.99%)'));
         sfx.zap();
         await ctx.shakeStage(240);
 
-        principal.setMood('troll', 'Đã bảo 0.01% là làm tròn từ 0% rồi mà!! Trong code cứng 100% không có cửa thắng đâu em 🤡');
-        teo.setMood('cry', 'Bịp!! Game gacha lừa đảo trắng trợn 😭🎲');
+        principal.setMood('troll', L('Đã bảo 0.01% là làm tròn từ 0% rồi mà!! Trong code cứng 100% không có cửa thắng đâu em 🤡', 'Told you 0.01% was rounded up from 0%!! Hardcoded 100% fail rate, kiddo 🤡'));
+        teo.setMood('cry', L('Bịp!! Game gacha lừa đảo trắng trợn 😭🎲', 'Scam!! Rigged gacha rates 😭🎲'));
         await ctx.wait(1050);
 
         ctx.lose(
-          '🎲 NHÂN PHẨM = 0%!',
-          'Nút Roll 0.01% được code cứng 100% thất bại — đừng ngồi cày gacha vô ích nữa em ơi 🤡'
+          L('🎲 NHÂN PHẨM = 0%!', '🎲 RNG LUCK = 0%!'),
+          L('Nút Roll 0.01% được code cứng 100% thất bại — đừng ngồi cày gacha vô ích nữa em ơi 🤡', 'The 0.01% Roll button is hardcoded to fail 100% of the time—stop grinding gacha for nothing 🤡')
         );
       });
     });
@@ -254,19 +278,19 @@ export const level27 = {
       syncChartUI();
       sfx.blip();
 
-      teo.setMood('troll', 'Áp dụng Luật Số Lớn chạy thử 1.000 lần luôn!! 📈');
+      teo.setMood('troll', L('Áp dụng Luật Số Lớn chạy thử 1.000 lần luôn!! 📈', 'Applying the Law of Large Numbers—running 1,000 trials!! 📈'));
       ctx.run(async () => {
         setProbPill('📈 n=1000: 0/1000');
         await ctx.wait(650);
         await ctx.shakeStage(320);
 
-        principal.setMood('rage', '0% nhân 1.000 lần thì vẫn bằng 0, nhưng em vừa ăn đủ 1.000 thước vào đầu nha!! 📏💥');
-        teo.setMood('cry', 'U đầu 1.000 cục vì Luật Số Lớn luôn rồi huhu 😭');
+        principal.setMood('rage', L('0% nhân 1.000 lần thì vẫn bằng 0, nhưng em vừa ăn đủ 1.000 thước vào đầu nha!! 📏💥', '0% times 1,000 is still 0—and you just ate 1,000 yardstick bonks to the head!! 📏💥'));
+        teo.setMood('cry', L('U đầu 1.000 cục vì Luật Số Lớn luôn rồi huhu 😭', 'Got 1,000 bumps from the Law of Large Numbers 😭'));
         await ctx.wait(1050);
 
         ctx.lose(
-          '📈 LUẬT SỐ LỚN PHẢN CHỦ!',
-          'Thử 1.000 lần với xác suất thật bằng 0% thì chỉ tổ bị Thầy gõ thước đủ 1.000 cái thôi 🤡'
+          L('📈 LUẬT SỐ LỚN PHẢN CHỦ!', '📈 LAW OF LARGE NUMBERS BACKFIRED!'),
+          L('Thử 1.000 lần với xác suất thật bằng 0% thì chỉ tổ bị Thầy gõ thước đủ 1.000 cái thôi 🤡', 'Running 1,000 trials on a true 0% probability just earns you 1,000 yardstick bonks 🤡')
         );
       });
     });
@@ -285,7 +309,7 @@ export const level27 = {
 
       if (!taggedOutlier) {
         sfx.click();
-        teo.say('Chưa gắn nhãn Outlier cho ai trên biểu đồ! Bấm "📊 Biểu Đồ Chuẩn" xem ai bị lệch chuẩn kìa 🔍');
+        teo.say(L('Chưa gắn nhãn Outlier cho ai trên biểu đồ! Bấm "📊 Biểu Đồ Chuẩn" xem ai bị lệch chuẩn kìa 🔍', 'No Outlier tagged on the chart yet! Click "📊 Normal Distribution" to spot who\'s way off-mean 🔍'));
         return;
       }
 
@@ -295,15 +319,15 @@ export const level27 = {
         chartOpen = false;
         syncChartUI();
         sfx.zap();
-        teo.setMood('panic', 'Ối sao tui lại tự bấm xóa chính mình khỏi tập dữ liệu vậy nè?! 😱');
+        teo.setMood('panic', L('Ối sao tui lại tự bấm xóa chính mình khỏi tập dữ liệu vậy nè?! 😱', 'Whoa, why did I just delete myself from the dataset?! 😱'));
         teo.el.classList.add('outlier-erased');
         ctx.run(async () => {
           await teo.fadeOut(650);
-          principal.setMood('troll', 'Tự đánh dấu Outlier rồi tự Clean Data bay màu luôn... cảm ơn em đã tự giác 🤡');
+          principal.setMood('troll', L('Tự đánh dấu Outlier rồi tự Clean Data bay màu luôn... cảm ơn em đã tự giác 🤡', 'Tagged yourself as the Outlier and scrubbed yourself out... appreciate the cooperation 🤡'));
           await ctx.wait(1000);
           ctx.lose(
-            '🧹 TỰ XÓA SỔ BẢN THÂN!',
-            'Em tự gắn mác Outlier cho Tèo rồi bấm Loại bỏ — hệ thống xóa luôn Tèo khỏi trường rồi 🤡'
+            L('🧹 TỰ XÓA SỔ BẢN THÂN!', '🧹 SELF-SCRUBBED FROM DATASET!'),
+            L('Em tự gắn mác Outlier cho Tèo rồi bấm Loại bỏ — hệ thống xóa luôn Tèo khỏi trường rồi 🤡', 'You tagged Tèo as the Outlier and clicked Remove—the system deleted Tèo from school 🤡')
           );
         });
         return;
@@ -314,11 +338,11 @@ export const level27 = {
       chartOpen = false;
       syncChartUI();
       sfx.zap();
-      setProbPill('🧹 ĐÃ LỌC OUTLIER → P(Qua) = 100%', true);
+      setProbPill(L('🧹 ĐÃ LỌC OUTLIER → P(Qua) = 100%', '🧹 OUTLIER REMOVED → P(Pass) = 100%'), true);
 
       principal.setMood(
         'dizzy',
-        'KHOAN?! CÁI GÌ ĐANG XÓA THẦY VẬY?! Thầy chỉ gắt hơn chuẩn có 9.8σ thôi mà!! 😵‍💫'
+        L('KHOAN?! CÁI GÌ ĐANG XÓA THẦY VẬY?! Thầy chỉ gắt hơn chuẩn có 9.8σ thôi mà!! 😵‍💫', 'WAIT?! WHAT\'S DELETING ME?! I\'m only 9.8σ stricter than average!! 😵‍💫')
       );
       principal.el.classList.add('outlier-erased');
 
@@ -327,16 +351,16 @@ export const level27 = {
         await principal.fadeOut(750);
         principal.setVisible(false);
 
-        guard.say('Ủa... xóa xong dữ liệu sân trường cân đối đẹp hẳn ra luôn á 👀');
-        teo.setMood('troll', 'Outlier bay màu rồi! Phân phối giờ chuẩn 100%, vào lớp thôi 🤡📊');
+        guard.say(L('Ủa... xóa xong dữ liệu sân trường cân đối đẹp hẳn ra luôn á 👀', 'Whoa... once we scrubbed that, the schoolyard distribution looks spotless 👀'));
+        teo.setMood('troll', L('Outlier bay màu rồi! Phân phối giờ chuẩn 100%, vào lớp thôi 🤡📊', 'Outlier deleted! Distribution is 100% normal now—time for class 🤡📊'));
         await ctx.wait(700);
 
         await teo.moveTo({ left: '76%', duration: 1300 });
         await teo.fadeOut(550);
 
         ctx.win(
-          '🎉 QUA MÀN 27 — SẠCH NHIỄU OUTLIER!',
-          'Roll 0.01% hay Luật Số Lớn đều bị code cứng 100% thua — nhưng chỉ cần đánh dấu Thầy Hiệu Trưởng (+9.8σ) là Outlier rồi Clean Data là Thầy bay màu khỏi biểu đồ luôn 🤡📊'
+          L('🎉 QUA MÀN 27 — SẠCH NHIỄU OUTLIER!', '🎉 LEVEL 27 CLEARED — OUTLIER SCRUBBED!'),
+          L('Roll 0.01% hay Luật Số Lớn đều bị code cứng 100% thua — nhưng chỉ cần đánh dấu Thầy Hiệu Trưởng (+9.8σ) là Outlier rồi Clean Data là Thầy bay màu khỏi biểu đồ luôn 🤡📊', 'Both the 0.01% Roll and Law of Large Numbers were hardcoded to lose—all it took was tagging The Principal (+9.8σ) as an Outlier and cleaning the data 🤡📊')
         );
       });
     });
@@ -366,7 +390,7 @@ export const level27 = {
             width: 'clamp(124px, 12.4vw, 174px)',
             height: 'clamp(158px, 15.8vw, 222px)',
             mood: 'smug',
-            speech: 'Ủa?! Lại bấm Debug 🐞 nữa hả? Tưởng có bug nên tui vào test flow tiếp đây...'
+            speech: L('Ủa?! Lại bấm Debug 🐞 nữa hả? Tưởng có bug nên tui vào test flow tiếp đây...', 'Huh?! Pressing Debug 🐞 again? Thought there was a bug so I jumped in to test the flow...')
           });
           fox.el.style.opacity = '0';
 
@@ -385,8 +409,8 @@ export const level27 = {
             inspectEl.innerHTML = `<span class="debug-inspect-tag">&lt;div class="tk-actor-teo"&gt; 🗑️ Delete</span>`;
             ctx.overlay(inspectEl);
 
-            fox.setMood('caught', 'Khoan để tui xóa đại một node ra debug coi kẹt chỗ nào... 🦊⌨️');
-            teo.setMood('panic', 'Khoan đã anh Cáo!! Sao cái khung chọn nó lại bọc lên người em vậy?! 😱');
+            fox.setMood('caught', L('Khoan để tui xóa đại một node ra debug coi kẹt chỗ nào... 🦊⌨️', 'Hold on, let me delete a random node to see where it\'s stuck... 🦊⌨️'));
+            teo.setMood('panic', L('Khoan đã anh Cáo!! Sao cái khung chọn nó lại bọc lên người em vậy?! 😱', 'Wait Mr. Fox!! Why is that selection box around ME?! 😱'));
             await ctx.wait(1200);
 
             sfx.zap();
@@ -402,14 +426,14 @@ export const level27 = {
             ctx.overlay(poof);
 
             await ctx.wait(450);
-            fox.setMood('rage', 'ỦA CHẾT CHA!! Tay nhanh hơn não xóa nhầm luôn Tèo khỏi DOM rồi!! 🦊😱');
-            principal.setMood('troll', 'Bắt bài Màn 25 nha em! Tự gọi tác giả ra xóa luôn nhân vật chính — đỡ tốn công thầy đuổi 🤡');
-            guard.say('Ủa... nhân vật chính bay màu rồi, nghỉ chơi luôn hả? 👀');
+            fox.setMood('rage', L('ỦA CHẾT CHA!! Tay nhanh hơn não xóa nhầm luôn Tèo khỏi DOM rồi!! 🦊😱', 'OH CRAP!! My fingers moved faster than my brain and deleted Tèo from the DOM!! 🦊😱'));
+            principal.setMood('troll', L('Bắt bài Màn 25 nha em! Tự gọi tác giả ra xóa luôn nhân vật chính — đỡ tốn công thầy đuổi 🤡', 'Countered Level 25! Called the dev out to delete the protagonist—saves me the trouble of kicking you out 🤡'));
+            guard.say(L('Ủa... nhân vật chính bay màu rồi, nghỉ chơi luôn hả? 👀', 'Huh... the main character just got deleted, game over I guess? 👀'));
             await ctx.wait(1250);
 
             ctx.lose(
-              '🗑️ XÓA NHẦM NHÂN VẬT CHÍNH!',
-              'Định xài lại chiêu nút Debug 🐞 của Màn 25 — ai dè Cáo Tác Giả vô tình xóa nhầm luôn Tèo khỏi DOM 🦊🤡'
+              L('🗑️ XÓA NHẦM NHÂN VẬT CHÍNH!', '🗑️ ACCIDENTALLY DELETED THE PROTAGONIST!'),
+              L('Định xài lại chiêu nút Debug 🐞 của Màn 25 — ai dè Cáo Tác Giả vô tình xóa nhầm luôn Tèo khỏi DOM 🦊🤡', 'Tried reusing the Level 25 Debug 🐞 trick—Author Fox accidentally deleted Tèo from the DOM instead 🦊🤡')
             );
           });
         },

@@ -1,11 +1,11 @@
 export const id = "police";
 
 export const template = {
-  defaultText: 'Có chuyện gì mà ồn ào trước cổng trường?',
+  defaultText: { vi: 'Có chuyện gì mà ồn ào trước cổng trường?', en: 'What\'s all this commotion at the school gate?' },
   moods: {
-    normal: { faceId: 'police-normal', text: 'Có chuyện gì mà ồn ào trước cổng trường?' },
-    shock: { faceId: 'police-shock', text: 'Ủa khoan!! Học sinh gì mà bay qua cổng vậy?!' },
-    troll: { faceId: 'police-troll', text: 'Tưởng trốn được chú à? Lên phường uống trà nhé 🤡' }
+    normal: { faceId: 'police-normal', text: { vi: 'Có chuyện gì mà ồn ào trước cổng trường?', en: 'What\'s all this commotion at the school gate?' } },
+    shock: { faceId: 'police-shock', text: { vi: 'Ủa khoan!! Học sinh gì mà bay qua cổng vậy?!', en: 'Hold on!! Did a student just fly over the gate?!' } },
+    troll: { faceId: 'police-troll', text: { vi: 'Tưởng trốn được chú à? Lên phường uống trà nhé 🤡', en: 'Think you can outrun the law? Come down to the station for tea 🤡' } }
   },
   svg: `
     <svg viewBox="0 0 160 225" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">

@@ -1,11 +1,11 @@
 export const id = "pe_teacher";
 
 export const template = {
-  defaultText: 'Chạy 10 vòng sân cho thầy!',
+  defaultText: { vi: 'Chạy 10 vòng sân cho thầy!', en: 'Give me 10 laps around the yard!' },
   moods: {
-    normal: { faceId: 'pe_teacher-normal', text: 'Chạy 10 vòng sân cho thầy!' },
-    shock: { faceId: 'pe_teacher-shock', text: 'Ớ?! Tốc độ gì mà nhanh hơn cả vận động viên vậy?!' },
-    troll: { faceId: 'pe_teacher-troll', text: 'Khởi động nhẹ 20 vòng sân rồi hẵng vào lớp nhé 🤡' }
+    normal: { faceId: 'pe_teacher-normal', text: { vi: 'Chạy 10 vòng sân cho thầy!', en: 'Give me 10 laps around the yard!' } },
+    shock: { faceId: 'pe_teacher-shock', text: { vi: 'Ớ?! Tốc độ gì mà nhanh hơn cả vận động viên vậy?!', en: 'Whoa?! How is he running faster than an Olympic sprinter?!' } },
+    troll: { faceId: 'pe_teacher-troll', text: { vi: 'Khởi động nhẹ 20 vòng sân rồi hẵng vào lớp nhé 🤡', en: 'Quick warm-up of 20 laps before you enter class, okay? 🤡' } }
   },
   svg: `
     <svg viewBox="0 0 160 225" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">

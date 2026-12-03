@@ -1,3 +1,5 @@
+import { pick } from './i18n.js';
+
 const SPEECH_AUTO_HIDE_MS = 5000;
 const SPEECH_FADE_MS = 350;
 
@@ -151,9 +153,10 @@ export class Actor {
     return this;
   }
 
-  say(text, { silent = false, autoHide = true } = {}) {
+  say(rawText, { silent = false, autoHide = true } = {}) {
     if (!this._speechEl) return this;
     this._clearSpeechTimers();
+    const text = pick(rawText);
 
     if (!text) {
       this._runTrusted(() => {

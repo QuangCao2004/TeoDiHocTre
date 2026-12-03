@@ -1,11 +1,11 @@
 export const id = "street_vendor";
 
 export const template = {
-  defaultText: 'Xiên bẩn nóng hổi vừa thổi vừa ăn đây!',
+  defaultText: { vi: 'Xiên bẩn nóng hổi vừa thổi vừa ăn đây!', en: 'Piping hot street skewers right here!' },
   moods: {
-    normal: { faceId: 'street_vendor-normal', text: 'Xiên bẩn nóng hổi vừa thổi vừa ăn đây!' },
-    shock: { faceId: 'street_vendor-shock', text: 'Ối giời ơi! Công an tới hả?! Để cô dọn gánh lẹ!!' },
-    troll: { faceId: 'street_vendor-troll', text: 'Mua 5 xiên cô chỉ đường trèo tường bao uy tín luôn 🤡' }
+    normal: { faceId: 'street_vendor-normal', text: { vi: 'Xiên bẩn nóng hổi vừa thổi vừa ăn đây!', en: 'Piping hot street skewers right here!' } },
+    shock: { faceId: 'street_vendor-shock', text: { vi: 'Ối giời ơi! Công an tới hả?! Để cô dọn gánh lẹ!!', en: 'Oh heavens! Is that the police?! Let me pack my stall fast!!' } },
+    troll: { faceId: 'street_vendor-troll', text: { vi: 'Mua 5 xiên cô chỉ đường trèo tường bao uy tín luôn 🤡', en: 'Buy 5 skewers and I\'ll show you the best wall-climbing spot 🤡' } }
   },
   svg: `
     <svg viewBox="0 0 180 220" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
