@@ -1,5 +1,6 @@
 export const level17 = {
   id: 'level_17',
+  category: 'craft',
   title: {
     vi: 'Màn 17: Cổng Quét FaceID',
     en: 'Level 17: The FaceID Gate'

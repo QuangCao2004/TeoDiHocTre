@@ -568,6 +568,18 @@ html, body {
   background: #dcfce7;
 }
 
+.tk-level-tile[data-category='meta'] {
+  border-left: 8px solid #b91c1c;
+}
+
+.tk-level-tile[data-category='academic'] {
+  border-left: 8px solid #2563eb;
+}
+
+.tk-level-tile[data-category='craft'] {
+  border-left: 8px solid #d97706;
+}
+
 .tk-tile-num {
   font-size: 0.75rem;
   font-weight: 900;

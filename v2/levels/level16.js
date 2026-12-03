@@ -1,5 +1,6 @@
 export const level16 = {
   id: 'level_16',
+  category: 'academic',
   title: {
     vi: 'Màn 16: Ánh Xạ Không Gian',
     en: 'Level 16: Spatial Mapping'

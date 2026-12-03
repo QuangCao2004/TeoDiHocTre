@@ -1,5 +1,6 @@
 export const level26 = {
   id: 'level_26',
+  category: 'craft',
   title: {
     vi: 'Màn 26: Con Dấu Đỏ Quyền Lực',
     en: 'Level 26: The Mighty Red Stamp'

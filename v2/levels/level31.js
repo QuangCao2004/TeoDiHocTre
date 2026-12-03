@@ -1,5 +1,6 @@
 export const level31 = {
   id: 'level_31',
+  category: 'craft',
   title: { vi: 'Màn 31: Idol Đỉnh Lưu Trung Hoa', en: 'Level 31: Top Chinese Livestream Idol' },
   hint: {
     vi: '7h30 rồi! Ngoài Phố có anh Vlogger Trung Quốc toàn bắn tiếng Trung gây hoang mang... rủ ảnh đi troll Thầy thử xem? 🎥🇨🇳',

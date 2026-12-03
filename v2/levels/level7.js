@@ -1,5 +1,6 @@
 export const level7 = {
   id: 'level_7',
+  category: 'academic',
   title: {
     vi: 'Màn 7: Số Ảo Tàng Hình',
     en: 'Level 7: Imaginary Ghosting'

@@ -1,5 +1,6 @@
 export const level30 = {
   id: 'level_30',
+  category: 'academic',
   title: {
     vi: 'Màn 30: Đường Ai Nấy Đi',
     en: 'Level 30: Separate Ways'

@@ -1,5 +1,6 @@
 export const level20 = {
   id: 'level_20',
+  category: 'craft',
   title: {
     vi: 'Màn 20: Ngày Thi Cuối Kỳ (Part 1 Finale)',
     en: 'Level 20: Final Exam Day (Part 1 Finale)'

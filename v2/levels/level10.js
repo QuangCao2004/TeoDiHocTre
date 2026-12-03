@@ -1,5 +1,6 @@
 export const level10 = {
   id: 'level_10',
+  category: 'meta',
   title: {
     vi: 'Màn 10: Kính Mù Màu Ảo Ma',
     en: 'Level 10: Trippy Colorblind Glasses'

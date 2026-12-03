@@ -1,5 +1,6 @@
 export const level29 = {
   id: 'level_29',
+  category: 'academic',
   title: {
     vi: 'Màn 29: Vòng Xuyên Thấu Einstein',
     en: 'Level 29: Einstein\'s Pass-Through Hoop'

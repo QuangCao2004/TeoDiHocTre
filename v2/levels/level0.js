@@ -1,5 +1,6 @@
 export const level0 = {
   id: 'level_0',
+  category: 'craft',
   num: 0,
   title: {
     vi: 'Màn 0: Tiền Truyện',

@@ -1,5 +1,6 @@
 export const level38 = {
   id: 'level_38',
+  category: 'meta',
   title: { vi: 'Màn 38: Gỡ Bom Camera IP68', en: 'Level 38: IP68 Camera Bomb Defusal' },
   hint: {
     vi: 'Cổng sau vẫn có Camera AI, nhưng lần này chống nước IP68 rồi! Kiếm kéo cắt dây — nhớ tìm Manual trước khi cắt kẻo phát sáng đó... ✂️⚡',

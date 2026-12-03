@@ -1,5 +1,6 @@
 export const level27 = {
   id: 'level_27',
+  category: 'academic',
   title: {
     vi: 'Màn 27: Thống Kê Trường Học',
     en: 'Level 27: Schoolyard Statistics'

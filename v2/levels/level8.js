@@ -1,5 +1,6 @@
 export const level8 = {
   id: 'level_8',
+  category: 'academic',
   title: {
     vi: 'Màn 8: Chiết Tự Tiếng Trung',
     en: 'Level 8: Hanzi Character Fusion'

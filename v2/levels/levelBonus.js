@@ -1,5 +1,6 @@
 export const levelBonus = {
   id: 'level_bonus',
+  category: 'craft',
   title: 'Màn Bonus: Sinh Tố Tâm Linh (Demo Ghép Đồ ✨)',
   hint: 'Thầy chê trà đá thường rồi! Nhặt 2 món rồi bấm ghép chúng trong túi đồ thử xem ✨',
   scene: 'school_front',

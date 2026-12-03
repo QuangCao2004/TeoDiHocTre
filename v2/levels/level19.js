@@ -1,5 +1,6 @@
 export const level19 = {
   id: 'level_19',
+  category: 'craft',
   title: {
     vi: 'Màn 19: Kẹt Xe Cổng Sau',
     en: 'Level 19: Back Gate Traffic Jam'

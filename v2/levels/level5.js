@@ -1,5 +1,6 @@
 export const level5 = {
   id: 'level_5',
+  category: 'meta',
   title: {
     vi: 'Màn 5: Chói Chang Quá Thầy Ơi!',
     en: 'Level 5: Too Bright, Principal!'

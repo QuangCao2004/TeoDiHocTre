@@ -1,5 +1,6 @@
 export const level32 = {
   id: 'level_32',
+  category: 'craft',
   title: { vi: 'Màn 32: Tắt Cam Cổng Sau', en: 'Level 32: Short-Circuit the Back Cam' },
   hint: {
     vi: 'Cổng trước có Thầy Hiệu Trưởng canh cứng, Cổng sau mở toang nhưng dính Camera AI... làm hỏng Camera để lẻn vào! 📹💦',

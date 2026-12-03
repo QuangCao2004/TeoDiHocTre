@@ -1,5 +1,6 @@
 export const level37 = {
   id: 'level_37',
+  category: 'craft',
   title: { vi: 'Màn 37: Ngựa Thành Troy Học Đường', en: 'Level 37: Campus Trojan Horse' },
   hint: {
     vi: '09h05 rồi! Ngoài Phố có nguyên dàn thầy cô đang khiêng đồ tập huấn vô trường... làm sao lọt theo đoàn đây? 🤔',

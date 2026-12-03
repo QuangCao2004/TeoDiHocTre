@@ -1,5 +1,6 @@
 export const level24 = {
   id: 'level_24',
+  category: 'academic',
   title: {
     vi: 'Màn 24: Ngữ Pháp Tiếng Pháp',
     en: 'Level 24: French Grammar Magic'

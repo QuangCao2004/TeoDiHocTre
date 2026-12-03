@@ -1,5 +1,6 @@
 export const level18 = {
   id: 'level_18',
+  category: 'craft',
   title: {
     vi: 'Màn 18: Gánh Hàng Rong Sáng Sớm',
     en: 'Level 18: Early Morning Street Food'

@@ -1,5 +1,6 @@
 export const level35 = {
   id: 'level_35',
+  category: 'meta',
   title: { vi: 'Màn 35: Có Gì Sai Sai...', en: 'Level 35: Something Feels Off...' },
   hint: {
     vi: 'Cổng trường mở sẵn nhưng Thầy đứng canh gắt quá... Ủa mà sao sang tới Phố rồi vẫn thấy cái gì dính trước màn hình vậy?! 🤔',

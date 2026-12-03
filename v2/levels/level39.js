@@ -1,5 +1,6 @@
 export const level39 = {
   id: 'level_39',
+  category: 'academic',
   title: { vi: 'Màn 39: Đột Biến Đậu Hà Lan', en: 'Level 39: Mendel Pea Gene Hack' },
   hint: {
     vi: 'Cổng khóa, Thầy canh... thử nghiên cứu chậu Cây Đậu Hà Lan thân lùn (aa) cạnh bảng Nội Quy xem kiến thức Mendel có cứu nổi Tèo không! 🫛🧬',

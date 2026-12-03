@@ -1,5 +1,6 @@
 export const level22 = {
   id: 'level_22',
+  category: 'craft',
   title: {
     vi: 'Màn 22: Ngoại Giao Trà Tắc',
     en: 'Level 22: Kumquat Tea Diplomacy'

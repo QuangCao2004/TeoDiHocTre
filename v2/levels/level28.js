@@ -1,5 +1,6 @@
 export const level28 = {
   id: 'level_28',
+  category: 'meta',
   title: {
     vi: 'Màn 28: Tẩy Bảng Nội Quy',
     en: 'Level 28: Rulebook Rewrite'

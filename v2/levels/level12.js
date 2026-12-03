@@ -1,5 +1,6 @@
 export const level12 = {
   id: 'level_12',
+  category: 'meta',
   title: {
     vi: 'Màn 12: Cái Thang Phản Chủ',
     en: 'Level 12: The Betraying Ladder'

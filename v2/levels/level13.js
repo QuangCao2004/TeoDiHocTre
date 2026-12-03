@@ -1,5 +1,6 @@
 export const level13 = {
   id: 'level_13',
+  category: 'craft',
   title: {
     vi: 'Màn 13: Thứ 6 Ngày 13',
     en: 'Level 13: Friday the 13th'

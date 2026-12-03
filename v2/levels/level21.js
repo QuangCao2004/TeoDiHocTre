@@ -1,5 +1,6 @@
 export const level21 = {
   id: 'level_21',
+  category: 'craft',
   title: {
     vi: 'Màn 21: Chép Phạt Thần Tốc',
     en: 'Level 21: Speedrun Penalty Lines'

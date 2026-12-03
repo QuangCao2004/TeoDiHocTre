@@ -1,5 +1,6 @@
 export const level9 = {
   id: 'level_9',
+  category: 'craft',
   title: {
     vi: 'Màn 9: Đi Sớm Vẫn Bị Bắt!',
     en: 'Level 9: Early, Still Caught!'

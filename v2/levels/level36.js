@@ -1,5 +1,6 @@
 export const level36 = {
   id: 'level_36',
+  category: 'craft',
   title: { vi: 'Màn 36: Shipper Hỏa Tốc', en: 'Level 36: Express Delivery Rider' },
   hint: {
     vi: '07:25 rồi! Thầy chặn cứng học sinh đi trễ, nhưng hình như Thầy đang ngóng anh Shipper giao Trà Tắc thì phải... 🛵🥤',

@@ -1,5 +1,6 @@
 export const level6 = {
   id: 'level_6',
+  category: 'craft',
   title: {
     vi: 'Màn 6: Alo Bộ Đàm Đây!',
     en: 'Level 6: Walkie-Talkie Prank!'

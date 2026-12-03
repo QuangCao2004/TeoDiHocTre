@@ -1,5 +1,6 @@
 export const level4 = {
   id: 'level_4',
+  category: 'craft',
   title: {
     vi: 'Màn 4: Trà Đá Vô Tri',
     en: 'Level 4: Deadpan Iced Tea'

@@ -1,5 +1,6 @@
 export const level40 = {
   id: 'level_40',
+  category: 'craft',
   title: { vi: 'Màn 40: Ngày Thi Học Kỳ 2 (Part 2 Finale)', en: 'Level 40: Semester 2 Finals (Part 2 Finale)' },
   hint: {
     vi: '06:30 đi siêu sớm ngày thi Học Kỳ 2, cổng mở toang, Thầy cũng mời vào... vô thi thôi! ✏️',

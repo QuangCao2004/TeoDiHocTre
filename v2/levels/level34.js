@@ -1,5 +1,6 @@
 export const level34 = {
   id: 'level_34',
+  category: 'meta',
   title: { vi: 'Màn 34: Thế Giới Lộn Ngược', en: 'Level 34: Upside-Down World' },
   hint: {
     vi: 'Trời đất đảo lộn 180° hết rồi! Đừng có vội chữa chóng mặt cho Thầy... nhưng cũng đừng để Tèo sảng theo nha 🙃😵‍💫',

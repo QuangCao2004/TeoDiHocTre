@@ -1,5 +1,6 @@
 export const level11 = {
   id: 'level_11',
+  category: 'meta',
   title: {
     vi: 'Màn 11: Đi Tìm Cổng Sau',
     en: 'Level 11: Finding the Back Gate'

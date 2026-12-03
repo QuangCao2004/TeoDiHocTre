@@ -1,5 +1,6 @@
 export const level2 = {
   id: 'level_2',
+  category: 'meta',
   title: {
     vi: 'Màn 2: Không Có Thầy Nhưng...',
     en: 'Level 2: No Principal, Yet...'

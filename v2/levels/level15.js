@@ -1,5 +1,6 @@
 export const level15 = {
   id: 'level_15',
+  category: 'craft',
   title: {
     vi: 'Màn 15: Đèn Pha Cổng Trường',
     en: 'Level 15: The Gate Headlights'

@@ -1,5 +1,6 @@
 export const level23 = {
   id: 'level_23',
+  category: 'craft',
   title: {
     vi: 'Màn 23: Trưa Quên Giờ Net',
     en: 'Level 23: Cybernet Lunch Break'

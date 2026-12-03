@@ -1,5 +1,6 @@
 export const level25 = {
   id: 'level_25',
+  category: 'meta',
   title: {
     vi: 'Màn 25: Hết Đường Rồi Tèo Ơi!',
     en: 'Level 25: Dead End, Tèo!'
