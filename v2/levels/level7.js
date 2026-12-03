@@ -4,13 +4,18 @@ export const level7 = {
   hint: 'Thầy canh chắc quá! Tìm cách biến Tèo thành "ảo" để đi xuyên qua?',
   hints: [
     'Dấu trừ (-1) trong thùng rác chỉ làm lật ngược đầu thôi! Hãy nhìn kỹ biển báo tam giác màu vàng bên phải.',
-    'Dấu chấm than trên biển báo biến thành chữ "i" in nghiêng (đơn vị số ảo). Số thực × i = Số ảo đi xuyên vật thể!',
+    'Dấu chấm than trên biển báo biến thành chữ "i" in nghiêng (đơn vị số ảo). Bấm vào biển báo để bỏ chữ "i" vào túi! Số thực × i = Số ảo đi xuyên vật thể!',
     {
-      text: 'Nhấn giữ và kéo chữ "i" in nghiêng từ biển báo tam giác bên phải, thả thẳng vào người Tèo để biến thành số ảo đi xuyên qua Thầy!',
-      getTargets: ctx => [
-        { el: '#imaginary-i', label: '1️⃣ Kéo chữ i này' },
-        { el: ctx.actor('teo')?.el, label: '2️⃣ Thả vào Tèo!' }
-      ]
+      text: '1) Bấm vào biển báo tam giác bên phải (#warning-sign) để lấy chữ "i" in nghiêng vào túi.\n2) Chọn chữ "i" trong túi rồi bấm vào Tèo để biến thành số ảo đi xuyên qua Thầy!',
+      getTargets: ctx => {
+        if (!ctx.state.pickedI && !ctx.inventory.has('chu_i')) {
+          return [{ el: '#warning-sign', label: '1️⃣ Bấm lấy chữ i' }];
+        }
+        if (ctx.inventory.getSelected()?.id === 'chu_i') {
+          return [{ el: ctx.actor('teo')?.el, label: '2️⃣ Dùng lên Tèo!' }];
+        }
+        return [{ selector: '.tk-inv-slot[data-item-id="chu_i"]', label: '2️⃣ Chọn chữ i' }];
+      }
     }
   ],
   scene: 'school_front',
@@ -32,10 +37,12 @@ export const level7 = {
   },
 
   setup(ctx) {
-    const { scene, hud, inventory, stageEl, backdropEl } = ctx;
+    const { scene, hud, sfx, inventory, backdropEl } = ctx;
     const teo = ctx.actor('teo');
     const principal = ctx.actor('principal');
-    const initialTeoSpeech = 'Hôm nay không có bảo vệ, nhưng Thầy canh chắc quá... sao tàng hình qua đây?!';
+
+    ctx.state.pickedI = false;
+    ctx.state.searchedTrash = false;
 
     scene.setState('gateOpen', true);
     hud.setBadge('⏰ 07:35 (TRỄ!)', { variant: 'danger' });
@@ -54,124 +61,63 @@ export const level7 = {
       bangEl.style.opacity = '1';
     }
 
-    // Tạo chữ "i" in nghiêng có thể kéo-thả đè lên vị trí trên biển báo
-    const dragIEl = document.createElement('div');
-    dragIEl.id = 'imaginary-i';
-    dragIEl.textContent = 'i';
-    dragIEl.title = 'Kéo chữ i in nghiêng thử xem?';
-    ctx.overlay(dragIEl);
-
-    function placeIOnSign() {
-      if (!bangEl) return;
-      const stageRect = stageEl.getBoundingClientRect();
-      const bRect = bangEl.getBoundingClientRect();
-      const scale = Math.max(stageRect.width / 1280, stageRect.height / 720);
-
-      dragIEl.classList.remove('dragging');
-      dragIEl.style.left = `${bRect.left - stageRect.left - 10}px`;
-      dragIEl.style.top = `${bRect.top - stageRect.top - 6}px`;
-      dragIEl.style.width = `${Math.max(28, bRect.width + 20)}px`;
-      dragIEl.style.height = `${Math.max(32, bRect.height + 12)}px`;
-      dragIEl.style.fontSize = `${24 * scale}px`;
-      bangEl.style.opacity = '1';
-    }
-
-    requestAnimationFrame(placeIOnSign);
-    ctx.on(window, 'resize', () => {
-      if (!ctx.isFinished()) placeIOnSign();
-    });
-
-    // Kéo-thả chữ i in nghiêng
-    let isDragging = false;
-    let offsetX = 0;
-    let offsetY = 0;
-
-    ctx.on(dragIEl, 'pointerdown', e => {
-      if (ctx.isFinished()) return;
-      isDragging = true;
-      if (bangEl) bangEl.style.opacity = '0';
-      dragIEl.classList.add('dragging');
-      dragIEl.setPointerCapture(e.pointerId);
-
-      const rect = dragIEl.getBoundingClientRect();
-      offsetX = e.clientX - rect.left;
-      offsetY = e.clientY - rect.top;
-      teo.say('Ủa chữ i in nghiêng trên biển báo gỡ ra được kìa?!');
-    });
-
-    ctx.on(dragIEl, 'pointermove', e => {
-      if (!isDragging || ctx.isFinished()) return;
-      const stageRect = stageEl.getBoundingClientRect();
-      dragIEl.style.left = `${e.clientX - stageRect.left - offsetX}px`;
-      dragIEl.style.top = `${e.clientY - stageRect.top - offsetY}px`;
-    });
-
-    ctx.on(dragIEl, 'pointerup', () => {
-      if (!isDragging || ctx.isFinished()) return;
-      isDragging = false;
-      dragIEl.classList.remove('dragging');
-
-      const iRect = dragIEl.getBoundingClientRect();
-      const iCenterX = iRect.left + iRect.width / 2;
-      const iCenterY = iRect.top + iRect.height / 2;
-
-      const teoRect = teo.el.getBoundingClientRect();
-      const hitTeo =
-        iCenterX >= teoRect.left &&
-        iCenterX <= teoRect.right &&
-        iCenterY >= teoRect.top &&
-        iCenterY <= teoRect.bottom;
-
-      const bossRect = principal.el.getBoundingClientRect();
-      const hitBoss =
-        iCenterX >= bossRect.left &&
-        iCenterX <= bossRect.right &&
-        iCenterY >= bossRect.top &&
-        iCenterY <= bossRect.bottom;
-
-      if (hitTeo) {
-        // ĐÁP ÁN QUA MÀN: Kéo chữ i vào Tèo -> Tèo biến thành số ảo (Tèo·i)!
-        ctx.finish();
-        dragIEl.style.display = 'none';
-        teo.el.classList.add('imaginary');
-        teo.setMood('troll', 'Tèo × i = Số ảo! Thầy không chạm vào phần thực được đâu 🤡');
-
-        ctx.run(async () => {
-          await ctx.wait(900);
-          const movePromise = teo.moveTo({ left: '76%', duration: 2000 });
-          await ctx.wait(1000);
-          principal.setMood('dizzy', 'Ủa?! Sao tay thầy xuyên qua người nó luôn vậy?! Số ảo à?! 🤯');
-          await movePromise;
-          await ctx.wait(100);
-          teo.setPos({ zIndex: 0 });
-          await teo.fadeOut(800);
-          ctx.win(
-            '🎉 QUA MÀN 7!',
-            'Kéo chữ i in nghiêng vào Tèo để biến thành số ảo đi xuyên qua Thầy — đỉnh cao toán học 🤡'
-          );
+    // Bấm vào biển báo tam giác bên phải -> Nhặt chữ "i" in nghiêng vào túi!
+    scene.hotspot('#warning-sign').onClick(
+      () => {
+        if (ctx.state.pickedI || inventory.has('chu_i') || ctx.isFinished()) return;
+        ctx.state.pickedI = true;
+        if (bangEl) bangEl.style.opacity = '0';
+        inventory.add({
+          id: 'chu_i',
+          name: 'Chữ i Ảo',
+          icon: '<i style="font-family:Georgia,\'Times New Roman\',serif;font-weight:900;color:#38bdf8;">i</i>',
+          desc: 'Đơn vị số ảo (i), nhân vào để biến thành số ảo đi xuyên vật thể!'
         });
-      } else if (hitBoss) {
-        // Bẫy Troll: Kéo chữ i vào Thầy Hiệu Trưởng -> Thầy Trollface lướt tới tóm Tèo luôn!
-        ctx.finish();
-        dragIEl.style.display = 'none';
-        principal.el.style.opacity = '0.5';
-        principal.setMood('troll', 'Thành số ảo rồi hả? Hay quá, thầy lướt tới tóm em luôn nè 🤡');
-        teo.setMood('panic', 'Khoan... sao thầy cười gian vậy?!');
+        teo.say('Ủa chữ i in nghiêng trên biển báo gỡ bỏ túi được kìa?! 🤔');
+      },
+      { allowWithItem: true }
+    );
 
-        ctx.run(async () => {
-          await ctx.wait(550);
-          teo.setMood('cry', 'Á thầy ơi sao số ảo mà tóm dính luôn vậy!! 😭');
-          await principal.moveTo({ left: '24%', duration: 1200 });
-          await ctx.wait(150);
-          ctx.lose(
-            '🤡 THẦY TROLL NGƯỢC!',
-            'Biến Thầy thành số ảo xong Thầy hóa Trollface lướt thẳng tới tóm cổ Tèo luôn 🤡'
-          );
-        });
-      } else {
-        placeIOnSign();
-        teo.say(initialTeoSpeech, { silent: true });
-      }
+    // ĐÁP ÁN QUA MÀN: Dùng chữ i lên Tèo -> Tèo biến thành số ảo (Tèo·i)!
+    teo.onUse('chu_i', () => {
+      ctx.finish();
+      sfx.combine();
+      teo.el.classList.add('imaginary');
+      teo.setMood('troll', 'Tèo × i = Số ảo! Thầy không chạm vào phần thực được đâu 🤡');
+
+      ctx.run(async () => {
+        await ctx.wait(900);
+        const movePromise = teo.moveTo({ left: '76%', duration: 2000 });
+        await ctx.wait(1000);
+        principal.setMood('dizzy', 'Ủa?! Sao tay thầy xuyên qua người nó luôn vậy?! Số ảo à?! 🤯');
+        await movePromise;
+        await ctx.wait(100);
+        teo.setPos({ zIndex: 0 });
+        await teo.fadeOut(800);
+        ctx.win(
+          '🎉 QUA MÀN 7!',
+          'Dùng chữ i in nghiêng lên Tèo để biến thành số ảo đi xuyên qua Thầy — đỉnh cao toán học 🤡'
+        );
+      });
+    });
+
+    // Bẫy Troll: Dùng chữ i lên Thầy Hiệu Trưởng -> Thầy Trollface lướt tới tóm Tèo luôn!
+    principal.onUse('chu_i', () => {
+      ctx.finish();
+      principal.el.style.opacity = '0.5';
+      principal.setMood('troll', 'Thành số ảo rồi hả? Hay quá, thầy lướt tới tóm em luôn nè 🤡');
+      teo.setMood('panic', 'Khoan... sao thầy cười gian vậy?!');
+
+      ctx.run(async () => {
+        await ctx.wait(550);
+        teo.setMood('cry', 'Á thầy ơi sao số ảo mà tóm dính luôn vậy!! 😭');
+        await principal.moveTo({ left: '24%', duration: 1200 });
+        await ctx.wait(150);
+        ctx.lose(
+          '🤡 THẦY TROLL NGƯỢC!',
+          'Biến Thầy thành số ảo xong Thầy hóa Trollface lướt thẳng tới tóm cổ Tèo luôn 🤡'
+        );
+      });
     });
 
     // Lục thùng rác xanh -> Nhặt được Dấu Trừ (-1)

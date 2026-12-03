@@ -6,7 +6,8 @@ import { Actor } from './Actor.js';
 import { Scene } from './Scene.js';
 import { TamperGuard } from './TamperGuard.js';
 
-const HINT_COOLDOWN_MS = 30000;
+const HINT_COOLDOWN_MS = 10000;
+const HINT_COOLDOWN_SEC = HINT_COOLDOWN_MS / 1000;
 const NATIVE_DATE = Date;
 const NATIVE_DATE_NOW = Date.now;
 
@@ -618,8 +619,8 @@ export class GameEngine {
       desc = `Phát hiện chèn stylesheet trái phép (${targetDesc}) từ DevTools. Chơi đẹp đi bạn ơi — reset màn này nhé! 🤡`;
     } else if (kind === 'hint_cheat') {
       moodKey = 'rage';
-      speech = 'Á à!! Định hack bỏ qua 30s chờ Hint bằng DevTools hả bạn?! 🦊🔥';
-      desc = `Bắt quả tang lén can thiệp ${targetDesc} (${attr || 'DevTools'}) để mở Hint lậu! Đợi 30 giây đàng hoàng đi bạn ơi 🤡`;
+      speech = `Á à!! Định hack bỏ qua ${HINT_COOLDOWN_SEC}s chờ Hint bằng DevTools hả bạn?! 🦊🔥`;
+      desc = `Bắt quả tang lén can thiệp ${targetDesc} (${attr || 'DevTools'}) để mở Hint lậu! Đợi ${HINT_COOLDOWN_SEC} giây đàng hoàng đi bạn ơi 🤡`;
     } else {
       speech = `Ê! Lén chỉnh sửa ${targetDesc} trong DevTools làm gì đó?! 🦊🔍`;
       desc = `Phát hiện chỉnh sửa trái phép "${targetDesc}" (${attr || 'DOM'}) qua DevTools. Bị ${authorName} bắt quả tang — thua màn này rồi! 🤡`;
@@ -982,7 +983,8 @@ export class GameEngine {
       inventory: this.inventory,
       bus: this.bus,
       sfx: this.sfx,
-      isFinished: () => this._finished
+      isFinished: () => this._finished,
+      runTrusted: fn => this._runTrusted(fn)
     };
 
     const mountScene = sceneId => {
@@ -1152,7 +1154,7 @@ export class GameEngine {
   #getHintCooldownSec(state) {
     if (window.Date !== NATIVE_DATE || Date.now !== NATIVE_DATE_NOW) {
       this.#triggerHintCheat('đồng hồ hệ thống (Date.now)', 'DevTools Console');
-      return 30;
+      return HINT_COOLDOWN_SEC;
     }
     if (this.#hintInstant) return 0;
     if (!state || !state.unlockReadyAt) return 0;
@@ -1253,7 +1255,7 @@ export class GameEngine {
     const total = this.#activeLevelHints.length;
     if (state.unlockedCount >= total) return;
     if (this.#getHintCooldownSec(state) > 0) {
-      this.#triggerHintCheat('bộ đếm 30s của Hint', 'DevTools Elements/Console');
+      this.#triggerHintCheat(`bộ đếm ${HINT_COOLDOWN_SEC}s của Hint`, 'DevTools Elements/Console');
       return;
     }
 
@@ -1330,7 +1332,10 @@ export class GameEngine {
         const nextNum = state.unlockedCount + 1;
         const isNextFinal = nextNum === total;
         if (cooldownSec > 0) {
-          const pct = Math.max(0, Math.min(100, ((30 - cooldownSec) / 30) * 100));
+          const pct = Math.max(
+            0,
+            Math.min(100, ((HINT_COOLDOWN_SEC - cooldownSec) / HINT_COOLDOWN_SEC) * 100)
+          );
           itemsHtml.push(`
             <div class="tk-hint-item locked">
               <div class="tk-hint-item-tag">⏳ Hint ${nextNum}${isNextFinal ? ' (Chỉ chỗ luôn)' : ''}</div>

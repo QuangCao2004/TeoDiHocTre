@@ -263,6 +263,7 @@ export const level16 = {
       ctx.setScene(currentScene === 'front' ? 'school_front' : 'school_back');
       ctx.scene.setState('gateOpen', false);
       switchBtn.textContent = currentScene === 'front' ? '➡️ Sang Cổng Sau' : '⬅️ Về Cổng Trước';
+      switchBtn.classList.toggle('is-left', currentScene === 'back');
 
       if (currentScene === 'front') {
         wireFrontScene();

@@ -42,7 +42,7 @@ const engine = new GameEngine({
   title: 'Tèo Đi Học Trễ (TrollKit v2)',
   storageKey: 'trollkit_teo_completed',
   debug: false,
-  hintInstant: false,
+  hintInstant: true,
   antiTamper: {
     enabled: true,
     actorId: 'author_fox',
@@ -221,7 +221,7 @@ try {
       }
     }
   }
-} catch {}
+} catch { }
 
 engine.mount(document.getElementById('game-root'));
 

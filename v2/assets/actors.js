@@ -220,6 +220,7 @@ export const guardActor = {
   },
   defaultZ: 5,
   defaultMood: 'blank',
+  autoHideInitialSpeech: true,
 
   moods: {
     blank: { faceId: 'guard-blank', text: '... (Vô tri)' },

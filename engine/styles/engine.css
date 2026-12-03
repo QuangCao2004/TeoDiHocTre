@@ -71,6 +71,12 @@ html, body {
   white-space: normal;
   box-shadow: 2px 2px 0 #0f172a;
   pointer-events: none;
+  opacity: 1;
+}
+
+.tk-speech.tk-speech-fading {
+  opacity: 0;
+  transition: opacity 0.35s ease;
 }
 
 /* Top banner */
@@ -873,7 +879,7 @@ html, body {
   position: absolute;
   top: 64px;
   right: 16px;
-  z-index: 36;
+  z-index: 47;
 }
 
 .tk-hint-btn {
@@ -974,7 +980,7 @@ html, body {
   border-radius: 16px;
   padding: 12px;
   box-shadow: 5px 5px 0 #0f172a;
-  z-index: 38;
+  z-index: 48;
 }
 
 .tk-hint-popover.show {
@@ -1110,7 +1116,7 @@ html, body {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  z-index: 33;
+  z-index: 46;
 }
 
 .tk-hint-target-ring {

@@ -502,6 +502,7 @@ export const level19 = {
       ctx.scene.setState('gateOpen', currentScene === 'back');
       switchBtn.textContent =
         currentScene === 'front' ? '➡️ Sang Cổng Sau' : '⬅️ Về Cổng Trước';
+      switchBtn.classList.toggle('is-left', currentScene === 'back');
 
       if (currentScene === 'front') {
         wireFrontScene();
