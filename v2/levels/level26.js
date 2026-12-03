@@ -1,12 +1,27 @@
 export const level26 = {
   id: 'level_26',
-  title: 'Màn 26: Con Dấu Đỏ Quyền Lực',
-  hint: 'Thầy đòi "giấy có dấu đỏ", còn Bác Bảo Vệ lại ra Cổng Sau ngồi hóng mát... chế thử xem sao?',
+  title: {
+    vi: 'Màn 26: Con Dấu Đỏ Quyền Lực',
+    en: 'Level 26: The Mighty Red Stamp'
+  },
+  hint: {
+    vi: 'Thầy đòi "giấy có dấu đỏ", còn Bác Bảo Vệ lại ra Cổng Sau ngồi hóng mát... chế thử xem sao?',
+    en: 'The Principal demands a "red-stamped pass," while the Security Guard moved to the Back Gate to chill... maybe DIY one?'
+  },
   hints: [
-    'Thầy Hiệu Trưởng ở Cổng Trước cực kỳ tinh mắt — có làm giả giấy gì đưa Thầy cũng bị bắt bài! Hãy để ý sang Cổng Sau (bên phải), Bác Bảo Vệ đang ngồi gác ở đó hơi bị... vô tri.',
-    'Bác Bảo Vệ chỉ cần thấy tờ giấy có "dấu tròn màu đỏ" là mở cổng! Hãy tìm: 1) Cục Tẩy Tròn trong thùng rác Cổng Sau, 2) Tương Ớt và Giấy Trắng bên Phố Cổng Trường — rồi ghép 2 lần trong túi đồ.',
     {
-      text: '1) Sang Cổng Sau lục Thùng Rác lấy Cục Tẩy Tròn.\n2) Sang Phố Cổng Trường lấy Tương Ớt (#chili-bottle) + Giấy Trắng (#paper-stack).\n3) Ghép Cục Tẩy Tròn + Tương Ớt -> Con Dấu Tương Ớt; rồi ghép tiếp với Giấy Trắng -> Giấy Phép Dấu Đỏ.\n4) Mang ra Cổng Sau đưa cho Bác Bảo Vệ!',
+      vi: 'Thầy Hiệu Trưởng ở Cổng Trước cực kỳ tinh mắt — có làm giả giấy gì đưa Thầy cũng bị bắt bài! Hãy để ý sang Cổng Sau (bên phải), Bác Bảo Vệ đang ngồi gác ở đó hơi bị... vô tri.',
+      en: 'The Principal at the Front Gate has hawk eyes—any fake pass gets busted! Check the Back Gate (on the right), where the Security Guard is delightfully... clueless.'
+    },
+    {
+      vi: 'Bác Bảo Vệ chỉ cần thấy tờ giấy có "dấu tròn màu đỏ" là mở cổng! Hãy tìm: 1) Cục Tẩy Tròn trong thùng rác Cổng Sau, 2) Tương Ớt và Giấy Trắng bên Phố Cổng Trường — rồi ghép 2 lần trong túi đồ.',
+      en: 'The Guard only needs to see paper with a "round red stamp" to open up! Find: 1) Round Eraser in the Back Gate trash can, 2) Chili Sauce and White Paper on School Street — then craft twice in your inventory.'
+    },
+    {
+      text: {
+        vi: '1) Sang Cổng Sau lục Thùng Rác lấy Cục Tẩy Tròn.\n2) Sang Phố Cổng Trường lấy Tương Ớt (#chili-bottle) + Giấy Trắng (#paper-stack).\n3) Ghép Cục Tẩy Tròn + Tương Ớt -> Con Dấu Tương Ớt; rồi ghép tiếp với Giấy Trắng -> Giấy Phép Dấu Đỏ.\n4) Mang ra Cổng Sau đưa cho Bác Bảo Vệ!',
+        en: '1) Go to Back Gate and search the Trash Can for the Round Eraser.\n2) Go to School Street and grab Chili Sauce (#chili-bottle) + White Paper (#paper-stack).\n3) Combine Round Eraser + Chili Sauce -> Red Stamp; then combine with White Paper -> Red-Stamped Pass.\n4) Bring it to the Back Gate and give it to the Security Guard!'
+      },
       getTargets: ctx => {
         const s = ctx.state.getHintState?.() || {};
         const inv = ctx.inventory;
@@ -15,47 +30,47 @@ export const level26 = {
           if (!inv.has('con_dau_tuong_ot')) {
             if (!inv.has('cuc_tay_tron')) {
               if (s.currentScene === 'back') {
-                return [{ el: '#trash-can', label: '1️⃣ Lục thùng rác lấy Cục Tẩy' }];
+                return [{ el: '#trash-can', label: ctx.L('1️⃣ Lục thùng rác lấy Cục Tẩy', '1️⃣ Search trash for Eraser') }];
               }
               if (s.currentScene === 'front') {
-                return [{ el: '#scene-switch-right', label: '1️⃣ Sang Cổng Sau' }];
+                return [{ el: '#scene-switch-right', label: ctx.L('1️⃣ Sang Cổng Sau', '1️⃣ Go to Back Gate') }];
               }
-              return [{ el: '#scene-switch-right', label: '1️⃣ Về Cổng Trường' }];
+              return [{ el: '#scene-switch-right', label: ctx.L('1️⃣ Về Cổng Trường', '1️⃣ Back to Front Gate') }];
             }
 
             if (!inv.has('tuong_ot')) {
               if (s.currentScene === 'street') {
-                return [{ el: '#chili-bottle', label: '2️⃣ Lấy Chai Tương Ớt' }];
+                return [{ el: '#chili-bottle', label: ctx.L('2️⃣ Lấy Chai Tương Ớt', '2️⃣ Take Chili Sauce') }];
               }
-              return [{ el: '#scene-switch-left', label: '2️⃣ Sang hướng Phố' }];
+              return [{ el: '#scene-switch-left', label: ctx.L('2️⃣ Sang hướng Phố', '2️⃣ Go toward Street') }];
             }
 
             if (inv.getSelected()?.id === 'cuc_tay_tron') {
-              return [{ selector: '.tk-inv-slot[data-item-id="tuong_ot"]', label: '3️⃣ Ghép với Tương Ớt!' }];
+              return [{ selector: '.tk-inv-slot[data-item-id="tuong_ot"]', label: ctx.L('3️⃣ Ghép với Tương Ớt!', '3️⃣ Combine with Chili Sauce!') }];
             }
-            return [{ selector: '.tk-inv-slot[data-item-id="cuc_tay_tron"]', label: '3️⃣ Chọn Cục Tẩy để ghép' }];
+            return [{ selector: '.tk-inv-slot[data-item-id="cuc_tay_tron"]', label: ctx.L('3️⃣ Chọn Cục Tẩy để ghép', '3️⃣ Select Round Eraser') }];
           }
 
           if (!inv.has('giay_trang')) {
             if (s.currentScene === 'street') {
-              return [{ el: '#paper-stack', label: '3️⃣ Lấy Tờ Giấy Trắng' }];
+              return [{ el: '#paper-stack', label: ctx.L('3️⃣ Lấy Tờ Giấy Trắng', '3️⃣ Take White Paper') }];
             }
-            return [{ el: '#scene-switch-left', label: '3️⃣ Sang hướng Phố' }];
+            return [{ el: '#scene-switch-left', label: ctx.L('3️⃣ Sang hướng Phố', '3️⃣ Go toward Street') }];
           }
 
           if (inv.getSelected()?.id === 'con_dau_tuong_ot') {
-            return [{ selector: '.tk-inv-slot[data-item-id="giay_trang"]', label: '4️⃣ Đóng dấu lên Giấy!' }];
+            return [{ selector: '.tk-inv-slot[data-item-id="giay_trang"]', label: ctx.L('4️⃣ Đóng dấu lên Giấy!', '4️⃣ Stamp the Paper!') }];
           }
-          return [{ selector: '.tk-inv-slot[data-item-id="con_dau_tuong_ot"]', label: '4️⃣ Chọn Con Dấu Tương Ớt' }];
+          return [{ selector: '.tk-inv-slot[data-item-id="con_dau_tuong_ot"]', label: ctx.L('4️⃣ Chọn Con Dấu Tương Ớt', '4️⃣ Select Red Stamp') }];
         }
 
         if (s.currentScene !== 'back') {
-          return [{ el: '#scene-switch-right', label: '5️⃣ Sang hướng Cổng Sau' }];
+          return [{ el: '#scene-switch-right', label: ctx.L('5️⃣ Sang hướng Cổng Sau', '5️⃣ Go toward Back Gate') }];
         }
         if (inv.getSelected()?.id !== 'giay_phep_gia') {
-          return [{ selector: '.tk-inv-slot[data-item-id="giay_phep_gia"]', label: '5️⃣ Chọn Giấy Phép Dấu Đỏ' }];
+          return [{ selector: '.tk-inv-slot[data-item-id="giay_phep_gia"]', label: ctx.L('5️⃣ Chọn Giấy Phép Dấu Đỏ', '5️⃣ Select Red-Stamped Pass') }];
         }
-        return [{ el: ctx.actor('guard')?.el, label: '5️⃣ Đưa cho Bác Bảo Vệ!' }];
+        return [{ el: ctx.actor('guard')?.el, label: ctx.L('5️⃣ Đưa cho Bác Bảo Vệ!', '5️⃣ Hand to Security Guard!') }];
       }
     }
   ],
@@ -71,19 +86,25 @@ export const level26 = {
       bottom: '13%',
       zIndex: 10,
       mood: 'confused',
-      speech: 'Thầy bắt phải có giấy đóng dấu đỏ mới cho vô... kiếm đâu ra con dấu bây giờ ta?! 🤔'
+      speech: {
+        vi: 'Thầy bắt phải có giấy đóng dấu đỏ mới cho vô... kiếm đâu ra con dấu bây giờ ta?! 🤔',
+        en: 'He says I need a red-stamped pass to get in... where on earth do I find an official stamp?! 🤔'
+      }
     },
     principal: {
       left: '66%',
       bottom: '13%',
       zIndex: 11,
       mood: 'strict',
-      speech: 'Không có Giấy Thông Hành ĐÓNG DẤU ĐỎ của thầy thì đứng ngoài tới chiều nha Tèo!! 📏'
+      speech: {
+        vi: 'Không có Giấy Thông Hành ĐÓNG DẤU ĐỎ của thầy thì đứng ngoài tới chiều nha Tèo!! 📏',
+        en: 'Without my RED-STAMPED Gate Pass, you\'re standing outside until evening, Tèo!! 📏'
+      }
     }
   },
 
   setup(ctx) {
-    const { hud, sfx, inventory } = ctx;
+    const { hud, sfx, inventory, L } = ctx;
     const teo = ctx.actor('teo');
     const principal = ctx.actor('principal');
     const guard = ctx.actor('guard');
@@ -105,9 +126,9 @@ export const level26 = {
     vendor.setVisible(false);
 
     const vendorLines = [
-      'Xiên bẩn 5k, tương ớt siêu đỏ... cô bán vô tri thôi nha con 🍢',
-      'Tương ớt nhà cô pha màu thực phẩm đỏ chót luôn á, dính vô áo là khỏi giặt 🌶️',
-      'Thấy Bác Bảo Vệ hồi sáng xách ghế ra Cổng Sau ngồi hóng mát rồi đó.'
+      L('Xiên bẩn 5k, tương ớt siêu đỏ... cô bán vô tri thôi nha con 🍢', '5k skewers, ultra-red chili sauce... I\'m just vibing here, kiddo 🍢'),
+      L('Tương ớt nhà cô pha màu thực phẩm đỏ chót luôn á, dính vô áo là khỏi giặt 🌶️', 'My chili sauce is dyed bright crimson—stain your shirt and it never washes out 🌶️'),
+      L('Thấy Bác Bảo Vệ hồi sáng xách ghế ra Cổng Sau ngồi hóng mát rồi đó.', 'Saw the Security Guard lug his stool over to the Back Gate for a breeze this morning.')
     ];
     let vendorIdx = 0;
     vendor.onClick(
@@ -121,23 +142,23 @@ export const level26 = {
     vendor.onUse('giay_trang', () => {
       if (currentScene !== 'street' || ctx.isFinished()) return false;
       if (inventory.has('giay_mao_su_dia')) {
-        vendor.say('Hồi nãy cô ký nháy cho một tờ rồi còn gì, đừng lạm dụng kẻo lên đồn cả đám nha con 🍢');
+        vendor.say(L('Hồi nãy cô ký nháy cho một tờ rồi còn gì, đừng lạm dụng kẻo lên đồn cả đám nha con 🍢', 'I already forged one for you earlier—don\'t push it or we\'ll all end up in cuffs 🍢'));
         return false;
       }
       sfx.combine();
-      vendor.say('Cô Sử - Địa hả? Dễ ợt, để cô ký giả chữ ký cô ấy cho... nét chữ hơi dính mỡ cá viên xíu nha con ✍️🍢');
+      vendor.say(L('Cô Sử - Địa hả? Dễ ợt, để cô ký giả chữ ký cô ấy cho... nét chữ hơi dính mỡ cá viên xíu nha con ✍️🍢', 'Ms. History-Geo? Easy peasy, I\'ll forge her signature... might have a tiny fishball grease smudge though ✍️🍢'));
       inventory.add({
         id: 'giay_mao_su_dia',
-        name: 'Giấy "Sử-Địa"',
+        name: L('Giấy "Sử-Địa"', '"History-Geo" Note'),
         icon: '📝',
-        desc: 'Giấy mạo danh chữ ký Cô Sử - Địa do Cô Xiên Bẩn ký hộ — toàn mùi dầu chiên!'
+        desc: L('Giấy mạo danh chữ ký Cô Sử - Địa do Cô Xiên Bẩn ký hộ — toàn mùi dầu chiên!', 'Forged History-Geo teacher signature courtesy of the Skewer Vendor — smells like deep-fryer oil!')
       });
-      teo.setMood('troll', 'Á đù!! Cô Xiên Bẩn ký giả chữ ký Cô Sử - Địa luôn hả?! Đem trình thử coi 🤡✍️');
+      teo.setMood('troll', L('Á đù!! Cô Xiên Bẩn ký giả chữ ký Cô Sử - Địa luôn hả?! Đem trình thử coi 🤡✍️', 'Whoa!! The Skewer Vendor actually forged a teacher\'s signature?! Let\'s try turning it in 🤡✍️'));
     });
 
     vendor.onWrongItem(() => {
       if (currentScene !== 'street' || ctx.isFinished()) return;
-      vendor.say('Đừng đưa cô cái đó, cô chỉ đứng bán xiên bẩn vô tri thôi...');
+      vendor.say(L('Đừng đưa cô cái đó, cô chỉ đứng bán xiên bẩn vô tri thôi...', 'Don\'t hand me that, I\'m just a clueless street skewer vendor...'));
     });
 
     // Mr. John — Bẫy lầy: Đứng kẹt ngoài phố chưa vào trường, nhưng vẫn sẵn sàng ký giấy cho Tèo!
@@ -174,11 +195,11 @@ export const level26 = {
       mrJohn.setMood('troll', 'Splendid! Signed with my fanciest British signature! ✍️🇬🇧 Good luck!');
       inventory.add({
         id: 'giay_chu_ky_john',
-        name: 'Giấy Ký John',
+        name: L('Giấy Ký John', 'John-Signed Paper'),
         icon: '✍️',
-        desc: 'Giấy có chữ ký thầy thỉnh giảng Mr. John — không thuộc biên chế trường!'
+        desc: L('Giấy có chữ ký thầy thỉnh giảng Mr. John — không thuộc biên chế trường!', 'Paper signed by visiting lecturer Mr. John — not on official school staff!')
       });
-      teo.setMood('troll', 'Xin được chữ ký thầy Tây rồi! Đem vô trình diện thử coi 🤡✍️');
+      teo.setMood('troll', L('Xin được chữ ký thầy Tây rồi! Đem vô trình diện thử coi 🤡✍️', 'Scored the British teacher\'s autograph! Let\'s present it at the gate 🤡✍️'));
     });
 
     mrJohn.onUse(
@@ -244,18 +265,18 @@ export const level26 = {
     const updateNavButtons = () => {
       if (currentScene === 'front') {
         leftBtn.style.display = 'block';
-        leftBtn.textContent = '⬅️ Phố Cổng Trường';
+        leftBtn.textContent = L('⬅️ Phố Cổng Trường', '⬅️ School Street');
         rightBtn.style.display = 'block';
         rightBtn.classList.remove('is-street-return');
-        rightBtn.textContent = '➡️ Cổng Sau';
+        rightBtn.textContent = L('➡️ Cổng Sau', '➡️ Back Gate');
       } else if (currentScene === 'street') {
         leftBtn.style.display = 'none';
         rightBtn.style.display = 'block';
         rightBtn.classList.add('is-street-return');
-        rightBtn.textContent = '➡️ Về Cổng Trường';
+        rightBtn.textContent = L('➡️ Về Cổng Trường', '➡️ Back to School Gate');
       } else {
         leftBtn.style.display = 'block';
-        leftBtn.textContent = '⬅️ Về Cổng Trường';
+        leftBtn.textContent = L('⬅️ Về Cổng Trường', '⬅️ Back to School Gate');
         rightBtn.style.display = 'none';
       }
     };
@@ -265,7 +286,7 @@ export const level26 = {
       rightBtn.style.display = 'none';
     };
 
-    hud.setBadge('⏰ 07:35 (TRỄ!)', { variant: 'danger', date: 'Thứ 7, 08/02/20XX' });
+    hud.setBadge(L('⏰ 07:35 (TRỄ!)', '⏰ 07:35 (LATE!)'), { variant: 'danger', date: L('Thứ 7, 08/02/20XX', 'Sat, 08/02/20XX') });
 
     // Công thức ghép đồ (Crafting)
     // 1. Cục Tẩy Tròn + Tương Ớt -> Con Dấu Tương Ớt
@@ -274,12 +295,12 @@ export const level26 = {
       'tuong_ot',
       {
         id: 'con_dau_tuong_ot',
-        name: 'Con Dấu Đỏ',
+        name: L('Con Dấu Đỏ', 'Red Stamp'),
         icon: '🔴',
-        desc: 'Cục tẩy khắc tròn nhúng đẫm tương ớt — nhìn y chang con dấu mộc!'
+        desc: L('Cục tẩy khắc tròn nhúng đẫm tương ớt — nhìn y chang con dấu mộc!', 'Round-carved eraser soaked in chili sauce — looks just like an official stamp!')
       },
       () => {
-        teo.setMood('troll', 'Úi giời! Đỏ chót y như dấu mộc hiệu trưởng luôn 🔴🤡');
+        teo.setMood('troll', L('Úi giời! Đỏ chót y như dấu mộc hiệu trưởng luôn 🔴🤡', 'Oh yeah! Bright red just like The Principal\'s official seal 🔴🤡'));
       }
     );
 
@@ -289,12 +310,12 @@ export const level26 = {
       'giay_trang',
       {
         id: 'giay_phep_gia',
-        name: 'Giấy Dấu Đỏ',
+        name: L('Giấy Dấu Đỏ', 'Red-Stamped Pass'),
         icon: '📜',
-        desc: 'Giấy trắng đóng dấu tròn đỏ lòm... thơm nồng mùi tương ớt!'
+        desc: L('Giấy trắng đóng dấu tròn đỏ lòm... thơm nồng mùi tương ớt!', 'White paper with a bright red circle stamp... heavily scented with chili sauce!')
       },
       () => {
-        teo.setMood('troll', 'CỘP! Xong tờ Giấy Phép Dấu Đỏ uy tín 100% (chỉ hơi cay) 📜🤡');
+        teo.setMood('troll', L('CỘP! Xong tờ Giấy Phép Dấu Đỏ uy tín 100% (chỉ hơi cay) 📜🤡', 'THUMP! One 100% legit Red-Stamped Gate Pass (slightly spicy) 📜🤡'));
       }
     );
 
@@ -304,12 +325,12 @@ export const level26 = {
       'tuong_ot',
       {
         id: 'xien_sieu_cay',
-        name: 'Xiên Siêu Cay',
+        name: L('Xiên Siêu Cay', 'Inferno Skewer'),
         icon: '🔥',
-        desc: 'Xiên nướng ngập tương ớt địa ngục — ăn vô chắc bay màu!'
+        desc: L('Xiên nướng ngập tương ớt địa ngục — ăn vô chắc bay màu!', 'Skewer drenched in hellfire chili sauce — eating this will vaporize someone!')
       },
       () => {
-        teo.say('Nhìn cay chảy nước mắt luôn... đừng có xài bậy nha 🔥');
+        teo.say(L('Nhìn cay chảy nước mắt luôn... đừng có xài bậy nha 🔥', 'Looks spicy enough to make me cry... better not waste this 🔥'));
       }
     );
 
@@ -318,13 +339,13 @@ export const level26 = {
       if (currentScene !== 'front' || ctx.isFinished()) return;
       ctx.finish();
       hideNavButtons();
-      principal.setMood('rage', 'Tay không tới xin xỏ gì?! Giấy đóng dấu đỏ của thầy đâu?!');
-      teo.setMood('cry', 'Chưa kịp chế giấy nữa đã bị đuổi rồi 😭');
+      principal.setMood('rage', L('Tay không tới xin xỏ gì?! Giấy đóng dấu đỏ của thầy đâu?!', 'Begging empty-handed?! Where\'s your red-stamped pass?!'));
+      teo.setMood('cry', L('Chưa kịp chế giấy nữa đã bị đuổi rồi 😭', 'Kicked out before I could even forge a pass 😭'));
       ctx.run(async () => {
         await ctx.wait(750);
         ctx.lose(
-          '📏 THIẾU GIẤY PHÉP!',
-          'Thầy Hiệu Trưởng đang canh cứng Cổng Trước — tay không tới xin là thua liền 🤡'
+          L('📏 THIẾU GIẤY PHÉP!', '📏 NO GATE PASS!'),
+          L('Thầy Hiệu Trưởng đang canh cứng Cổng Trước — tay không tới xin là thua liền 🤡', 'The Principal is locking down the Front Gate—showing up empty-handed is an instant loss 🤡')
         );
       });
     });
@@ -333,13 +354,13 @@ export const level26 = {
       if (currentScene !== 'front' || ctx.isFinished()) return false;
       ctx.finish();
       hideNavButtons();
-      principal.setMood('rage', `Đưa ${item.name} ra trước mặt thầy làm gì?! Muốn chép phạt thêm à?!`);
-      teo.setMood('cry', 'Á lỡ tay đưa nguyên liệu thô cho thầy coi rồi 😭');
+      principal.setMood('rage', L(`Đưa ${item.name} ra trước mặt thầy làm gì?! Muốn chép phạt thêm à?!`, `Why are you waving ${item.name} in my face?! Want extra penalty lines?!`));
+      teo.setMood('cry', L('Á lỡ tay đưa nguyên liệu thô cho thầy coi rồi 😭', 'Oops, accidentally showed the raw ingredients to The Principal 😭'));
       ctx.run(async () => {
         await ctx.wait(800);
         ctx.lose(
-          '🤡 NỘP NHẦM ĐỒ RỒI!',
-          'Thầy Hiệu Trưởng không bị lừa bởi mấy món nửa vời này đâu 🤡'
+          L('🤡 NỘP NHẦM ĐỒ RỒI!', '🤡 WRONG ITEM!'),
+          L('Thầy Hiệu Trưởng không bị lừa bởi mấy món nửa vời này đâu 🤡', 'The Principal won\'t fall for half-baked crafting materials 🤡')
         );
       });
     });
@@ -348,18 +369,18 @@ export const level26 = {
       if (currentScene !== 'front' || ctx.isFinished()) return false;
       ctx.finish();
       hideNavButtons();
-      teo.setMood('troll', 'Thưa thầy, có thầy Mr. John ký bảo lãnh cho em vô lớp ạ! ✍️🇬🇧');
+      teo.setMood('troll', L('Thưa thầy, có thầy Mr. John ký bảo lãnh cho em vô lớp ạ! ✍️🇬🇧', 'Sir, Mr. John signed a vouching pass for me to enter class! ✍️🇬🇧'));
       ctx.run(async () => {
         await ctx.wait(900);
         principal.setMood(
           'rage',
-          'MR. JOHN LÀ GIÁO VIÊN THỈNH GIẢNG, KHÔNG THUỘC BIÊN CHẾ TRƯỜNG!! Đem chữ ký thầy thỉnh giảng ra xin vào cổng hả Tèo?! ĐỨNG NGOÀI!! 🤬'
+          L('MR. JOHN LÀ GIÁO VIÊN THỈNH GIẢNG, KHÔNG THUỘC BIÊN CHẾ TRƯỜNG!! Đem chữ ký thầy thỉnh giảng ra xin vào cổng hả Tèo?! ĐỨNG NGOÀI!! 🤬', 'MR. JOHN IS A VISITING GUEST TEACHER, NOT PERMANENT STAFF!! Bringing a guest signature to the gate?! STAY OUTSIDE!! 🤬')
         );
-        teo.setMood('cry', 'Á quên mất thầy John chỉ là giáo viên thỉnh giảng huhu 😭');
+        teo.setMood('cry', L('Á quên mất thầy John chỉ là giáo viên thỉnh giảng huhu 😭', 'Oops, forgot Mr. John is only a visiting lecturer 😭'));
         await ctx.wait(1150);
         ctx.lose(
-          '🤬 BỊ HIỆU TRƯỞNG CHỬI SẤP MẶT!',
-          'Mr. John chỉ là giáo viên thỉnh giảng (không thuộc biên chế trường) nên chữ ký không có giá trị — nộp cho Thầy Hiệu Trưởng bị chửi bay nóc luôn 🤡'
+          L('🤬 BỊ HIỆU TRƯỞNG CHỬI SẤP MẶT!', '🤬 ROASTED BY THE PRINCIPAL!'),
+          L('Mr. John chỉ là giáo viên thỉnh giảng (không thuộc biên chế trường) nên chữ ký không có giá trị — nộp cho Thầy Hiệu Trưởng bị chửi bay nóc luôn 🤡', 'Mr. John is only a visiting teacher (not official school staff), so his signature is invalid—handing it to The Principal got you roasted into orbit 🤡')
         );
       });
     });
@@ -368,18 +389,18 @@ export const level26 = {
       if (currentScene !== 'front' || ctx.isFinished()) return false;
       ctx.finish();
       hideNavButtons();
-      teo.setMood('troll', 'Thưa thầy, Cô Sử - Địa ký giấy cho phép em vào lớp rồi ạ! 📝🤡');
+      teo.setMood('troll', L('Thưa thầy, Cô Sử - Địa ký giấy cho phép em vào lớp rồi ạ! 📝🤡', 'Sir, Ms. History-Geo signed permission for me to enter class! 📝🤡'));
       ctx.run(async () => {
         await ctx.wait(900);
         principal.setMood(
           'rage',
-          'NÉT CHỮ NGUỆCH NGOẠC DÍNH DẦU MỠ XIÊN BẨN NÀY MÀ ĐÒI LÀ CHỮ KÝ CÔ SỬ - ĐỊA À?! DÁM MẠO CHỮ KÝ GIÁO VIÊN HẢ TÈO?! MỜI PHỤ HUYNH!! 🤬'
+          L('NÉT CHỮ NGUỆCH NGOẠC DÍNH DẦU MỠ XIÊN BẨN NÀY MÀ ĐÒI LÀ CHỮ KÝ CÔ SỬ - ĐỊA À?! DÁM MẠO CHỮ KÝ GIÁO VIÊN HẢ TÈO?! MỜI PHỤ HUYNH!! 🤬', 'THIS CHICKEN SCRATCH COVERED IN SKEWER GREASE IS SUPPOSED TO BE MS. HISTORY-GEO\'S SIGNATURE?! FORGING A TEACHER\'S SIGNATURE?! PARENT CONFERENCE!! 🤬')
         );
-        teo.setMood('panic', 'Á quên chùi vết mỡ cá viên trên tờ giấy rồi!! 😭🍢');
+        teo.setMood('panic', L('Á quên chùi vết mỡ cá viên trên tờ giấy rồi!! 😭🍢', 'Ack, forgot to wipe the fishball grease off the paper!! 😭🍢'));
         await ctx.wait(1150);
         ctx.lose(
-          '🚨 TỘI MẠO CHỮ KÝ GIÁO VIÊN!',
-          'Nhờ Cô Xiên Bẩn ký giả mạo chữ ký Cô Sử - Địa — Thầy Hiệu Trưởng liếc phát nhận ra ngay nét chữ lẫn mùi dầu chiên, ăn chửi bay nóc luôn 🤡'
+          L('🚨 TỘI MẠO CHỮ KÝ GIÁO VIÊN!', '🚨 FORGING A FACULTY SIGNATURE!'),
+          L('Nhờ Cô Xiên Bẩn ký giả mạo chữ ký Cô Sử - Địa — Thầy Hiệu Trưởng liếc phát nhận ra ngay nét chữ lẫn mùi dầu chiên, ăn chửi bay nóc luôn 🤡', 'Having the Skewer Vendor forge a teacher\'s signature—one glance at the handwriting and frying-oil smell gave it right away 🤡')
         );
       });
     });
@@ -388,15 +409,15 @@ export const level26 = {
       if (currentScene !== 'front' || ctx.isFinished()) return false;
       ctx.finish();
       hideNavButtons();
-      teo.setMood('troll', 'Thưa thầy, em có Giấy Thông Hành đóng dấu đỏ rồi ạ! 📜🔴');
+      teo.setMood('troll', L('Thưa thầy, em có Giấy Thông Hành đóng dấu đỏ rồi ạ! 📜🔴', 'Sir, I\'ve got my official Red-Stamped Gate Pass right here! 📜🔴'));
       ctx.run(async () => {
         await ctx.wait(900);
-        principal.setMood('rage', '*Khịt khịt* Cái mùi TƯƠNG ỚT XE XIÊN BẨN CÔ BA này là sao hả Tèo?! DÁM LÀM GIẢ CON DẤU À?! 🌶️🤬');
-        teo.setMood('panic', 'Á quên mất mũi thầy thính như máy quét!! 😱');
+        principal.setMood('rage', L('*Khịt khịt* Cái mùi TƯƠNG ỚT XE XIÊN BẨN CÔ BA này là sao hả Tèo?! DÁM LÀM GIẢ CON DẤU À?! 🌶️🤬', '*Sniff sniff* Why does this smell like STREET CART CHILI SAUCE?! DID YOU FAKE THE STAMP?! 🌶️🤬'));
+        teo.setMood('panic', L('Á quên mất mũi thầy thính như máy quét!! 😱', 'Oh no, his nose is sharper than a scanner!! 😱'));
         await ctx.wait(1150);
         ctx.lose(
-          '🌶️ LỘ MÙI TƯƠNG ỚT!',
-          'Thầy Hiệu Trưởng ngửi phát nhận ra ngay dấu đỏ làm bằng tương ớt! Phải tìm người nào "vô tri" hơn để nộp 🤡'
+          L('🌶️ LỘ MÙI TƯƠNG ỚT!', '🌶️ BUSTED BY CHILI AROMA!'),
+          L('Thầy Hiệu Trưởng ngửi phát nhận ra ngay dấu đỏ làm bằng tương ớt! Phải tìm người nào "vô tri" hơn để nộp 🤡', 'The Principal sniffed out the chili-sauce stamp instantly! Find someone way more "clueless" to show it to 🤡')
         );
       });
     });
@@ -405,22 +426,22 @@ export const level26 = {
       if (currentScene !== 'front' || ctx.isFinished()) return false;
       ctx.finish();
       hideNavButtons();
-      principal.setMood('rage', `Đem ${item.name} tới dụ thầy hả?! Đứng ngoài đó luôn đi em!!`);
-      teo.setMood('cry', 'Thầy cạch xiên bẩn rồi huhu 😭');
+      principal.setMood('rage', L(`Đem ${item.name} tới dụ thầy hả?! Đứng ngoài đó luôn đi em!!`, `Trying to tempt me with ${item.name}?! Stay outside forever!!`));
+      teo.setMood('cry', L('Thầy cạch xiên bẩn rồi huhu 😭', 'He\'s totally sworn off street skewers 😭'));
       ctx.run(async () => {
         await ctx.wait(800);
         ctx.lose(
-          '🍢 KHÔNG NHẬN HỐI LỘ!',
-          'Thầy Hiệu Trưởng miễn nhiễm với đồ ăn vặt cổng trường rồi 🤡'
+          L('🍢 KHÔNG NHẬN HỐI LỘ!', '🍢 NO SNACK BRIBES!'),
+          L('Thầy Hiệu Trưởng miễn nhiễm với đồ ăn vặt cổng trường rồi 🤡', 'The Principal is immune to street food bribes now 🤡')
         );
       });
     });
 
     // Tương tác với Bác Bảo Vệ vô tri ở Cổng Sau
     const guardLines = [
-      'Chốt trước nắng quá nên tui ra Cổng Sau ngồi cho mát... tui vẫn vô tri nha.',
-      'Thầy Hiệu Trưởng dặn tui: "Có giấy đóng dấu đỏ tròn tròn mới cho mở cổng sau"... chứ tui cũng chẳng rành dấu thật trông sao 🤔',
-      'Mũi tui nay hơi nghẹt, không ngửi thấy gì đâu... miễn có tờ giấy đóng dấu đỏ là tui mở liền.'
+      L('Chốt trước nắng quá nên tui ra Cổng Sau ngồi cho mát... tui vẫn vô tri nha.', 'Front booth was too sunny so I moved to the Back Gate for shade... still clueless though.'),
+      L('Thầy Hiệu Trưởng dặn tui: "Có giấy đóng dấu đỏ tròn tròn mới cho mở cổng sau"... chứ tui cũng chẳng rành dấu thật trông sao 🤔', 'The Principal told me: "Only open the back gate for paper with a round red stamp"... no clue what the real stamp looks like though 🤔'),
+      L('Mũi tui nay hơi nghẹt, không ngửi thấy gì đâu... miễn có tờ giấy đóng dấu đỏ là tui mở liền.', 'My nose is stuffed up today, can\'t smell a thing... long as there\'s a round red stamp on paper, I\'ll open up.')
     ];
     let guardIdx = 0;
     guard.onClick(() => {
@@ -433,7 +454,7 @@ export const level26 = {
       ['giay_trang', 'cuc_tay_tron', 'tuong_ot'],
       item => {
         if (currentScene !== 'back' || ctx.isFinished()) return false;
-        guard.say(`Cái ${item.name} này chưa phải tờ giấy có dấu đỏ... tui không dám mở cổng đâu, lỡ bị trừ lương 🤔`);
+        guard.say(L(`Cái ${item.name} này chưa phải tờ giấy có dấu đỏ... tui không dám mở cổng đâu, lỡ bị trừ lương 🤔`, `This ${item.name} isn't a red-stamped paper... I daren't open the gate or my pay gets docked 🤔`));
         return false;
       },
       { consume: false }
@@ -443,7 +464,7 @@ export const level26 = {
       'con_dau_tuong_ot',
       () => {
         if (currentScene !== 'back' || ctx.isFinished()) return false;
-        guard.say('Ủa đưa tui cục tẩy dính tương ớt làm gì? Phải đóng lên tờ giấy trắng mới thành giấy phép chứ 🤔');
+        guard.say(L('Ủa đưa tui cục tẩy dính tương ớt làm gì? Phải đóng lên tờ giấy trắng mới thành giấy phép chứ 🤔', 'Why hand me a chili-stained eraser? Gotta stamp it onto white paper to make a pass 🤔'));
         return false;
       },
       { consume: false }
@@ -453,7 +474,7 @@ export const level26 = {
       'xien_que',
       () => {
         if (currentScene !== 'back' || ctx.isFinished()) return false;
-        guard.say('Cảm ơn cháu mà sáng tui ăn 2 ổ bánh mì rồi, có giấy đóng dấu đỏ mới qua được nha...');
+        guard.say(L('Cảm ơn cháu mà sáng tui ăn 2 ổ bánh mì rồi, có giấy đóng dấu đỏ mới qua được nha...', 'Thanks kiddo, but I had 2 banh mi for breakfast—only a red-stamped pass gets you through...'));
         return false;
       },
       { consume: false }
@@ -464,9 +485,9 @@ export const level26 = {
       lostPaperReason = 'vendor';
       sfx.blip();
       guard.say(
-        'Ủa chữ ký Cô Sử - Địa hả? Tui không rành nét chữ đâu, mà thầy dặn phải có DẤU ĐỎ tròn tròn mới mở cổng nha! Tờ này dính dầu mỡ quá, để tui giữ làm miếng lót ly trà đá lát vứt sọt rác cho đỡ xả rác nha, cháu ra tiệm Cô Ba lấy tờ khác đi 🤔🧋'
+        L('Ủa chữ ký Cô Sử - Địa hả? Tui không rành nét chữ đâu, mà thầy dặn phải có DẤU ĐỎ tròn tròn mới mở cổng nha! Tờ này dính dầu mỡ quá, để tui giữ làm miếng lót ly trà đá lát vứt sọt rác cho đỡ xả rác nha, cháu ra tiệm Cô Ba lấy tờ khác đi 🤔🧋', 'Oh, Ms. History-Geo\'s signature? I can\'t read cursive, and the boss said it needs a round RED STAMP! This sheet is greasy anyway—I\'ll use it as an iced tea coaster then bin it. Go grab another sheet at Ms. Ba\'s 🤔🧋')
       );
-      teo.setMood('confused', 'Ủa tờ giấy thành miếng lót ly trà đá luôn rồi!! Thôi chạy về tiệm Photo Cô Ba lấy tờ Giấy Trắng mới vậy 😭📄');
+      teo.setMood('confused', L('Ủa tờ giấy thành miếng lót ly trà đá luôn rồi!! Thôi chạy về tiệm Photo Cô Ba lấy tờ Giấy Trắng mới vậy 😭📄', 'Wait, my note just became a drink coaster!! Guess I\'ll run back to Ms. Ba\'s Copy Shop for fresh White Paper 😭📄'));
       return true;
     });
 
@@ -475,9 +496,9 @@ export const level26 = {
       lostPaperReason = 'john';
       sfx.blip();
       guard.say(
-        'Ủa chữ ký Mr. John hả? Thầy này là giáo viên thỉnh giảng, không nằm trong biên chế giáo viên chính của trường! Tui không dám nhận đâu — tờ này tui giữ lại nộp báo cáo nha, cháu quay lại tiệm Cô Ba lấy tờ khác đi 🤔'
+        L('Ủa chữ ký Mr. John hả? Thầy này là giáo viên thỉnh giảng, không nằm trong biên chế giáo viên chính của trường! Tui không dám nhận đâu — tờ này tui giữ lại nộp báo cáo nha, cháu quay lại tiệm Cô Ba lấy tờ khác đi 🤔', 'Oh, Mr. John\'s signature? He\'s a visiting guest teacher, not permanent staff! Can\'t accept that—I\'ll keep this for my report. Go grab another sheet at Ms. Ba\'s 🤔')
       );
-      teo.setMood('confused', 'Ủa mất luôn tờ giấy rồi!! Thôi chạy về tiệm Photo Cô Ba lấy tờ Giấy Trắng mới vậy 😭📄');
+      teo.setMood('confused', L('Ủa mất luôn tờ giấy rồi!! Thôi chạy về tiệm Photo Cô Ba lấy tờ Giấy Trắng mới vậy 😭📄', 'Aw, he confiscated the paper!! Back to Ms. Ba\'s Copy Shop for fresh White Paper 😭📄'));
       return true;
     });
 
@@ -485,17 +506,17 @@ export const level26 = {
       if (currentScene !== 'back' || ctx.isFinished()) return false;
       ctx.finish();
       hideNavButtons();
-      guard.say('Ngoàm ngoàm... Cũng bình thường à, có cay gì đâu. Mà giấy đóng dấu đỏ đâu cháu? (Bụng thép)');
+      guard.say(L('Ngoàm ngoàm... Cũng bình thường à, có cay gì đâu. Mà giấy đóng dấu đỏ đâu cháu? (Bụng thép)', 'Nom nom... Mild at best, barely spicy. Anyway, where\'s that red-stamped pass? (Iron stomach)'));
       ctx.run(async () => {
         await ctx.wait(1000);
         teo.setMood(
           'cry',
-          'Trời ơi!! Dạ dày bác vẫn làm bằng titan như Màn 18 hả?! Hết sạch tương ớt đóng dấu luôn rồi!! 😭'
+          L('Trời ơi!! Dạ dày bác vẫn làm bằng titan như Màn 18 hả?! Hết sạch tương ớt đóng dấu luôn rồi!! 😭', 'Oh come on!! Is your stomach still lined with titanium like in Level 18?! Now I\'m out of chili sauce for the stamp!! 😭')
         );
         await ctx.wait(1050);
         ctx.lose(
-          '🛡️ DẠ DÀY THÉP KHÔNG GỈ!',
-          'Đưa Xiên Siêu Cay cho Bác Bảo Vệ bụng thép là bác xơi tái ngon lành trong 1 nốt nhạc — hết cả tương ớt để làm con dấu đỏ luôn 🤡'
+          L('🛡️ DẠ DÀY THÉP KHÔNG GỈ!', '🛡️ STAINLESS STEEL STOMACH!'),
+          L('Đưa Xiên Siêu Cay cho Bác Bảo Vệ bụng thép là bác xơi tái ngon lành trong 1 nốt nhạc — hết cả tương ớt để làm con dấu đỏ luôn 🤡', 'Giving the Inferno Skewer to the iron-stomached Guard just gave him a free snack—and wasted all your chili sauce for the red stamp 🤡')
         );
       });
     });
@@ -506,25 +527,25 @@ export const level26 = {
       ctx.finish();
       hideNavButtons();
 
-      teo.setMood('troll', 'Bác Bảo Vệ ơi! Em có Giấy Phép đóng dấu đỏ của Thầy Hiệu Trưởng nè! 📜🔴');
+      teo.setMood('troll', L('Bác Bảo Vệ ơi! Em có Giấy Phép đóng dấu đỏ của Thầy Hiệu Trưởng nè! 📜🔴', 'Mr. Guard! I got The Principal\'s Red-Stamped Gate Pass right here! 📜🔴'));
       ctx.run(async () => {
         await ctx.wait(1050);
-        guard.say('Để tui coi... ừm, có tờ giấy trắng... có dấu hình tròn... màu đỏ chót... đúng chuẩn rồi đó 🤔');
+        guard.say(L('Để tui coi... ừm, có tờ giấy trắng... có dấu hình tròn... màu đỏ chót... đúng chuẩn rồi đó 🤔', 'Let\'s see... uh-huh, white paper... round circle... bright red stamp... checks all the boxes 🤔'));
         await ctx.wait(1350);
-        guard.say('Mà nay dấu trường thơm mùi tương ớt dữ ta... chắc loại mực mới. Thôi đủ dấu đỏ là tui mở cổng sau nha!');
+        guard.say(L('Mà nay dấu trường thơm mùi tương ớt dữ ta... chắc loại mực mới. Thôi đủ dấu đỏ là tui mở cổng sau nha!', 'School ink sure smells strongly of chili sauce today... must be a new brand. Anyway, red stamp means I open the back gate!'));
         await ctx.wait(950);
 
         sfx.clock();
         ctx.scene.setState('gateOpen', true);
-        teo.setMood('troll', 'Cảm ơn Bác Bảo Vệ siêu vô tri ạ!! Vô lớp thôi 🤡💨');
+        teo.setMood('troll', L('Cảm ơn Bác Bảo Vệ siêu vô tri ạ!! Vô lớp thôi 🤡💨', 'Thank you, wonderfully clueless Security Guard!! Off to class 🤡💨'));
         await ctx.wait(550);
 
         await teo.moveTo({ left: '72%', duration: 1200 });
         await teo.fadeOut(500);
 
         ctx.win(
-          '🎉 QUA MÀN 26 — CON DẤU TƯƠNG ỚT!',
-          'Chế con dấu đỏ bằng cục tẩy nhúng tương ớt — Thầy Hiệu Trưởng ngửi phát bắt bài ngay, nhưng Bác Bảo Vệ vô tri nghẹt mũi ở Cổng Sau lại tin sái cổ mở cổng luôn 🤡🌶️'
+          L('🎉 QUA MÀN 26 — CON DẤU TƯƠNG ỚT!', '🎉 LEVEL 26 CLEARED — CHILI SAUCE SEAL!'),
+          L('Chế con dấu đỏ bằng cục tẩy nhúng tương ớt — Thầy Hiệu Trưởng ngửi phát bắt bài ngay, nhưng Bác Bảo Vệ vô tri nghẹt mũi ở Cổng Sau lại tin sái cổ mở cổng luôn 🤡🌶️', 'Crafted a red stamp out of a round eraser and chili sauce—The Principal sniffed it out instantly, but the stuffy-nosed clueless Guard at the Back Gate bought it completely 🤡🌶️')
         );
       });
     });
@@ -545,20 +566,20 @@ export const level26 = {
         hideNavButtons();
         sfx.zap();
         ctx.shakeStage();
-        teo.setMood('cry', 'Á á cổng trước vẫn có điện 220V!! ⚡');
-        principal.setMood('rage', 'Còn dám sờ cổng nữa hả?!');
+        teo.setMood('cry', L('Á á cổng trước vẫn có điện 220V!! ⚡', 'Ow! Front gate is still wired with 220V!! ⚡'));
+        principal.setMood('rage', L('Còn dám sờ cổng nữa hả?!', 'Still daring to touch that gate?!'));
         ctx.run(async () => {
           await ctx.wait(700);
           ctx.lose(
-            '⚡ CỔNG ĐIỆN 220V!',
-            'Cổng trước vẫn giật điện như mọi khi nha em 🤡'
+            L('⚡ CỔNG ĐIỆN 220V!', '⚡ 220V ELECTRIC GATE!'),
+            L('Cổng trước vẫn giật điện như mọi khi nha em 🤡', 'Front gate still packs 220V like always 🤡')
           );
         });
       };
       ctx.scene.hotspot('#gate-doors').onClick(triggerElectricGate, { allowWithItem: true });
       ctx.scene.hotspot('#gate-lock').onClick(triggerElectricGate, { allowWithItem: true });
       ctx.scene.hotspot('#rules-board').onClick(
-        () => teo.say('Nội quy ghi: "Ra vào cổng phải có giấy đóng dấu đỏ của Ban Giám Hiệu" 📜'),
+        () => teo.say(L('Nội quy ghi: "Ra vào cổng phải có giấy đóng dấu đỏ của Ban Giám Hiệu" 📜', 'Rules say: "Entry requires a pass bearing the Administration\'s red stamp" 📜')),
         { allowWithItem: true }
       );
       updateNavButtons();
@@ -578,14 +599,14 @@ export const level26 = {
           if (currentScene !== 'street' || ctx.isFinished()) return;
           ctx.finish();
           hideNavButtons();
-          teo.setMood('troll', 'Thôi làm giấy mệt quá, vô làm ván game tới trưa cho khỏe... 🎮');
+          teo.setMood('troll', L('Thôi làm giấy mệt quá, vô làm ván game tới trưa cho khỏe... 🎮', 'Forging passes is tiring, might as well game till noon... 🎮'));
           ctx.run(async () => {
             await teo.moveTo({ left: '11%', duration: 900 });
             await teo.fadeOut(450);
             await ctx.wait(400);
             ctx.lose(
-              '🎮 BỎ HỌC ĐI NET!',
-              'Vô Cybernet cày rank thì sướng thật nhưng Tèo vẫn chưa vào trường đâu nha 🤡'
+              L('🎮 BỎ HỌC ĐI NET!', '🎮 DITCHED FOR GAMING!'),
+              L('Vô Cybernet cày rank thì sướng thật nhưng Tèo vẫn chưa vào trường đâu nha 🤡', 'Grinding ranked in the Cybernet feels great, except Tèo still isn\'t in school 🤡')
             );
           });
         },
@@ -596,27 +617,27 @@ export const level26 = {
       const pickWhitePaper = () => {
         if (currentScene !== 'street' || ctx.isFinished()) return;
         if (inventory.has('giay_trang')) {
-          teo.say('Đang cầm sẵn 1 tờ Giấy Trắng rồi, lấy nhiều cô Ba la á!');
+          teo.say(L('Đang cầm sẵn 1 tờ Giấy Trắng rồi, lấy nhiều cô Ba la á!', 'Already holding 1 White Paper—take more and Ms. Ba will yell!'));
           return;
         }
         if (inventory.has('giay_phep_gia')) {
-          teo.say('Đóng dấu xong Giấy Dấu Đỏ rồi nè, mang ra Cổng Sau đưa Bác Bảo Vệ thôi! 📜');
+          teo.say(L('Đóng dấu xong Giấy Dấu Đỏ rồi nè, mang ra Cổng Sau đưa Bác Bảo Vệ thôi! 📜', 'Red-Stamped Pass is ready! Bring it to the Guard at the Back Gate! 📜'));
           return;
         }
         inventory.add({
           id: 'giay_trang',
-          name: 'Giấy Trắng',
+          name: L('Giấy Trắng', 'White Paper'),
           icon: '📄',
-          desc: 'Tờ giấy trắng tinh — cần đóng thêm "con dấu đỏ" cho uy tín!'
+          desc: L('Tờ giấy trắng tinh — cần đóng thêm "con dấu đỏ" cho uy tín!', 'Crisp blank sheet — needs a "red stamp" to look legit!')
         });
         if (lostPaperReason === 'john') {
           lostPaperReason = null;
-          teo.say('May quá tiệm Cô Ba vẫn còn giấy! Lấy lại tờ Giấy Trắng mới rồi — lần này đừng đưa Mr. John ký bậy nữa 📄');
+          teo.say(L('May quá tiệm Cô Ba vẫn còn giấy! Lấy lại tờ Giấy Trắng mới rồi — lần này đừng đưa Mr. John ký bậy nữa 📄', 'Phew, Ms. Ba still had paper! Got a fresh White Paper — no more asking Mr. John to sign 📄'));
         } else if (lostPaperReason === 'vendor') {
           lostPaperReason = null;
-          teo.say('Lấy lại tờ Giấy Trắng mới rồi! Nhờ Cô Xiên Bẩn ký tiếp là thành miếng lót ly trà đá nữa đó 📄🧋');
+          teo.say(L('Lấy lại tờ Giấy Trắng mới rồi! Nhờ Cô Xiên Bẩn ký tiếp là thành miếng lót ly trà đá nữa đó 📄🧋', 'Got a fresh White Paper! Ask the Skewer Vendor to sign again and it\'ll just be another drink coaster 📄🧋'));
         } else {
-          teo.say('Xin được tờ Giấy A4 trắng tinh ở tiệm Photo Cô Ba nè! 📄');
+          teo.say(L('Xin được tờ Giấy A4 trắng tinh ở tiệm Photo Cô Ba nè! 📄', 'Scored a crisp blank A4 sheet from Ms. Ba\'s Copy Shop! 📄'));
         }
       };
       ctx.scene.hotspot('#paper-stack').onClick(pickWhitePaper, { allowWithItem: true });
@@ -628,7 +649,7 @@ export const level26 = {
         () => {
           if (currentScene !== 'street' || ctx.isFinished()) return false;
           sfx.click();
-          teo.say('Photo tờ giấy trắng thì nó... vẫn ra tờ giấy trắng thôi mà 🤡');
+          teo.say(L('Photo tờ giấy trắng thì nó... vẫn ra tờ giấy trắng thôi mà 🤡', 'Photocopying blank paper just gives you... more blank paper 🤡'));
           return false;
         },
         { consume: false }
@@ -637,9 +658,9 @@ export const level26 = {
         () => {
           if (currentScene !== 'street' || ctx.isFinished()) return;
           if (!inventory.has('giay_trang') && !inventory.has('giay_phep_gia')) {
-            teo.say('Chồng giấy trắng để ngay góc máy Photo hoặc trên kệ phía sau kìa, bấm lấy 1 tờ thử xem! 📄');
+            teo.say(L('Chồng giấy trắng để ngay góc máy Photo hoặc trên kệ phía sau kìa, bấm lấy 1 tờ thử xem! 📄', 'There\'s a stack of white paper by the Photocopier or on the back shelf—grab a sheet! 📄'));
           } else {
-            teo.say('Lấy được Giấy Trắng rồi, giờ kiếm "mực dấu đỏ" với "con dấu" đóng lên thôi! 🔴');
+            teo.say(L('Lấy được Giấy Trắng rồi, giờ kiếm "mực dấu đỏ" với "con dấu" đóng lên thôi! 🔴', 'Got the White Paper—now find "red ink" and a "stamp" to press onto it! 🔴'));
           }
         },
         { allowWithItem: true }
@@ -650,18 +671,18 @@ export const level26 = {
         () => {
           if (currentScene !== 'street' || ctx.isFinished()) return;
           if (tookChili) {
-            teo.say('Lấy chai Tương Ớt rồi! Màu đỏ chót y như mực dấu luôn 🌶️');
+            teo.say(L('Lấy chai Tương Ớt rồi! Màu đỏ chót y như mực dấu luôn 🌶️', 'Already took the Chili Sauce! Bright red just like stamp ink 🌶️'));
             return;
           }
           tookChili = true;
           ctx.scene.hotspot('#chili-bottle').setVisible(false);
           inventory.add({
             id: 'tuong_ot',
-            name: 'Tương Ớt Đỏ',
+            name: L('Tương Ớt Đỏ', 'Red Chili Sauce'),
             icon: '🌶️',
-            desc: 'Đỏ rực như mực con dấu... chỉ hơi nồng mùi ớt!'
+            desc: L('Đỏ rực như mực con dấu... chỉ hơi nồng mùi ớt!', 'Vibrant red like stamp ink... just slightly spicy-smelling!')
           });
-          teo.setMood('troll', 'Chôm được chai Tương Ớt đỏ chót! Màu này làm mực dấu bao chuẩn 🌶️🤡');
+          teo.setMood('troll', L('Chôm được chai Tương Ớt đỏ chót! Màu này làm mực dấu bao chuẩn 🌶️🤡', 'Snagged the bright red Chili Sauce! This color makes top-tier stamp ink 🌶️🤡'));
         },
         { allowWithItem: true }
       );
@@ -671,17 +692,17 @@ export const level26 = {
         () => {
           if (currentScene !== 'street' || ctx.isFinished()) return;
           if (tookSkewer) {
-            teo.say('Lấy một xiên thôi, ăn nhiều đau bụng á!');
+            teo.say(L('Lấy một xiên thôi, ăn nhiều đau bụng á!', 'Just one skewer—eat too many and your stomach\'s doomed!'));
             return;
           }
           tookSkewer = true;
           inventory.add({
             id: 'xien_que',
-            name: 'Xiên Bẩn',
+            name: L('Xiên Bẩn', 'Street Skewer'),
             icon: '🍢',
-            desc: 'Xiên nướng 5k trước cổng trường — ăn vô chưa biết hên xui.'
+            desc: L('Xiên nướng 5k trước cổng trường — ăn vô chưa biết hên xui.', '5k street skewer — eating it is pure Russian roulette.')
           });
-          teo.say('Làm thêm cây Xiên Bẩn bỏ túi phòng hờ nè 🍢');
+          teo.say(L('Làm thêm cây Xiên Bẩn bỏ túi phòng hờ nè 🍢', 'Pocketed a Street Skewer just in case 🍢'));
         },
         { allowWithItem: true }
       );
@@ -690,7 +711,7 @@ export const level26 = {
       ctx.scene.hotspot('#stationery-shelves').onClick(
         () => {
           if (currentScene !== 'street' || ctx.isFinished()) return;
-          teo.say('Nhà sách hết bán mực dấu đỏ mất tiêu rồi... chắc phải tự chế dấu từ đồ khác! 🤔');
+          teo.say(L('Nhà sách hết bán mực dấu đỏ mất tiêu rồi... chắc phải tự chế dấu từ đồ khác! 🤔', 'The bookstore is out of red stamp pads... guess I\'ll have to DIY a stamp! 🤔'));
         },
         { allowWithItem: true }
       );
@@ -705,7 +726,7 @@ export const level26 = {
       guard.setVisible(true);
       guard.setPos({ left: '44%', bottom: '13%', zIndex: 11 });
       guard.setState('outsideMode', true).setState('hasBread', false);
-      guard.say('Ra Cổng Sau ngồi cho mát... ai có giấy đóng dấu đỏ thì tui mới mở cổng nha.');
+      guard.say(L('Ra Cổng Sau ngồi cho mát... ai có giấy đóng dấu đỏ thì tui mới mở cổng nha.', 'Moved to the Back Gate for a breeze... only opening for folks with a red-stamped pass.'));
       teo.setPos({ left: '15%', bottom: '13%', zIndex: 10 });
       ctx.scene.setState('gateOpen', false);
 
@@ -714,17 +735,17 @@ export const level26 = {
         () => {
           if (currentScene !== 'back' || ctx.isFinished()) return;
           if (tookEraser) {
-            teo.say('Lấy được Cục Tẩy Khắc Tròn trong thùng rác rồi! 🧽');
+            teo.say(L('Lấy được Cục Tẩy Khắc Tròn trong thùng rác rồi! 🧽', 'Already grabbed the Round Eraser from the trash! 🧽'));
             return;
           }
           tookEraser = true;
           inventory.add({
             id: 'cuc_tay_tron',
-            name: 'Cục Tẩy Tròn',
+            name: L('Cục Tẩy Tròn', 'Round Eraser'),
             icon: '🧽',
-            desc: 'Cục tẩy cũ bị ai khắc thành hình tròn y chang mặt con dấu!'
+            desc: L('Cục tẩy cũ bị ai khắc thành hình tròn y chang mặt con dấu!', 'An old eraser carved into a circle just like a stamp face!')
           });
-          teo.setMood('troll', 'Á! Nhặt được Cục Tẩy bị khắc hình tròn y như mặt con dấu nè! Giờ kiếm gì màu đỏ nhúng vô thôi 🧽🤡');
+          teo.setMood('troll', L('Á! Nhặt được Cục Tẩy bị khắc hình tròn y như mặt con dấu nè! Giờ kiếm gì màu đỏ nhúng vô thôi 🧽🤡', 'Aha! Found a Round Eraser carved just like a stamp! Now find something red to dip it in 🧽🤡'));
         },
         { allowWithItem: true }
       );
@@ -732,18 +753,18 @@ export const level26 = {
       // 2. Cổng sau & ổ khóa
       const promptBackGate = () => {
         if (currentScene !== 'back' || ctx.isFinished()) return;
-        guard.say('Cổng sau khóa cứng rồi, đưa tui xem Giấy Phép Đóng Dấu Đỏ thì tui mới mở cho vào nha.');
+        guard.say(L('Cổng sau khóa cứng rồi, đưa tui xem Giấy Phép Đóng Dấu Đỏ thì tui mới mở cho vào nha.', 'Back gate is locked tight—show me a Red-Stamped Gate Pass and I\'ll open it.'));
       };
       ctx.scene.hotspot('#gate-doors').onClick(promptBackGate, { allowWithItem: true });
       ctx.scene.hotspot('#gate-lock').onClick(promptBackGate, { allowWithItem: true });
 
       // 3. Nắp cống & Camera
       ctx.scene.hotspot('#back-manhole').onClick(
-        () => teo.say('Nắp cống hàn chết luôn rồi, hết chui cống như Màn 12 nha!'),
+        () => teo.say(L('Nắp cống hàn chết luôn rồi, hết chui cống như Màn 12 nha!', 'Manhole cover is welded shut—no sewer sneaking like Level 12!')),
         { allowWithItem: true }
       );
       ctx.scene.hotspot('#back-camera').onClick(
-        () => guard.say('Camera cổng sau tắt nguồn tiết kiệm điện rồi, có mỗi tui ngồi canh thôi...'),
+        () => guard.say(L('Camera cổng sau tắt nguồn tiết kiệm điện rồi, có mỗi tui ngồi canh thôi...', 'Back gate camera is powered off to save electricity—just me watching here...')),
         { allowWithItem: true }
       );
 

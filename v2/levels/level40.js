@@ -1,24 +1,36 @@
 export const level40 = {
   id: 'level_40',
-  title: 'Màn 40: Ngày Thi Học Kỳ 2 (Part 2 Finale)',
-  hint: '06:30 đi siêu sớm ngày thi Học Kỳ 2, cổng mở toang, Thầy cũng mời vào... vô thi thôi! ✏️',
+  title: { vi: 'Màn 40: Ngày Thi Học Kỳ 2 (Part 2 Finale)', en: 'Level 40: Semester 2 Finals (Part 2 Finale)' },
+  hint: {
+    vi: '06:30 đi siêu sớm ngày thi Học Kỳ 2, cổng mở toang, Thầy cũng mời vào... vô thi thôi! ✏️',
+    en: 'Arriving super early at 06:30 on Semester 2 Exam Day—gate is wide open, Principal welcomes you in... let\'s ace this! ✏️'
+  },
   hints: [
-    'Khi bấm cổng lần đầu, Tèo mới nhớ mình mang đủ Casio rồi nhưng lại QUÊN BÚT TÔ TRẮC NGHIỆM! Đừng cố đi thi tay không ở lần bấm thứ hai nhé.',
-    'Máy quét phiếu trắc nghiệm OMR rất kén bút: Bút Lông Dầu (thùng rác) lem giấy, Bút Chì Kim (bụi cây) dễ gãy ngòi, Bút Bi (Nhà Sách) không tẩy/quét được, còn Bút Chì 4H (Thầy KHTN) thì quá nhạt! Ai bên Phố đang giữ cây Bút Chì 2B chuẩn?',
     {
-      text: '1) Sang Phố Cổng Trường: bấm vào Mr. John để mượn cây ✏️ Bút Chì 2B chuẩn.\n2) Về Cổng Trường rồi bấm thẳng vào Cổng (hoặc dùng Bút Chì 2B lên Tèo/Thầy) để vào phòng thi phá đảo Part 2!',
+      vi: 'Khi bấm cổng lần đầu, Tèo mới nhớ mình mang đủ Casio rồi nhưng lại QUÊN BÚT TÔ TRẮC NGHIỆM! Đừng cố đi thi tay không ở lần bấm thứ hai nhé.',
+      en: 'Clicking the gate once reminds Tèo he packed his Casio calculator... but FORGOT HIS SCANTRON PENCIL! Do not walk in empty-handed on the second click.'
+    },
+    {
+      vi: 'Máy quét phiếu trắc nghiệm OMR rất kén bút: Bút Lông Dầu (thùng rác) lem giấy, Bút Chì Kim (bụi cây) dễ gãy ngòi, Bút Bi (Nhà Sách) không tẩy/quét được, còn Bút Chì 4H (Thầy KHTN) thì quá nhạt! Ai bên Phố đang giữ cây Bút Chì 2B chuẩn?',
+      en: 'The OMR bubble-sheet scanner is super picky: Permanent Marker (trash) bleeds through, Mech Pencil (bushes) snaps easily, Ballpoint Pen (Bookstore) cannot be erased/scanned, and 4H Pencil (Science Teacher) is way too faint! Who on School Street has a standard 2B Pencil?'
+    },
+    {
+      text: {
+        vi: '1) Sang Phố Cổng Trường: bấm vào Mr. John để mượn cây ✏️ Bút Chì 2B chuẩn.\n2) Về Cổng Trường rồi bấm thẳng vào Cổng (hoặc dùng Bút Chì 2B lên Tèo/Thầy) để vào phòng thi phá đảo Part 2!',
+        en: '1) Go to School Street: click Mr. John to borrow his standard ✏️ 2B Pencil.\n2) Return to the School Gate and click the Gate (or use the 2B Pencil on Tèo/Principal) to enter the exam room and beat Part 2!'
+      },
       getTargets: ctx => {
         const s = ctx.state.getHintState?.() || {};
         if (!s.took2B) {
           if (s.currentScene !== 'street') {
-            return [{ el: '#scene-switch-btn', label: '1️⃣ Sang Phố tìm Bút Chì 2B' }];
+            return [{ el: '#scene-switch-btn', label: ctx.L('1️⃣ Sang Phố tìm Bút Chì 2B', '1️⃣ Go to Street for 2B Pencil') }];
           }
-          return [{ el: s.johnEl, label: '1️⃣ Mượn Bút Chì 2B từ Mr. John' }];
+          return [{ el: s.johnEl, label: ctx.L('1️⃣ Mượn Bút Chì 2B từ Mr. John', '1️⃣ Borrow 2B Pencil from Mr. John') }];
         }
         if (s.currentScene !== 'front') {
-          return [{ el: '#scene-switch-btn', label: '2️⃣ Về Cổng Trường đi thi!' }];
+          return [{ el: '#scene-switch-btn', label: ctx.L('2️⃣ Về Cổng Trường đi thi!', '2️⃣ Back to Gate for exam!') }];
         }
-        return [{ el: '#gate-doors', label: '2️⃣ Bấm vào cổng đi thi!' }];
+        return [{ el: '#gate-doors', label: ctx.L('2️⃣ Bấm vào cổng đi thi!', '2️⃣ Click gate to take exam!') }];
       }
     }
   ],
@@ -27,24 +39,33 @@ export const level40 = {
   actors: {
     guard: {
       mood: 'blank',
-      speech: 'Chúc thi Học Kỳ 2 tốt nha... cây 2B của tui hồi sáng cho Mr. John bên Phố mượn rồi 🗿✏️'
+      speech: {
+        vi: 'Chúc thi Học Kỳ 2 tốt nha... cây 2B của tui hồi sáng cho Mr. John bên Phố mượn rồi 🗿✏️',
+        en: 'Good luck on your Semester 2 finals... I lent my 2B pencil to Mr. John out on the street earlier 🗿✏️'
+      }
     },
     principal: {
       left: '67%',
       mood: 'troll',
-      speech: 'Ồ nay đi sớm thế Tèo! Thi Học Kỳ 2 môn Trắc Nghiệm đó, cổng mở rồi vô phòng thi luôn đi em!'
+      speech: {
+        vi: 'Ồ nay đi sớm thế Tèo! Thi Học Kỳ 2 môn Trắc Nghiệm đó, cổng mở rồi vô phòng thi luôn đi em!',
+        en: 'Whoa, early for once, Tèo! Today is the Multiple-Choice Semester 2 exam—gate is open, head right into the exam room!'
+      }
     },
     teo: {
       left: '15%',
       bottom: '13%',
       zIndex: 10,
       mood: 'troll',
-      speech: 'Haha 06:30 siêu sớm ngày thi Học Kỳ 2! Lần này cầm sẵn Casio fx-580VN X rồi, vào thẳng cổng thôi 🤡'
+      speech: {
+        vi: 'Haha 06:30 siêu sớm ngày thi Học Kỳ 2! Lần này cầm sẵn Casio fx-580VN X rồi, vào thẳng cổng thôi 🤡',
+        en: 'Haha 06:30 super early on Semester 2 Exam Day! Got my Casio fx-580VN X ready—straight through the gate we go 🤡'
+      }
     }
   },
 
   setup(ctx) {
-    const { hud, sfx, inventory } = ctx;
+    const { hud, sfx, inventory, L } = ctx;
     const teo = ctx.actor('teo');
     const principal = ctx.actor('principal');
     const guard = ctx.actor('guard');
@@ -64,7 +85,7 @@ export const level40 = {
       zIndex: 12,
       width: 'clamp(82px, 8.2vw, 114px)',
       height: 'clamp(118px, 11.8vw, 164px)',
-      speech: 'Nay thi Trắc Nghiệm Học Kỳ 2 đó, run quá!'
+      speech: L('Nay thi Trắc Nghiệm Học Kỳ 2 đó, run quá!', 'Semester 2 multiple-choice finals today—so nervous!')
     });
     const femaleStudent = ctx.spawn('female_student', {
       left: '45%',
@@ -72,7 +93,7 @@ export const level40 = {
       zIndex: 12,
       width: 'clamp(82px, 8.2vw, 114px)',
       height: 'clamp(118px, 11.8vw, 164px)',
-      speech: 'Nhớ tô bằng đúng chuẩn bút chì cho máy OMR quét nha Tèo 🤭'
+      speech: L('Nhớ tô bằng đúng chuẩn bút chì cho máy OMR quét nha Tèo 🤭', 'Make sure to bubble with the right pencil for the OMR scanner, Tèo 🤭')
     });
 
     // Dàn NPC ở Phố Cổng Trường (giữ các loại bút thật & bẫy)
@@ -105,18 +126,35 @@ export const level40 = {
     [vendor, scienceTeacher, mrJohn].forEach(n => n.setVisible(false));
 
     maleStudent.onClick(
-      () => maleStudent.say('Tui mang có đúng 1 cây 2B dự phòng cũng không cho mượn đâu!'),
+      () =>
+        maleStudent.say(
+          L(
+            'Tui mang có đúng 1 cây 2B dự phòng cũng không cho mượn đâu!',
+            "I only brought one spare 2B pencil and I'm NOT lending it out!"
+          )
+        ),
       { allowWithItem: true }
     );
     femaleStudent.onClick(
-      () => femaleStudent.say('Đừng hỏi tui! Nghe nói ngoài Phố có thầy cô cầm đủ loại bút lắm đó 🤭'),
+      () =>
+        femaleStudent.say(
+          L(
+            'Đừng hỏi tui! Nghe nói ngoài Phố có thầy cô cầm đủ loại bút lắm đó 🤭',
+            'Don\'t ask me! Heard teachers out on the Street have all kinds of pens and pencils 🤭'
+          )
+        ),
       { allowWithItem: true }
     );
 
     vendor.onClick(
       () => {
         if (currentScene !== 'street' || ctx.isFinished()) return;
-        vendor.say('Sáng sớm cô bán xiên cho sĩ tử ăn lấy sức thôi, đừng lấy que xiên vô phòng thi tô giấy nha con 🍢');
+        vendor.say(
+          L(
+            'Sáng sớm cô bán xiên cho sĩ tử ăn lấy sức thôi, đừng lấy que xiên vô phòng thi tô giấy nha con 🍢',
+            "I'm just selling morning skewers for exam energy—don't bring skewer sticks to bubble your answer sheet kiddo 🍢"
+          )
+        );
       },
       { allowWithItem: true }
     );
@@ -126,18 +164,31 @@ export const level40 = {
       () => {
         if (currentScene !== 'street' || ctx.isFinished()) return;
         if (took4H) {
-          scienceTeacher.say('Cây 4H đó thầy dùng kẻ đồ thị Vật lý sắc nét lắm luôn!');
+          scienceTeacher.say(
+            L(
+              'Cây 4H đó thầy dùng kẻ đồ thị Vật lý sắc nét lắm luôn!',
+              'That 4H pencil draws razor-sharp Physics graphs!'
+            )
+          );
           return;
         }
         took4H = true;
         inventory.add({
           id: 'but_4h',
-          name: 'Bút Chì 4H',
+          name: L('Bút Chì 4H', '4H Pencil'),
           icon: '✏️',
-          desc: 'Bút chì kỹ thuật độ cứng 4H — nét mảnh và cứng!'
+          desc: L('Bút chì kỹ thuật độ cứng 4H — nét mảnh và cứng!', '4H technical drafting pencil — ultra-hard and faint!')
         });
-        scienceTeacher.say('Thầy có cây bút chì 4H siêu cứng chuyên vẽ hình nè, em cầm tạm đi thi nhé! ✏️');
-        teo.setMood('troll', 'Xin được cây Bút Chì 4H từ Thầy KHTN rồi ✏️');
+        scienceTeacher.say(
+          L(
+            'Thầy có cây bút chì 4H siêu cứng chuyên vẽ hình nè, em cầm tạm đi thi nhé! ✏️',
+            'I have a super-hard 4H drafting pencil here—borrow it for your exam! ✏️'
+          )
+        );
+        teo.setMood(
+          'troll',
+          L('Xin được cây Bút Chì 4H từ Thầy KHTN rồi ✏️', 'Scored a 4H Pencil from the Science Teacher ✏️')
+        );
       },
       { allowWithItem: true }
     );
@@ -153,12 +204,18 @@ export const level40 = {
         took2B = true;
         inventory.add({
           id: 'but_2b',
-          name: 'Bút Chì 2B',
+          name: L('Bút Chì 2B', '2B Pencil'),
           icon: '✏️',
-          desc: 'Bút chì 2B chuẩn bộ GD&ĐT để tô phiếu trắc nghiệm OMR!'
+          desc: L(
+            'Bút chì 2B chuẩn bộ GD&ĐT để tô phiếu trắc nghiệm OMR!',
+            'Exam-board standard 2B pencil for OMR multiple-choice bubble sheets!'
+          )
         });
         mrJohn.setMood('troll', 'Oh! The Guard lent me this 2B pencil! Here, take it for your exam! 🇬🇧✏️');
-        teo.setMood('troll', 'Mượn được cây Bút Chì 2B xịn từ Mr. John rồi!! Về cổng vào thi thôi ✏️🤡');
+        teo.setMood(
+          'troll',
+          L('Mượn được cây Bút Chì 2B xịn từ Mr. John rồi!! Về cổng vào thi thôi ✏️🤡', 'Borrowed a legit 2B Pencil from Mr. John!! Back to the gate for the exam ✏️🤡')
+        );
       },
       { allowWithItem: true }
     );
@@ -168,7 +225,7 @@ export const level40 = {
     switchBtn.id = 'scene-switch-btn';
     switchBtn.type = 'button';
     switchBtn.className = 'is-left';
-    switchBtn.textContent = '⬅️ Phố Cổng Trường';
+    switchBtn.textContent = L('⬅️ Phố Cổng Trường', '⬅️ School Street');
     ctx.overlay(switchBtn);
 
     ctx.state.getHintState = () => ({
@@ -186,11 +243,17 @@ export const level40 = {
 
       teo.setMood(
         'troll',
-        'Đủ Bút Chì 2B + Casio rồi!! Tèo vào thi Học Kỳ 2 đây — hẹn gặp lại ở Part 3 nhé!! ✏️🤡🏆'
+        L(
+          'Đủ Bút Chì 2B + Casio rồi!! Tèo vào thi Học Kỳ 2 đây — hẹn gặp lại ở Part 3 nhé!! ✏️🤡🏆',
+          'Got my 2B Pencil + Casio!! Off to Semester 2 Finals — see you all in Part 3!! ✏️🤡🏆'
+        )
       );
       principal.setMood(
         'troll',
-        'Chuẩn bị kỹ lắm Tèo! Chúc em thi Học Kỳ 2 đạt điểm cao — sang Part 3 nhớ tiếp tục đi sớm nha!'
+        L(
+          'Chuẩn bị kỹ lắm Tèo! Chúc em thi Học Kỳ 2 đạt điểm cao — sang Part 3 nhớ tiếp tục đi sớm nha!',
+          'Well prepared, Tèo! Ace those Semester 2 finals—and keep showing up early in Part 3!'
+        )
       );
 
       ctx.run(async () => {
@@ -200,8 +263,11 @@ export const level40 = {
         await teo.fadeOut(750);
 
         ctx.win(
-          '🏆 PHÁ ĐẢO PART 2 (40/40)!',
-          'Ngày thi Học Kỳ 2 Tèo đi siêu sớm 06:30... nhưng lại quên Bút Chì 2B tô trắc nghiệm! May mà mượn kịp từ Mr. John giữa rừng bút bẫy. Chúc mừng bạn đã hoàn thành trọn vẹn Part 2 của Tèo Đi Học Trễ! 🤡🎉'
+          L('🏆 PHÁ ĐẢO PART 2 (40/40)!', '🏆 PART 2 CLEARED (40/40)!'),
+          L(
+            'Ngày thi Học Kỳ 2 Tèo đi siêu sớm 06:30... nhưng lại quên Bút Chì 2B tô trắc nghiệm! May mà mượn kịp từ Mr. John giữa rừng bút bẫy. Chúc mừng bạn đã hoàn thành trọn vẹn Part 2 của Tèo Đi Học Trễ! 🤡🎉',
+            'On Semester 2 Exam Day, Tèo arrived super early at 06:30... only to forget his 2B Scantron Pencil! Luckily he borrowed one from Mr. John amidst a sea of decoy pens. Congrats on beating all of Part 2! 🤡🎉'
+          )
         );
       });
     };
@@ -228,48 +294,60 @@ export const level40 = {
     const trapMarker = () =>
       triggerWrongPenTrap(
         null,
-        'Cầm cây Bút Lông Dầu tô cho đậm nét nổi bật luôn nè 🖍️🤡',
-        'Á mực bút lông thấm nát bét sang mặt sau làm kẹt máy chấm luôn rồi!! 😭',
+        L('Cầm cây Bút Lông Dầu tô cho đậm nét nổi bật luôn nè 🖍️🤡', 'Gonna bubble with this Permanent Marker so my answers really pop 🖍️🤡'),
+        L('Á mực bút lông thấm nát bét sang mặt sau làm kẹt máy chấm luôn rồi!! 😭', 'Ack, marker ink bled straight through the sheet and jammed the scanner!! 😭'),
         'rage',
-        'AI LẤY BÚT LÔNG DẦU TÔ PHIẾU TRẮC NGHIỆM VẬY HẢ?! HỦY BÀI THI!! 🤬',
-        '🖤 LEM LUỐC CẢ PHIẾU THI!',
-        'Dùng Bút Lông Dầu tô trắc nghiệm làm mực thấm nát sang mặt sau, máy quét OMR kẹt giấy luôn 🤡'
+        L('AI LẤY BÚT LÔNG DẦU TÔ PHIẾU TRẮC NGHIỆM VẬY HẢ?! HỦY BÀI THI!! 🤬', 'WHO USED A PERMANENT MARKER ON A SCANTRON SHEET?! EXAM VOIDED!! 🤬'),
+        L('🖤 LEM LUỐC CẢ PHIẾU THI!', '🖤 BLEED-THROUGH DISASTER!'),
+        L(
+          'Dùng Bút Lông Dầu tô trắc nghiệm làm mực thấm nát sang mặt sau, máy quét OMR kẹt giấy luôn 🤡',
+          'Permanent Marker ink bled through the back of the answer sheet and jammed the OMR machine 🤡'
+        )
       );
 
     // Bẫy 2: Bút Chì Kim 0.3mm (Bụi cây Cổng Trước)
     const trapMechPencil = () =>
       triggerWrongPenTrap(
         null,
-        'Bút Chì Kim 0.3mm nét nhỏ xinh, vô phòng thi tô nhẹ nhàng thôi ✏️',
-        'Á ngòi chì gãy rắc liên tục, hết giờ mới tô được đúng 5 câu!! 😭',
+        L('Bút Chì Kim 0.3mm nét nhỏ xinh, vô phòng thi tô nhẹ nhàng thôi ✏️', 'Nice 0.3mm Mechanical Pencil—light and dainty for bubbling ✏️'),
+        L('Á ngòi chì gãy rắc liên tục, hết giờ mới tô được đúng 5 câu!! 😭', 'Ack, the lead keeps snapping—time ran out after bubbling 5 questions!! 😭'),
         'troll',
-        'Ngòi mảnh như sợi tóc thế kia tô tới sang năm mới xong 50 câu nhé Tèo 🤡',
-        '💔 GÃY NGÒI SUỐT BUỔI!',
-        'Bút Chì Kim 0.3mm ngòi quá mảnh, vừa ấn là gãy rắc khiến Tèo tô không kịp giờ nộp bài 🤡'
+        L('Ngòi mảnh như sợi tóc thế kia tô tới sang năm mới xong 50 câu nhé Tèo 🤡', 'Hair-thin 0.3mm lead will take you till next year to fill 50 bubbles, Tèo 🤡'),
+        L('💔 GÃY NGÒI SUỐT BUỔI!', '💔 BROKEN LEAD ALL EXAM!'),
+        L(
+          'Bút Chì Kim 0.3mm ngòi quá mảnh, vừa ấn là gãy rắc khiến Tèo tô không kịp giờ nộp bài 🤡',
+          '0.3mm Mechanical Pencil lead was way too fragile—snapped on every bubble until time ran out 🤡'
+        )
       );
 
     // Bẫy 3: Bút Bi Mực Xanh (Nhà sách Phố)
     const trapBallpoint = () =>
       triggerWrongPenTrap(
         null,
-        'Bút bi viết chữ đẹp sẵn tiện lấy tô đáp án A B C D luôn 🖊️🤡',
-        'Á lỡ tô nhầm câu 12 bằng bút bi không tẩy được, máy chấm OMR cũng không đọc mực bi!! 😭',
+        L('Bút bi viết chữ đẹp sẵn tiện lấy tô đáp án A B C D luôn 🖊️🤡', 'Smooth ballpoint pen—might as well bubble A B C D with it too 🖊️🤡'),
+        L('Á lỡ tô nhầm câu 12 bằng bút bi không tẩy được, máy chấm OMR cũng không đọc mực bi!! 😭', 'Ack, mis-bubbled #12 in permanent ink AND the OMR scanner ignores ballpoint ink!! 😭'),
         'rage',
-        'PHIẾU TRẮC NGHIỆM MÀ TÔ BÚT BI HẢ TÈO?! 0 ĐIỂM VỀ CHỖ!! 📏',
-        '🖊️ BÚT BI KHÔNG QUÉT ĐƯỢC!',
-        'Máy quét phiếu trắc nghiệm chỉ đọc than chì và bút bi thì tô nhầm không tẩy được — phải dùng Bút Chì 2B chuẩn chứ 🤡'
+        L('PHIẾU TRẮC NGHIỆM MÀ TÔ BÚT BI HẢ TÈO?! 0 ĐIỂM VỀ CHỖ!! 📏', 'BALLPOINT INK ON AN OMR SCANTRON?! ZERO POINTS, SIT DOWN!! 📏'),
+        L('🖊️ BÚT BI KHÔNG QUÉT ĐƯỢC!', '🖊️ UNSCANNABLE BALLPOINT!'),
+        L(
+          'Máy quét phiếu trắc nghiệm chỉ đọc than chì và bút bi thì tô nhầm không tẩy được — phải dùng Bút Chì 2B chuẩn chứ 🤡',
+          'OMR scanners only read graphite and ballpoint cannot be erased—you need a proper 2B Pencil 🤡'
+        )
       );
 
     // Bẫy 4: Bút Chì 4H (Thầy KHTN ở Phố)
     const trap4H = () =>
       triggerWrongPenTrap(
         null,
-        'Bút Chì 4H của Thầy KHTN uy tín 100%, vô phòng thi thôi!! ✏️',
-        'Ơ sao tô hết sức mà nét chì 4H mờ tịt, máy chấm OMR quét ra 0.0 điểm vậy trời?! 😭',
+        L('Bút Chì 4H của Thầy KHTN uy tín 100%, vô phòng thi thôi!! ✏️', 'Science Teacher\'s 4H Pencil is 100% legit, exam time!! ✏️'),
+        L('Ơ sao tô hết sức mà nét chì 4H mờ tịt, máy chấm OMR quét ra 0.0 điểm vậy trời?! 😭', 'Wait, I pressed as hard as I could and the 4H marks were so faint the OMR read 0.0?! 😭'),
         'troll',
-        '4H cứng như đá thế kia máy quét không thấy vết chì đâu em ơi — 0 điểm tròn nhé 🤡',
-        '✏️ CHÌ 4H QUÁ NHẠT!',
-        'Bút Chì 4H ruột quá cứng và nhạt màu — máy quét trắc nghiệm đọc không ra chấm luôn 0 điểm (chỉ có 2B mới chuẩn!) 🤡'
+        L('4H cứng như đá thế kia máy quét không thấy vết chì đâu em ơi — 0 điểm tròn nhé 🤡', '4H lead is hard as a rock—the scanner saw blank bubbles! Flat zero 🤡'),
+        L('✏️ CHÌ 4H QUÁ NHẠT!', '✏️ 4H LEAD TOO FAINT!'),
+        L(
+          'Bút Chì 4H ruột quá cứng và nhạt màu — máy quét trắc nghiệm đọc không ra chấm luôn 0 điểm (chỉ có 2B mới chuẩn!) 🤡',
+          '4H Pencil lead is far too hard and faint—the OMR scanner scored it 0.0 (only 2B works!) 🤡'
+        )
       );
 
     const bindPenReactions = () => {
@@ -296,7 +374,10 @@ export const level40 = {
         warnedNoPen = true;
         teo.setMood(
           'panic',
-          'Á KHOAN ĐÃ!! Đem Casio rồi nhưng nay thi Trắc Nghiệm mà em QUÊN MANG BÚT CHÌ 2B ở nhà mất tiêu!! 😱✏️'
+          L(
+            'Á KHOAN ĐÃ!! Đem Casio rồi nhưng nay thi Trắc Nghiệm mà em QUÊN MANG BÚT CHÌ 2B ở nhà mất tiêu!! 😱✏️',
+            'HOLD ON!! I packed my Casio, but today is Multiple Choice and I LEFT MY 2B PENCIL AT HOME!! 😱✏️'
+          )
         );
       } else {
         ctx.finish();
@@ -305,11 +386,17 @@ export const level40 = {
           await teo.moveTo({ left: '76%', duration: 1450 });
           await teo.fadeOut(450);
           sfx.zap();
-          teo.setMood('cry', 'Không có bút tô phiếu trắc nghiệm, ngồi nhìn giấy trắng tới hết giờ luôn!! 😭');
+          teo.setMood(
+            'cry',
+            L('Không có bút tô phiếu trắc nghiệm, ngồi nhìn giấy trắng tới hết giờ luôn!! 😭', 'No pencil to bubble the Scantron—just stared at a blank sheet until time ran out!! 😭')
+          );
           await ctx.wait(750);
           ctx.lose(
-            '✏️ QUÊN BÚT TÔ TRẮC NGHIỆM!',
-            'Ráng đi sớm 06:30 ngày thi Học Kỳ 2 mà quên mang Bút Chì 2B — nộp tờ phiếu trắng tinh luôn 🤡'
+            L('✏️ QUÊN BÚT TÔ TRẮC NGHIỆM!', '✏️ FORGOT EXAM PENCIL!'),
+            L(
+              'Ráng đi sớm 06:30 ngày thi Học Kỳ 2 mà quên mang Bút Chì 2B — nộp tờ phiếu trắng tinh luôn 🤡',
+              'Woke up early at 06:30 for Semester 2 Finals only to forget a 2B Pencil—handed in a blank sheet 🤡'
+            )
           );
         });
       }
@@ -320,8 +407,11 @@ export const level40 = {
         if (currentScene !== 'front' || ctx.isFinished()) return;
         guard.say(
           took2B
-            ? 'Mượn được cây 2B từ Mr. John rồi hả? Vô thi tốt nha cháu 🗿'
-            : 'Cây Bút Chì 2B của tui hồi sáng cho thầy Tây Mr. John bên Phố mượn vẽ rồi á... 🗿✏️'
+            ? L('Mượn được cây 2B từ Mr. John rồi hả? Vô thi tốt nha cháu 🗿', 'Borrowed that 2B from Mr. John? Good luck on the exam kiddo 🗿')
+            : L(
+                'Cây Bút Chì 2B của tui hồi sáng cho thầy Tây Mr. John bên Phố mượn vẽ rồi á... 🗿✏️',
+                'I lent my 2B Pencil to Mr. John out on the Street earlier for sketching... 🗿✏️'
+              )
         );
       },
       { allowWithItem: true }
@@ -345,11 +435,14 @@ export const level40 = {
           tookMarker = true;
           inventory.add({
             id: 'but_long',
-            name: 'Bút Lông Dầu',
+            name: L('Bút Lông Dầu', 'Permanent Marker'),
             icon: '🖍️',
-            desc: 'Bút lông dầu nét to đậm đen thui — tô trắc nghiệm coi chừng thấm qua mặt sau!'
+            desc: L(
+              'Bút lông dầu nét to đậm đen thui — tô trắc nghiệm coi chừng thấm qua mặt sau!',
+              'Thick black permanent marker — careful, it bleeds right through exam paper!'
+            )
           });
-          teo.setMood('troll', 'Nhặt được cây Bút Lông Dầu trong thùng rác nè 🖍️');
+          teo.setMood('troll', L('Nhặt được cây Bút Lông Dầu trong thùng rác nè 🖍️', 'Found a Permanent Marker in the trash can 🖍️'));
         },
         { allowWithItem: true }
       );
@@ -366,11 +459,11 @@ export const level40 = {
             bushesSpot.el?.classList.remove('bush-rustle');
             inventory.add({
               id: 'but_chi_kim',
-              name: 'Chì Kim 0.3mm',
+              name: L('Chì Kim 0.3mm', '0.3mm Mech Pencil'),
               icon: '✏️',
-              desc: 'Bút chì kim ngòi 0.3mm siêu mảnh — cẩn thận dễ gãy!'
+              desc: L('Bút chì kim ngòi 0.3mm siêu mảnh — cẩn thận dễ gãy!', 'Ultra-thin 0.3mm mechanical pencil — snaps super easily!')
             });
-            teo.setMood('troll', 'Trong bụi cây có cây Chì Kim 0.3mm nè ✏️');
+            teo.setMood('troll', L('Trong bụi cây có cây Chì Kim 0.3mm nè ✏️', 'Found a 0.3mm Mech Pencil in the bushes ✏️'));
           });
         },
         { allowWithItem: true }
@@ -378,7 +471,12 @@ export const level40 = {
 
       ctx.scene.hotspot('#rules-board').onClick(() => {
         if (currentScene !== 'front' || ctx.isFinished()) return;
-        teo.say('Nội quy phòng thi: "Thí sinh chỉ được tô phiếu OMR bằng Bút Chì 2B chuẩn!" 📜👀');
+        teo.say(
+          L(
+            'Nội quy phòng thi: "Thí sinh chỉ được tô phiếu OMR bằng Bút Chì 2B chuẩn!" 📜👀',
+            'Exam rules: "Candidates may only bubble OMR sheets using a standard 2B Pencil!" 📜👀'
+          )
+        );
       });
     }
 
@@ -395,23 +493,31 @@ export const level40 = {
           tookBallpoint = true;
           inventory.add({
             id: 'but_bi',
-            name: 'Bút Bi Xanh',
+            name: L('Bút Bi Xanh', 'Blue Ballpoint Pen'),
             icon: '🖊️',
-            desc: 'Bút bi mực xanh viết bài tự luận — không tẩy được trên phiếu OMR!'
+            desc: L(
+              'Bút bi mực xanh viết bài tự luận — không tẩy được trên phiếu OMR!',
+              'Blue ballpoint pen for essays — cannot be erased on OMR bubble sheets!'
+            )
           });
-          teo.setMood('troll', 'Mua được cây Bút Bi Mực Xanh ở Nhà Sách nè 🖊️');
+          teo.setMood('troll', L('Mua được cây Bút Bi Mực Xanh ở Nhà Sách nè 🖊️', 'Grabbed a Blue Ballpoint Pen from the Bookstore 🖊️'));
         },
         { allowWithItem: true }
       );
 
       ctx.scene.hotspot('#kumquat-tea').onClick(() => {
         if (currentScene !== 'street' || ctx.isFinished()) return;
-        teo.say('Sắp vào phòng thi rồi, uống nhiều nước lát buồn đi vệ sinh lắm!');
+        teo.say(
+          L(
+            'Sắp vào phòng thi rồi, uống nhiều nước lát buồn đi vệ sinh lắm!',
+            "Exam starts soon—drink too much now and I'll need the restroom mid-test!"
+          )
+        );
       });
 
       ctx.scene.hotspot('#skewer-tray').onClick(() => {
         if (currentScene !== 'street' || ctx.isFinished()) return;
-        teo.say('Thi xong rồi ăn xiên bẩn ăn mừng sau! 🍢');
+        teo.say(L('Thi xong rồi ăn xiên bẩn ăn mừng sau! 🍢', "Celebrate with street skewers after the exam's over! 🍢"));
       });
 
       ctx.scene.hotspot('#net-glass-door').onClick(() => {
@@ -419,13 +525,16 @@ export const level40 = {
         ctx.finish();
         switchBtn.style.display = 'none';
         sfx.zap();
-        teo.setMood('troll', 'Thôi bỏ thi vô Quán Net gánh team MOBA luôn... 🤡🎮');
+        teo.setMood('troll', L('Thôi bỏ thi vô Quán Net gánh team MOBA luôn... 🤡🎮', 'Screw finals, gonna carry my MOBA team at the Cyber Cafe... 🤡🎮'));
         ctx.run(async () => {
           await teo.moveTo({ left: '14%', duration: 900 });
           await teo.fadeOut(350);
           ctx.lose(
-            '🎮 BỎ THI ĐI NET!',
-            'Ngày thi Học Kỳ 2 đi sớm lúc 06:30 xong lại chui vào Quán Net — trượt thẳng cẳng luôn nhé Tèo 🤡'
+            L('🎮 BỎ THI ĐI NET!', '🎮 DITCHED FINALS FOR GAMING!'),
+            L(
+              'Ngày thi Học Kỳ 2 đi sớm lúc 06:30 xong lại chui vào Quán Net — trượt thẳng cẳng luôn nhé Tèo 🤡',
+              'Showed up at 06:30 on Semester 2 Exam Day only to sneak into the Cyber Cafe—instant fail, Tèo 🤡'
+            )
           );
         });
       });
@@ -438,18 +547,21 @@ export const level40 = {
         currentScene = 'street';
         ctx.setScene('school_street');
         switchBtn.className = 'is-right is-street-return';
-        switchBtn.textContent = '➡️ Về Cổng Trường';
+        switchBtn.textContent = L('➡️ Về Cổng Trường', '➡️ Back to Gate');
         wireStreetScene();
       } else {
         currentScene = 'front';
         ctx.setScene('school_front');
         switchBtn.className = 'is-left';
-        switchBtn.textContent = '⬅️ Phố Cổng Trường';
+        switchBtn.textContent = L('⬅️ Phố Cổng Trường', '⬅️ School Street');
         wireFrontScene();
       }
     });
 
-    hud.setBadge('⏰ 06:30 (SỚM!)', { variant: 'success', date: 'Thứ 2, 18/05/20XX' });
+    hud.setBadge(L('⏰ 06:30 (SỚM!)', '⏰ 06:30 (EARLY!)'), {
+      variant: 'success',
+      date: L('Thứ 2, 18/05/20XX', 'Mon, 18/05/20XX')
+    });
     wireFrontScene();
   }
 };

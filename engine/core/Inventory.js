@@ -1,3 +1,5 @@
+import { t, pick } from './i18n.js';
+
 /**
  * Reusable Inventory system with item selection and item-on-item combining.
  */
@@ -27,11 +29,13 @@ export class Inventory {
     this._barEl.innerHTML = `
       <div class="tk-inv-holding-tip" aria-live="polite"></div>
       <div class="tk-inv-header">
-        <span class="tk-inv-title">🎒 Túi đồ</span>
-        <span class="tk-inv-status">Nhặt đồ ngoài sân để bỏ vào túi</span>
+        <span class="tk-inv-title">${t('inv.title')}</span>
+        <span class="tk-inv-status">${t('inv.emptyHint')}</span>
       </div>
       <div class="tk-inv-items"></div>
     `;
+
+    this._titleEl = this._barEl.querySelector('.tk-inv-title');
     stageEl.appendChild(this._barEl);
 
     this._holdingTipEl = this._barEl.querySelector('.tk-inv-holding-tip');
@@ -61,7 +65,7 @@ export class Inventory {
     void this._barEl.offsetWidth;
     this._barEl.classList.add('tk-inv-mismatch');
     if (this._holdingTipEl) {
-      this._holdingTipEl.textContent = '❌ Không dùng món này ở đây được! (Bấm nền trống để bỏ chọn)';
+      this._holdingTipEl.textContent = t('inv.mismatch');
     }
     this._mismatchTimer = setTimeout(() => {
       this._mismatchTimer = null;
@@ -177,17 +181,22 @@ export class Inventory {
     const shouldShow = this._forcedVisible !== null ? this._forcedVisible : this._items.length > 0;
     this._barEl.classList.toggle('show', shouldShow);
 
+    if (this._titleEl) {
+      this._titleEl.textContent = t('inv.title');
+    }
+
     const selected = this.getSelected();
+    const selectedName = selected ? pick(selected.name) : '';
     if (this._statusEl) {
       const canCombine = selected && this._items.some(i => i.id !== selected.id && this._findRecipe(selected.id, i.id));
       if (selected) {
         this._statusEl.textContent = canCombine
-          ? `Đang cầm: ${selected.name} (✨ Bấm món xanh để ghép!)`
-          : `Đang cầm: ${selected.name}`;
+          ? t('inv.holdingCombine', { name: selectedName })
+          : t('inv.holding', { name: selectedName });
       } else if (this._items.length === 0) {
-        this._statusEl.textContent = 'Nhặt đồ ngoài sân để bỏ vào túi';
+        this._statusEl.textContent = t('inv.emptyHint');
       } else {
-        this._statusEl.textContent = 'Bấm vào món để chọn dùng';
+        this._statusEl.textContent = t('inv.selectHint');
       }
     }
 
@@ -195,8 +204,8 @@ export class Inventory {
       if (selected) {
         const canCombine = this._items.some(i => i.id !== selected.id && this._findRecipe(selected.id, i.id));
         this._holdingTipEl.textContent = canCombine
-          ? `✋ Đang cầm ${selected.name} — Bấm món viền xanh để ghép, hoặc bấm mục tiêu ngoài sân`
-          : `✋ Đang cầm ${selected.name} — Bấm lên nhân vật / đồ vật để dùng (ESC để bỏ)`;
+          ? t('inv.tipCombine', { name: selectedName })
+          : t('inv.tipUse', { name: selectedName });
         this._holdingTipEl.classList.add('show');
       } else {
         this._holdingTipEl.textContent = '';
@@ -210,7 +219,7 @@ export class Inventory {
     if (this._items.length === 0) {
       const empty = document.createElement('div');
       empty.className = 'tk-inv-empty';
-      empty.textContent = 'Trống';
+      empty.textContent = t('inv.empty');
       this._itemsEl.appendChild(empty);
       return;
     }
@@ -224,10 +233,12 @@ export class Inventory {
       if (this._selectedId && this._selectedId !== item.id && this._findRecipe(this._selectedId, item.id)) {
         btn.classList.add('combinable');
       }
-      btn.title = item.desc ? `${item.name}: ${item.desc}` : item.name;
+      const itemName = pick(item.name);
+      const itemDesc = item.desc ? pick(item.desc) : '';
+      btn.title = itemDesc ? `${itemName}: ${itemDesc}` : itemName;
       btn.innerHTML = `
         <span class="tk-inv-icon">${item.icon || '📦'}</span>
-        <span class="tk-inv-name">${item.name}</span>
+        <span class="tk-inv-name">${itemName}</span>
       `;
       btn.addEventListener('click', e => {
         e.stopPropagation();

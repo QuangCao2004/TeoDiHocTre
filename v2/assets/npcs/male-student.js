@@ -1,11 +1,11 @@
 export const id = "male_student";
 
 export const template = {
-  defaultText: 'Nay tui vô sớm nè, lêu lêu!',
+  defaultText: { vi: 'Nay tui vô sớm nè, lêu lêu!', en: 'Got here early today, bleh!' },
   moods: {
-    normal: { faceId: 'male_student-normal', text: 'Nay tui vô sớm nè, lêu lêu!' },
-    shock: { faceId: 'male_student-shock', text: 'Ủa khoan! Sao nó vô được hay vậy trời?!' },
-    troll: { faceId: 'male_student-troll', text: 'Hehe, đứng ngoài phơi nắng vui hông Tèo? 🤡' }
+    normal: { faceId: 'male_student-normal', text: { vi: 'Nay tui vô sớm nè, lêu lêu!', en: 'Got here early today, bleh!' } },
+    shock: { faceId: 'male_student-shock', text: { vi: 'Ủa khoan! Sao nó vô được hay vậy trời?!', en: 'Wait what?! How did he get in?!' } },
+    troll: { faceId: 'male_student-troll', text: { vi: 'Hehe, đứng ngoài phơi nắng vui hông Tèo? 🤡', en: 'Hehe, enjoying the sun outside the gate, Tèo? 🤡' } }
   },
   svg: `
     <svg viewBox="0 0 140 195" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">

@@ -1,11 +1,11 @@
 export const id = "history_geo";
 
 export const template = {
-  defaultText: 'Theo Sử học thì em hay đi trễ lắm!',
+  defaultText: { vi: 'Theo Sử học thì em hay đi trễ lắm!', en: 'Historically speaking, you\'re late way too often!' },
   moods: {
-    normal: { faceId: 'history_geo-normal', text: 'Theo Sử học thì em hay đi trễ lắm!' },
-    shock: { faceId: 'history_geo-shock', text: 'Lịch sử trường này chưa từng có ca nào như em!!' },
-    troll: { faceId: 'history_geo-troll', text: 'Bản đồ chỉ rõ đường lên phòng giám thị rồi nhé 🤡' }
+    normal: { faceId: 'history_geo-normal', text: { vi: 'Theo Sử học thì em hay đi trễ lắm!', en: 'Historically speaking, you\'re late way too often!' } },
+    shock: { faceId: 'history_geo-shock', text: { vi: 'Lịch sử trường này chưa từng có ca nào như em!!', en: 'In all of this school\'s history, there\'s never been a case like you!!' } },
+    troll: { faceId: 'history_geo-troll', text: { vi: 'Bản đồ chỉ rõ đường lên phòng giám thị rồi nhé 🤡', en: 'The map points straight to the detention office 🤡' } }
   },
   svg: `
     <svg viewBox="0 0 150 220" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">

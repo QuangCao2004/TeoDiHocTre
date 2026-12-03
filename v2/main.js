@@ -51,118 +51,185 @@ import { level40 } from './levels/level40.js';
 // import { levelShowcase } from './levels/levelShowcase.js';
 
 const engine = new GameEngine({
-  title: 'Tèo Đi Học Trễ (TrollKit v2)',
+  title: {
+    vi: 'Tèo Đi Học Trễ (TrollKit v2)',
+    en: "Tèo's Late for School (TrollKit v2)"
+  },
   storageKey: 'trollkit_teo_completed',
   debug: false,
   hintInstant: false,
   antiTamper: {
     enabled: true,
     actorId: 'author_fox',
-    authorName: 'Cáo Tác Giả'
+    authorName: {
+      vi: 'Cáo Tác Giả',
+      en: 'Author Fox'
+    }
   },
   menu: {
     enabled: true,
-    version: 'P2.2.0',
-    kicker: '🤡 GAME GIẢI ĐỐ TROLL',
-    title: 'Tèo Đi Học Trễ',
-    subtitle: '7h15 cổng đóng rồi! Giúp Tèo lách qua Thầy Hiệu Trưởng để vào lớp.',
+    version: 'P2.2.1',
+    kicker: {
+      vi: '🤡 GAME GIẢI ĐỐ TROLL',
+      en: '🤡 TROLL PUZZLE GAME'
+    },
+    title: {
+      vi: 'Tèo Đi Học Trễ',
+      en: "Tèo's Late for School"
+    },
+    subtitle: {
+      vi: '7h15 cổng đóng rồi! Giúp Tèo lách qua Thầy Hiệu Trưởng để vào lớp.',
+      en: "It's 7:15 and the gate is shut! Help Tèo outsmart the Principal to sneak into class."
+    },
     cast: ['teo', 'guard', 'principal'],
+    contact: {
+      discord: 'wayne.0902',
+      email: 'quangcao2004.dev@gmail.com'
+    },
     characters: [
       {
         actorId: 'teo',
         name: 'Tèo',
-        role: 'Học sinh',
-        desc: 'Chuyên gia đi trễ lúc 7h15, đầu óc đầy mưu hèn kế bẩn để lách cổng trường.'
+        role: { vi: 'Học sinh', en: 'Student' },
+        desc: {
+          vi: 'Chuyên gia đi trễ lúc 7h15, đầu óc đầy mưu hèn kế bẩn để lách cổng trường.',
+          en: 'Serial 7:15 latecomer with a head full of ridiculous schemes to sneak past the school gate.'
+        }
       },
       {
         actorId: 'principal',
-        name: 'Thầy Hiệu Trưởng',
-        role: 'Hiệu trưởng',
-        desc: 'Cầm thước gỗ canh cổng chuẩn từng giây, rất dễ bị Tèo troll cho đau bụng hoặc lú.'
+        name: { vi: 'Thầy Hiệu Trưởng', en: 'The Principal' },
+        role: { vi: 'Hiệu trưởng', en: 'Principal' },
+        desc: {
+          vi: 'Cầm thước gỗ canh cổng chuẩn từng giây, rất dễ bị Tèo troll cho đau bụng hoặc lú.',
+          en: 'Guards the gate with a wooden ruler down to the second—and easily falls for Tèo’s absurd traps.'
+        }
       },
       {
         actorId: 'guard',
-        name: 'Bác Bảo Vệ',
-        role: 'Bảo vệ',
-        desc: 'Ngồi chốt từ sáng tới chiều, không rõ lý do ở trường nhưng lúc nào cũng vô tri...'
+        name: { vi: 'Bác Bảo Vệ', en: 'Security Guard' },
+        role: { vi: 'Bảo vệ', en: 'Security Guard' },
+        desc: {
+          vi: 'Ngồi chốt từ sáng tới chiều, không rõ lý do ở trường nhưng lúc nào cũng vô tri...',
+          en: 'Sits in the booth from dawn till dusk—nobody knows what his actual job is, forever deadpan...'
+        }
       },
       {
         actorId: 'author_fox',
-        name: 'Cáo',
+        name: { vi: 'Cáo', en: 'Author Fox' },
         role: '???',
-        desc: 'Chơi đàng hoàng hết game không bao giờ gặp đâu... trừ khi bạn định làm gì đó mờ ám 🤡'
+        desc: {
+          vi: 'Chơi đàng hoàng hết game không bao giờ gặp đâu... trừ khi bạn định làm gì đó mờ ám 🤡',
+          en: "Play fair and you'll never meet him... unless you're trying something shady in DevTools 🤡"
+        }
       },
       {
         actorId: 'male_student',
-        name: 'Nam Sinh',
-        role: 'Học sinh',
-        desc: 'Bạn cùng trường đi học đúng giờ, đôi khi bị vạ lây vì mấy trò của Tèo.'
+        name: { vi: 'Nam Sinh', en: 'Male Student' },
+        role: { vi: 'Học sinh', en: 'Student' },
+        desc: {
+          vi: 'Bạn cùng trường đi học đúng giờ, đôi khi bị vạ lây vì mấy trò của Tèo.',
+          en: 'A punctual classmate who occasionally catches strays from Tèo’s shenanigans.'
+        }
       },
       {
         actorId: 'female_student',
-        name: 'Nữ Sinh',
-        role: 'Học sinh',
-        desc: 'Học sinh gương mẫu trước cổng trường, chứng kiến bao pha tấu hài.'
+        name: { vi: 'Nữ Sinh', en: 'Female Student' },
+        role: { vi: 'Học sinh', en: 'Student' },
+        desc: {
+          vi: 'Học sinh gương mẫu trước cổng trường, chứng kiến bao pha tấu hài.',
+          en: 'A model student at the school gate who has witnessed far too many chaotic stunts.'
+        }
       },
       {
         actorId: 'history_geo',
-        name: 'Cô Sử - Địa',
-        role: 'Giáo viên',
-        desc: 'Cầm bản đồ và sách giáo khoa đi ngang cổng trường.'
+        name: { vi: 'Cô Sử - Địa', en: 'History & Geo Teacher' },
+        role: { vi: 'Giáo viên', en: 'Teacher' },
+        desc: {
+          vi: 'Cầm bản đồ và sách giáo khoa đi ngang cổng trường.',
+          en: 'Walks past the school gate carrying maps and heavy textbooks.'
+        }
       },
       {
         actorId: 'pe_teacher',
-        name: 'Thầy Thể Dục',
-        role: 'Giáo viên',
-        desc: 'Đeo còi, thể lực tràn đầy, sẵn sàng cho chạy 10 vòng sân.'
+        name: { vi: 'Thầy Thể Dục', en: 'P.E. Teacher' },
+        role: { vi: 'Giáo viên', en: 'Teacher' },
+        desc: {
+          vi: 'Đeo còi, thể lực tràn đầy, sẵn sàng cho chạy 10 vòng sân.',
+          en: 'Whistle ready, endless stamina, always eager to make you run 10 laps.'
+        }
       },
       {
         actorId: 'civic_teacher',
-        name: 'Cô GDCD',
-        role: 'Giáo viên',
-        desc: 'Chuyên gia đạo đức và nội quy học đường.'
+        name: { vi: 'Cô GDCD', en: 'Civics Teacher' },
+        role: { vi: 'Giáo viên', en: 'Teacher' },
+        desc: {
+          vi: 'Chuyên gia đạo đức và nội quy học đường.',
+          en: 'Resident expert on school ethics and campus regulations.'
+        }
       },
       {
         actorId: 'canteen_aunt',
-        name: 'Cô Căn Tin',
-        role: 'Nhân viên trường',
-        desc: 'Người nắm giữ nguồn lương thực tối thượng của trường.'
+        name: { vi: 'Cô Căn Tin', en: 'Canteen Auntie' },
+        role: { vi: 'Nhân viên trường', en: 'School Staff' },
+        desc: {
+          vi: 'Người nắm giữ nguồn lương thực tối thượng của trường.',
+          en: 'Keeper of the school’s supreme snack and lunch supply.'
+        }
       },
       {
         actorId: 'street_vendor',
-        name: 'Cô Xiên Bẩn',
-        role: 'Bán hàng cổng trường',
-        desc: 'Chuyên bán xiên nướng và tương ớt địa ngục trước cổng trường.'
+        name: { vi: 'Cô Xiên Bẩn', en: 'Street Skewer Auntie' },
+        role: { vi: 'Bán hàng cổng trường', en: 'Gate Street Vendor' },
+        desc: {
+          vi: 'Chuyên bán xiên nướng và tương ớt địa ngục trước cổng trường.',
+          en: 'Sells grilled skewers and hellfire chili sauce right outside the school gate.'
+        }
       },
       {
         actorId: 'police',
-        name: 'Chú Công An',
-        role: 'Khách mời',
-        desc: 'Xuất hiện mỗi khi trật tự trước cổng trường có biến.'
+        name: { vi: 'Chú Công An', en: 'Traffic Police' },
+        role: { vi: 'Khách mời', en: 'Guest' },
+        desc: {
+          vi: 'Xuất hiện mỗi khi trật tự trước cổng trường có biến.',
+          en: 'Shows up whenever chaos breaks out in front of the school gate.'
+        }
       },
       {
         actorId: 'firefighter',
-        name: 'Chú Cứu Hỏa',
-        role: 'Khách mời',
-        desc: 'Sẵn sàng ứng cứu mỗi khi có sự cố cháy nổ bất thường.'
+        name: { vi: 'Chú Cứu Hỏa', en: 'Firefighter' },
+        role: { vi: 'Khách mời', en: 'Guest' },
+        desc: {
+          vi: 'Sẵn sàng ứng cứu mỗi khi có sự cố cháy nổ bất thường.',
+          en: 'Ready to roll in whenever suspicious fires or explosions occur.'
+        }
       },
       {
         actorId: 'mr_john',
         name: 'Mr. John',
-        role: 'Giáo viên',
-        desc: 'Thầy giáo người Anh thích học văn hóa tôn trọng cấp trên... nên rất dễ bị Tèo dụ 🤡'
+        role: { vi: 'Giáo viên', en: 'Teacher' },
+        desc: {
+          vi: 'Thầy giáo người Anh thích học văn hóa tôn trọng cấp trên... nên rất dễ bị Tèo dụ 🤡',
+          en: 'A British teacher eager to respect local hierarchy... making him an easy target for Tèo 🤡'
+        }
       },
       {
         actorId: 'science_teacher',
-        name: 'Thầy KHTN',
-        role: 'Giáo viên',
-        desc: 'Mặc blouse trắng, tay cầm ống nghiệm và nam châm — chuyên gia giải thích mọi pha tấu hài bằng định luật Vật lý.'
+        name: { vi: 'Thầy KHTN', en: 'Science Teacher' },
+        role: { vi: 'Giáo viên', en: 'Teacher' },
+        desc: {
+          vi: 'Mặc blouse trắng, tay cầm ống nghiệm và nam châm — chuyên gia giải thích mọi pha tấu hài bằng định luật Vật lý.',
+          en: 'Lab coat, test tube, and magnet in hand—explains every slapstick disaster with Physics.'
+        }
       },
       {
         actorId: 'cn_vlogger',
-        name: 'A Kiệt (Vlogger)',
-        role: 'Khách mời',
-        desc: 'Idol Vlogger gốc Trung Hoa cầm gậy livestream + micro đi khắp phố, toàn bắn tiếng Trung khiến người nghe hoang mang tột độ... nhưng cực dễ bị Tèo lợi dụng để troll Thầy Hiệu Trưởng 🤡'
+        name: { vi: 'A Kiệt (Vlogger)', en: 'A Jie (Vlogger)' },
+        role: { vi: 'Khách mời', en: 'Guest' },
+        desc: {
+          vi: 'Idol Vlogger gốc Trung Hoa cầm gậy livestream + micro đi khắp phố, toàn bắn tiếng Trung khiến người nghe hoang mang tột độ... nhưng cực dễ bị Tèo lợi dụng để troll Thầy Hiệu Trưởng 🤡',
+          en: 'Chinese livestream idol roaming the street with a selfie stick and mic, rapid-firing Mandarin that baffles everyone... yet easily weaponized by Tèo to troll the Principal 🤡'
+        }
       }
     ]
   }

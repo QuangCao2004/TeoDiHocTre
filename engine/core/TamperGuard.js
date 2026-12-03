@@ -1,3 +1,5 @@
+import { t } from './i18n.js';
+
 /**
  * DevTools Anti-Tamper Guard for TrollKit.
  * Detects DOM deletion, CSS/attribute hiding or editing, text tampering,
@@ -182,19 +184,19 @@ export class TamperGuard {
   }
 
   _describeNode(node) {
-    if (!(node instanceof Element)) return 'phần tử game';
-    if (node.classList?.contains('tk-actor-principal')) return 'Thầy Hiệu Trưởng';
-    if (node.classList?.contains('tk-actor-guard')) return 'Bác Bảo Vệ';
-    if (node.classList?.contains('tk-actor-teo')) return 'Tèo';
-    if (node.classList?.contains('tk-actor')) return 'nhân vật trong màn';
-    if (node.id === 'gate-group' || node.closest?.('#gate-group')) return 'Cổng trường';
-    if (node.id === 'guardhouse' || node.closest?.('#guardhouse')) return 'Chốt Bảo Vệ';
+    if (!(node instanceof Element)) return t('tamper.node.element');
+    if (node.classList?.contains('tk-actor-principal')) return t('tamper.node.principal');
+    if (node.classList?.contains('tk-actor-guard')) return t('tamper.node.guard');
+    if (node.classList?.contains('tk-actor-teo')) return t('tamper.node.teo');
+    if (node.classList?.contains('tk-actor')) return t('tamper.node.actor');
+    if (node.id === 'gate-group' || node.closest?.('#gate-group')) return t('tamper.node.gate');
+    if (node.id === 'guardhouse' || node.closest?.('#guardhouse')) return t('tamper.node.guardhouse');
     if (node.classList?.contains('tk-main-menu') || node.closest?.('.tk-main-menu')) {
-      return 'Menu chính';
+      return t('tamper.node.menu');
     }
-    if (node.classList?.contains('tk-stage')) return 'cả màn hình game';
+    if (node.classList?.contains('tk-stage')) return t('tamper.node.stage');
     if (node.classList?.contains('tk-backdrop') || node.tagName?.toLowerCase() === 'svg') {
-      return 'khung cảnh trường học';
+      return t('tamper.node.scene');
     }
     if (node.id) return `#${node.id}`;
     return `<${node.tagName.toLowerCase()}>`;
@@ -304,7 +306,7 @@ export class TamperGuard {
             !this._allowedStyleNodes.has(added)
           ) {
             this._injectedNodes.push(added);
-            this._trigger('style_inject', 'CSS lậu (<style>)');
+            this._trigger('style_inject', t('tamper.node.injectedCss'));
             return;
           }
         }

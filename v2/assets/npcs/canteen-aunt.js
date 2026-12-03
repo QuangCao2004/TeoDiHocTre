@@ -1,11 +1,11 @@
 export const id = "canteen_aunt";
 
 export const template = {
-  defaultText: 'Ủa bị phát hiện rồi hả?! Mua bánh tráng trộn hôn con?',
+  defaultText: { vi: 'Ủa bị phát hiện rồi hả?! Mua bánh tráng trộn hôn con?', en: 'Oh, you spotted me?! Wanna buy some rice paper salad, kiddo?' },
   moods: {
-    normal: { faceId: 'canteen_aunt-normal', text: 'Ủa bị phát hiện rồi hả?! Mua bánh tráng trộn hôn con?' },
-    shock: { faceId: 'canteen_aunt-shock', text: 'Trời đất ơi!! Chạy chậm thôi kẻo đổ nồi nước lèo của cô!!' },
-    troll: { faceId: 'canteen_aunt-troll', text: 'Trễ học rồi, ở đây ăn thiếu cô ghi sổ nha con 🤡' }
+    normal: { faceId: 'canteen_aunt-normal', text: { vi: 'Ủa bị phát hiện rồi hả?! Mua bánh tráng trộn hôn con?', en: 'Oh, you spotted me?! Wanna buy some rice paper salad, kiddo?' } },
+    shock: { faceId: 'canteen_aunt-shock', text: { vi: 'Trời đất ơi!! Chạy chậm thôi kẻo đổ nồi nước lèo của cô!!', en: 'Goodness me!! Slow down before you spill my soup pot!!' } },
+    troll: { faceId: 'canteen_aunt-troll', text: { vi: 'Trễ học rồi, ở đây ăn thiếu cô ghi sổ nha con 🤡', en: 'Too late for class anyway, eat on tab and I\'ll write it down 🤡' } }
   },
   svg: `
     <svg viewBox="0 0 155 220" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">

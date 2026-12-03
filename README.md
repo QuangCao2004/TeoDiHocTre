@@ -1,4 +1,4 @@
-# 🤡 Tèo Đi Học Trễ (Version P2.2.0)
+# 🤡 Tèo Đi Học Trễ (Version P2.2.1)
 
 👉 **Chơi trực tiếp trên Web:** https://quangcao2004.github.io/TeoDiHocTre/
 
@@ -8,7 +8,7 @@
 
 ## 🔄 Vào game mà vẫn thấy bản cũ / thiếu màn mới?
 
-Đôi khi trình duyệt hoặc máy tính vẫn giữ lại bản cũ trong bộ nhớ tạm (cache). Bạn kiểm tra góc dưới bên phải màn hình Menu — nếu chưa thấy **`Version P2.2.0`** (hoặc chưa thấy giao diện mới), hãy làm theo cách bên dưới:
+Đôi khi trình duyệt hoặc máy tính vẫn giữ lại bản cũ trong bộ nhớ tạm (cache). Bạn kiểm tra góc dưới bên phải màn hình Menu — nếu chưa thấy **`Version P2.2.1`** (hoặc chưa thấy giao diện mới), hãy làm theo cách bên dưới:
 
 ### 🌐 1. Nếu bạn chơi trực tiếp trên Web
 Thực hiện **Hard Reload** (tải lại hoàn toàn không dùng cache cũ):

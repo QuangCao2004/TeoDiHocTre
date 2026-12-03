@@ -1,30 +1,45 @@
 export const level12 = {
   id: 'level_12',
-  title: 'Màn 12: Cái Thang Phản Chủ',
-  hint: 'Bấm chữ H bỏ vào túi rồi chọn chỗ đặt thang! Nhưng trèo ở đâu cũng có biến đó...',
+  title: {
+    vi: 'Màn 12: Cái Thang Phản Chủ',
+    en: 'Level 12: The Betraying Ladder'
+  },
+  hint: {
+    vi: 'Bấm chữ H bỏ vào túi rồi chọn chỗ đặt thang! Nhưng trèo ở đâu cũng có biến đó...',
+    en: 'Grab the letter H into your bag and pick where to place the ladder! Careful though, climbing anywhere might backfire...'
+  },
   hints: [
-    'Chữ "H" trên biển trường vẫn bóc được thành Thang, nhưng trèo tường ở Cổng Trước hay Cổng Sau đều dính bẫy! Phải tìm lối đi bên dưới.',
-    'Bấm "➡️ Sang Cổng Sau" ở cạnh phải màn hình! Dưới đất ở Cổng Sau có một cái Nắp Cống có thể mở được.',
     {
-      text: '1) Bấm chữ "H" trên biển "THCS" lấy Thang Chữ H.\n2) Bấm "➡️ Sang Cổng Sau".\n3) Bấm mở Nắp Cống dưới đất.\n4) Chọn Thang Chữ H rồi thả xuống hố cống!',
+      vi: 'Chữ "H" trên biển trường vẫn bóc được thành Thang, nhưng trèo tường ở Cổng Trước hay Cổng Sau đều dính bẫy! Phải tìm lối đi bên dưới.',
+      en: 'You can still peel the "H" off the school sign as a Ladder, but climbing the wall at either the Front or Back Gate is a trap! Look for a path down below.'
+    },
+    {
+      vi: 'Bấm "➡️ Sang Cổng Sau" ở cạnh phải màn hình! Dưới đất ở Cổng Sau có một cái Nắp Cống có thể mở được.',
+      en: 'Click "➡️ Go to Back Gate" on the right side of the screen! There\'s a Manhole Cover on the ground at the Back Gate that can be opened.'
+    },
+    {
+      text: {
+        vi: '1) Bấm chữ "H" trên biển "THCS" lấy Thang Chữ H.\n2) Bấm "➡️ Sang Cổng Sau".\n3) Bấm mở Nắp Cống dưới đất.\n4) Chọn Thang Chữ H rồi thả xuống hố cống!',
+        en: '1) Click the "H" on the "THCS" sign to get the H-Ladder.\n2) Click "➡️ Go to Back Gate".\n3) Click the Manhole Cover on the ground to open it.\n4) Select the H-Ladder and drop it into the sewer!'
+      },
       getTargets: ctx => {
         const s = ctx.state.getHintState?.() || {};
         if (!s.pickedLadder) {
           if (s.currentScene !== 'front') {
-            return [{ el: '#scene-switch-btn', label: '1️⃣ Về Cổng Trước lấy H' }];
+            return [{ el: '#scene-switch-btn', label: ctx.L('1️⃣ Về Cổng Trước lấy H', '1️⃣ Back to Front Gate for H') }];
           }
-          return [{ el: '#sign-letter-h', label: '1️⃣ Bấm lấy chữ H' }];
+          return [{ el: '#sign-letter-h', label: ctx.L('1️⃣ Bấm lấy chữ H', '1️⃣ Grab letter H') }];
         }
         if (s.currentScene !== 'back') {
-          return [{ el: '#scene-switch-btn', label: '2️⃣ Sang Cổng Sau' }];
+          return [{ el: '#scene-switch-btn', label: ctx.L('2️⃣ Sang Cổng Sau', '2️⃣ Go to Back Gate') }];
         }
         if (!s.manholeOpen) {
-          return [{ el: '#back-manhole', label: '3️⃣ Mở Nắp Cống' }];
+          return [{ el: '#back-manhole', label: ctx.L('3️⃣ Mở Nắp Cống', '3️⃣ Open Manhole') }];
         }
         if (ctx.inventory.getSelected()?.id !== 'thang_h') {
-          return [{ selector: '.tk-inv-slot[data-item-id="thang_h"]', label: '4️⃣ Chọn Thang Chữ H' }];
+          return [{ selector: '.tk-inv-slot[data-item-id="thang_h"]', label: ctx.L('4️⃣ Chọn Thang Chữ H', '4️⃣ Select H-Ladder') }];
         }
-        return [{ el: s.manholeOpenOverlay, label: '4️⃣ Thả thang xuống cống!' }];
+        return [{ el: s.manholeOpenOverlay, label: ctx.L('4️⃣ Thả thang xuống cống!', '4️⃣ Drop ladder into sewer!') }];
       }
     }
   ],
@@ -33,14 +48,20 @@ export const level12 = {
   actors: {
     guard: {
       mood: 'blank',
-      speech: '... (Vô tri như mọi ngày)'
+      speech: {
+        vi: '... (Vô tri như mọi ngày)',
+        en: '... (Clueless as always)'
+      }
     },
     teo: {
       left: '14%',
       bottom: '13%',
       zIndex: 10,
       mood: 'confused',
-      speech: 'Bác bảo vệ vẫn vô tri... mà chữ H trên biển trường lại bóc được kìa! 🤔'
+      speech: {
+        vi: 'Bác bảo vệ vẫn vô tri... mà chữ H trên biển trường lại bóc được kìa! 🤔',
+        en: 'The Guard is still zoned out... wait, you can peel the letter H off the school sign! 🤔'
+      }
     },
     principal: {
       left: '38%',
@@ -51,19 +72,22 @@ export const level12 = {
   },
 
   setup(ctx) {
-    const { hud, sfx, inventory } = ctx;
+    const { hud, sfx, inventory, L } = ctx;
     const teo = ctx.actor('teo');
     const principal = ctx.actor('principal');
     const guard = ctx.actor('guard');
 
     ctx.scene.setState('gateOpen', false);
     principal.setVisible(false);
-    hud.setBadge('⏰ 07:55 (TRỄ!)', { variant: 'danger', date: 'Thứ 7, 17/09/20XX' });
+    hud.setBadge(L('⏰ 07:55 (TRỄ!)', '⏰ 07:55 (LATE!)'), {
+      variant: 'danger',
+      date: L('Thứ 7, 17/09/20XX', 'Sat, 17/09/20XX')
+    });
 
     const guardLines = [
-      '... (Vô tri như mọi ngày)',
-      'Đừng nhìn tui, tui chỉ là bảo vệ vô tri...',
-      'Hết giờ rồi, cổng khóa cứng ngắc.'
+      L('... (Vô tri như mọi ngày)', '... (Clueless as always)'),
+      L('Đừng nhìn tui, tui chỉ là bảo vệ vô tri...', 'Don\'t look at me, I\'m just a clueless security guard...'),
+      L('Hết giờ rồi, cổng khóa cứng ngắc.', 'Time\'s up, the gate is locked tight.')
     ];
     let guardIdx = 1;
     guard.onClick(() => {
@@ -82,14 +106,14 @@ export const level12 = {
     const switchBtn = document.createElement('button');
     switchBtn.id = 'scene-switch-btn';
     switchBtn.type = 'button';
-    switchBtn.textContent = '➡️ Sang Cổng Sau';
+    switchBtn.textContent = L('➡️ Sang Cổng Sau', '➡️ Go to Back Gate');
     ctx.overlay(switchBtn);
 
     // Con chó dữ (chỉ xuất hiện khi trèo tường ở Cổng Sau)
     const dogEl = document.createElement('div');
     dogEl.id = 'chase-dog';
     dogEl.innerHTML = `
-      <div class="tk-speech" style="top:-34px; display:block;">GÂU GÂU!! 🐕💢</div>
+      <div class="tk-speech" style="top:-34px; display:block;">${L('GÂU GÂU!! 🐕💢', 'WOOF WOOF!! 🐕💢')}</div>
       <svg viewBox="0 0 130 100" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
         <ellipse cx="65" cy="92" rx="38" ry="6" fill="rgba(0,0,0,0.22)" />
         <rect x="34" y="64" width="12" height="24" rx="4" fill="#92400e" stroke="#0f172a" stroke-width="3" />
@@ -112,12 +136,18 @@ export const level12 = {
         ctx.finish();
         sfx.zap();
         ctx.shakeStage();
-        teo.setMood('cry', 'Á á cổng vẫn có điện 220V!! ⚡');
+        teo.setMood(
+          'cry',
+          L('Á á cổng vẫn có điện 220V!! ⚡', 'Aaaah the gate is still 220V!! ⚡')
+        );
         ctx.run(async () => {
           await ctx.wait(650);
           ctx.lose(
-            '⚡ VẪN BỊ GIẬT!',
-            'Dù cổng trước hay cổng sau thì cổng khóa vẫn có điện 220V nha em 🤡'
+            L('⚡ VẪN BỊ GIẬT!', '⚡ ZAP AGAIN!'),
+            L(
+              'Dù cổng trước hay cổng sau thì cổng khóa vẫn có điện 220V nha em 🤡',
+              'Front gate or back gate, a locked gate always carries 220V 🤡'
+            )
           );
         });
       };
@@ -162,11 +192,19 @@ export const level12 = {
             signSpot.el.style.opacity = '0';
             inventory.add({
               id: 'thang_h',
-              name: 'Thang Chữ H',
+              name: L('Thang Chữ H', 'H-Ladder'),
               icon: '🪜',
-              desc: 'Bấm lên tường hoặc chỗ nào đó để tự đặt thang!'
+              desc: L(
+                'Bấm lên tường hoặc chỗ nào đó để tự đặt thang!',
+                'Click on a wall or somewhere else to place the ladder!'
+              )
             });
-            teo.say('Bỏ Thang Chữ H vào túi rồi! Bấm lên tường hoặc mang sang Cổng Sau thử xem 🪜');
+            teo.say(
+              L(
+                'Bỏ Thang Chữ H vào túi rồi! Bấm lên tường hoặc mang sang Cổng Sau thử xem 🪜',
+                'Put the H-Ladder in my bag! Try placing it on a wall or bringing it to the Back Gate 🪜'
+              )
+            );
           },
           { allowWithItem: true }
         );
@@ -180,7 +218,10 @@ export const level12 = {
         ctx.finish();
 
         const { ladderLeft } = placeLadderVisualOnWall(frontWallSpot.el);
-        teo.setMood('troll', 'Đặt thang chữ H quá mượt... ủa khoan?! 🤡');
+        teo.setMood(
+          'troll',
+          L('Đặt thang chữ H quá mượt... ủa khoan?! 🤡', 'Smooth H-ladder placement... wait a sec?! 🤡')
+        );
 
         ctx.run(async () => {
           await ctx.wait(450);
@@ -190,13 +231,28 @@ export const level12 = {
           // Thầy xuất hiện ngay phía trước bức tường ambush Tèo!
           principal.setVisible(true);
           principal.setPos({ left: '38%', bottom: '13%', zIndex: 11 });
-          principal.setMood('troll', 'Bắt bài Màn 2 rồi nha em! Thầy canh sẵn chỗ này nãy giờ 🤡');
-          teo.setMood('panic', 'Á thầy núp đâu chui ra đứng trước tường luôn vậy?! 😭');
+          principal.setMood(
+            'troll',
+            L(
+              'Bắt bài Màn 2 rồi nha em! Thầy canh sẵn chỗ này nãy giờ 🤡',
+              'Read you like a book since Level 2! I\'ve been camping this spot the whole time 🤡'
+            )
+          );
+          teo.setMood(
+            'panic',
+            L(
+              'Á thầy núp đâu chui ra đứng trước tường luôn vậy?! 😭',
+              'Aaaah where did The Principal pop out from?! 😭'
+            )
+          );
 
           await ctx.wait(1200);
           ctx.lose(
-            '🤡 BỊ BẮT BÀI RỒI!',
-            'Đặt thang chữ H trèo tường Cổng Trước thì Thầy xuất hiện ngay trước tường tóm gọn luôn 🤡'
+            L('🤡 BỊ BẮT BÀI RỒI!', '🤡 OUTPLAYED!'),
+            L(
+              'Đặt thang chữ H trèo tường Cổng Trước thì Thầy xuất hiện ngay trước tường tóm gọn luôn 🤡',
+              'Climbing the Front Gate wall with the H-Ladder walks straight into The Principal\'s ambush 🤡'
+            )
           );
         });
       });
@@ -227,7 +283,12 @@ export const level12 = {
         manholeOpenOverlay.style.cursor = 'pointer';
         ctx.overlay(manholeOpenOverlay);
 
-        teo.say('Mở nắp cống rồi! Sâu quá, phải có cái thang mới leo xuống được 🕳️');
+        teo.say(
+          L(
+            'Mở nắp cống rồi! Sâu quá, phải có cái thang mới leo xuống được 🕳️',
+            'Opened the manhole! Too deep though, need a ladder to climb down 🕳️'
+          )
+        );
 
         // ĐÁP ÁN QUA MÀN: Thả Thang Chữ H xuống Nắp Cống đã mở!
         ctx.on(manholeOpenOverlay, 'click', e => {
@@ -237,7 +298,13 @@ export const level12 = {
 
           inventory.remove('thang_h');
           ctx.finish();
-          teo.setMood('troll', 'Thả Thang Chữ H xuống cống! Né cả Thầy lẫn Chó dữ luôn 🤡🪜');
+          teo.setMood(
+            'troll',
+            L(
+              'Thả Thang Chữ H xuống cống! Né cả Thầy lẫn Chó dữ luôn 🤡🪜',
+              'Dropping the H-Ladder into the sewer! Dodging both Principal and Guard Dog 🤡🪜'
+            )
+          );
 
           ctx.run(async () => {
             await ctx.wait(550);
@@ -252,8 +319,11 @@ export const level12 = {
             await ctx.wait(900);
 
             ctx.win(
-              '🎉 QUA MÀN 12!',
-              'Cổng trước bị Thầy núp sau tường, cổng sau có Chó dữ — Tèo thả Thang Chữ H xuống cống chui thẳng vào trường 🤡'
+              L('🎉 QUA MÀN 12!', '🎉 LEVEL 12 CLEARED!'),
+              L(
+                'Cổng trước bị Thầy núp sau tường, cổng sau có Chó dữ — Tèo thả Thang Chữ H xuống cống chui thẳng vào trường 🤡',
+                'Ambushed at the front wall, chased by a dog at the back wall — Tèo dropped the H-Ladder into the sewer and snuck right in 🤡'
+              )
             );
           });
         });
@@ -265,7 +335,10 @@ export const level12 = {
         ctx.finish();
 
         const { ladderLeft } = placeLadderVisualOnWall(backWallSpot.el);
-        teo.setMood('troll', 'Đặt thang leo tường cổng sau quá ngon luôn 🤡');
+        teo.setMood(
+          'troll',
+          L('Đặt thang leo tường cổng sau quá ngon luôn 🤡', 'Climbing the back gate wall, ez clap 🤡')
+        );
 
         ctx.run(async () => {
           await ctx.wait(400);
@@ -274,19 +347,31 @@ export const level12 = {
           teo.setPos({ left: '28%', bottom: '13%' });
           dogEl.style.display = 'block';
           dogEl.style.left = '66%';
-          teo.setMood('panic', 'Ủa khoan... Á CHÓ DỮ!! 🐕😱');
+          teo.setMood(
+            'panic',
+            L('Ủa khoan... Á CHÓ DỮ!! 🐕😱', 'Wait a sec... BEWARE OF DOG!! 🐕😱')
+          );
           await ctx.wait(700);
 
           teo.el.style.transition = 'left 1.05s ease-in-out';
           void teo.el.offsetWidth;
           teo.el.style.left = '-16%';
           dogEl.style.left = '-4%';
-          teo.setMood('cry', 'CỨU EM VỚI BẢNG GHI CHÓ DỮ LÀ THẬT HUHU!! 😭🐕');
+          teo.setMood(
+            'cry',
+            L(
+              'CỨU EM VỚI BẢNG GHI CHÓ DỮ LÀ THẬT HUHU!! 😭🐕',
+              'HELP!! THE "BEWARE OF DOG" SIGN WAS NOT A JOKE!! 😭🐕'
+            )
+          );
           await ctx.wait(1250);
 
           ctx.lose(
-            '🐕 BỊ CHÓ DÍ CHẠY TÉ KHÓI!',
-            'Trên tường Cổng Sau ghi rõ "CÓ CHÓ DỮ" mà vẫn đặt thang trèo qua — bị dí chạy mất dép luôn 🤡'
+            L('🐕 BỊ CHÓ DÍ CHẠY TÉ KHÓI!', '🐕 CHASED OFF BY THE GUARD DOG!'),
+            L(
+              'Trên tường Cổng Sau ghi rõ "CÓ CHÓ DỮ" mà vẫn đặt thang trèo qua — bị dí chạy mất dép luôn 🤡',
+              'The Back Gate wall literally said "GUARD DOG" and you still climbed over — chased right out of your shoes 🤡'
+            )
           );
         });
       });
@@ -303,7 +388,10 @@ export const level12 = {
       currentScene = currentScene === 'front' ? 'back' : 'front';
       ctx.setScene(currentScene === 'front' ? 'school_front' : 'school_back');
       ctx.scene.setState('gateOpen', false);
-      switchBtn.textContent = currentScene === 'front' ? '➡️ Sang Cổng Sau' : '⬅️ Về Cổng Trước';
+      switchBtn.textContent =
+        currentScene === 'front'
+          ? L('➡️ Sang Cổng Sau', '➡️ Go to Back Gate')
+          : L('⬅️ Về Cổng Trước', '⬅️ Back to Front Gate');
       switchBtn.classList.toggle('is-left', currentScene === 'back');
 
       if (manholeOpenOverlay?.parentNode) {
@@ -317,11 +405,16 @@ export const level12 = {
       if (currentScene === 'front') {
         guard.setVisible(true);
         setupFrontScene();
-        teo.say('Quay lại Cổng Trước rồi!');
+        teo.say(L('Quay lại Cổng Trước rồi!', 'Back at the Front Gate!'));
       } else {
         guard.setVisible(false);
         setupBackScene();
-        teo.say('Cổng Sau khóa luôn... trên tường ghi "CẤM TRÈO TƯỜNG (CÓ CHÓ DỮ)" kìa! 🤔');
+        teo.say(
+          L(
+            'Cổng Sau khóa luôn... trên tường ghi "CẤM TRÈO TƯỜNG (CÓ CHÓ DỮ)" kìa! 🤔',
+            'Back Gate is locked too... and the wall says "NO CLIMBING (GUARD DOG)"! 🤔'
+          )
+        );
       }
     });
   }

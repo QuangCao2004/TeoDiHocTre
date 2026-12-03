@@ -1,11 +1,11 @@
 export const id = "science_teacher";
 
 export const template = {
-  defaultText: 'Theo định luật Vật lý thì em hết đường vào lớp rồi!',
+  defaultText: { vi: 'Theo định luật Vật lý thì em hết đường vào lớp rồi!', en: 'By the laws of Physics, you have zero path into class!' },
   moods: {
-    normal: { faceId: 'science_teacher-normal', text: 'Theo định luật Vật lý thì em hết đường vào lớp rồi!' },
-    shock: { faceId: 'science_teacher-shock', text: 'Ớ?! Định luật Bảo toàn Năng lượng đâu có cho phép chuyện này?!' },
-    troll: { faceId: 'science_teacher-troll', text: 'Bỏ qua ma sát và lực cản không khí... em vẫn đứng ngoài cổng nhé 🤡' }
+    normal: { faceId: 'science_teacher-normal', text: { vi: 'Theo định luật Vật lý thì em hết đường vào lớp rồi!', en: 'By the laws of Physics, you have zero path into class!' } },
+    shock: { faceId: 'science_teacher-shock', text: { vi: 'Ớ?! Định luật Bảo toàn Năng lượng đâu có cho phép chuyện này?!', en: 'Wait?! The Law of Conservation of Energy does NOT allow this!!' } },
+    troll: { faceId: 'science_teacher-troll', text: { vi: 'Bỏ qua ma sát và lực cản không khí... em vẫn đứng ngoài cổng nhé 🤡', en: 'Neglecting friction and air resistance... you\'re still stuck outside 🤡' } }
   },
   svg: `
     <svg viewBox="0 0 160 225" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">

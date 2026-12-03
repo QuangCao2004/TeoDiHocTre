@@ -1,11 +1,11 @@
 export const id = "firefighter";
 
 export const template = {
-  defaultText: 'Ủa không có cháy à? Thôi anh đứng hóng!',
+  defaultText: { vi: 'Ủa không có cháy à? Thôi anh đứng hóng!', en: 'Wait, no fire? Guess I\'ll just watch the drama!' },
   moods: {
-    normal: { faceId: 'firefighter-normal', text: 'Ủa không có cháy à? Thôi anh đứng hóng!' },
-    shock: { faceId: 'firefighter-shock', text: 'Á!! Cháy sổ đầu bài hay cháy trường vậy trời?!' },
-    troll: { faceId: 'firefighter-troll', text: 'Không có lửa anh xịt nước luôn cho mát nha em 🤡' }
+    normal: { faceId: 'firefighter-normal', text: { vi: 'Ủa không có cháy à? Thôi anh đứng hóng!', en: 'Wait, no fire? Guess I\'ll just watch the drama!' } },
+    shock: { faceId: 'firefighter-shock', text: { vi: 'Á!! Cháy sổ đầu bài hay cháy trường vậy trời?!', en: 'Whoa!! Is the logbook on fire or the whole school?!' } },
+    troll: { faceId: 'firefighter-troll', text: { vi: 'Không có lửa anh xịt nước luôn cho mát nha em 🤡', en: 'No fire? I\'ll hose you down anyway to cool off 🤡' } }
   },
   svg: `
     <svg viewBox="0 0 160 225" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">

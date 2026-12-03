@@ -1,27 +1,42 @@
 export const level10 = {
   id: 'level_10',
-  title: 'Màn 10: Kính Mù Màu Ảo Ma',
-  hint: 'Cổng mở toang mà vắng tanh... thử đeo mấy cái Kính Mù Màu ở trên xem thấy gì!',
+  title: {
+    vi: 'Màn 10: Kính Mù Màu Ảo Ma',
+    en: 'Level 10: Trippy Colorblind Glasses'
+  },
+  hint: {
+    vi: 'Cổng mở toang mà vắng tanh... thử đeo mấy cái Kính Mù Màu ở trên xem thấy gì!',
+    en: 'The gate is wide open and eerily empty... try putting on those Colorblind Glasses at the top!'
+  },
   hints: [
-    'Đừng vội đi thẳng qua cổng dù thấy trống trơn! Thử bấm lần lượt các nút Kính Mù Màu ở trên để soi xem có gì ẩn giấu.',
-    'Mù Xanh Lá lộ Thầy đang tàng hình; Mù Xanh Dương lộ Chìa Khóa; Mù Đỏ lộ một Cái Lỗ bị khóa!',
     {
-      text: '1) Bật "🔵 Mù Xanh Dương" rồi bấm nhặt Chìa Khóa Ảo.\n2) Bật "🔴 Mù Đỏ" để hiện Cái Lỗ.\n3) Chọn Chìa Khóa Ảo trong túi rồi bấm mở Cái Lỗ để chui vào!',
+      vi: 'Đừng vội đi thẳng qua cổng dù thấy trống trơn! Thử bấm lần lượt các nút Kính Mù Màu ở trên để soi xem có gì ẩn giấu.',
+      en: "Don't rush straight through the gate even though it looks empty! Click each Colorblind Glasses mode at the top to see what's hidden."
+    },
+    {
+      vi: 'Mù Xanh Lá lộ Thầy đang tàng hình; Mù Xanh Dương lộ Chìa Khóa; Mù Đỏ lộ một Cái Lỗ bị khóa!',
+      en: 'Green-Blind reveals an invisible Principal; Blue-Blind reveals a Key; Red-Blind reveals a locked Hole!'
+    },
+    {
+      text: {
+        vi: '1) Bật "🔵 Mù Xanh Dương" rồi bấm nhặt Chìa Khóa Ảo.\n2) Bật "🔴 Mù Đỏ" để hiện Cái Lỗ.\n3) Chọn Chìa Khóa Ảo trong túi rồi bấm mở Cái Lỗ để chui vào!',
+        en: '1) Turn on "🔵 Blue-Blind" and pick up the Phantom Key.\n2) Turn on "🔴 Red-Blind" to reveal the Hole.\n3) Select the Phantom Key in your inventory and click the Hole to unlock and dive in!'
+      },
       getTargets: ctx => {
         const s = ctx.state.getHintState?.() || {};
         if (!s.keyPicked) {
           if (s.mode !== 'blue') {
-            return [{ el: '.cb-btn[data-mode="blue"]', label: '1️⃣ Bật Mù Xanh Dương' }];
+            return [{ el: '.cb-btn[data-mode="blue"]', label: ctx.L('1️⃣ Bật Mù Xanh Dương', '1️⃣ Enable Blue-Blind') }];
           }
-          return [{ el: '#secret-key', label: '1️⃣ Nhặt Chìa Khóa!' }];
+          return [{ el: '#secret-key', label: ctx.L('1️⃣ Nhặt Chìa Khóa!', '1️⃣ Pick up the Key!') }];
         }
         if (ctx.inventory.getSelected()?.id !== 'chia_khoa_ao') {
-          return [{ selector: '.tk-inv-slot[data-item-id="chia_khoa_ao"]', label: '2️⃣ Chọn Chìa Khóa' }];
+          return [{ selector: '.tk-inv-slot[data-item-id="chia_khoa_ao"]', label: ctx.L('2️⃣ Chọn Chìa Khóa', '2️⃣ Select Key') }];
         }
         if (s.mode !== 'red') {
-          return [{ el: '.cb-btn[data-mode="red"]', label: '2️⃣ Bật Mù Đỏ' }];
+          return [{ el: '.cb-btn[data-mode="red"]', label: ctx.L('2️⃣ Bật Mù Đỏ', '2️⃣ Enable Red-Blind') }];
         }
-        return [{ el: '#secret-hole', label: '3️⃣ Mở Cái Lỗ này!' }];
+        return [{ el: '#secret-hole', label: ctx.L('3️⃣ Mở Cái Lỗ này!', '3️⃣ Unlock this Hole!') }];
       }
     }
   ],
@@ -30,25 +45,34 @@ export const level10 = {
   actors: {
     guard: {
       mood: 'blank',
-      speech: 'Mắt tui bình thường... nên tui chẳng thấy gì hết.'
+      speech: {
+        vi: 'Mắt tui bình thường... nên tui chẳng thấy gì hết.',
+        en: "My eyes are normal... so I don't see a single thing."
+      }
     },
     teo: {
       left: '16%',
       bottom: '13%',
       zIndex: 10,
       mood: 'confused',
-      speech: 'Cổng mở toang hoác mà không thấy thầy đâu... nghi lắm nha 🤔'
+      speech: {
+        vi: 'Cổng mở toang hoác mà không thấy thầy đâu... nghi lắm nha 🤔',
+        en: "The gate's wide open and The Principal's nowhere in sight... super sus 🤔"
+      }
     },
     principal: {
       left: '67%',
       bottom: '13%',
       mood: 'strict',
-      speech: 'Hehe đeo kính mù xanh lá mới thấy thầy đứng đây nha em 🤡'
+      speech: {
+        vi: 'Hehe đeo kính mù xanh lá mới thấy thầy đứng đây nha em 🤡',
+        en: 'Hehe, only green-blind glasses can spot me standing right here, kid 🤡'
+      }
     }
   },
 
   setup(ctx) {
-    const { scene, hud, inventory, stageEl } = ctx;
+    const { scene, hud, inventory, stageEl, L } = ctx;
     const teo = ctx.actor('teo');
     const principal = ctx.actor('principal');
 
@@ -60,7 +84,7 @@ export const level10 = {
 
     scene.setState('gateOpen', true);
     principal.setVisible(false);
-    hud.setBadge('⏰ 07:45 (TRỄ!)', { variant: 'danger', date: 'Thứ 5, 15/09/20XX' });
+    hud.setBadge(L('⏰ 07:45 (TRỄ!)', '⏰ 07:45 (LATE!)'), { variant: 'danger', date: L('Thứ 5, 15/09/20XX', 'Thu, 15/09/20XX') });
 
     ctx.onCleanup(() => {
       stageEl.classList.remove('cb-green', 'cb-red', 'cb-blue');
@@ -70,7 +94,7 @@ export const level10 = {
     // Tạo Cái Lỗ bị khóa (chỉ hiện khi bật Mù Đỏ)
     const holeEl = document.createElement('div');
     holeEl.id = 'secret-hole';
-    holeEl.title = 'Cái lỗ bí ẩn bị khóa!';
+    holeEl.title = L('Cái lỗ bí ẩn bị khóa!', 'A mysterious locked hole!');
     holeEl.innerHTML = `
       <svg viewBox="0 0 110 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
         <ellipse cx="55" cy="40" rx="48" ry="18" fill="#0f172a" stroke="#ef4444" stroke-width="4" />
@@ -87,7 +111,7 @@ export const level10 = {
     // Tạo Chìa Khóa ẩn (chỉ hiện khi bật Mù Xanh Dương)
     const keyEl = document.createElement('div');
     keyEl.id = 'secret-key';
-    keyEl.title = 'Chìa khóa ẩn!';
+    keyEl.title = L('Chìa khóa ẩn!', 'Hidden key!');
     keyEl.innerHTML = `
       <svg viewBox="0 0 64 64" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
         <circle cx="20" cy="32" r="12" fill="#facc15" stroke="#0f172a" stroke-width="3.5" />
@@ -102,11 +126,11 @@ export const level10 = {
     const cbBarEl = document.createElement('div');
     cbBarEl.id = 'colorblind-bar';
     cbBarEl.innerHTML = `
-      <span class="cb-label">🕶️ Kính Mù Màu:</span>
-      <button type="button" class="cb-btn active" data-mode="normal">👁️ Bình thường</button>
-      <button type="button" class="cb-btn" data-mode="green">🟢 Mù Xanh Lá</button>
-      <button type="button" class="cb-btn" data-mode="red">🔴 Mù Đỏ</button>
-      <button type="button" class="cb-btn" data-mode="blue">🔵 Mù Xanh Dương</button>
+      <span class="cb-label">🕶️ ${L('Kính Mù Màu:', 'Colorblind Glasses:')}</span>
+      <button type="button" class="cb-btn active" data-mode="normal">👁️ ${L('Bình thường', 'Normal')}</button>
+      <button type="button" class="cb-btn" data-mode="green">🟢 ${L('Mù Xanh Lá', 'Green-Blind')}</button>
+      <button type="button" class="cb-btn" data-mode="red">🔴 ${L('Mù Đỏ', 'Red-Blind')}</button>
+      <button type="button" class="cb-btn" data-mode="blue">🔵 ${L('Mù Xanh Dương', 'Blue-Blind')}</button>
     `;
     ctx.overlay(cbBarEl);
 
@@ -130,21 +154,21 @@ export const level10 = {
       keyEl.style.display = mode === 'blue' && !keyPicked ? 'block' : 'none';
 
       if (mode === 'green') {
-        teo.say('Ối giời ơi! Đeo kính mù xanh lá mới thấy Thầy núp ngay cổng!! 😱');
+        teo.say(L('Ối giời ơi! Đeo kính mù xanh lá mới thấy Thầy núp ngay cổng!! 😱', 'Whoa!! Putting on Green-Blind glasses reveals The Principal camping the gate!! 😱'));
       } else if (mode === 'red') {
         teo.say(
           holeUnlocked
-            ? 'Cái lỗ mở khóa rồi! Chui xuống thôi 🕳️🤡'
-            : 'Có cái lỗ đỏ lòm trên đường... nhưng bị khóa mất rồi! 🕳️🔒'
+            ? L('Cái lỗ mở khóa rồi! Chui xuống thôi 🕳️🤡', 'The hole is unlocked! Time to dive in 🕳️🤡')
+            : L('Có cái lỗ đỏ lòm trên đường... nhưng bị khóa mất rồi! 🕳️🔒', "There's a bright red hole in the road... too bad it's padlocked! 🕳️🔒")
         );
       } else if (mode === 'blue') {
         teo.say(
           keyPicked
-            ? 'Nhặt chìa khóa rồi, giờ tìm cái ổ khóa thử coi!'
-            : 'Ơ kìa! Có cái chìa khóa lấp lánh hiện ra nè 🔑'
+            ? L('Nhặt chìa khóa rồi, giờ tìm cái ổ khóa thử coi!', 'Got the key already—now to find the lock!')
+            : L('Ơ kìa! Có cái chìa khóa lấp lánh hiện ra nè 🔑', 'Look! A shiny hidden key just materialized 🔑')
         );
       } else {
-        teo.say('Cổng mở toang hoác mà không thấy gì... ảo ma Canada quá 🤡');
+        teo.say(L('Cổng mở toang hoác mà không thấy gì... ảo ma Canada quá 🤡', 'Gate wide open and nothing in sight... this feels super cursed 🤡'));
       }
     }
 
@@ -163,12 +187,12 @@ export const level10 = {
       keyPicked = true;
       inventory.add({
         id: 'chia_khoa_ao',
-        name: 'Chìa Khóa Ảo',
+        name: L('Chìa Khóa Ảo', 'Phantom Key'),
         icon: '🔑',
-        desc: 'Chìa khóa chỉ hiện dưới kính Mù Xanh Dương'
+        desc: L('Chìa khóa chỉ hiện dưới kính Mù Xanh Dương', 'A key only visible through Blue-Blind glasses')
       });
       keyEl.style.display = 'none';
-      teo.setMood('troll', 'Nhặt được Chìa Khóa Ảo rồi! Giờ đi mở cái lỗ thôi 🔑🤡');
+      teo.setMood('troll', L('Nhặt được Chìa Khóa Ảo rồi! Giờ đi mở cái lỗ thôi 🔑🤡', 'Snagged the Phantom Key! Now let’s unlock that hole 🔑🤡'));
     });
 
     // Bấm vào Cái Lỗ: dùng Chìa Khóa Ảo để mở (ĐÁP ÁN QUA MÀN) hoặc báo bị khóa
@@ -184,7 +208,7 @@ export const level10 = {
         const lockIcon = holeEl.querySelector('#hole-lock');
         if (lockIcon) lockIcon.style.display = 'none';
 
-        teo.setMood('troll', 'Mở khóa lỗ không gian thành công! Tèo chui xuống đây 🕳️🤡');
+        teo.setMood('troll', L('Mở khóa lỗ không gian thành công! Tèo chui xuống đây 🕳️🤡', 'Portal hole unlocked! Diving straight in 🕳️🤡'));
 
         ctx.run(async () => {
           await ctx.wait(450);
@@ -200,19 +224,25 @@ export const level10 = {
           applyColorMode('green');
           principal.setMood(
             'dizzy',
-            'Ủa?! Nãy giờ thầy tàng hình canh cổng mà nó chui lỗ nào vô lớp rồi?! 🤯'
+            L(
+              'Ủa?! Nãy giờ thầy tàng hình canh cổng mà nó chui lỗ nào vô lớp rồi?! 🤯',
+              'Wait?! I was invisible-camping the gate the whole time—what hole did he crawl into?! 🤯'
+            )
           );
 
           await ctx.wait(1100);
           ctx.win(
-            '🎉 QUA MÀN 10!',
-            'Đeo kính Mù Xanh Dương lấy chìa khóa, chuyển Mù Đỏ mở khóa lỗ không gian chui thẳng vào trường — ảo ma hết cỡ 🤡'
+            L('🎉 QUA MÀN 10!', '🎉 LEVEL 10 CLEARED!'),
+            L(
+              'Đeo kính Mù Xanh Dương lấy chìa khóa, chuyển Mù Đỏ mở khóa lỗ không gian chui thẳng vào trường — ảo ma hết cỡ 🤡',
+              'Used Blue-Blind glasses to grab the key, switched to Red-Blind to unlock the portal hole, and warped straight into school 🤡'
+            )
           );
         });
         return;
       }
 
-      teo.say('Cái lỗ bị khóa cứng rồi! Cần chìa khóa để mở 🔒');
+      teo.say(L('Cái lỗ bị khóa cứng rồi! Cần chìa khóa để mở 🔒', 'This hole is locked tight! Need a key to open it 🔒'));
     });
 
     // Bẫy: Bấm vào Thầy (khi đang bật Mù Xanh Lá) hoặc đi thẳng vào cổng
@@ -223,33 +253,42 @@ export const level10 = {
       teo.setMood('panic');
 
       if (mode === 'green') {
-        principal.say('Thấy thầy sờ sờ ra đó mà vẫn cố đâm đầu vô hả Tèo?!');
-        teo.say('Ơ em tưởng thầy là ảo ảnh do cái kính... 😭');
+        principal.say(L('Thấy thầy sờ sờ ra đó mà vẫn cố đâm đầu vô hả Tèo?!', 'You can literally see me standing here and you STILL walked right into me, Tèo?!'));
+        teo.say(L('Ơ em tưởng thầy là ảo ảnh do cái kính... 😭', 'I thought you were just a lens hallucination... 😭'));
         ctx.run(async () => {
           await ctx.wait(850);
           ctx.lose(
-            '🤡 ĐÃ THẤY RỒI CÒN ĐÂM VÔ!',
-            'Đeo kính Mù Xanh Lá thấy Thầy đứng lù lù trước mặt rồi mà vẫn đi thẳng vô luôn 🤡'
+            L('🤡 ĐÃ THẤY RỒI CÒN ĐÂM VÔ!', '🤡 WALKED STRAIGHT INTO HIM!'),
+            L(
+              'Đeo kính Mù Xanh Lá thấy Thầy đứng lù lù trước mặt rồi mà vẫn đi thẳng vô luôn 🤡',
+              'Spotted The Principal plain as day in Green-Blind mode and still marched right into his arms 🤡'
+            )
           );
         });
       } else if (seenBoss) {
-        principal.say('Tưởng đổi kính khác là thầy biến mất hả em?! Thầy vẫn đứng ngay đây nha!! 🤡');
-        teo.say('Ơ em tưởng tắt kính xanh lá là thầy mất tiêu rồi chứ!! 😭');
+        principal.say(L('Tưởng đổi kính khác là thầy biến mất hả em?! Thầy vẫn đứng ngay đây nha!! 🤡', "Think switching glasses makes me vanish?! I'm still standing right here!! 🤡"));
+        teo.say(L('Ơ em tưởng tắt kính xanh lá là thầy mất tiêu rồi chứ!! 😭', 'Wait, turning off Green-Blind did NOT despawn him?! 😭'));
         ctx.run(async () => {
           await ctx.wait(850);
           ctx.lose(
-            '🕶️ ĐỔI KÍNH THẦY VẪN Ở ĐÓ!',
-            'Đã soi thấy Thầy ở Mù Xanh Lá rồi mà chuyển màu khác tưởng Thầy biến mất — bị tóm tại trận luôn 🤡'
+            L('🕶️ ĐỔI KÍNH THẦY VẪN Ở ĐÓ!', '🕶️ OBJECT PERMANENCE EXISTS!'),
+            L(
+              'Đã soi thấy Thầy ở Mù Xanh Lá rồi mà chuyển màu khác tưởng Thầy biến mất — bị tóm tại trận luôn 🤡',
+              'You already saw him with Green-Blind—switching filters does not delete The Principal from reality 🤡'
+            )
           );
         });
       } else {
-        principal.say('Á à! Thầy tàng hình đứng ngay đây mà dám đi thẳng vô cổng hả!!');
-        teo.say('Á thầy tàng hình hồi nào vậy?! 😭');
+        principal.say(L('Á à! Thầy tàng hình đứng ngay đây mà dám đi thẳng vô cổng hả!!', 'Aha! Tried to stroll right past an invisible Principal, did we?!'));
+        teo.say(L('Á thầy tàng hình hồi nào vậy?! 😭', 'Ack, since when did he learn invisibility?! 😭'));
         ctx.run(async () => {
           await ctx.wait(850);
           ctx.lose(
-            '👻 BỊ THẦY TÀNG HÌNH TÓM!',
-            'Cổng mở toang nhưng Thầy đang tàng hình đứng canh đó — đeo kính Mù Xanh Lá là thấy liền 🤡'
+            L('👻 BỊ THẦY TÀNG HÌNH TÓM!', '👻 BUSTED BY INVISIBLE PRINCIPAL!'),
+            L(
+              'Cổng mở toang nhưng Thầy đang tàng hình đứng canh đó — đeo kính Mù Xanh Lá là thấy liền 🤡',
+              "Gate's wide open, but an invisible Principal is camping it — put on Green-Blind glasses to see him 🤡"
+            )
           );
         });
       }
