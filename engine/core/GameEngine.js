@@ -231,7 +231,7 @@ export class GameEngine {
               <span class="tk-contact-text">${this._escapeHtml(this._menuConfig.contact.email)}</span>
             </a>` : ''}
           </div>` : ''}
-          <button type="button" class="tk-menu-version" title="${t('menu.versionTitle')}">${t('menu.versionLabel', { ver: this._escapeHtml(this._menuConfig?.version || 'P2.2.2') })}</button>
+          <button type="button" class="tk-menu-version" title="${t('menu.versionTitle')}">${t('menu.versionLabel', { ver: this._escapeHtml(this._menuConfig?.version || 'P2.3.2') })}</button>
         </div>
 
         <div class="tk-modal tk-result-modal">
@@ -319,7 +319,7 @@ export class GameEngine {
         <div class="tk-modal tk-update-modal">
           <div class="tk-modal-card tk-info-card">
             <div class="tk-level-select-header">
-              <h2 class="tk-update-modal-title">${t('update.title', { ver: this._escapeHtml(this._menuConfig?.version || 'P2.2.2') })}</h2>
+              <h2 class="tk-update-modal-title">${t('update.title', { ver: this._escapeHtml(this._menuConfig?.version || 'P2.3.2') })}</h2>
               <button type="button" class="tk-btn tk-close-update">${t('update.close')}</button>
             </div>
             <div class="tk-info-list tk-update-list"></div>
@@ -634,7 +634,7 @@ export class GameEngine {
     const verBtn = this._mainMenuEl.querySelector('.tk-menu-version');
     if (verBtn) {
       verBtn.title = t('menu.versionTitle');
-      verBtn.textContent = t('menu.versionLabel', { ver: this._menuConfig?.version || 'P2.2.2' });
+      verBtn.textContent = t('menu.versionLabel', { ver: this._menuConfig?.version || 'P2.3.2' });
     }
     const contactLabel = this._mainMenuEl.querySelector('.tk-contact-label');
     if (contactLabel) contactLabel.textContent = t('menu.contactLabel');
@@ -775,7 +775,7 @@ export class GameEngine {
       setTxt('.tk-close-guide', t('guide.close'));
       this._renderGuideContent();
 
-      setTxt('.tk-update-modal-title', t('update.title', { ver: this._menuConfig?.version || 'P2.2.2' }));
+      setTxt('.tk-update-modal-title', t('update.title', { ver: this._menuConfig?.version || 'P2.3.2' }));
       setTxt('.tk-close-update', t('update.close'));
       this._renderUpdateContent();
 
