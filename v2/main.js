@@ -1,6 +1,8 @@
 import { GameEngine } from '../engine/index.js';
 import { schoolFrontScene, schoolBackScene } from './assets/schoolScene.js';
 import { schoolStreetScene } from './assets/schoolStreetScene.js';
+import { oppositeStreetScene } from './assets/oppositeStreetScene.js';
+import { roadCrossingScene } from './assets/roadCrossingScene.js';
 import { teoBedroomScene } from './assets/teoBedroomScene.js';
 import { teoActor, principalActor, guardActor, authorFoxActor } from './assets/actors.js';
 import { registerSchoolNPCs } from './assets/npcsAdapter.js';
@@ -46,6 +48,16 @@ import { level37 } from './levels/level37.js';
 import { level38 } from './levels/level38.js';
 import { level39 } from './levels/level39.js';
 import { level40 } from './levels/level40.js';
+import { level41 } from './levels/level41.js';
+import { level42 } from './levels/level42.js';
+import { level43 } from './levels/level43.js';
+import { level44 } from './levels/level44.js';
+import { level45 } from './levels/level45.js';
+import { level46 } from './levels/level46.js';
+import { level47 } from './levels/level47.js';
+import { level48 } from './levels/level48.js';
+import { level49 } from './levels/level49.js';
+import { level50 } from './levels/level50.js';
 // Giữ lại file levelBonus.js & levelShowcase.js trong v2/levels/ để tái sử dụng cơ chế sau, tạm ẩn khỏi bản public
 // import { levelBonus } from './levels/levelBonus.js';
 // import { levelShowcase } from './levels/levelShowcase.js';
@@ -230,6 +242,15 @@ const engine = new GameEngine({
           vi: 'Idol Vlogger gốc Trung Hoa cầm gậy livestream + micro đi khắp phố, toàn bắn tiếng Trung khiến người nghe hoang mang tột độ... nhưng cực dễ bị Tèo lợi dụng để troll Thầy Hiệu Trưởng 🤡',
           en: 'Chinese livestream idol roaming the street with a selfie stick and mic, rapid-firing Mandarin that baffles everyone... yet easily weaponized by Tèo to troll the Principal 🤡'
         }
+      },
+      {
+        actorId: 'repairman',
+        name: { vi: 'Chú Sửa Xe (Chú Tư)', en: 'Uncle Tư (Mechanic)' },
+        role: { vi: 'Chủ tiệm sửa xe', en: 'Repair Shop Owner' },
+        desc: {
+          vi: 'Chủ tiệm Sửa Xe Chú Tư đối diện cổng trường — vá ép 5k, bơm hơi miễn phí nếu vui, hay cho Tèo mượn bình xịt sơn đen cực kỳ uy tín 🤡🔧',
+          en: 'Owner of Uncle Tư\'s Repair Shop across from the gate—5k tire patches, free air if he\'s in a good mood, and generously lends Tèo pitch-black spray paint 🤡🔧'
+        }
       }
     ]
   }
@@ -239,6 +260,8 @@ engine
   .registerScene('school_front', schoolFrontScene)
   .registerScene('school_back', schoolBackScene)
   .registerScene('school_street', schoolStreetScene)
+  .registerScene('opposite_street', oppositeStreetScene)
+  .registerScene('road_crossing', roadCrossingScene)
   .registerScene('teo_bedroom', teoBedroomScene)
   .registerActor('teo', teoActor)
   .registerActor('principal', principalActor)
@@ -288,7 +311,17 @@ const ALL_LEVELS = [
   level37,
   level38,
   level39,
-  level40
+  level40,
+  level41,
+  level42,
+  level43,
+  level44,
+  level45,
+  level46,
+  level47,
+  level48,
+  level49,
+  level50
   // levelBonus,
   // levelShowcase
 ];
