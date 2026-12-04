@@ -2,8 +2,8 @@ export const level7 = {
   id: 'level_7',
   category: 'academic',
   title: {
-    vi: 'Màn 7: Số Ảo Tàng Hình',
-    en: 'Level 7: Imaginary Ghosting'
+    vi: 'Màn 7: Tồn Tại Hay Không Tồn Tại?',
+    en: 'Level 7: Real or Imaginary?'
   },
   hint: {
     vi: 'Thầy canh chắc quá! Tìm cách biến Tèo thành "ảo" để đi xuyên qua?',

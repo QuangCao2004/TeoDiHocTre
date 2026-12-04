@@ -658,10 +658,10 @@ export const level39 = {
         await teo.moveTo({ left: '36%', bottom: '34%', duration: 500 });
         await teo.fadeOut(400);
         ctx.win(
-          L('🫛 HẬU DUỆ MENDEL HỌC ĐƯỜNG!', '🫛 CAMPUS HEIR OF MENDEL!'),
+          L('🎉 QUA MÀN 39!', '🎉 LEVEL 39 CLEARED!'),
           L(
-            'Đột biến sai nghĩa ACC → GCC, hạ Lignin, tăng Gibberellin/Auxin và chiếu sáng hướng sáng dương — biến cây đậu thân lùn (aa) thành dây leo bám tường đưa Tèo vào lớp ngon ơ 🤡🧬',
-            'Missense mutation ACC → GCC, low Lignin, high Gibberellin/Auxin, plus positive phototropism—turned a dwarf pea (aa) into a wall-climbing vine for Tèo 🤡🧬'
+            'Đột biến chậu đậu lùn thành dây leo vắt thẳng qua tường cho Tèo trèo vào lớp — đỉnh cao sinh học 🤡',
+            'Mutated a dwarf pea plant into a wall-climbing vine right into class — peak genetics 🤡'
           )
         );
       });

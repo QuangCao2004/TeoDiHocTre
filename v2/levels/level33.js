@@ -607,10 +607,10 @@ export const level33 = {
           await teo.moveTo({ left: '13%', duration: 1150 });
           await teo.fadeOut(450);
           ctx.win(
-            L('🎮 CHỦ NHẬT ĐI HỌC LÀM GÌ?!', '🎮 WHO GOES TO SCHOOL ON SUNDAY?!'),
+            L('🎉 QUA MÀN 33!', '🎉 LEVEL 33 CLEARED!'),
             L(
-              'Chúc mừng bạn đã chịu ĐỌC KỸ thông báo & đồng hồ! Hôm nay là Chủ Nhật (trường cho mượn tổ chức thi chứng chỉ) — Tèo được nghỉ học cả ngày, vào Cybernet Hỏa Long cày MOBA thôi 🤡🖥️',
-              'Congrats on actually READING the notice & clock! Today is Sunday (exam day, no classes) — Tèo gets the whole day off to grind MOBA at Cybernet Fire Dragon 🤡🖥️'
+              'Nay Chủ Nhật được nghỉ học, Tèo rẽ thẳng vô Cybernet Hỏa Long cày MOBA luôn 🤡',
+              "It's Sunday with no classes — Tèo ditched the gate and hopped straight onto Cybernet Fire Dragon 🤡"
             )
           );
         });

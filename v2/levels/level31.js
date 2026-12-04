@@ -453,10 +453,10 @@ export const level31 = {
         await teo.moveTo({ left: '78%', duration: 1150 });
         await teo.fadeOut(450);
         ctx.win(
-          L('🎉 SĨ DIỆN QUỐC TẾ!', '🎉 INTERNATIONAL CLOUT!'),
+          L('🎉 QUA MÀN 31!', '🎉 LEVEL 31 CLEARED!'),
           L(
-            'Nhờ A Kiệt quay livestream 1 triệu view tâng bốc tới nóc, Thầy Hiệu Trưởng tự tay mở toang cổng để giữ hình tượng trước bạn bè quốc tế 🤡🎥',
-            "Thanks to A Jie's 1M-view livestream buttering him up to the moon, the Principal opened the gate himself to save face before international viewers 🤡🎥"
+            'Nhờ A Kiệt livestream tâng bốc tới nóc, Thầy ngại quá tự mở cổng trước 1 triệu mắt xem 🤡',
+            "A Jie's 1M-viewer livestream buttered him up so hard The Principal opened the gate himself 🤡"
           )
         );
       });
@@ -522,10 +522,10 @@ export const level31 = {
         await teo.moveTo({ left: '78%', duration: 1100 });
         await teo.fadeOut(450);
         ctx.win(
-          L('🌶️ ĐẠI TIỆC MUKBANG!', '🌶️ MUKBANG FIESTA!'),
+          L('🎉 QUA MÀN 31!', '🎉 LEVEL 31 CLEARED!'),
           L(
-            'A Kiệt rủ Thầy thử thách mukbang trước 999k mắt xem — Thầy sĩ diện cắn Xiên Siêu Cay rồi chạy thẳng vô WC bỏ trống cổng trường 🤡🔥',
-            'A Jie dared the Principal to a mukbang before 999k viewers — too proud to back down, he bit the Extra Spicy Skewer and sprinted straight to the WC 🤡🔥'
+            'Thầy sĩ diện nhận kèo mukbang Xiên Siêu Cay trên sóng live rồi chạy thẳng vào WC 🤡',
+            'Too proud to decline a live mukbang dare, he bit the Extra Spicy Skewer and sprinted to the WC 🤡'
           )
         );
       });

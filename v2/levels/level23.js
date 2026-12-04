@@ -388,7 +388,10 @@ export const level23 = {
 
           ctx.win(
             L('🎉 QUA MÀN 23!', '🎉 LEVEL 23 CLEARED!'),
-            L('Chiều đầu tiên chơi net quên giờ bị Thầy tóm cổ ngay cổng — Tèo chọc cục nóng điều hòa bốc khói gọi cả Chú Cứu Hỏa lẫn Chú Công An tới, kéo Thầy chạy ra phố hóng drama để chuồn thẳng vào lớp 🚒🚨🤡', 'Caught arriving late from the Cybernet—Tèo jammed the AC condenser to trigger smoke, summoning Firefighters & Police so The Principal sprinted out to watch the drama while Tèo strolled straight into class 🚒🚨🤡')
+            L(
+              'Chọc khói cục nóng quán Net dụ Thầy ra phố hóng drama, Tèo ung dung chuồn vô lớp 🤡',
+              'Smoked out the Cybernet AC to lure The Principal into the street drama while Tèo slipped into class 🤡'
+            )
           );
         });
       });

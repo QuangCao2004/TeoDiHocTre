@@ -2,8 +2,8 @@ export const level22 = {
   id: 'level_22',
   category: 'craft',
   title: {
-    vi: 'Màn 22: Ngoại Giao Trà Tắc',
-    en: 'Level 22: Kumquat Tea Diplomacy'
+    vi: 'Màn 22: Danh Sách Đen Cổng Trường',
+    en: 'Level 22: Blacklisted at the Gate'
   },
   hint: {
     vi: 'Thầy cạch đồ của Tèo rồi! Thử nhờ thầy Tây tóc bạch kim giúp một tay coi...',
@@ -363,7 +363,10 @@ export const level22 = {
 
         ctx.win(
           L('🎉 QUA MÀN 22!', '🎉 LEVEL 22 CLEARED!'),
-          L('Dụ Mr. John rằng mời trà là phép lịch sự tối thượng với cấp trên ở Việt Nam — Thầy Hiệu Trưởng sĩ diện không thể từ chối, uống trọn ly Trà Tắc pha Tương Ớt và bay thẳng vào WC 🍹🌶️🤡', 'Convinced Mr. John that serving tea is peak Vietnamese etiquette—too proud to refuse, The Principal downed the chili-spiked kumquat tea and rocketed to the restroom 🍹🌶️🤡')
+          L(
+            'Nhờ Mr. John mời trà ngoại giao — Thầy sĩ diện nốc cạn ly Trà Tắc pha Ớt rồi bay thẳng WC 🤡',
+            'Got Mr. John to serve "diplomatic" chili kumquat tea — The Principal drank it out of pride and rocketed to the restroom 🤡'
+          )
         );
       });
     });

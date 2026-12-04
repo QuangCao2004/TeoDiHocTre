@@ -231,7 +231,7 @@ export class GameEngine {
               <span class="tk-contact-text">${this._escapeHtml(this._menuConfig.contact.email)}</span>
             </a>` : ''}
           </div>` : ''}
-          <button type="button" class="tk-menu-version" title="${t('menu.versionTitle')}">${t('menu.versionLabel', { ver: this._escapeHtml(this._menuConfig?.version || 'P2.2.2') })}</button>
+          <button type="button" class="tk-menu-version" title="${t('menu.versionTitle')}">${t('menu.versionLabel', { ver: this._escapeHtml(this._menuConfig?.version || 'P2.3.2') })}</button>
         </div>
 
         <div class="tk-modal tk-result-modal">
@@ -319,7 +319,7 @@ export class GameEngine {
         <div class="tk-modal tk-update-modal">
           <div class="tk-modal-card tk-info-card">
             <div class="tk-level-select-header">
-              <h2 class="tk-update-modal-title">${t('update.title', { ver: this._escapeHtml(this._menuConfig?.version || 'P2.2.2') })}</h2>
+              <h2 class="tk-update-modal-title">${t('update.title', { ver: this._escapeHtml(this._menuConfig?.version || 'P2.3.2') })}</h2>
               <button type="button" class="tk-btn tk-close-update">${t('update.close')}</button>
             </div>
             <div class="tk-info-list tk-update-list"></div>
@@ -594,7 +594,7 @@ export class GameEngine {
       }
     });
 
-    if (this._antiTamperConfig?.enabled && !this._tamperGuard) {
+    if (this._antiTamperConfig?.enabled && this._antiTamperConfig?.watchDom && !this._tamperGuard) {
       this._tamperGuard = new TamperGuard({
         rootEl: this._rootEl,
         isTimelineBusy: () => Boolean(this._activeTimeline?.isBusy),
@@ -634,7 +634,7 @@ export class GameEngine {
     const verBtn = this._mainMenuEl.querySelector('.tk-menu-version');
     if (verBtn) {
       verBtn.title = t('menu.versionTitle');
-      verBtn.textContent = t('menu.versionLabel', { ver: this._menuConfig?.version || 'P2.2.2' });
+      verBtn.textContent = t('menu.versionLabel', { ver: this._menuConfig?.version || 'P2.3.2' });
     }
     const contactLabel = this._mainMenuEl.querySelector('.tk-contact-label');
     if (contactLabel) contactLabel.textContent = t('menu.contactLabel');
@@ -775,7 +775,7 @@ export class GameEngine {
       setTxt('.tk-close-guide', t('guide.close'));
       this._renderGuideContent();
 
-      setTxt('.tk-update-modal-title', t('update.title', { ver: this._menuConfig?.version || 'P2.2.2' }));
+      setTxt('.tk-update-modal-title', t('update.title', { ver: this._menuConfig?.version || 'P2.3.2' }));
       setTxt('.tk-close-update', t('update.close'));
       this._renderUpdateContent();
 
@@ -1157,21 +1157,23 @@ export class GameEngine {
     document.body.appendChild(overlay);
     this._tamperOverlayEl = overlay;
 
-    // Watch if they try to delete or hide the tamper overlay itself in DevTools!
-    this._tamperWatchObserver = new MutationObserver(() => {
-      if (!this._tamperOverlayEl) return;
-      const cs = window.getComputedStyle(this._tamperOverlayEl);
-      const hidden =
-        !this._tamperOverlayEl.isConnected ||
-        cs.display === 'none' ||
-        cs.visibility === 'hidden' ||
-        parseFloat(cs.opacity) < 0.2;
-      if (hidden) {
-        this._handleTamperCaught({ kind: 'delete', targetDesc: t('tamper.node.warningModal'), attr: 'overlay' }, true);
-      }
-    });
-    this._tamperWatchObserver.observe(document.body, { childList: true });
-    this._tamperWatchObserver.observe(overlay, { attributes: true, attributeFilter: ['style', 'class', 'hidden'] });
+    if (this._antiTamperConfig?.watchDom) {
+      // Watch if they try to delete or hide the tamper overlay itself in DevTools!
+      this._tamperWatchObserver = new MutationObserver(() => {
+        if (!this._tamperOverlayEl) return;
+        const cs = window.getComputedStyle(this._tamperOverlayEl);
+        const hidden =
+          !this._tamperOverlayEl.isConnected ||
+          cs.display === 'none' ||
+          cs.visibility === 'hidden' ||
+          parseFloat(cs.opacity) < 0.2;
+        if (hidden) {
+          this._handleTamperCaught({ kind: 'delete', targetDesc: t('tamper.node.warningModal'), attr: 'overlay' }, true);
+        }
+      });
+      this._tamperWatchObserver.observe(document.body, { childList: true });
+      this._tamperWatchObserver.observe(overlay, { attributes: true, attributeFilter: ['style', 'class', 'hidden'] });
+    }
   }
 
   _getLevelNum(idx) {

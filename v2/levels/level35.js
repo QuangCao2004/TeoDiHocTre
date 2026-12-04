@@ -341,10 +341,10 @@ export const level35 = {
         await teo.moveTo({ left: '76%', duration: 1100 });
         await teo.fadeOut(450);
         ctx.win(
-          L('〰️ PHÁ VỠ BỨC TƯỜNG THỨ 4!', '〰️ 4TH-WALL HAIR TRANSPLANT!'),
+          L('🎉 QUA MÀN 35!', '🎉 LEVEL 35 CLEARED!'),
           L(
-            'Đỉnh cao 4th-wall breaking! Cả Cổng Trường lẫn Phố đều thấy cọng tóc dính trên màn hình — bạn đã nhặt nó ra và cấy thẳng lên đầu hói Thầy Hiệu Trưởng khiến Thầy chạy đi soi gương luôn 🤡✨',
-            'Peak 4th-wall breaking! Both scenes saw that hair on your screen—you plucked it right off and planted it on the Principal\'s bald head so he bolted to a mirror 🤡✨'
+            'Gỡ cọng tóc dính trên màn hình cấy lên đầu hói Thầy — Thầy hốt hoảng chạy đi soi gương luôn 🤡',
+            "Plucked the hair off your screen onto The Principal's bald head — sending him sprinting for a mirror 🤡"
           )
         );
       });

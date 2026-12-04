@@ -512,7 +512,10 @@ export const level24 = {
 
           ctx.win(
             L('🎉 QUA MÀN 24!', '🎉 LEVEL 24 CLEARED!'),
-            L('la pendule (♀️ Đồng hồ) → le pendule (♂️ Con lắc thôi miên) — Đúng chuẩn ngữ pháp Tiếng Pháp: chỉ cần đổi giới tính là biến thành thứ khác để thôi miên Thầy Hiệu Trưởng mở cổng luôn 🇫🇷🌀🤡', 'la pendule (♀️ Clock) → le pendule (♂️ Hypnosis pendulum) — Pure French grammar magic: swap one grammatical gender and hypnotize The Principal into opening the gate 🇫🇷🌀🤡')
+            L(
+              'Đổi giống chữ Pháp biến đồng hồ thành con lắc thôi miên Thầy mở cổng — đỉnh cao ngôn ngữ 🤡',
+              "Swapped a French noun's gender to turn a clock into a hypnosis pendulum — peak linguistics 🤡"
+            )
           );
         });
       }
