@@ -1,4 +1,4 @@
-# 🤡 Tèo Đi Học Trễ / Tèo's Late for School (Version P2.3.2)
+# 🤡 Tèo Đi Học Trễ / Tèo's Late for School (Version P2.3.3)
 
 [🇻🇳 Tiếng Việt](#-tiếng-việt) • [🇬🇧 English](#-english)
 
@@ -14,7 +14,7 @@
 - Bạn có thể chuyển đổi qua lại giữa **Tiếng Việt** và **English** trong **⚙️ Cài đặt** ở màn hình Menu chính *(thoại gốc của Mr. John và A Kiệt vẫn được giữ nguyên)*.
 
 ### 🔄 Vào game mà vẫn thấy bản cũ / thiếu màn mới?
-Đôi khi trình duyệt hoặc máy tính vẫn giữ lại bản cũ trong bộ nhớ tạm (cache). Bạn kiểm tra góc dưới bên phải màn hình Menu — nếu chưa thấy **`Version P2.3.2`** (hoặc chưa thấy giao diện mới), hãy làm theo cách bên dưới:
+Đôi khi trình duyệt hoặc máy tính vẫn giữ lại bản cũ trong bộ nhớ tạm (cache). Bạn kiểm tra góc dưới bên phải màn hình Menu — nếu chưa thấy **`Version P2.3.3`** (hoặc chưa thấy giao diện mới), hãy làm theo cách bên dưới:
 
 #### 🌐 1. Nếu bạn chơi trực tiếp trên Web
 Thực hiện **Hard Reload** (tải lại hoàn toàn không dùng cache cũ):
@@ -51,7 +51,7 @@ Thực hiện **Hard Reload** (tải lại hoàn toàn không dùng cache cũ):
 - You can switch between **Tiếng Việt** and **English** anytime in **⚙️ Settings** on the Main Menu *(Mr. John's and A Jie's original lines are kept in their native languages)*.
 
 ### 🔄 Stuck on an old version / missing new levels?
-Sometimes your browser or computer keeps an older cached version. Check the bottom-right corner of the Main Menu — if you don't see **`Version P2.3.2`** (or the latest UI), try one of these steps:
+Sometimes your browser or computer keeps an older cached version. Check the bottom-right corner of the Main Menu — if you don't see **`Version P2.3.3`** (or the latest UI), try one of these steps:
 
 #### 🌐 1. Playing on the Web
 Perform a **Hard Reload** to bypass browser cache:
