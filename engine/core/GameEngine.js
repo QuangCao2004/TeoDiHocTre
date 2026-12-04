@@ -594,7 +594,7 @@ export class GameEngine {
       }
     });
 
-    if (this._antiTamperConfig?.enabled && !this._tamperGuard) {
+    if (this._antiTamperConfig?.enabled && this._antiTamperConfig?.watchDom && !this._tamperGuard) {
       this._tamperGuard = new TamperGuard({
         rootEl: this._rootEl,
         isTimelineBusy: () => Boolean(this._activeTimeline?.isBusy),
@@ -1157,21 +1157,23 @@ export class GameEngine {
     document.body.appendChild(overlay);
     this._tamperOverlayEl = overlay;
 
-    // Watch if they try to delete or hide the tamper overlay itself in DevTools!
-    this._tamperWatchObserver = new MutationObserver(() => {
-      if (!this._tamperOverlayEl) return;
-      const cs = window.getComputedStyle(this._tamperOverlayEl);
-      const hidden =
-        !this._tamperOverlayEl.isConnected ||
-        cs.display === 'none' ||
-        cs.visibility === 'hidden' ||
-        parseFloat(cs.opacity) < 0.2;
-      if (hidden) {
-        this._handleTamperCaught({ kind: 'delete', targetDesc: t('tamper.node.warningModal'), attr: 'overlay' }, true);
-      }
-    });
-    this._tamperWatchObserver.observe(document.body, { childList: true });
-    this._tamperWatchObserver.observe(overlay, { attributes: true, attributeFilter: ['style', 'class', 'hidden'] });
+    if (this._antiTamperConfig?.watchDom) {
+      // Watch if they try to delete or hide the tamper overlay itself in DevTools!
+      this._tamperWatchObserver = new MutationObserver(() => {
+        if (!this._tamperOverlayEl) return;
+        const cs = window.getComputedStyle(this._tamperOverlayEl);
+        const hidden =
+          !this._tamperOverlayEl.isConnected ||
+          cs.display === 'none' ||
+          cs.visibility === 'hidden' ||
+          parseFloat(cs.opacity) < 0.2;
+        if (hidden) {
+          this._handleTamperCaught({ kind: 'delete', targetDesc: t('tamper.node.warningModal'), attr: 'overlay' }, true);
+        }
+      });
+      this._tamperWatchObserver.observe(document.body, { childList: true });
+      this._tamperWatchObserver.observe(overlay, { attributes: true, attributeFilter: ['style', 'class', 'hidden'] });
+    }
   }
 
   _getLevelNum(idx) {

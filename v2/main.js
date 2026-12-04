@@ -72,6 +72,7 @@ const engine = new GameEngine({
   hintInstant: false,
   antiTamper: {
     enabled: true,
+    watchDom: false,
     actorId: 'author_fox',
     authorName: {
       vi: 'Cáo Tác Giả',
