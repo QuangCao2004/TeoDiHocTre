@@ -440,9 +440,9 @@ export const level26 = {
 
     // Tương tác với Bác Bảo Vệ vô tri ở Cổng Sau
     const guardLines = [
-      L('Chốt trước nắng quá nên tui ra Cổng Sau ngồi cho mát... tui vẫn vô tri nha.', 'Front booth was too sunny so I moved to the Back Gate for shade... still clueless though.'),
-      L('Thầy Hiệu Trưởng dặn tui: "Có giấy đóng dấu đỏ tròn tròn mới cho mở cổng sau"... chứ tui cũng chẳng rành dấu thật trông sao 🤔', 'The Principal told me: "Only open the back gate for paper with a round red stamp"... no clue what the real stamp looks like though 🤔'),
-      L('Mũi tui nay hơi nghẹt, không ngửi thấy gì đâu... miễn có tờ giấy đóng dấu đỏ là tui mở liền.', 'My nose is stuffed up today, can\'t smell a thing... long as there\'s a round red stamp on paper, I\'ll open up.')
+      L('Chốt trước nắng quá nên tui ra Cổng Sau ngồi ké bóng râm... vẫn vô tri nha 🗿', 'Front booth was too sunny so I dragged myself to the Back Gate for shade... still clueless 🗿'),
+      L('Sếp dặn hễ thấy giấy có dấu đỏ tròn tròn là mở cổng... thật giả sao tui biết được, tui chỉ biết nhìn màu đỏ thôi 🗿', 'Boss said open up for any paper with a round red stamp... real or fake? No idea, I only check if it\'s red 🗿'),
+      L('Nay mũi tui hơi nghẹt nên không ngửi thấy gì đâu... miễn có tờ giấy đóng dấu đỏ là tui mở liền 🗿', 'Nose is stuffed up today so I can\'t smell a thing... long as there\'s a round red stamp on paper, I\'ll open up 🗿')
     ];
     let guardIdx = 0;
     guard.onClick(() => {
@@ -497,7 +497,7 @@ export const level26 = {
       lostPaperReason = 'john';
       sfx.blip();
       guard.say(
-        L('Ủa chữ ký Mr. John hả? Thầy này là giáo viên thỉnh giảng, không nằm trong biên chế giáo viên chính của trường! Tui không dám nhận đâu — tờ này tui giữ lại nộp báo cáo nha, cháu quay lại tiệm Cô Ba lấy tờ khác đi 🤔', 'Oh, Mr. John\'s signature? He\'s a visiting guest teacher, not permanent staff! Can\'t accept that—I\'ll keep this for my report. Go grab another sheet at Ms. Ba\'s 🤔')
+        L('Ủa chữ ký tiếng Anh hả... tui dốt ngoại ngữ, sếp dặn phải có DẤU ĐỎ tròn tròn cơ! Tờ này tui lót cái bánh mì cái nha, ra tiệm Cô Ba lấy tờ khác đi 🗿🥖', 'Oh, an English signature? Can\'t read foreign cursive, boss said round RED STAMP only! I\'ll use this to wrap my banh mi—grab another sheet at Ms. Ba\'s 🗿🥖')
       );
       teo.setMood('confused', L('Ủa mất luôn tờ giấy rồi!! Thôi chạy về tiệm Photo Cô Ba lấy tờ Giấy Trắng mới vậy 😭📄', 'Aw, he confiscated the paper!! Back to Ms. Ba\'s Copy Shop for fresh White Paper 😭📄'));
       return true;

@@ -72,6 +72,8 @@ export class GameEngine {
     this._tamperGuard = null;
     this._tamperOverlayEl = null;
     this._tamperWatchObserver = null;
+    this._stageResizeObserver = null;
+    this._onWindowResize = null;
 
     this._hintRootEl = null;
     this._hintBtnEl = null;
@@ -95,6 +97,17 @@ export class GameEngine {
 
   getTitle() {
     return pick(this.title);
+  }
+
+  _syncStageScale() {
+    if (!this._stageEl) return;
+    const h = this._stageEl.clientHeight || window.innerHeight || 720;
+    const uiScale = Math.max(0.55, Math.min(1.15, h / 960));
+    const speechScale = Math.max(0.76, Math.min(1.08, h / 920));
+    this._runTrusted(() => {
+      this._stageEl.style.setProperty('--tk-ui-scale', uiScale.toFixed(4));
+      this._stageEl.style.setProperty('--tk-speech-scale', speechScale.toFixed(4));
+    });
   }
 
   _runTrusted(fn) {
@@ -349,6 +362,15 @@ export class GameEngine {
     this._updateModalEl = rootEl.querySelector('.tk-update-modal');
 
     this.inventory.mount(this._stageEl);
+    this._syncStageScale();
+    if (this._stageResizeObserver) {
+      this._stageResizeObserver.disconnect();
+      this._stageResizeObserver = null;
+    }
+    if (typeof ResizeObserver !== 'undefined') {
+      this._stageResizeObserver = new ResizeObserver(() => this._syncStageScale());
+      this._stageResizeObserver.observe(this._stageEl);
+    }
 
     // Wire chrome buttons
     const navGroupEl = rootEl.querySelector('.tk-nav-group');
@@ -560,11 +582,16 @@ export class GameEngine {
       this.#hintOpen = false;
       this.#renderHintUI();
     });
-    window.addEventListener('resize', () => {
+    if (this._onWindowResize) {
+      window.removeEventListener('resize', this._onWindowResize);
+    }
+    this._onWindowResize = () => {
+      this._syncStageScale();
       if (this.#hintPointersActive && !this._finished) {
         this.#renderHintPointers(true);
       }
-    });
+    };
+    window.addEventListener('resize', this._onWindowResize);
 
     // Click empty stage, right-click, or press Escape to deselect held inventory item
     const clearHeldItem = () => {

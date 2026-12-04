@@ -52,8 +52,8 @@ export const level46 = {
     guard: {
       mood: 'blank',
       speech: {
-        vi: 'Thầy mới cài khóa Ngữ Pháp Tiếng Nga 6 Cách... mà 6 con số bị gió thổi bay rải rác khắp khu trường rồi 🗿🇷🇺',
-        en: 'Principal installed a 6-Case Russian lock... and wind scattered all 6 number tokens around campus 🗿🇷🇺'
+        vi: 'Thầy mới cài khóa Tiếng Nga 6 Cách gì đó... tui đọc còn chẳng hiểu bảng chữ cái, mà thấy mấy con số bay rải rác quanh trường kìa 🗿🇷🇺',
+        en: 'Principal installed a 6-Case Russian lock... can\'t even read the alphabet, though I saw number tokens blow all over campus 🗿🇷🇺'
       }
     },
     teo: {
@@ -604,8 +604,8 @@ export const level46 = {
     // TƯƠNG TÁC NHÂN VẬT
     // ---------------------------------------------------------------------
     const guardLines = [
-      L('Khóa Tiếng Nga đòi 1 trong 6 Cách — mà mấy số 1, 2, 3, 4, 5, 6 bay rải rác ở Cổng Trước, Phố với Cổng Sau rồi! 🗿', 'The Russian lock needs 1 of 6 Cases—numbers 1–6 scattered across Front Gate, Street & Back Gate! 🗿'),
-      L('Động từ chuyển động "идёт в..." là đang hướng VÀO đâu đó nha cháu, coi chừng nhầm với đứng yên một chỗ đó 🗿🇷🇺', 'Careful—motion verb "идёт в..." means moving INTO somewhere, don\'t confuse it with standing still! 🗿🇷🇺')
+      L('Mấy tấm thẻ số 1 tới 6 hồi sáng gió thổi bay rải rác từ Cổng Trước, ra Phố tới Cổng Sau rồi thì phải... tui lười nhặt 🗿', 'Think the wind blew number tiles 1 through 6 from the Front Gate out to the Street and Back Gate... too lazy to pick \'em up 🗿'),
+      L('Nghe lỏm cô giáo bảo "идёт в..." là đang đi VÀO đâu đó... còn khác chỗ đứng yên thế nào thì tui chịu, tui vô tri 🗿🇷🇺', 'Overheard a teacher say "идёт в..." means moving INTO somewhere... no idea what that grammar rule is though, I\'m clueless 🗿🇷🇺')
     ];
     let guardIdx = 0;
     guard.onClick(

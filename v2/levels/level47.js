@@ -60,8 +60,8 @@ export const level47 = {
     guard: {
       mood: 'blank',
       speech: {
-        vi: 'Đừng có tay không đụng vô điện 220V nha cháu... nguy hiểm lắm đó 🗿⚡',
-        en: 'Don\'t touch 220V wires bare-handed, kiddo... way too dangerous 🗿⚡'
+        vi: 'Cổng nhiễm điện 220V á... hèn chi nãy con muỗi đậu vô nổ cái tách 🗿⚡',
+        en: 'Gate is live at 220V... no wonder a mosquito just popped on it earlier 🗿⚡'
       }
     },
     teo: {
@@ -617,7 +617,7 @@ export const level47 = {
           turnTeoIntoLightbulb();
           await ctx.shakeStage(480);
           teo.setMood('cry', L('Á Á KÉO SẮT THÙNG RÁC CÁN KIM LOẠI DẪN ĐIỆN 220V BIẾN EM THÀNH BÓNG ĐÈN RỒI!! 💡⚡😭', 'OWW METAL SCISSORS FROM THE TRASH CONDUCTED 220V STRAIGHT INTO ME!! 💡⚡😭'));
-          guard.setMood('stare', L('Đã bảo đồ lượm thùng rác toàn đồ bẫy mà còn ham... sáng rực luôn 🗿💡', 'Trash can loot is nothing but traps—look at you glowing now 🗿💡'));
+          guard.setMood('stare', L('Đã bảo đồ thùng rác hên xui lắm... thôi sáng trưng luôn 🗿💡', 'Trash can loot is sketchy... anyway, bright as day now 🗿💡'));
           await ctx.wait(1200);
           ctx.lose(
             L('💡 BẪY THÙNG RÁC — KÉO DỎM CHÁY ĐÈN!', '💡 TRASH TRAP — CONDUCTIVE SCISSORS!'),
@@ -660,7 +660,7 @@ export const level47 = {
               ? L('Á Á GĂNG TAY NILON THÙNG RÁC TAN CHẢY!! ĐIỆN 220V BIẾN EM THÀNH BÓNG ĐÈN RỒI!! 💡⚡😭', 'OWW TRASH PLASTIC GLOVES MELTED RIGHT THROUGH!! TURNED INTO A 1000W BULB!! 💡⚡😭')
               : L('Á Á QUÊN ĐEO GĂNG TAY CÁCH ĐIỆN!! ĐIỆN 220V CHẠY QUA NGƯỜI EM SÁNG NHƯ CÁI BÓNG ĐÈN RỒI!! 💡⚡😭', 'OWW FORGOT INSULATED GLOVES!! 220V SURGED STRAIGHT THROUGH ME INTO A GIANT LIGHTBULB!! 💡⚡😭')
           );
-          guard.setMood('blank', L('Không chịu bấm vô tui mượn găng tay cao su 1000V... giờ đứng sáng như đèn pha luôn 🗿💡', 'Didn\'t ask me for my 1000V rubber gloves... shining like a headlight now 🗿💡'));
+          guard.setMood('blank', L('Không lấy găng tay trên bàn tui... thôi sáng quá khỏi bật đèn cổng 🗿💡', 'Didn\'t grab the rubber gloves on my desk... well, free streetlamp now 🗿💡'));
           principal.setMood('troll', L('Đứng đó làm bóng đèn đường 1000W luôn đi em!! 🤡💡', 'Stand right there and be a 1000W streetlamp!! 🤡💡'));
           await ctx.wait(1200);
           ctx.lose(
@@ -745,7 +745,7 @@ export const level47 = {
           turnTeoIntoLightbulb();
           await ctx.shakeStage(480);
           teo.setMood('cry', L('Á CẮT DÂY TIẾP ĐỊA XONG NÓ GIẬT GẤP ĐÔI THÀNH ĐÈN PHA LUÔN!! 💡⚡😭', 'OWW CUTTING EARTH MADE IT SHOCK TWICE AS HARD!! 💡⚡😭'));
-          guard.setMood('stare', L('Nó cắt đứt luôn Dây Tiếp Địa chống giật (PE) trong khi Dây Nóng 220V vẫn cắm kìa trời ơi... 🗿⚡', 'He literally cut the protective Earth wire while Live 220V is still on... 🗿⚡'));
+          guard.setMood('stare', L('Ủa cắt luôn Dây Tiếp Địa (PE) khi Dây Nóng vẫn cắm... may mà chốt tui làm bằng nhựa 🗿⚡', 'Wait he cut the Earth wire while Live is still on... good thing my booth is plastic 🗿⚡'));
           await ctx.wait(1200);
           ctx.lose(
             L('⚡ CẮT NHẦM DÂY TIẾP ĐỊA (PE)!', '⚡ CUT THE EARTH WIRE (PE)!'),
@@ -803,7 +803,7 @@ export const level47 = {
             'Wait... you traced the tangled box, wore gloves & pliers, and cut the Live Phase Wire (L) cleanly?! Lock died... get to class!! 🤯📏'
           )
         );
-        guard.setMood('blank', L('Chuẩn bài an toàn điện 10 điểm luôn cháu 🗿👍', '10/10 electrical safety, kiddo 🗿👍'));
+        guard.setMood('blank', L('Ủa tắt điện rồi à... thôi tui ngủ tiếp đây 🗿💤', 'Oh, power\'s off... back to my nap then 🗿💤'));
         ctx.scene.setState('gateOpen', true);
         await ctx.wait(1000);
         await teo.moveTo({ left: '76%', duration: 1550 });
@@ -847,7 +847,7 @@ export const level47 = {
         icon: '🧤',
         desc: L('Găng tay cao su 1000V của Bác Bảo Vệ — thiếu nó đi cắt điện 220V là sáng như bóng đèn ngay!', 'Guard\'s 1000V rubber gloves—cutting 220V without them makes you glow like a bulb!')
       });
-      guard.setMood('blank', L('Cho cháu mượn đôi 🧤 Găng Tay Cách Điện 1000V nè — nhớ qua Chú Tư xin thêm cây kéo chuyên dụng nữa nha 🗿', 'Here, borrow my 🧤 1000V Insulated Gloves—ask Uncle Tư across the street for pliers too 🗿'));
+      guard.setMood('blank', L('Nè cầm đôi 🧤 Găng Tay Cách Điện 1000V giùm tui cho đỡ chật chốt... thiếu kéo thì bên kia đường có tiệm sửa xe đó 🗿', 'Here, take these 🧤 1000V Insulated Gloves off my desk... there\'s a repair shop across the street if you need pliers 🗿'));
       teo.setMood('troll', L('Xin được 🧤 Găng Tay Cách Điện của Bác Bảo Vệ rồi! Giờ qua đường hỏi Chú Tư mượn ✂️ Kéo chuyên dụng thôi 🤡', 'Borrowed 🧤 Insulated Gloves from the Guard! Now across the street to ask Uncle Tư for ✂️ Pliers 🤡'));
     };
 
@@ -872,8 +872,8 @@ export const level47 = {
     // TƯƠNG TÁC NHÂN VẬT
     // ---------------------------------------------------------------------
     const guardLines = [
-      L('Đã đưa đôi 🧤 Găng Tay Cách Điện rồi đó — đừng tay không đi sửa điện kẻo sáng như bóng đèn 🗿🧤', 'Already lent you my 🧤 Insulated Gloves—don\'t turn into a lightbulb 🗿🧤'),
-      L('Học Kỹ Thuật Điện nhớ kỹ nha: Dây Nóng (L) mới mang điện 220V ra cổng, cắt nhầm Dây Nguội (N) là cổng vẫn nhiễm điện nóng sờ vô vẫn giật nối đất đó! ⚡', 'Remember Electrical Eng 101: Live (L) feeds 220V to the gate; cut Neutral (N) instead and the metal gate stays hot at 220V! ⚡')
+      L('Đôi 🧤 Găng Tay đó tui nhặt kho từ năm ngoái... cầm luôn đi cho gọn chốt 🗿🧤', 'Found those 🧤 Gloves in storage last year... keep \'em so my desk stays tidy 🗿🧤'),
+      L('Tui không rành điện đóm đâu... nghe ông thợ điện bảo Dây Nóng (L) mới truyền 220V ra cổng, còn Dây Nguội (N) cắt xong cổng vẫn giật 🗿⚡', 'Not an electrician... overheard the repair guy say Live (L) feeds 220V to the gate, while cutting Neutral (N) still leaves it hot 🗿⚡')
     ];
     let guardIdx = 0;
     guard.onClick(

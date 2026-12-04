@@ -370,7 +370,7 @@ export const level24 = {
         postSign.textContent = L('📮 BƯU ĐIỆN', '📮 POST OFFICE');
         ctx.overlay(postSign);
 
-        guard.setMood('stare', L('Chốt thành Bưu Điện rồi! Tiện tay gửi hỏa tốc Giấy Mời Phụ Huynh về nhà Tèo luôn 📮🤡', 'My booth is a Post Office now! Might as well express-mail a Parent Summons straight to Tèo\'s house 📮🤡'));
+        guard.setMood('stare', L('Ủa chốt thành Bưu Điện rồi à... thôi tiện tay đóng dấu gửi đại Giấy Mời Phụ Huynh về nhà Tèo luôn cho đủ chỉ tiêu 🗿📮', 'Oh, my booth\'s a Post Office now... might as well stamp and mail a Parent Summons to Tèo\'s house to hit quota 🗿📮'));
         principal.setMood('troll', L('Tuyệt vời! Ship ngay giấy mời phụ huynh cho thầy!', 'Splendid! Express-ship that parent summons for me!'));
         teo.setMood('cry', L('Á tự biến chốt bảo vệ thành bưu điện gửi giấy mời cho mình luôn!! 😭📮', 'Oh no, I turned the guardhouse into a post office just to mail myself a detention letter!! 😭📮'));
         ctx.run(async () => {

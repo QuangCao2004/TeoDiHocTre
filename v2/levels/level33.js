@@ -1,6 +1,6 @@
 export const level33 = {
   id: 'level_33',
-  category: 'meta',
+  category: 'craft',
   title: { vi: 'Màn 33: Cổng Trường Đóng Kín!', en: 'Level 33: School Gate Sealed Shut!' },
   hint: {
     vi: '07:30 rồi mà Thầy chặn cứng cổng, gắn cả biển Cấm Học Sinh! Tìm cách vào trường xem sao? 🤔',
@@ -292,16 +292,16 @@ export const level33 = {
     // Bác Bảo Vệ (chỉ nhắc nhở cực rõ ràng cho ai chịu đọc)
     const guardLines = [
       L(
-        'Nay Chủ Nhật trường cho mượn tổ chức thi chứng chỉ... học sinh được nghỉ mà cháu tới làm gì? 🗿',
-        "It's Sunday and the school's hosting an exam... students are off today, why are you here? 🗿"
+        'Nay Chủ Nhật trường cho mượn tổ chức thi... tui tới ngồi chốt theo lịch chứ học sinh nghỉ hết rồi mà 🗿',
+        "It's Sunday and the school's hosting an exam... I'm only here on shift, students are off today 🗿"
       ),
       L(
-        'Đọc kỹ cái đồng hồ góc trên bên phải với tờ thông báo trước cổng đi kìa 👀',
-        'Try reading the clock in the top-right corner and that notice on the gate 👀'
+        'Hồi sáng sếp dán tờ thông báo trước cổng với chỉnh lại ngày giờ ở góc trên kìa... tui cũng lười đọc lắm 🗿',
+        'Boss slapped a notice on the gate and set the date up in the corner earlier... too lazy to read it though 🗿'
       ),
       L(
-        'Chủ Nhật thì sang Phố Cổng Trường kiếm quán nào ngồi chill đi, cố vào trường là bị bắt phá thi đó 🎮',
-        'On a Sunday, go chill somewhere on School Street instead—forcing your way in will get you busted for disrupting the exam 🎮'
+        'Phải tui là học sinh Chủ Nhật tui tấp vô quán nào ngoài Phố ngồi rồi, chứ vô trường chi cho bị bắt 🗿🎮',
+        'If I were a student on a Sunday I\'d go chill on School Street instead of sneaking in to get busted 🗿🎮'
       )
     ];
     let guardIdx = 0;

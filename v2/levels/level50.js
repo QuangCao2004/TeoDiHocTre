@@ -44,10 +44,10 @@ export const level50 = {
   showInventory: true,
   actors: {
     guard: {
-      mood: 'shock',
+      mood: 'blank',
       speech: {
-        vi: 'Cứu bác Tèo ơi... màn hình toàn Shop, Trứng với Mũi tên che kín mặt bác rồi không thấy đường gác cổng luôn!! 🗿🥚',
-        en: 'Save me Tèo... Shop buttons, Gacha Eggs and neon arrows are covering my whole booth!! 🗿🥚'
+        vi: 'Màn hình toàn Shop với Trứng che kín mặt tui rồi... đỡ phải nhìn đời 🗿🥚',
+        en: 'Shop popups and Gacha Eggs covered my whole face... nice, less reality to look at 🗿🥚'
       }
     },
     teo: {
@@ -705,7 +705,7 @@ export const level50 = {
         if (ctx.isFinished() || busy) return;
         if (isDeleteReady()) {
           deleteUiElement(principal.el, () => principal.setVisible(false));
-          guard.say(L('Á xóa luôn ông Hiệu trưởng P2W rồi! Giờ xóa nốt tấm Paywall 🔒 trước cổng là vô lớp ngon ơ đó cháu 🗿👍', 'Whoa you deleted the P2W Principal! Now delete that 🔒 Paywall in front of the gate and walk right in 🗿👍'));
+          guard.say(L('Ủa sếp bay màu rồi... thôi đỡ có người nhắc KPI. Còn tấm Paywall 🔒 trước cổng nữa kìa 🗿', 'Huh, boss got deleted... fewer KPI reminders for me then. Still got that 🔒 Paywall at the gate 🗿'));
           return;
         }
         principal.say(
@@ -723,8 +723,8 @@ export const level50 = {
         if (ctx.isFinished() || busy) return;
         guard.say(
           tookAutoDelete
-            ? L('Nút 🗑️ AUTO DELETE Cáo Dev bỏ quên đó xịn lắm cháu! Bật lên xóa phăng tấm Paywall 🔒 trước cổng đi 🗿🗑️', 'Dev Fox\'s 🗑️ AUTO DELETE tool works wonders! Toggle it on and erase that 🔒 Paywall popup 🗿🗑️')
-            : L('Hồi nãy bác thấy Cáo Dev đi ngang qua vứt nhầm cái nút Admin Tool gì vô Thùng Rác góc trái đó cháu... 🗿🗑️', 'Saw Dev Fox walk by earlier and accidentally toss some Admin Tool into the Trash Can on the left... 🗿🗑️')
+            ? L('Nút 🗑️ AUTO DELETE chắc xóa được mấy cái bảng chướng mắt trước cổng... mà tui lười bấm lắm 🗿', 'That 🗑️ AUTO DELETE button can probably erase the clutter by the gate... too lazy to click it myself 🗿')
+            : L('Hồi nãy thấy con Cáo làm rớt cục gì vô Thùng Rác góc trái... tui vô tri nên không thèm lượm 🗿🗑️', 'Saw that Fox drop something into the Trash Can on the left earlier... too clueless to pick it up 🗿🗑️')
         );
       },
       { allowWithItem: true }

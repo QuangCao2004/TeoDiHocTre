@@ -30,11 +30,27 @@ export class Actor {
     if (blueprint.className) this.el.classList.add(blueprint.className);
     if (options.className) this.el.classList.add(options.className);
 
+    const toStageSize = val => {
+      if (typeof val !== 'string') return val;
+      return val
+        .replace(
+          /clamp\(\s*(\d+(?:\.\d+)?)px\s*,\s*([^,]+?)\s*,\s*([^)]+?)\s*\)/g,
+          (_, minPx, pref, maxVal) =>
+            `clamp(${(Number(minPx) * 0.55).toFixed(1)}px, ${pref}, ${maxVal})`
+        )
+        .replace(/(\d+(?:\.\d+)?)vw\b/g, '$1cqw')
+        .replace(/(\d+(?:\.\d+)?)vh\b/g, '$1cqh');
+    };
+
     const style = {
-      left: options.left ?? blueprint.defaultPos?.left ?? '50%',
-      bottom: options.bottom ?? blueprint.defaultPos?.bottom ?? '13%',
-      width: options.width ?? blueprint.defaultSize?.width ?? 'clamp(110px, 11vw, 160px)',
-      height: options.height ?? blueprint.defaultSize?.height ?? 'clamp(145px, 14.5vw, 210px)',
+      left: toStageSize(options.left ?? blueprint.defaultPos?.left ?? '50%'),
+      bottom: toStageSize(options.bottom ?? blueprint.defaultPos?.bottom ?? '13%'),
+      width: toStageSize(
+        options.width ?? blueprint.defaultSize?.width ?? 'clamp(110px, 11cqw, 160px)'
+      ),
+      height: toStageSize(
+        options.height ?? blueprint.defaultSize?.height ?? 'clamp(145px, 14.5cqw, 210px)'
+      ),
       zIndex: String(options.zIndex ?? blueprint.defaultZ ?? 10)
     };
     Object.assign(this.el.style, style);

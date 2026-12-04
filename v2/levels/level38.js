@@ -1,6 +1,6 @@
 export const level38 = {
   id: 'level_38',
-  category: 'meta',
+  category: 'craft',
   title: { vi: 'Màn 38: Camera Chống Nước IP68', en: 'Level 38: Waterproof AI Cam' },
   hint: {
     vi: 'Cổng sau vẫn có Camera AI, nhưng lần này chống nước IP68 rồi! Kiếm kéo cắt dây — nhớ tìm Manual trước khi cắt kẻo phát sáng đó... ✂️⚡',
@@ -17,14 +17,17 @@ export const level38 = {
     },
     {
       text: {
-        vi: '1) Cổng Trước: bấm Bụi Cây (#foreground-bushes) lấy Manual, rồi KÉO Bảng Nội Quy sang bên để đọc tờ Sơ Đồ Thật (Cắt Dây TÍM).\n2) Cổng Sau: lục Bãi Rác (#back-trash-area) lấy ✂️ Kéo Cắt Dây.\n3) Dùng Kéo lên Camera (#back-camera) và cắt đúng Dây TÍM, rồi đi thẳng qua Cổng Sau!',
-        en: '1) Front Gate: click the Bushes (#foreground-bushes) for the Manual, then DRAG the Ruleboard aside to read the True Wiring Diagram (Cut PURPLE).\n2) Back Gate: search Trash Area (#back-trash-area) for ✂️ Wire Cutters.\n3) Use Wire Cutters on the Camera (#back-camera), cut the PURPLE wire, and walk through the Back Gate!'
+        vi: '1) Cổng Trước: bấm Bụi Cây (#foreground-bushes) lấy Manual, rồi KÉO Bảng Nội Quy sang bên để đọc tờ Sơ Đồ Thật (Cắt Dây TÍM).\n2) Cổng Sau: lục Bãi Rác (#back-trash-area) lấy ✂️ Kéo Cắt Dây.\n3) Dùng Kéo lên Camera (#back-camera), lột Tem Bảo Hành trong hộp mạch rồi cắt đúng Dây TÍM, sau đó đi thẳng qua Cổng Sau!',
+        en: '1) Front Gate: click the Bushes (#foreground-bushes) for the Manual, then DRAG the Ruleboard aside to read the True Wiring Diagram (Cut PURPLE).\n2) Back Gate: search Trash Area (#back-trash-area) for ✂️ Wire Cutters.\n3) Use Wire Cutters on the Camera (#back-camera), peel the Warranty Seal inside the box, cut the PURPLE wire, and walk through the Back Gate!'
       },
       getTargets: ctx => {
         const s = ctx.state.getHintState?.() || {};
         const inv = ctx.inventory;
 
         if (s.wireModalOpen) {
+          if (!s.sealPeeled) {
+            return [{ el: '#m38-warranty-seal', label: ctx.L('3️⃣ Lột Tem Bảo Hành!', '3️⃣ Peel Warranty Seal!') }];
+          }
           return [{ el: '#m38-wire-purple', label: ctx.L('3️⃣ Cắt DÂY TÍM này!', '3️⃣ Cut THIS PURPLE wire!') }];
         }
 
@@ -114,6 +117,8 @@ export const level38 = {
     let tookTea = false;
     let boardMoved = false;
     let noteFound = false;
+    let sealPeeled = false;
+    let cutLocked = false;
     let camDisabled = false;
     let wireModalOpen = false;
     let busy = false;
@@ -306,7 +311,7 @@ export const level38 = {
       }
     };
 
-    // Minigame Cắt Dây Camera IP68
+    // Minigame Cắt Dây Camera IP68 (Hộp mạch SVG + Tem Bảo Hành che Dây Tím)
     const wireModalEl = document.createElement('div');
     wireModalEl.id = 'm38-wire-modal';
     wireModalEl.innerHTML = `
@@ -316,36 +321,314 @@ export const level38 = {
           <button type="button" id="m38-wire-close" class="tk-btn">${L('✖ Đóng', '✖ Close')}</button>
         </div>
         <div class="m38-wire-sub">${L('Cẩn thận: Cắt nhầm dây cao áp 220V là Tèo phát sáng như bóng đèn Màn 8 luôn đó! ⚡', 'Careful: Snip the wrong 220V high-voltage wire and Tèo glows like a Level 8 lightbulb! ⚡')}</div>
-        <div class="m38-wire-list">
-          <button type="button" id="m38-wire-red" class="m38-wire-btn wire-red" data-wire="red">
-            <span class="m38-wire-bar"></span>
-            <span class="m38-wire-label">${L('🔴 Dây Đỏ — <i>"NGUỒN CHÍNH (Cắt để tắt)"</i>', '🔴 Red Wire — <i>"MAIN POWER (Cut to disable)"</i>')}</span>
-            <span class="m38-wire-cut">${L('✂️ Cắt', '✂️ Cut')}</span>
-          </button>
-          <button type="button" id="m38-wire-yellow" class="m38-wire-btn wire-yellow" data-wire="yellow">
-            <span class="m38-wire-bar"></span>
-            <span class="m38-wire-label">${L('🟡 Dây Vàng — <i>"CẢM BIẾN AI"</i>', '🟡 Yellow Wire — <i>"AI SENSOR"</i>')}</span>
-            <span class="m38-wire-cut">${L('✂️ Cắt', '✂️ Cut')}</span>
-          </button>
-          <button type="button" id="m38-wire-green" class="m38-wire-btn wire-green" data-wire="green">
-            <span class="m38-wire-bar"></span>
-            <span class="m38-wire-label">${L('🟢 Dây Xanh Lá — <i>"CHỐNG NƯỚC IP68"</i>', '🟢 Green Wire — <i>"IP68 WATERPROOF SEAL"</i>')}</span>
-            <span class="m38-wire-cut">${L('✂️ Cắt', '✂️ Cut')}</span>
-          </button>
-          <button type="button" id="m38-wire-purple" class="m38-wire-btn wire-purple" data-wire="purple">
-            <span class="m38-wire-bar"></span>
-            <span class="m38-wire-label">${L('🟣 Dây Tím — <i>"ĐÈN LED PHỤ (Cấm cắt - 220V!)"</i>', '🟣 Purple Wire — <i>"AUX LED (Do Not Cut - 220V!)"</i>')}</span>
-            <span class="m38-wire-cut">${L('✂️ Cắt', '✂️ Cut')}</span>
-          </button>
+        <div class="m38-box-stage">
+          <svg id="m38-box-svg" viewBox="0 0 640 370" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="m38-alu-body" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#64748b" />
+                <stop offset="50%" stop-color="#475569" />
+                <stop offset="100%" stop-color="#334155" />
+              </linearGradient>
+              <linearGradient id="m38-cavity" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#1e293b" />
+                <stop offset="100%" stop-color="#0f172a" />
+              </linearGradient>
+              <linearGradient id="m38-pcb-grad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#15803d" />
+                <stop offset="100%" stop-color="#14532d" />
+              </linearGradient>
+              <linearGradient id="m38-cap-grad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#334155" />
+                <stop offset="35%" stop-color="#1e293b" />
+                <stop offset="100%" stop-color="#020617" />
+              </linearGradient>
+              <radialGradient id="m38-led-glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ef4444" stop-opacity="0.95" />
+                <stop offset="100%" stop-color="#ef4444" stop-opacity="0" />
+              </radialGradient>
+              <pattern id="m38-tape-tex" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+                <rect width="12" height="12" fill="#18181b" />
+                <line x1="0" y1="0" x2="0" y2="12" stroke="#27272a" stroke-width="4" />
+              </pattern>
+            </defs>
+
+            <rect x="8" y="8" width="624" height="354" rx="18" fill="url(#m38-alu-body)" stroke="#0f172a" stroke-width="4" />
+            <rect x="22" y="22" width="596" height="326" rx="12" fill="none" stroke="#06b6d4" stroke-width="7" />
+            <rect x="22" y="22" width="596" height="326" rx="12" fill="none" stroke="#67e8f9" stroke-width="2" opacity="0.7" />
+            <rect x="30" y="30" width="580" height="310" rx="8" fill="url(#m38-cavity)" stroke="#0f172a" stroke-width="3" />
+
+            <g fill="#cbd5e1" stroke="#0f172a" stroke-width="2.2">
+              <polygon points="18,13 24,16 24,22 18,25 12,22 12,16" />
+              <circle cx="18" cy="19" r="2.2" fill="#475569" />
+              <polygon points="622,13 628,16 628,22 622,25 616,22 616,16" />
+              <circle cx="622" cy="19" r="2.2" fill="#475569" />
+              <polygon points="18,345 24,348 24,354 18,357 12,354 12,348" />
+              <circle cx="18" cy="351" r="2.2" fill="#475569" />
+              <polygon points="622,345 628,348 628,354 622,357 616,354 616,348" />
+              <circle cx="622" cy="351" r="2.2" fill="#475569" />
+            </g>
+
+            <g fill="#38bdf8" stroke="#0f172a" stroke-width="1.6">
+              <path d="M52 12 Q57 20 52 24 Q47 20 52 12 Z" />
+              <circle cx="68" cy="16" r="3.5" />
+              <path d="M582 346 Q587 354 582 358 Q577 354 582 346 Z" />
+              <circle cx="566" cy="355" r="3" />
+            </g>
+
+            <g transform="translate(216, 12)">
+              <rect x="0" y="0" width="208" height="22" rx="6" fill="#0284c7" stroke="#0f172a" stroke-width="2.5" />
+              <text x="104" y="14.5" text-anchor="middle" fill="#e0f2fe" font-family="'Segoe UI', sans-serif" font-size="9.5" font-weight="900">${L('IP68 — CHỐNG TRÀ ĐÁ 100% 💧', 'IP68 — 100% ICED-TEA PROOF 💧')}</text>
+            </g>
+
+            <g>
+              <rect x="610" y="148" width="28" height="74" rx="4" fill="#334155" stroke="#0f172a" stroke-width="3" />
+              <rect x="618" y="142" width="10" height="86" rx="2" fill="#64748b" stroke="#0f172a" stroke-width="2" />
+            </g>
+
+            <g id="m38-pcb-board">
+              <rect x="44" y="48" width="188" height="274" rx="8" fill="url(#m38-pcb-grad)" stroke="#0f172a" stroke-width="3.2" />
+              <g fill="none" stroke="#4ade80" stroke-width="2" opacity="0.45" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M72 74 L106 74 L120 98" />
+                <path d="M72 260 L108 260 L124 232" />
+                <path d="M168 114 L208 114 L218 96" />
+                <path d="M168 158 L218 158" />
+                <path d="M168 208 L218 218" />
+                <path d="M150 252 L202 284 L218 284" />
+              </g>
+              <g fill="#facc15" stroke="#0f172a" stroke-width="1.2">
+                <circle cx="72" cy="74" r="3.5" />
+                <circle cx="72" cy="260" r="3.5" />
+                <circle cx="62" cy="150" r="3" />
+                <circle cx="62" cy="170" r="3" />
+              </g>
+
+              <g transform="translate(56, 58)">
+                <rect x="0" y="0" width="46" height="58" rx="8" fill="url(#m38-cap-grad)" stroke="#0f172a" stroke-width="2.6" />
+                <rect x="34" y="2" width="10" height="54" rx="3" fill="#94a3b8" opacity="0.85" />
+                <text x="18" y="27" text-anchor="middle" fill="#fde047" font-family="'Segoe UI', sans-serif" font-size="10" font-weight="900">220V</text>
+                <text x="18" y="44" text-anchor="middle" fill="#facc15" font-size="13">⚡</text>
+              </g>
+
+              <g transform="translate(108, 128)">
+                <g fill="#cbd5e1" stroke="#0f172a" stroke-width="1.4">
+                  <rect x="-8" y="10" width="10" height="6" />
+                  <rect x="-8" y="24" width="10" height="6" />
+                  <rect x="-8" y="38" width="10" height="6" />
+                  <rect x="-8" y="52" width="10" height="6" />
+                  <rect x="74" y="10" width="10" height="6" />
+                  <rect x="74" y="24" width="10" height="6" />
+                  <rect x="74" y="38" width="10" height="6" />
+                  <rect x="74" y="52" width="10" height="6" />
+                </g>
+                <rect x="0" y="0" width="76" height="70" rx="6" fill="#1e293b" stroke="#0f172a" stroke-width="3" />
+                <text x="38" y="22" text-anchor="middle" fill="#38bdf8" font-family="'Segoe UI', sans-serif" font-size="10" font-weight="900">AI-CAM v2</text>
+
+                <circle id="m38-led-halo" cx="22" cy="40" r="14" fill="url(#m38-led-glow)" class="m38-led-blink" />
+                <circle id="m38-led-dot" cx="22" cy="40" r="5.5" fill="#ef4444" stroke="#0f172a" stroke-width="1.6" class="m38-led-blink" />
+                <text id="m38-led-text" x="49" y="44" text-anchor="middle" fill="#f87171" font-family="'Segoe UI', sans-serif" font-size="10.5" font-weight="900">REC ●</text>
+                <text id="m38-chip-dead" x="38" y="62" text-anchor="middle" fill="#94a3b8" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="900" style="display: none;">X_X</text>
+              </g>
+
+              <g id="m38-reset-btn" role="button" aria-label="${L('Nút Reset Camera', 'Camera Reset Button')}">
+                <rect x="56" y="230" width="78" height="58" rx="6" fill="#334155" stroke="#0f172a" stroke-width="2.5" />
+                <circle cx="95" cy="250" r="11" fill="#ef4444" stroke="#0f172a" stroke-width="2.2" />
+                <path d="M76 244 Q88 232 106 239 Q120 246 112 258 Q96 266 80 258 Q70 252 76 244 Z" fill="#e2e8f0" fill-opacity="0.72" stroke="#94a3b8" stroke-width="1.5" />
+                <text x="95" y="274" text-anchor="middle" fill="#f8fafc" font-family="'Segoe UI', sans-serif" font-size="7.5" font-weight="900">RESET</text>
+                <text x="95" y="284" text-anchor="middle" fill="#fde047" font-family="'Segoe UI', sans-serif" font-size="7.2" font-weight="900">${L('Keo 502 🤡', 'Super Glue 🤡')}</text>
+              </g>
+
+              <g fill="#facc15" stroke="#0f172a" stroke-width="2">
+                <circle cx="222" cy="94" r="6" />
+                <circle cx="222" cy="154" r="6" />
+                <circle cx="222" cy="218" r="6" />
+                <circle cx="222" cy="284" r="6" />
+              </g>
+            </g>
+
+            <g id="m38-domino-block">
+              <rect x="532" y="66" width="64" height="242" rx="8" fill="#334155" stroke="#0f172a" stroke-width="3.2" />
+              <g stroke="#0f172a" stroke-width="2">
+                <rect x="540" y="78" width="48" height="32" rx="4" fill="#475569" />
+                <circle cx="556" cy="94" r="5" fill="#fde047" />
+                <text x="576" y="98" text-anchor="middle" fill="#f8fafc" font-family="'Segoe UI', sans-serif" font-size="9.5" font-weight="900">1</text>
+
+                <rect x="540" y="138" width="48" height="32" rx="4" fill="#475569" />
+                <circle cx="556" cy="154" r="5" fill="#fde047" />
+                <text x="576" y="158" text-anchor="middle" fill="#f8fafc" font-family="'Segoe UI', sans-serif" font-size="9.5" font-weight="900">2</text>
+
+                <rect x="540" y="202" width="48" height="32" rx="4" fill="#475569" />
+                <circle cx="556" cy="218" r="5" fill="#fde047" />
+                <text x="576" y="222" text-anchor="middle" fill="#f8fafc" font-family="'Segoe UI', sans-serif" font-size="9.5" font-weight="900">3</text>
+
+                <rect x="540" y="268" width="48" height="32" rx="4" fill="#475569" />
+                <circle cx="556" cy="284" r="5" fill="#fde047" />
+                <text x="576" y="288" text-anchor="middle" fill="#f8fafc" font-family="'Segoe UI', sans-serif" font-size="9.5" font-weight="900">4</text>
+              </g>
+              <text x="564" y="324" text-anchor="middle" fill="#38bdf8" font-family="'Segoe UI', sans-serif" font-size="8.5" font-weight="900">TO CAM →</text>
+            </g>
+
+            <!-- DÂY 1: ĐỎ -->
+            <g id="m38-wire-red" class="m38-wire-btn wire-red" data-wire="red" role="button" aria-label="${L('Cắt dây Đỏ', 'Cut Red Wire')}">
+              <path d="M228 94 C298 70, 434 118, 550 94" fill="none" stroke="transparent" stroke-width="26" stroke-linecap="round" />
+              <g class="wire-intact">
+                <path d="M228 94 C298 70, 434 118, 550 94" fill="none" stroke="#0f172a" stroke-width="13" stroke-linecap="round" />
+                <path class="wire-core" d="M228 94 C298 70, 434 118, 550 94" fill="none" stroke="#ef4444" stroke-width="8.5" stroke-linecap="round" />
+                <path d="M228 94 C298 70, 434 118, 550 94" fill="none" stroke="#fca5a5" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+                <g transform="translate(278, 66) rotate(-2)">
+                  <rect x="0" y="0" width="166" height="22" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+                  <text x="83" y="14.5" text-anchor="middle" fill="#dc2626" font-family="'Segoe UI', sans-serif" font-size="8.5" font-weight="900">${L('NGUỒN CHÍNH (Cắt để tắt)', 'MAIN POWER (Cut to disable)')}</text>
+                </g>
+                <g class="wire-scissors-badge">
+                  <circle cx="480" cy="100" r="15" fill="#0f172a" stroke="#facc15" stroke-width="2.5" />
+                  <text x="480" y="105.5" text-anchor="middle" font-size="14">✂️</text>
+                </g>
+              </g>
+              <g class="wire-cut">
+                <path d="M228 94 C280 78, 322 84, 364 92" fill="none" stroke="#0f172a" stroke-width="13" stroke-linecap="round" />
+                <path d="M228 94 C280 78, 322 84, 364 92" fill="none" stroke="#ef4444" stroke-width="8.5" stroke-linecap="round" />
+                <line x1="366" y1="92" x2="378" y2="89" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round" />
+                <line x1="366" y1="94" x2="377" y2="98" stroke="#d97706" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M416 100 C458 106, 502 104, 550 94" fill="none" stroke="#0f172a" stroke-width="13" stroke-linecap="round" />
+                <path d="M416 100 C458 106, 502 104, 550 94" fill="none" stroke="#ef4444" stroke-width="8.5" stroke-linecap="round" />
+                <line x1="414" y1="100" x2="402" y2="97" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round" />
+                <line x1="414" y1="102" x2="403" y2="106" stroke="#d97706" stroke-width="2.5" stroke-linecap="round" />
+              </g>
+            </g>
+
+            <!-- DÂY 2: VÀNG -->
+            <g id="m38-wire-yellow" class="m38-wire-btn wire-yellow" data-wire="yellow" role="button" aria-label="${L('Cắt dây Vàng', 'Cut Yellow Wire')}">
+              <path d="M228 154 C308 180, 424 132, 550 154" fill="none" stroke="transparent" stroke-width="26" stroke-linecap="round" />
+              <g class="wire-intact">
+                <path d="M228 154 C308 180, 424 132, 550 154" fill="none" stroke="#0f172a" stroke-width="13" stroke-linecap="round" />
+                <path class="wire-core" d="M228 154 C308 180, 424 132, 550 154" fill="none" stroke="#facc15" stroke-width="8.5" stroke-linecap="round" />
+                <path d="M228 154 C308 180, 424 132, 550 154" fill="none" stroke="#fef9c3" stroke-width="2" stroke-linecap="round" opacity="0.65" />
+                <g transform="translate(320, 140) rotate(2)">
+                  <rect x="0" y="0" width="98" height="22" rx="4" fill="#fef9c3" stroke="#0f172a" stroke-width="2" />
+                  <text x="49" y="14.5" text-anchor="middle" fill="#92400e" font-family="'Segoe UI', sans-serif" font-size="9" font-weight="900">${L('CẢM BIẾN AI', 'AI SENSOR')}</text>
+                </g>
+                <g class="wire-scissors-badge">
+                  <circle cx="480" cy="150" r="15" fill="#0f172a" stroke="#facc15" stroke-width="2.5" />
+                  <text x="480" y="155.5" text-anchor="middle" font-size="14">✂️</text>
+                </g>
+              </g>
+              <g class="wire-cut">
+                <path d="M228 154 C282 170, 322 166, 364 156" fill="none" stroke="#0f172a" stroke-width="13" stroke-linecap="round" />
+                <path d="M228 154 C282 170, 322 166, 364 156" fill="none" stroke="#facc15" stroke-width="8.5" stroke-linecap="round" />
+                <line x1="366" y1="156" x2="378" y2="153" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round" />
+                <line x1="366" y1="158" x2="377" y2="161" stroke="#d97706" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M416 150 C458 144, 502 146, 550 154" fill="none" stroke="#0f172a" stroke-width="13" stroke-linecap="round" />
+                <path d="M416 150 C458 144, 502 146, 550 154" fill="none" stroke="#facc15" stroke-width="8.5" stroke-linecap="round" />
+                <line x1="414" y1="150" x2="402" y2="147" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round" />
+                <line x1="414" y1="152" x2="403" y2="155" stroke="#d97706" stroke-width="2.5" stroke-linecap="round" />
+              </g>
+            </g>
+
+            <!-- DÂY 3: XANH LÁ -->
+            <g id="m38-wire-green" class="m38-wire-btn wire-green" data-wire="green" role="button" aria-label="${L('Cắt dây Xanh Lá', 'Cut Green Wire')}">
+              <path d="M228 218 C304 196, 434 242, 550 218" fill="none" stroke="transparent" stroke-width="26" stroke-linecap="round" />
+              <g class="wire-intact">
+                <path d="M228 218 C304 196, 434 242, 550 218" fill="none" stroke="#0f172a" stroke-width="13" stroke-linecap="round" />
+                <path class="wire-core" d="M228 218 C304 196, 434 242, 550 218" fill="none" stroke="#22c55e" stroke-width="8.5" stroke-linecap="round" />
+                <path d="M228 218 C304 196, 434 242, 550 218" fill="none" stroke="#86efac" stroke-width="2" stroke-linecap="round" opacity="0.6" />
+                <g transform="translate(290, 204) rotate(-1.5)">
+                  <rect x="0" y="0" width="142" height="22" rx="4" fill="#fef9c3" stroke="#0f172a" stroke-width="2" />
+                  <text x="71" y="14.5" text-anchor="middle" fill="#166534" font-family="'Segoe UI', sans-serif" font-size="8.6" font-weight="900">${L('CHỐNG NƯỚC IP68', 'IP68 WATERPROOF SEAL')}</text>
+                </g>
+                <g class="wire-scissors-badge">
+                  <circle cx="480" cy="224" r="15" fill="#0f172a" stroke="#facc15" stroke-width="2.5" />
+                  <text x="480" y="229.5" text-anchor="middle" font-size="14">✂️</text>
+                </g>
+              </g>
+              <g class="wire-cut">
+                <path d="M228 218 C280 204, 322 208, 364 216" fill="none" stroke="#0f172a" stroke-width="13" stroke-linecap="round" />
+                <path d="M228 218 C280 204, 322 208, 364 216" fill="none" stroke="#22c55e" stroke-width="8.5" stroke-linecap="round" />
+                <line x1="366" y1="216" x2="378" y2="213" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round" />
+                <line x1="366" y1="218" x2="377" y2="222" stroke="#d97706" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M416 224 C458 228, 502 226, 550 218" fill="none" stroke="#0f172a" stroke-width="13" stroke-linecap="round" />
+                <path d="M416 224 C458 228, 502 226, 550 218" fill="none" stroke="#22c55e" stroke-width="8.5" stroke-linecap="round" />
+                <line x1="414" y1="224" x2="402" y2="221" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round" />
+                <line x1="414" y1="226" x2="403" y2="229" stroke="#d97706" stroke-width="2.5" stroke-linecap="round" />
+              </g>
+            </g>
+
+            <!-- DÂY 4: TÍM (ĐÁP ÁN ĐÚNG, nằm dưới tem!) -->
+            <g id="m38-wire-purple" class="m38-wire-btn wire-purple" data-wire="purple" role="button" aria-label="${L('Cắt dây Tím', 'Cut Purple Wire')}">
+              <path d="M228 284 C310 306, 434 264, 550 284" fill="none" stroke="transparent" stroke-width="26" stroke-linecap="round" />
+              <g class="wire-intact">
+                <path d="M228 284 C310 306, 434 264, 550 284" fill="none" stroke="#0f172a" stroke-width="13" stroke-linecap="round" />
+                <path class="wire-core" d="M228 284 C310 306, 434 264, 550 284" fill="none" stroke="#a855f7" stroke-width="8.5" stroke-linecap="round" />
+                <path d="M228 284 C310 306, 434 264, 550 284" fill="none" stroke="#d8b4fe" stroke-width="2" stroke-linecap="round" opacity="0.65" />
+                <g transform="translate(268, 272) rotate(1.2)">
+                  <rect x="0" y="0" width="188" height="22" rx="4" fill="#dc2626" stroke="#0f172a" stroke-width="2" />
+                  <text x="94" y="14.5" text-anchor="middle" fill="#fef08a" font-family="'Segoe UI', sans-serif" font-size="8.2" font-weight="900">${L('ĐÈN LED PHỤ (Cấm cắt - 220V!)', 'AUX LED (Do Not Cut - 220V!)')}</text>
+                </g>
+                <g class="wire-scissors-badge">
+                  <circle cx="484" cy="278" r="15" fill="#0f172a" stroke="#facc15" stroke-width="2.5" />
+                  <text x="484" y="283.5" text-anchor="middle" font-size="14">✂️</text>
+                </g>
+              </g>
+              <g class="wire-cut">
+                <path d="M228 284 C282 296, 322 294, 364 286" fill="none" stroke="#0f172a" stroke-width="13" stroke-linecap="round" />
+                <path d="M228 284 C282 296, 322 294, 364 286" fill="none" stroke="#a855f7" stroke-width="8.5" stroke-linecap="round" />
+                <line x1="366" y1="286" x2="378" y2="283" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round" />
+                <line x1="366" y1="288" x2="377" y2="291" stroke="#d97706" stroke-width="2.5" stroke-linecap="round" />
+                <path d="M416 278 C458 274, 502 276, 550 284" fill="none" stroke="#0f172a" stroke-width="13" stroke-linecap="round" />
+                <path d="M416 278 C458 274, 502 276, 550 284" fill="none" stroke="#a855f7" stroke-width="8.5" stroke-linecap="round" />
+                <line x1="414" y1="278" x2="402" y2="275" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round" />
+                <line x1="414" y1="280" x2="403" y2="283" stroke="#d97706" stroke-width="2.5" stroke-linecap="round" />
+              </g>
+            </g>
+
+            <!-- BĂNG KEO ĐEN & TEM BẢO HÀNH CHE DÂY TÍM -->
+            <g id="m38-warranty-seal" role="button" aria-label="${L('Tem Bảo Hành che dây Tím', 'Warranty Seal covering Purple Wire')}">
+              <rect x="210" y="256" width="352" height="58" rx="6" fill="rgba(0,0,0,0.45)" />
+              <path d="M208 256 L556 254 L562 308 L206 310 Z" fill="url(#m38-tape-tex)" stroke="#0f172a" stroke-width="3" stroke-linejoin="round" />
+              <line x1="216" y1="262" x2="548" y2="260" stroke="#3f3f46" stroke-width="2" opacity="0.65" />
+
+              <g transform="rotate(-1.2 384 282)">
+                <path d="M242 260 L512 260 L512 288 L494 304 L242 304 Z" fill="#facc15" stroke="#0f172a" stroke-width="3" stroke-linejoin="round" />
+                <rect x="248" y="266" width="244" height="32" rx="3" fill="#dc2626" stroke="#0f172a" stroke-width="2" />
+                <text x="370" y="286" text-anchor="middle" fill="#fef08a" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="900" letter-spacing="0.2">${L('🚫 TEM BẢO HÀNH — RÁCH ĐỀN 5 TRIỆU!', '🚫 WARRANTY SEAL — 5M FINE IF TORN!')}</text>
+                <g class="seal-dogear-pulse">
+                  <polygon points="494,304 494,288 512,288" fill="#fef08a" stroke="#0f172a" stroke-width="2.5" stroke-linejoin="round" />
+                  <path d="M496 290 L508 290 L496 301 Z" fill="#fde047" />
+                </g>
+              </g>
+
+              <g id="m38-seal-peel-hint" style="display: none;">
+                <rect x="440" y="232" width="114" height="22" rx="11" fill="#0f172a" stroke="#facc15" stroke-width="2" />
+                <text x="497" y="246.5" text-anchor="middle" fill="#fef08a" font-family="'Segoe UI', sans-serif" font-size="9.5" font-weight="900">${L('👆 Bấm lột tem!', '👆 Click to peel!')}</text>
+              </g>
+            </g>
+
+            <!-- Tia sét chớp lóe trên mạch khi cắt nhầm dây 220V -->
+            <g id="m38-zap-bolt" style="display: none;">
+              <path d="M388 76 L356 150 L390 150 L362 232 L434 136 L396 136 Z" fill="#fef08a" stroke="#dc2626" stroke-width="4" stroke-linejoin="round" />
+              <circle cx="352" cy="114" r="8" fill="#38bdf8" />
+              <circle cx="438" cy="186" r="6" fill="#fef08a" />
+            </g>
+          </svg>
         </div>
       </div>
     `;
     ctx.overlay(wireModalEl);
 
-    const purpleWireBtn = wireModalEl.querySelector('#m38-wire-purple');
+    const wireCardEl = wireModalEl.querySelector('.m38-wire-card');
+    const pcbEl = wireModalEl.querySelector('#m38-pcb-board');
+    const ledHalo = wireModalEl.querySelector('#m38-led-halo');
+    const ledDot = wireModalEl.querySelector('#m38-led-dot');
+    const ledText = wireModalEl.querySelector('#m38-led-text');
+    const chipDead = wireModalEl.querySelector('#m38-chip-dead');
+    const zapBolt = wireModalEl.querySelector('#m38-zap-bolt');
+    const warrantySealEl = wireModalEl.querySelector('#m38-warranty-seal');
+    const sealPeelHintEl = wireModalEl.querySelector('#m38-seal-peel-hint');
+    const resetBtnSvg = wireModalEl.querySelector('#m38-reset-btn');
+
     const syncWireModal = () => {
-      if (purpleWireBtn) {
-        purpleWireBtn.style.display = noteFound ? 'flex' : 'none';
+      warrantySealEl?.classList.toggle('can-peel', noteFound && !sealPeeled);
+      warrantySealEl?.classList.toggle('peeled', sealPeeled);
+      if (sealPeelHintEl) {
+        sealPeelHintEl.style.display = noteFound && !sealPeeled ? 'block' : 'none';
       }
     };
 
@@ -356,21 +639,75 @@ export const level38 = {
 
     ctx.on(wireModalEl.querySelector('#m38-wire-close'), 'click', e => {
       e.stopPropagation();
+      if (busy || cutLocked) return;
       sfx.click();
       closeWireModal();
+    });
+
+    // Tương tác lột Tem Bảo Hành che Dây Tím
+    ctx.on(warrantySealEl, 'click', e => {
+      e.stopPropagation();
+      if (ctx.isFinished() || busy || sealPeeled || cutLocked) return;
+      if (!noteFound) {
+        sfx.blip();
+        warrantySealEl.classList.remove('seal-wiggle');
+        void warrantySealEl.offsetWidth;
+        warrantySealEl.classList.add('seal-wiggle');
+        teo.say(
+          L(
+            "Tem bảo hành của Thầy ghi 'Rách đền 5 triệu'! Chưa đọc Sơ Đồ Thật tui không dám lột bậy đâu 😰",
+            "The warranty seal says '5M fine if torn'! Not peeling it without reading the True Wiring Diagram first 😰"
+          )
+        );
+        return;
+      }
+      sealPeeled = true;
+      sfx.pickup();
+      syncWireModal();
+      teo.say(
+        L(
+          'ROẸT!! Lột phăng tem bảo hành — lộ ra sợi Dây Tím giấu bên dưới kìa!! 🤡✂️',
+          'RIP!! Peeled off the warranty seal — there is the hidden PURPLE wire underneath!! 🤡✂️'
+        )
+      );
+    });
+
+    // Nút RESET troll đổ keo 502
+    ctx.on(resetBtnSvg, 'click', e => {
+      e.stopPropagation();
+      if (ctx.isFinished() || busy) return;
+      sfx.click();
+      resetBtnSvg.classList.remove('m38-btn-shake');
+      void resetBtnSvg.offsetWidth;
+      resetBtnSvg.classList.add('m38-btn-shake');
+      teo.say(
+        L(
+          'Nút Reset bị đổ đầy Keo 502 cứng ngắc rồi, khỏi bấm! 🤡',
+          'The Reset button is drowned in Super Glue 502—totally stuck! 🤡'
+        )
+      );
     });
 
     wireModalEl.querySelectorAll('.m38-wire-btn').forEach(btn => {
       ctx.on(btn, 'click', e => {
         e.stopPropagation();
-        if (ctx.isFinished() || busy || camDisabled) return;
+        if (ctx.isFinished() || busy || camDisabled || cutLocked) return;
         const wire = btn.dataset.wire;
-        closeWireModal();
+        if (wire === 'purple' && !sealPeeled) return;
+
+        cutLocked = true;
+        btn.classList.add('is-cut');
 
         if (wire !== 'purple') {
           // CẮT SAI DÂY -> TÈO LÓE SÁNG NHƯ MÀN 8: CHIẾT TỰ TIẾNG TRUNG!!
           ctx.finish();
           switchBtn.style.display = 'none';
+          if (zapBolt) zapBolt.style.display = 'block';
+          if (wireCardEl) {
+            wireCardEl.classList.remove('m38-shaking');
+            void wireCardEl.offsetWidth;
+            wireCardEl.classList.add('m38-shaking');
+          }
           sfx.zap();
           ctx.shakeStage();
           teo.el.classList.add('teo-flash');
@@ -379,7 +716,9 @@ export const level38 = {
             L('Á Á CẮT NHẦM DÂY CAO ÁP 220V!! PHÁT SÁNG NHƯ BÓNG ĐÈN LUÔN ⚡💡😭', 'AAAH CUT THE WRONG 220V WIRE!! GLOWING LIKE A LIGHTBULB ⚡💡😭')
           );
           ctx.run(async () => {
-            await ctx.wait(700);
+            await ctx.wait(550);
+            closeWireModal();
+            await ctx.wait(350);
             principal.setPos({ left: '72%', bottom: '13%', zIndex: 11 });
             principal.setVisible(true);
             principal.setMood(
@@ -402,17 +741,35 @@ export const level38 = {
         }
 
         // CẮT ĐÚNG DÂY TÍM -> CAMERA TẮT NGÚM!
+        busy = true;
         camDisabled = true;
         inventory.remove('keo_cat');
         sfx.combine();
-        syncCameraOverlay();
-        teo.setMood(
-          'troll',
-          L(
-            'TÁCH!! Cắt đúng dây Tím rồi — Camera chống nước tắt phụt luôn!! Giờ đi thẳng qua Cổng Sau thôi ✂️🤡',
-            'SNIP!! Cut the right Purple wire — the waterproof Camera just died!! Now stroll right through the Back Gate ✂️🤡'
-          )
-        );
+        pcbEl?.classList.add('powered-off');
+        if (ledHalo) ledHalo.style.display = 'none';
+        if (ledDot) {
+          ledDot.setAttribute('fill', '#64748b');
+          ledDot.classList.remove('m38-led-blink');
+        }
+        if (ledText) {
+          ledText.textContent = 'OFF';
+          ledText.setAttribute('fill', '#94a3b8');
+        }
+        if (chipDead) chipDead.style.display = 'block';
+
+        ctx.run(async () => {
+          await ctx.wait(700);
+          closeWireModal();
+          busy = false;
+          syncCameraOverlay();
+          teo.setMood(
+            'troll',
+            L(
+              'TÁCH!! Cắt đúng dây Tím rồi — Camera chống nước tắt phụt luôn!! Giờ đi thẳng qua Cổng Sau thôi ✂️🤡',
+              'SNIP!! Cut the right Purple wire — the waterproof Camera just died!! Now stroll right through the Back Gate ✂️🤡'
+            )
+          );
+        });
       });
     });
 
@@ -432,6 +789,7 @@ export const level38 = {
       currentScene,
       boardMoved,
       noteFound,
+      sealPeeled,
       camDisabled,
       wireModalOpen,
       slidingBoardEl,
@@ -441,16 +799,16 @@ export const level38 = {
     // Bác Bảo Vệ & Thầy Hiệu Trưởng
     const guardLines = [
       L(
-        'Camera cổng sau nâng cấp chống nước IP68 rồi, xịt nước vô ích nha cháu 🗿💧',
-        'Back Gate Camera got upgraded to IP68 waterproof—water sprays are useless now, kiddo 🗿💧'
+        'Camera cổng sau mới thay loại chống nước IP68 rồi... xịt nước vô chắc chỉ tốn nước thôi 🗿💧',
+        'Back Gate Camera got swapped to IP68 waterproof... spraying water probably just wastes water 🗿💧'
       ),
       L(
-        'Nghe bảo thợ lắp đặt bỏ quên cuốn Manual ở đâu đó trong bụi cây thì phải...',
-        'Heard the installer dropped the Manual somewhere in the bushes...'
+        'Sáng thấy ông thợ lắp đặt làm rớt cuốn sổ gì vô bụi cây trước cổng á... tui ngồi trong chốt nên lười ra nhặt 🗿',
+        'Saw the installer drop some booklet into the bushes earlier... I\'m inside the booth so I couldn\'t be bothered 🗿'
       ),
       L(
-        'Mấy cái nhãn trên hộp dây Camera lừa đảo lắm, không tìm tờ Sơ Đồ Thật thì cắt phát là sáng rực như bóng đèn đó ⚡',
-        'Those labels inside the Camera box are total traps—without the True Wiring Diagram, one snip lights you up like a bulb ⚡'
+        'Nghe ông thợ lầm bầm mấy cái nhãn dây trong hộp Camera dán lừa đảo hết á... thật giả sao tui biết, tui vô tri 🗿⚡',
+        'Overheard the tech mutter that all wire labels in that Camera box are fake... beats me though, I\'m clueless 🗿⚡'
       )
     ];
     let guardIdx = 0;
