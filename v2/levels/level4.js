@@ -2,8 +2,8 @@ export const level4 = {
   id: 'level_4',
   category: 'craft',
   title: {
-    vi: 'Màn 4: Trà Đá Vô Tri',
-    en: 'Level 4: Deadpan Iced Tea'
+    vi: 'Màn 4: Khát Nước Quá Tèo Ơi!',
+    en: 'Level 4: Parched at the Gate!'
   },
   hint: {
     vi: 'Cổng khóa, Thầy đang khát nước. Nhặt đồ bỏ vào túi rồi dùng thử xem!',

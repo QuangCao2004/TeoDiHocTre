@@ -8,8 +8,8 @@ export const level50 = {
     en: 'Level 50: School Simulator'
   },
   hint: {
-    vi: 'Trường biến thành game Slop! Kiếm 199 🪙 T$ hoặc dọn sạch rác UI để vào cổng 🤡🥚',
-    en: 'School turned into Slop! Grind 199 🪙 T$ or clear the P2W UI trash to get in 🤡🥚'
+    vi: 'Trường biến thành game Slop rồi! Cày 199 🪙 T$ mua cổng hay tìm đường khác vào lớp đây?! 🤡🥚',
+    en: 'School turned into Slop! Grind 199 🪙 T$ for the gate or find another way in?! 🤡🥚'
   },
   hints: [
     {
@@ -623,10 +623,10 @@ export const level50 = {
         teo.setPos({ zIndex: 0 });
         await teo.fadeOut(550);
         ctx.win(
-          L('🏆 PHÁ ĐẢO MÀN 50 — TẠM BIỆT SLOP!', '🏆 LEVEL 50 FINALE — BYE BYE SLOP!'),
+          L('🏆 PHÁ ĐẢO MÀN 50!', '🏆 LEVEL 50 CLEARED!'),
           L(
-            'Tuyệt đối điện ảnh! Lờ hết đống bẫy Gacha, Rebirth, Nuke 199 🪙 T$ rồi bật 🗑️ AUTO DELETE xóa thẳng tấm Paywall chắn cổng — hóa ra đằng sau chẳng có khóa gì cả 🤡🎉🏆',
-            'Absolute cinema! Dodged the rigged Gacha, Rebirth, and Nuke traps, toggled 🗑️ AUTO DELETE to erase the P2W Paywall, and walked straight into school 🤡🎉🏆'
+            'Bỏ qua hết bẫy hút máu rồi bật Auto Delete xóa bay tấm Paywall — hóa ra cổng chẳng có khóa gì cả 🤡🎉',
+            "Dodged every P2W trap and hit Auto Delete on the Paywall — turns out there wasn't even a lock behind it 🤡🎉"
           )
         );
       });
@@ -672,7 +672,7 @@ export const level50 = {
         teo.say(
           tookAutoDelete
             ? L('Đã nhặt 🗑️ AUTO DELETE rồi! Bật lên góc phải rồi bấm xóa tấm Paywall 🔒 kìa 👀', 'Got 🗑️ AUTO DELETE! Toggle it top-right and click the 🔒 Paywall 👀')
-            : L('Màn 50 toàn UI rác P2W! Bụi cây nghe đồn có tiền rơi, còn Cáo Dev hình như mới vứt cái gì đó vô Thùng Rác kìa... 👀', 'Level 50 is flooded with P2W slop! Rumor says cash fell in the bushes, and Dev Fox tossed something into the Trash Can... 👀')
+            : L('Màn 50 toàn UI rác P2W! Kiếm đâu ra 199 T$ mua cổng bây giờ... hay quanh đây có đồ gì lạ không nhỉ? 👀', 'Level 50 is flooded with P2W slop! Where am I supposed to get 199 T$... or is there something odd lying around? 👀')
         );
       },
       { allowWithItem: true }

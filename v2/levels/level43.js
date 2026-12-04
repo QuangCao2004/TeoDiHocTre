@@ -8,8 +8,8 @@ export const level43 = {
     en: 'Level 43: Git Tree Delivery Troll'
   },
   hint: {
-    vi: 'Thầy chỉ mở cổng cho đơn giao hàng! Hack Git Tree trên Laptop dụ Thầy xem 🌳💻',
-    en: 'Gate opens only for deliveries! Hack the Git Tree on the Laptop to bait him 🌳💻'
+    vi: 'Thầy chỉ mở cổng khi có đơn giao hàng! Thử nghịch chiếc Laptop trên bàn xem sao 💻📦',
+    en: 'Gate opens only for deliveries! Check out that Laptop on the desk 💻📦'
   },
   hints: [
     {
@@ -70,8 +70,8 @@ export const level43 = {
       zIndex: 10,
       mood: 'troll',
       speech: {
-        vi: 'Nghe bảo Thầy chỉ mở cổng khi có xe giao hàng tới! Để Tèo dùng kiến thức Git Tree hack app gọi đúng 🚕 Taxi Giao Hàng tới chơi khăm Thầy mới được 😈💻',
-        en: 'Heard The Principal only opens the gate for deliveries! Time to use Git Tree skills to hack the app and summon a 🚕 Delivery Taxi prank 😈💻'
+        vi: 'Nghe bảo Thầy chỉ mở cổng khi có xe giao hàng tới! Để Tèo thử hack app trên chiếc Laptop này coi gọi được đơn nào tới troll Thầy không 😈💻',
+        en: 'Heard The Principal only opens the gate for deliveries! Let\'s see what I can summon by hacking the app on this Laptop 😈💻'
       }
     },
     principal: {
@@ -168,7 +168,7 @@ export const level43 = {
           <div class="m43-modal-title">${L('🌳 GIT TREE ĐIỀU PHỐI XE — SPLIT & MERGE', '🌳 GIT TREE DISPATCHER — SPLIT & MERGE')}</div>
           <button type="button" id="m43-modal-close" class="tk-btn">${L('✖ Đóng', '✖ Close')}</button>
         </div>
-        <div class="m43-modal-sub">${L('Tách (Split) các nhánh bị dính bug rồi nối (Merge) đúng các nhánh cần thiết vào HEAD để triệu hồi 🚕 Taxi Giao Hàng!', 'Split the buggy feature bundles, then Merge ONLY the clean branches into HEAD to summon a 🚕 Delivery Taxi!')}</div>
+        <div class="m43-modal-sub">${L('Tách (Split) các nhánh bị dính bug rồi nối (Merge) đúng các nhánh sạch vào HEAD để tạo đơn giao hàng hợp lệ!', 'Split the buggy feature bundles, then Merge ONLY the clean branches into HEAD to dispatch a proper delivery!')}</div>
 
         <div class="m43-head-bar" id="m43-head-bar"></div>
 
@@ -795,10 +795,10 @@ export const level43 = {
           await teo.fadeOut(500);
 
           ctx.win(
-            L('🌳 QUA MÀN 43!', '🌳 LEVEL 43 CLEARED!'),
+            L('🎉 QUA MÀN 43!', '🎉 LEVEL 43 CLEARED!'),
             L(
-              'Split sạch nhánh lỗi 🚨 Còi Cảnh Sát & 🐟 Cá Thối rồi Merge đúng 🚕 Taxi + 📦 Giao Hàng — lừa Thầy Hiệu Trưởng tự tay mở cổng ký nhận hộp hề lò xo 🤡📦',
-              'Split away the buggy 🚨 Police Siren & 🐟 Rotten Fish branches and Merged 🚕 Taxi + 📦 Delivery—tricking The Principal into opening the gate for a prank parcel 🤡📦'
+              'Tách sạch nhánh lỗi rồi gọi đúng Taxi Giao Hàng — dụ Thầy tự mở cổng ký nhận hộp hề lò xo 🤡',
+              'Split out the buggy branches to summon a Delivery Taxi — baiting The Principal into a prank parcel 🤡'
             )
           );
         });

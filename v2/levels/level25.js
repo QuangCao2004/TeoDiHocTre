@@ -467,8 +467,11 @@ export const level25 = {
             await teo.fadeOut(550);
 
             ctx.win(
-              L('🎉 QUA MÀN 25 — DEBUG KIỂU TRUYỀN THỐNG!', '🎉 LEVEL 25 CLEARED — CLASSIC DEV DEBUGGING!'),
-              L('Cáo Tác Giả tưởng có bug nên xóa tạm cái cổng để test flow — ai dè Tèo tranh thủ lủi thẳng vào trường luôn, để lại Thầy Hiệu Trưởng hoang mang cực độ 🦊🐞🤡', 'Author Fox thought there was a bug and deleted the gate to test the flow—Tèo instantly bolted inside, leaving The Principal utterly bewildered 🦊🐞🤡')
+              L('🎉 QUA MÀN 25!', '🎉 LEVEL 25 CLEARED!'),
+              L(
+                'Bấm Debug dụ Cáo Tác Giả ra xóa tạm cái cổng, Tèo lủi thẳng vào trường luôn 🤡',
+                'Hit Debug to trick Author Fox into temporarily deleting the gate, and Tèo bolted straight inside 🤡'
+              )
             );
           });
         },

@@ -177,10 +177,10 @@ export const level34 = {
         await teo.moveTo({ left: '76%', duration: 1150 });
         await teo.fadeOut(450);
         ctx.win(
-          L('🤢 ĐỈNH CAO TIỀN ĐÌNH!', '🤢 PEAK VERTIGO PLAY!'),
+          L('🎉 QUA MÀN 34!', '🎉 LEVEL 34 CLEARED!'),
           L(
-            'Quay cho Thầy Hiệu Trưởng tiền đình chạy vô WC rồi mới lật thế giới về 0° cứu Tèo — pha lật kèo 180° hoàn hảo 🤡🙃',
-            'Spun the Principal into vertigo until he ran to the WC, then flipped the world back to 0° to save Tèo—a literal 180° comeback 🤡🙃'
+            'Xoay cho Thầy tiền đình chạy vào WC rồi lật thế giới lại cứu Tèo — pha lật kèo 180° hoàn hảo 🤡',
+            'Spun The Principal dizzy into the WC, then flipped gravity back for Tèo — a literal 180° comeback 🤡'
           )
         );
       });

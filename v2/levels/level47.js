@@ -8,8 +8,8 @@ export const level47 = {
     en: 'Level 47: Cut the Gate Power'
   },
   hint: {
-    vi: 'Cổng trường giật 220V nối từ Hộp Điện trên tường! Đủ đồ nghề rồi hãy cắt đúng dây nhé ⚡✂️🤡',
-    en: 'The 220V gate is wired to that Electrical Box on the wall! Suit up with proper gear and cut the right wire ⚡✂️🤡'
+    vi: 'Cổng trường giật 220V nối từ Hộp Điện trên tường! Đừng dại tay không sờ vào nhé ⚡🤡',
+    en: 'The 220V gate runs straight from that Electrical Box on the wall! Don\'t touch it bare-handed ⚡🤡'
   },
   hints: [
     {
@@ -60,8 +60,8 @@ export const level47 = {
     guard: {
       mood: 'blank',
       speech: {
-        vi: 'Tui có giữ đôi găng tay cách điện 1000V trong túi áo nè... đừng có tay không đi sửa điện 220V đó nha 🗿🧤',
-        en: 'I keep 1000V rubber gloves in my pocket... don\'t touch 220V lines bare-handed 🗿🧤'
+        vi: 'Đừng có tay không đụng vô điện 220V nha cháu... nguy hiểm lắm đó 🗿⚡',
+        en: 'Don\'t touch 220V wires bare-handed, kiddo... way too dangerous 🗿⚡'
       }
     },
     teo: {
@@ -810,10 +810,10 @@ export const level47 = {
         teo.setPos({ zIndex: 0 });
         await teo.fadeOut(550);
         ctx.win(
-          L('⚡ CẮT CHUẨN DÂY NÓNG (L) — QUA MÀN 47!', '⚡ CUT THE LIVE WIRE (L) — LEVEL 47 CLEARED!'),
+          L('🎉 QUA MÀN 47!', '🎉 LEVEL 47 CLEARED!'),
           L(
-            'Chuẩn kỹ sư điện luôn! Đủ 🧤 Găng Tay Cách Điện + ✂️ Kéo Chuyên Dụng, dò đúng sơ đồ đấu nối cắt 🔴 Dây Nóng (L) để đưa áp về 0V an toàn (thay vì cắt nhầm Dây Nguội N hay Tiếp Địa PE) 🤡⚡',
-            'True electrical engineer move! Equipped 🧤 Gloves + ✂️ Pliers, traced the tangled circuit, and severed 🔴 Live Wire (L) down to 0V safely instead of cutting Neutral or Earth 🤡⚡'
+            'Đủ găng tay với kéo chuyên dụng rồi cắt chuẩn Dây Nóng (L) ngắt điện cổng — chuẩn thợ điện 🤡',
+            'Geared up with gloves and pliers, then snipped the Live Wire (L) to kill gate power cleanly 🤡'
           )
         );
       });

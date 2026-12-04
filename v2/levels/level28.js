@@ -2,8 +2,8 @@ export const level28 = {
   id: 'level_28',
   category: 'meta',
   title: {
-    vi: 'Màn 28: Tẩy Bảng Nội Quy',
-    en: 'Level 28: Rulebook Rewrite'
+    vi: 'Màn 28: Mới 07:20 Thôi Mà!',
+    en: 'Level 28: Only 07:20?!'
   },
   hint: {
     vi: '07:20 rồi! Bảng Nội Quy ghi 07:00 vào lớp... làm sao lén sửa mà Thầy không thấy ta? 🖍️',
@@ -483,8 +483,11 @@ export const level28 = {
         await teo.fadeOut(550);
 
         ctx.win(
-          L('🎉 QUA MÀN 28 — BẬC THẦY TẨY XÓA!', '🎉 LEVEL 28 CLEARED — MASTER OF REDACTION!'),
-          L('Nhờ Thầy Thể Dục rảnh tiết 3 kéo Thầy Hiệu Trưởng qua góc sân khởi động, Tèo tranh thủ tẩy Bảng Nội Quy từ 07:00 thành 07:30 — Thầy đọc xong tự thấy mình nhớ nhầm luôn 🤡🖍️', 'Got the free PE Teacher to distract The Principal with warm-ups while Tèo whited out 07:00 and wrote 07:30—convincing The Principal he misremembered his own school schedule 🤡🖍️')
+          L('🎉 QUA MÀN 28!', '🎉 LEVEL 28 CLEARED!'),
+          L(
+            'Đánh lạc hướng Thầy rồi tẩy Bảng Nội Quy từ 07:00 thành 07:30 — Thầy tự nghi ngờ trí nhớ luôn 🤡',
+            'Distracted The Principal and whited out 07:00 into 07:30 — making him doubt his own memory 🤡'
+          )
         );
       });
     };

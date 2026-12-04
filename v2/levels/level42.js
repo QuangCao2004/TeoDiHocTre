@@ -8,8 +8,8 @@ export const level42 = {
     en: 'Level 42: Catch the Right Bus for A Jie'
   },
   hint: {
-    vi: 'Tường chống vẽ bậy rồi! Sang trạm xe buýt đối diện đợi đúng xe đón A Kiệt 🚌🎥',
-    en: 'Wall is anti-graffiti now! Cross over and catch the right bus for A Jie 🚌🎥'
+    vi: 'Tường chống vẽ bậy rồi! Nghe bảo A Kiệt sắp đi xe buýt ngang qua bên kia đường... 🚌🎥',
+    en: 'Wall is anti-graffiti now! Word is A Jie is riding a bus past the opposite street... 🚌🎥'
   },
   hints: [
     {
@@ -281,7 +281,7 @@ export const level42 = {
         <button type="button" id="m42-btn-award" class="m31-prank-btn" style="grid-column: 1 / -1;">
           <span class="m31-prank-cn">🏆 国际颁奖！</span>
           <b>${L('Trao Cúp "Hiệu Trưởng Thân Thiện Nhất ĐNÁ" Trước 2M Khán Giả', 'Award "Gentlest Principal in SEA" Before 2M Viewers')}</b>
-          <small>${L('Khen nức nở trên sóng quốc tế khiến Thầy ngại quá phải mở cổng!', 'Praise him internationally until peer pressure forces the gate open!')}</small>
+          <small>${L('Khen nức nở trên sóng quốc tế trước 2 triệu mắt xem!', 'Shower him with praise in front of 2M international viewers!')}</small>
         </button>
       </div>
     `;
@@ -522,10 +522,10 @@ export const level42 = {
         await teo.fadeOut(550);
 
         ctx.win(
-          L('🎥 QUA MÀN 42!', '🎥 LEVEL 42 CLEARED!'),
+          L('🎉 QUA MÀN 42!', '🎉 LEVEL 42 CLEARED!'),
           L(
-            'Đợi đúng Tuyến 36 đón idol A Kiệt về trao cúp "Hiệu Trưởng Thân Thiện Nhất ĐNÁ" trước 2 triệu mắt xem — Thầy Hiệu Trưởng ngại quá phải mở cổng cho Tèo vào lớp (còn A Kiệt đứng ngoài quay Vlog tiếp) 🤡🏆',
-            'Caught Green Bus 36 to bring A Jie back and present the "Gentlest Principal in SEA" trophy before 2M viewers—peer pressure forced the gate open for Tèo while A Jie stayed outside filming 🤡🏆'
+            'Bắt đúng Tuyến 36 rước A Kiệt về trao cúp LIVE — Thầy ngại 2 triệu mắt xem phải mở cổng luôn 🤡',
+            'Caught Bus 36 to bring A Jie back for a live trophy stunt — 2M viewers pressured the gate open 🤡'
           )
         );
       });

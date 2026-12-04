@@ -266,8 +266,8 @@ export const level40 = {
         ctx.win(
           L('🏆 PHÁ ĐẢO PART 2 (40/40)!', '🏆 PART 2 CLEARED (40/40)!'),
           L(
-            'Ngày thi Học Kỳ 2 Tèo đi siêu sớm 06:30... nhưng lại quên Bút Chì 2B tô trắc nghiệm! May mà mượn kịp từ Mr. John giữa rừng bút bẫy. Chúc mừng bạn đã hoàn thành trọn vẹn Part 2 của Tèo Đi Học Trễ! 🤡🎉',
-            'On Semester 2 Exam Day, Tèo arrived super early at 06:30... only to forget his 2B Scantron Pencil! Luckily he borrowed one from Mr. John amidst a sea of decoy pens. Congrats on beating all of Part 2! 🤡🎉'
+            'Đi thi sớm mà quên Bút Chì 2B, may mượn kịp của Mr. John — chúc mừng bạn đã phá đảo trọn vẹn Part 2! 🤡🎉',
+            "Arrived early for finals without a 2B pencil and borrowed Mr. John's just in time — congrats on beating all of Part 2! 🤡🎉"
           )
         );
       });

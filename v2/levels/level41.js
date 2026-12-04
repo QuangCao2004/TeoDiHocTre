@@ -4,12 +4,12 @@ export const level41 = {
   id: 'level_41',
   category: 'craft',
   title: {
-    vi: 'Màn 41: Băng Qua Đường Xịt Sơn',
-    en: 'Level 41: Crosswalk Spray Trick'
+    vi: 'Màn 41: Băng Qua Đường',
+    en: 'Level 41: Across the Street'
   },
   hint: {
-    vi: 'Cổng khóa cứng rồi! Băng qua đường sang tiệm sửa xe tìm đồ lách cổng nhé 🚦🎨',
-    en: 'Gate locked tight! Cross the street to the repair shop for a sneaky tool 🚦🎨'
+    vi: 'Cổng khóa điện 220V rồi! Sang bên kia đường xem có gì dùng được không 🚦',
+    en: 'The gate is 220V locked! Cross the street and see if anything over there helps 🚦'
   },
   hints: [
     {
@@ -56,8 +56,8 @@ export const level41 = {
     guard: {
       mood: 'blank',
       speech: {
-        vi: 'Đối diện cổng mới mở Vỉa Hè Bên Đường với tiệm Sửa Xe Chú Tư... mà qua đường nhớ nhìn xe hai chiều nha cháu 🗿🚦',
-        en: 'They just opened the Opposite Sidewalk with Uncle Tư\'s Repair Shop... look both ways before crossing the street, kiddo 🗿🚦'
+        vi: 'Đối diện cổng mới mở Vỉa Hè Bên Đường đó... mà qua đường nhớ nhìn xe hai chiều nha cháu 🗿🚦',
+        en: 'They just opened the Opposite Sidewalk across the street... look both ways before crossing, kiddo 🗿🚦'
       }
     },
     teo: {
@@ -66,8 +66,8 @@ export const level41 = {
       zIndex: 10,
       mood: 'confused',
       speech: {
-        vi: '07:15 cổng khóa cứng rồi! Hay băng qua đường đối diện coi tiệm sửa xe có đồ gì xài được không nhỉ 🤔',
-        en: '07:15 and the gate is locked tight! Maybe I should cross the street and check that repair shop opposite 🤔'
+        vi: '07:15 cổng khóa cứng rồi! Hay băng qua đường đối diện dạo một vòng coi có gì xài được không nhỉ 🤔',
+        en: '07:15 and the gate is locked tight! Maybe I should cross the street and check if anything useful is over there 🤔'
       }
     },
     principal: {
@@ -472,10 +472,10 @@ export const level41 = {
           await ctx.wait(1250);
 
           ctx.win(
-            L('🎨 QUA MÀN 41!', '🎨 LEVEL 41 CLEARED!'),
+            L('🎉 QUA MÀN 41!', '🎉 LEVEL 41 CLEARED!'),
             L(
-              'Băng qua đường chôm bình xịt sơn của Chú Tư về vẽ đường hầm hoạt hình lên tường — Tèo chui tọt vào lớp bỏ lại Thầy Hiệu Trưởng sang chấn tâm lý 🤡🧱',
-              'Dodged traffic to grab Uncle Tư\'s spray paint and painted a Looney Tunes tunnel right onto the brick wall—Tèo walked straight into class while The Principal questioned reality 🤡🧱'
+              'Qua đường mượn bình xịt sơn vẽ hẳn đường hầm hoạt hình lên tường rồi chui tọt vào lớp 🤡',
+              'Crossed the street for spray paint, drew a cartoon tunnel on the wall, and walked straight in 🤡'
             )
           );
         });

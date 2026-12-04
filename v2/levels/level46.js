@@ -8,8 +8,8 @@ export const level46 = {
     en: 'Level 46: Russian Grammar Cases'
   },
   hint: {
-    vi: 'Thử bấm nút Tiếng Nga ở trên, đi tìm 6 thẻ số Cách (1–6) giấu quanh map rồi gắn đúng Cách vào câu! 🇷🇺🤡',
-    en: 'Click the Russian button at the top, hunt down the 6 hidden Case numbers (1–6) across the map, and plug in the only right case! 🇷🇺🤡'
+    vi: 'Cổng trường dính khóa Ngữ Pháp Tiếng Nga rồi?! Thử bấm nút ở trên xem chuyện gì xảy ra 🇷🇺🤡',
+    en: 'The gate is locked with Russian Grammar?! Try that button at the top to see what happens 🇷🇺🤡'
   },
   hints: [
     {
@@ -563,10 +563,10 @@ export const level46 = {
         teo.setPos({ zIndex: 0 });
         await teo.fadeOut(550);
         ctx.win(
-          L('🇷🇺 ĐỈNH CAO TIẾNG NGA — QUA MÀN 46!', '🇷🇺 MASTER OF RUSSIAN CASES — LEVEL 46 CLEARED!'),
+          L('🎉 QUA MÀN 46!', '🎉 LEVEL 46 CLEARED!'),
           L(
-            'Lùng đủ thẻ số 6 Cách quanh trường và chọn đúng Cách 4 (Винительный — "Куда? → в школу!") thay vì mắc bẫy Cách 6 đứng yên (Где?) hay Cách 2 làm bay màu ngôi trường 🤡🇷🇺',
-            'Found the hidden Russian Case numbers and slotted Case 4 (Accusative — "Куда? → в школу!") instead of falling for static Case 6 (Где?) or erasing the school with Case 2 🤡🇷🇺'
+            'Nhặt thẻ gắn đúng Cách 4 Tiếng Nga để phép màu ngữ pháp đưa Tèo đi thẳng vào trường 🤡',
+            'Tracked down the hidden token and slotted Russian Case 4 to walk Tèo straight into school 🤡'
           )
         );
       });
@@ -605,7 +605,7 @@ export const level46 = {
     // ---------------------------------------------------------------------
     const guardLines = [
       L('Khóa Tiếng Nga đòi 1 trong 6 Cách — mà mấy số 1, 2, 3, 4, 5, 6 bay rải rác ở Cổng Trước, Phố với Cổng Sau rồi! 🗿', 'The Russian lock needs 1 of 6 Cases—numbers 1–6 scattered across Front Gate, Street & Back Gate! 🗿'),
-      L('Nghe bảo động từ chuyển động "идёт в..." cần hỏi "Куда?" (Đi VÀO đâu?) chứ không phải "Где?" (Đứng ở đâu?) nha cháu 🗿🇷🇺', 'Heard motion verb "идёт в..." answers "Куда?" (Into where?), NOT "Где?" (Standing where?) 🗿🇷🇺')
+      L('Động từ chuyển động "идёт в..." là đang hướng VÀO đâu đó nha cháu, coi chừng nhầm với đứng yên một chỗ đó 🗿🇷🇺', 'Careful—motion verb "идёт в..." means moving INTO somewhere, don\'t confuse it with standing still! 🗿🇷🇺')
     ];
     let guardIdx = 0;
     guard.onClick(

@@ -488,10 +488,10 @@ export const level49 = {
       ctx.run(async () => {
         await ctx.wait(1150);
         ctx.win(
-          L('🥔 TẮT CSS LÀ THƯỢNG SÁCH — QUA MÀN 49!', '🥔 DISABLED CSS — LEVEL 49 CLEARED!'),
+          L('🎉 QUA MÀN 49!', '🎉 LEVEL 49 CLEARED!'),
           L(
-            'Nền tảng game chạy bằng HTML/CSS/JS thuần mà đòi GTA 7 Ray-Tracing là tự sát! Hạ cấp tắt luôn CSS khiến Cổng Trường trở thành thẻ <div> rỗng (width: 0; border: none) để <span>Tèo</span> đi thẳng qua cực đỉnh 🤡🎮',
-            'Trying to render GTA 7 Ray-Tracing in vanilla HTML/CSS/JS is suicide! Disabling CSS stripped the Gate down to a zero-width <div> so <span>Tèo</span> walked right through 🤡🎮'
+            'Không lên nổi GTA 7 thì tắt luôn CSS — cổng trường mất kích thước cho Tèo đi thẳng qua 🤡',
+            "Can't run GTA 7? Disable CSS completely so the gate loses its width and Tèo walks right through 🤡"
           )
         );
       });

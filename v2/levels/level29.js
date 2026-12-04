@@ -719,8 +719,11 @@ export const level29 = {
           await ctx.wait(1550);
 
           ctx.win(
-            L('🎉 QUA MÀN 29 — VÒNG XUYÊN THẤU EINSTEIN!', '🎉 LEVEL 29 CLEARED — EINSTEIN\'S WORMHOLE HOOP!'),
-            L(`Chôm Vòng Lắc Hông của Thầy Thể Dục, nhờ Thầy KHTN phù phép rồi tự scale chuẩn phương trình Wormhole (r = ${r.toFixed(1)}m) — Thầy Hiệu Trưởng hoang mang cực độ nhìn Tèo đi xuyên bê tông 🤡🕳️🌌`, `Swiped the PE Teacher's Hula Hoop, enchanted it via the Science Teacher, and calibrated the Wormhole perfectly (r = ${r.toFixed(1)}m)—leaving The Principal stunned as Tèo phased straight through solid concrete 🤡🕳️🌌`)
+            L('🎉 QUA MÀN 29!', '🎉 LEVEL 29 CLEARED!'),
+            L(
+              `Phù phép vòng lắc hông thành lỗ sâu Wormhole (r = ${r.toFixed(1)}m) rồi chui xuyên tường — quá ảo 🤡`,
+              `Turned a hula hoop into a stable Wormhole (r = ${r.toFixed(1)}m) and phased right through the wall 🤡`
+            )
           );
         });
       });

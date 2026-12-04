@@ -480,10 +480,10 @@ export const level32 = {
           await teo.moveTo({ left: '72%', duration: 1100 });
           await teo.fadeOut(450);
           ctx.win(
-            L('📹 HỎNG CAM VÀO CỔNG SAU!', '📹 CAM FRIED, BACK GATE BREACHED!'),
+            L('🎉 QUA MÀN 32!', '🎉 LEVEL 32 CLEARED!'),
             L(
-              'Bác Bảo Vệ thì vô tri, Thầy Hiệu Trưởng thì kẹt ở Cổng Trước — bắn chập mạch Camera xong Tèo ung dung đi thẳng qua Cổng Sau 🤡',
-              'With a clueless Guard and the Principal stuck at the Front Gate, Tèo short-circuited the Camera and strolled right through the Back Gate 🤡'
+              'Bắn súng nước trà đá làm chập mạch Camera Cổng Sau — Tèo ung dung đi thẳng vào trường 🤡',
+              'Short-circuited the Back Gate Camera with an iced-tea water gun and strolled right in 🤡'
             )
           );
         });

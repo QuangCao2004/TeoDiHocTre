@@ -4,12 +4,12 @@ export const level45 = {
   id: 'level_45',
   category: 'craft',
   title: {
-    vi: 'Màn 45: Cổng Khóa Chủ Nhật',
-    en: 'Level 45: Sunday Locked Gate'
+    vi: 'Màn 45: Trường Vắng Hoe?!',
+    en: 'Level 45: Ghost-Town School?!'
   },
   hint: {
-    vi: 'Cổng trường đóng kín mà Thầy Hiệu Trưởng đâu mất rồi?! Kiểm tra lịch rồi tìm đường qua màn 🤡🗓️',
-    en: 'Gate is locked shut and The Principal is nowhere in sight?! Check the calendar and figure it out 🤡🗓️'
+    vi: 'Ủa sao cổng đóng im lìm mà Thầy Hiệu Trưởng cũng mất hút luôn?! Có chuyện gì sai sai... 🤡🏫',
+    en: 'Wait why is the gate shut tight and The Principal nowhere in sight?! Something feels off... 🤡🏫'
   },
   hints: [
     {
@@ -49,8 +49,8 @@ export const level45 = {
     guard: {
       mood: 'sleep',
       speech: {
-        vi: 'Khò... nay Chủ Nhật trường đóng cửa nghỉ mà... cháu tới chi sớm vậy 🗿💤',
-        en: 'Zzz... it\'s Sunday and school\'s closed... why\'d you come so early, kiddo 🗿💤'
+        vi: 'Khò... mới sáng sớm đã vác cặp tới trường chi vậy cháu... zzz 🗿💤',
+        en: 'Zzz... why\'d you haul your backpack here so early, kiddo... zzz 🗿💤'
       }
     },
     teo: {
@@ -631,10 +631,10 @@ export const level45 = {
         busFgGroup?.classList.add('bus-out');
         await ctx.wait(850);
         ctx.win(
-          L('🚌 VỀ THẲNG P. NGỦ NƯỚNG — QUA MÀN 45!', '🚌 BUS 08 BACK TO SLEEPY WARD — LEVEL 45 CLEARED!'),
+          L('🎉 QUA MÀN 45!', '🎉 LEVEL 45 CLEARED!'),
           L(
-            'Hôm nay là CHỦ NHẬT: cổng khóa không có Thầy Hiệu Trưởng (trèo tường vô là dính tội đột nhập), Cybernet Hỏa Long cũng nghỉ bảo trì! Đón đúng Tuyến 08 về P. Ngủ Nướng đánh một giấc ngon lành là đỉnh cao tư duy Chủ Nhật 🤡💤',
-            'Today is SUNDAY: school\'s locked with no Principal (climbing over gets you busted for trespassing) and Cybernet is closed for maintenance! Catching Bus 08 back to Sleepy Ward to sleep in is peak Sunday wisdom 🤡💤'
+            'Nay Chủ Nhật trường nghỉ đóng cửa, Tèo bắt đúng Tuyến 08 về P. Ngủ Nướng đánh một giấc ngon lành 🤡',
+            "School's closed for Sunday, so Tèo hopped on Bus 08 back to Sleepy Ward for a well-earned nap 🤡"
           )
         );
       });

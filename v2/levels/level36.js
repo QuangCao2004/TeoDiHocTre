@@ -1,7 +1,7 @@
 export const level36 = {
   id: 'level_36',
   category: 'craft',
-  title: { vi: 'Màn 36: Shipper Hỏa Tốc', en: 'Level 36: Express Delivery Rider' },
+  title: { vi: 'Màn 36: Cơn Thèm Giữa Giờ', en: 'Level 36: Urgent Gate Craving' },
   hint: {
     vi: '07:25 rồi! Thầy chặn cứng học sinh đi trễ, nhưng hình như Thầy đang ngóng anh Shipper giao Trà Tắc thì phải... 🛵🥤',
     en: "It's 7:25 AM! The Principal is blocking all late students, yet he seems to be waiting for a delivery rider with Kumquat Tea... 🛵🥤"
@@ -507,10 +507,10 @@ export const level36 = {
         disguiseEl.style.opacity = '0';
         await teo.fadeOut(450);
         ctx.win(
-          L('🛵 GIAO HÀNG THÀNH CÔNG!', '🛵 SPECIAL DELIVERY COMPLETE!'),
+          L('🎉 QUA MÀN 36!', '🎉 LEVEL 36 CLEARED!'),
           L(
-            'Cải trang thành Shipper che kín mặt rồi bưng đúng Đơn Trà Tắc — Thầy Hiệu Trưởng tự tay mở toang cổng mời Tèo vào tận trong sân trường luôn 🤡🥤',
-            'Full delivery disguise plus the exact Kumquat Tea Order—the Principal personally opened the gate and invited Tèo straight onto campus 🤡🥤'
+            'Đóng giả Shipper bưng đơn Trà Tắc tới cổng, Thầy tự tay mời Tèo vào tận sân trường luôn 🤡',
+            'Disguised as a Kumquat Tea rider, Tèo got personally invited onto campus by The Principal 🤡'
           )
         );
       });

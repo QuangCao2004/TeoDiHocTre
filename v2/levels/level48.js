@@ -315,10 +315,10 @@ export const level48 = {
         teo.setPos({ zIndex: 0 });
         await teo.fadeOut(550);
         ctx.win(
-          L('🐛 BUG THÀNH TÍNH NĂNG — QUA MÀN 48!', '🐛 IT\'S A FEATURE — LEVEL 48 CLEARED!'),
+          L('🎉 QUA MÀN 48!', '🎉 LEVEL 48 CLEARED!'),
           L(
-            'Đỉnh cao Meta Troll! Lờ hết mấy nút bẫy "Báo Lỗi / Skip / Fix Code", tắt bảng lỗi của Dev rồi tận dụng luôn việc cổng đang mở toang (và mất trọng lực) để bay thẳng vào lớp 🤡🐛',
-            'Peak Meta Troll! Ignored the fake "Report / Skip / Hotfix" traps, closed the Dev error popup, and exploited the unlocked gate + zero gravity to glide straight into class 🤡🐛'
+            'Tắt phăng bảng báo lỗi của Dev rồi tận dụng luôn cái cổng mở toang bay thẳng vào lớp 🤡',
+            'Closed the Dev error popup and glided straight through the wide-open gate into class 🤡'
           )
         );
       });

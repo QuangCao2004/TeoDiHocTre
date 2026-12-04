@@ -385,8 +385,11 @@ export const level30 = {
         await ctx.wait(350);
 
         ctx.win(
-          L('🎉 QUA MÀN 30 — ĐƯỜNG AI NẤY ĐI!', '🎉 LEVEL 30 CLEARED — SEPARATE WAYS!'),
-          L('Vẽ đường vòng né nhau hoàn hảo! Thầy Hiệu Trưởng chạy thẳng vô Cổng Chính còn Tèo lủi êm qua Cổng Phụ — tạm nghỉ ở đây chờ các màn cập nhật bựa hơn phía sau nhé! 🤡🚀', 'Flawless non-intersecting detour! The Principal marched into the Main Gate while Tèo slipped smoothly into the Side Gate—take a breather before even wilder levels arrive! 🤡🚀')
+          L('🎉 QUA MÀN 30!', '🎉 LEVEL 30 CLEARED!'),
+          L(
+            'Vẽ đường vòng né Thầy hoàn hảo, Tèo lủi êm qua Cổng Phụ vào lớp 🤡',
+            'Drew a clean non-intersecting detour and slipped smoothly through the Side Gate 🤡'
+          )
         );
       });
     };

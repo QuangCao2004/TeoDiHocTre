@@ -360,8 +360,11 @@ export const level27 = {
         await teo.fadeOut(550);
 
         ctx.win(
-          L('🎉 QUA MÀN 27 — SẠCH NHIỄU OUTLIER!', '🎉 LEVEL 27 CLEARED — OUTLIER SCRUBBED!'),
-          L('Roll 0.01% hay Luật Số Lớn đều bị code cứng 100% thua — nhưng chỉ cần đánh dấu Thầy Hiệu Trưởng (+9.8σ) là Outlier rồi Clean Data là Thầy bay màu khỏi biểu đồ luôn 🤡📊', 'Both the 0.01% Roll and Law of Large Numbers were hardcoded to lose—all it took was tagging The Principal (+9.8σ) as an Outlier and cleaning the data 🤡📊')
+          L('🎉 QUA MÀN 27!', '🎉 LEVEL 27 CLEARED!'),
+          L(
+            'Đánh dấu Thầy Hiệu Trưởng là Outlier rồi bấm xóa nhiễu — Thầy bay màu khỏi sân trường luôn 🤡',
+            'Tagged The Principal as a statistical Outlier and scrubbed him straight off the schoolyard 🤡'
+          )
         );
       });
     });

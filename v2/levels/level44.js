@@ -4,12 +4,12 @@ export const level44 = {
   id: 'level_44',
   category: 'academic',
   title: {
-    vi: 'Màn 44: Tô Màu Mặt Trời',
-    en: 'Level 44: Paint the Sun'
+    vi: 'Màn 44: Nắng Gắt Quá Thầy Ơi!',
+    en: 'Level 44: Blazing Morning Sun!'
   },
   hint: {
-    vi: 'Trời sáng quá nên Thầy canh gắt! Sang đường mượn sơn tô lại Mặt Trời thử xem ☀️🎨',
-    en: 'Way too bright out here! Cross the street to borrow paint and recolor the Sun ☀️🎨'
+    vi: 'Trời nắng chang chang nên Thầy canh cổng gắt quá! Tìm cách làm dịu bớt ánh nắng xem sao ☀️😎',
+    en: 'The sun is blazing bright so The Principal is watching like a hawk! Find a way to dim the daylight ☀️😎'
   },
   hints: [
     {
@@ -57,8 +57,8 @@ export const level44 = {
     guard: {
       mood: 'blank',
       speech: {
-        vi: 'Nắng sớm chói chang nên Thầy tỉnh táo lắm... trừ khi tự nhiên trời tối sầm lại 🗿☀️',
-        en: 'Bright morning sun keeps The Principal wide awake... unless the sky suddenly turns pitch dark 🗿☀️'
+        vi: 'Nắng sớm chói chang làm Thầy tỉnh táo cực... giá mà bớt chói chút thì đỡ 🗿☀️',
+        en: 'Bright morning sun keeps The Principal wide awake... wish it weren\'t so blinding 🗿☀️'
       }
     },
     teo: {
@@ -67,8 +67,8 @@ export const level44 = {
       zIndex: 10,
       mood: 'confused',
       speech: {
-        vi: 'Trời sáng quá Thầy canh cổng gắt ghê! Giá mà đổi màu được cái Mặt Trời cho trời tối bớt nhỉ... bên kia đường có tiệm sơn xe kìa ☀️🎨',
-        en: 'It\'s so bright out that he\'s watching like a hawk! Wish I could recolor the Sun to dim the sky... that repair shop across the street has paint ☀️🎨'
+        vi: 'Trời sáng quá Thầy canh cổng gắt ghê! Giá mà trời tối sầm lại như chiều tà thì hay biết mấy... ☀️🤔',
+        en: 'It\'s so bright out that he\'s watching like a hawk! Wish the sky would suddenly turn to dusk... ☀️🤔'
       }
     },
     principal: {
@@ -585,10 +585,10 @@ export const level44 = {
         await teo.fadeOut(500);
 
         ctx.win(
-          L('🔴 QUA MÀN 44!', '🔴 LEVEL 44 CLEARED!'),
+          L('🎉 QUA MÀN 44!', '🎉 LEVEL 44 CLEARED!'),
           L(
-            'Tô Mặt Trời màu 🔴 Đỏ (nguội hơn vàng/trắng/xanh, không đen thành hố đen, cũng không hồng vô lý) khiến bầu trời tối sầm như chạng vạng — Thầy Hiệu Trưởng lú luôn: "Ủa sao tối dữ vậy?!" 🤡🌃',
-            'Painting the Sun 🔴 Red avoided both thermal BSOD (>= Yellow) and Blackhole BSOD (Black), plunging the sky into dusk—leaving The Principal baffled at how dark it got 🤡🌃'
+            'Sơn Mặt Trời thành màu đỏ rực khiến trời tối sầm như chạng vạng — Thầy Hiệu Trưởng lú luôn 🤡',
+            'Painted the Sun bright red to plunge the sky into twilight — leaving The Principal totally baffled 🤡'
           )
         );
       });

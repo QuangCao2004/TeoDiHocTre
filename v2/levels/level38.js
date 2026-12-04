@@ -1,7 +1,7 @@
 export const level38 = {
   id: 'level_38',
   category: 'meta',
-  title: { vi: 'Màn 38: Gỡ Bom Camera IP68', en: 'Level 38: IP68 Camera Bomb Defusal' },
+  title: { vi: 'Màn 38: Camera Chống Nước IP68', en: 'Level 38: Waterproof AI Cam' },
   hint: {
     vi: 'Cổng sau vẫn có Camera AI, nhưng lần này chống nước IP68 rồi! Kiếm kéo cắt dây — nhớ tìm Manual trước khi cắt kẻo phát sáng đó... ✂️⚡',
     en: 'The Back Gate still has an AI Camera, except now it is IP68 waterproof! Find wire cutters—and check the Manual before snipping or you will light up like a bulb... ✂️⚡'
@@ -699,10 +699,10 @@ export const level38 = {
           await teo.moveTo({ left: '72%', duration: 1100 });
           await teo.fadeOut(450);
           ctx.win(
-            L('✂️ THỢ GỠ BOM HỌC ĐƯỜNG!', '✂️ CAMPUS BOMB SQUAD!'),
+            L('🎉 QUA MÀN 38!', '🎉 LEVEL 38 CLEARED!'),
             L(
-              'Đọc Manual trong bụi cây, kéo Bảng Nội Quy tìm Sơ Đồ Thật và cắt chuẩn xác Dây Tím — qua mặt Camera chống nước IP68 cực gắt 🤡✂️',
-              'Found the Manual in the bushes, dragged the Ruleboard for the True Wiring Diagram, and snipped the Purple wire—outsmarting the IP68 Camera in style 🤡✂️'
+              'Lật bảng Nội Quy đọc sơ đồ thật rồi cắt chuẩn dây tím của Camera IP68 — quá mượt 🤡',
+              'Found the real diagram behind the Ruleboard and snipped the Purple wire on the IP68 Camera 🤡'
             )
           );
         });

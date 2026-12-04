@@ -545,8 +545,11 @@ export const level26 = {
         await teo.fadeOut(500);
 
         ctx.win(
-          L('🎉 QUA MÀN 26 — CON DẤU TƯƠNG ỚT!', '🎉 LEVEL 26 CLEARED — CHILI SAUCE SEAL!'),
-          L('Chế con dấu đỏ bằng cục tẩy nhúng tương ớt — Thầy Hiệu Trưởng ngửi phát bắt bài ngay, nhưng Bác Bảo Vệ vô tri nghẹt mũi ở Cổng Sau lại tin sái cổ mở cổng luôn 🤡🌶️', 'Crafted a red stamp out of a round eraser and chili sauce—The Principal sniffed it out instantly, but the stuffy-nosed clueless Guard at the Back Gate bought it completely 🤡🌶️')
+          L('🎉 QUA MÀN 26!', '🎉 LEVEL 26 CLEARED!'),
+          L(
+            'Đóng dấu đỏ bằng cục tẩy nhúng tương ớt — Bác Bảo Vệ vô tri tin sái cổ mở cổng luôn 🤡',
+            'Stamped a fake seal with an eraser and chili sauce — the clueless Guard bought it completely 🤡'
+          )
         );
       });
     });

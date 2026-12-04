@@ -2,8 +2,8 @@ export const level6 = {
   id: 'level_6',
   category: 'craft',
   title: {
-    vi: 'Màn 6: Alo Bộ Đàm Đây!',
-    en: 'Level 6: Walkie-Talkie Prank!'
+    vi: 'Màn 6: Bảo Vệ Ra Ngoài Rồi!',
+    en: 'Level 6: Guard Stepped Out!'
   },
   hint: {
     vi: 'Bác Bảo Vệ đứng hẳn ra ngoài rồi kìa. Chôm đồ gì để lừa Thầy mở cổng?',

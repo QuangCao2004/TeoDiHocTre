@@ -1,7 +1,7 @@
 export const level37 = {
   id: 'level_37',
   category: 'craft',
-  title: { vi: 'Màn 37: Ngựa Thành Troy Học Đường', en: 'Level 37: Campus Trojan Horse' },
+  title: { vi: 'Màn 37: Chuyến Hàng Tập Huấn', en: 'Level 37: Workshop Delivery' },
   hint: {
     vi: '09h05 rồi! Ngoài Phố có nguyên dàn thầy cô đang khiêng đồ tập huấn vô trường... làm sao lọt theo đoàn đây? 🤔',
     en: "It's 9:05 AM! A whole squad of teachers on the street is carrying workshop supplies into school... how can Tèo sneak in with them? 🤔"
@@ -484,10 +484,10 @@ export const level37 = {
         crateEl.style.opacity = '0';
         await Promise.all(streetTeam.map(m => m.fadeOut(400)));
         ctx.win(
-          L('📦 NGỰA THÀNH TROY HỌC ĐƯỜNG!', '📦 CAMPUS TROJAN HORSE!'),
+          L('🎉 QUA MÀN 37!', '🎉 LEVEL 37 CLEARED!'),
           L(
-            'Đỉnh cao mưu hèn kế bẩn! Tèo chui gọn vô Thùng Tài Liệu Tập Huấn dán kín băng keo — được nguyên dàn 6 thầy cô khiêng thẳng qua mặt Thầy Hiệu Trưởng luôn 🤡📦',
-            'Masterclass in sneaky tactics! Tèo curled inside the sealed Workshop Crate and got carried right past the Principal by 6 teachers 🤡📦'
+            'Chui vô thùng hàng dán băng keo để nguyên dàn thầy cô khiêng thẳng qua cổng — đỉnh cao tàng hình 🤡',
+            'Taped himself inside a workshop crate and got carried straight past The Principal by the teachers 🤡'
           )
         );
       });
