@@ -60,8 +60,8 @@ export const level43 = {
     guard: {
       mood: 'blank',
       speech: {
-        vi: 'Thấy Tèo lén vác cái Laptop ra vỉa hè hack app giao hàng bằng Git Tree... coi chừng nối lộn nhánh gọi nhầm Công An tới đó cháu 🗿💻',
-        en: 'Saw Tèo sneak a laptop onto the sidewalk to hack a delivery app with Git Trees... watch out you don\'t summon the Police by mistake, kiddo 🗿💻'
+        vi: 'Thấy Tèo ôm 💻 Laptop ngồi ngoài vỉa hè lầm bầm Git Tree gì đó... tui nhìn không hiểu chữ nào 🗿💻',
+        en: 'Saw Tèo hugging a Laptop on the sidewalk muttering about Git Trees... didn\'t understand a single word 🗿💻'
       }
     },
     teo: {
@@ -902,8 +902,8 @@ export const level43 = {
     });
 
     const guardLines = [
-      L('Bấm vô 💻 Laptop trên bàn gỗ kia kìa, Tèo đang hack app giao hàng bằng Git Tree đó 🗿', 'Click the 💻 Laptop on that wooden desk—Tèo is hacking a delivery app with Git Trees 🗿'),
-      L('Nhớ bấm ✂️ Split tách mấy nhánh dính 🚨 Còi Cảnh Sát với 🐟 Cá Thối ra trước khi Merge!', 'Remember to hit ✂️ Split to separate 🚨 Police Siren and 🐟 Rotten Fish before Merging!')
+      L('Trên bàn gỗ có cái 💻 Laptop chạy mấy nhánh cây màu mè... tui tưởng game xếp hình 🗿', 'There\'s a 💻 Laptop on that wooden desk running colorful tree branches... thought it was a puzzle game 🗿'),
+      L('Nhìn mấy nhánh có 🚨 Còi Cảnh Sát với 🐟 Cá Thối thấy ghê ghê... chắc không ai dại gộp chung vô đâu ha 🗿', 'Those branches with 🚨 Police Sirens and 🐟 Rotten Fish look sketchy... nobody would merge those in, right 🗿')
     ];
     let guardIdx = 0;
     guard.onClick(() => {

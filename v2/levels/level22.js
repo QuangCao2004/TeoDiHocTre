@@ -177,9 +177,9 @@ export const level22 = {
 
     // Bác Bảo Vệ luôn ngồi ở chốt
     const guardLines = [
-      L('Thầy Tây tóc bạch kim bên Phố Cổng Trường đang muốn lấy lòng Hiệu Trưởng á...', 'The platinum-haired foreign teacher on School Street wants to impress The Principal...'),
-      L('Ông Hiệu trưởng sĩ diện ngoại giao lắm, người nước ngoài mời gì cũng ráng nhận 🤡', 'The Principal cares way too much about diplomacy—he\'ll force himself to accept anything from a foreigner 🤡'),
-      L('Trà tắc thường uống ngon lắm, nhưng muốn Hiệu Trưởng chạy WC thì thiếu chút "gia vị" á...', 'Regular kumquat tea tastes great, but to send The Principal running to the restroom it needs a little "spice"...')
+      L('Thấy thầy Tây tóc bạch kim bên Phố Cổng Trường cứ đi qua đi lại... chắc đang muốn lấy lòng sếp 🗿', 'That platinum-haired foreign teacher on School Street keeps pacing around... probably trying to butter up the boss 🗿'),
+      L('Ông Hiệu trưởng sĩ diện ngoại giao lắm, người nước ngoài mời gì cũng ráng nhắm mắt nhận 🗿', 'The Principal cares way too much about diplomacy—if a foreigner offers something he\'ll force it down 🗿'),
+      L('Trà tắc thường uống mát ruột lắm... còn pha thêm mấy thứ bậy bạ vô chắc chạy WC thẳng tiến 🗿', 'Normal kumquat tea is refreshing... spike it with sketchy stuff and it\'s a straight sprint to the restroom 🗿')
     ];
     let guardIdx = 0;
     guard.onClick(() => {

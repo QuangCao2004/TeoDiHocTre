@@ -39,10 +39,10 @@ export const level49 = {
   showInventory: true,
   actors: {
     guard: {
-      mood: 'shock',
+      mood: 'blank',
       speech: {
-        vi: 'Cứu bác với Tèo ơi, cái trình duyệt Chrome của bác đang gánh cả cái trường này bằng HTML/CSS/JS sắp nổ rồi!! 🗿🔥',
-        en: 'Save me Tèo, my Chrome browser running this whole school in HTML/CSS/JS is about to explode!! 🗿🔥'
+        vi: 'Quạt laptop kêu như máy bay rồi... mà kệ, cháy xong tui vẫn ngồi chốt vô tri. (Ngó ⚙️ Engine coi) 🗿🔥',
+        en: 'Laptop fan sounds like a jet engine... whatever, even if it burns I\'m still sitting in this booth. (Check ⚙️ Engine) 🗿🔥'
       }
     },
     teo: {
@@ -272,7 +272,7 @@ export const level49 = {
       fpsMeterEl.textContent = fpsText;
       fpsMeterEl.style.display = 'block';
       teo.setMood('panic', teoLine);
-      guard.setMood('shock', L('NỔ CHROME CỦA BÁC RỒI CHÁU ƠIII!! 💥🗿', 'MY CHROME IS DETONATING!! 💥🗿'));
+      guard.setMood('blank', L('Chrome bốc khói luôn rồi... thôi nghỉ giải lao. 🗿☕', 'Chrome is smoking now... guess it is break time. 🗿☕'));
 
       ctx.run(async () => {
         await ctx.shakeStage(650);
@@ -526,8 +526,8 @@ export const level49 = {
       if (ctx.isFinished() || busy || rawMode) return;
       guard.say(
         L(
-          'Trình duyệt chạy HTML/CSS/JS sắp bốc khói rồi... đừng có bấm nâng cấu hình lên nữa, thử hạ cấp xuống coi sao cháu ơi!! 🗿🔥',
-          'This HTML/CSS/JS browser is smoking already... stop cranking specs up and try downgrading instead!! 🗿🔥'
+          'Trình duyệt sắp bốc khói rồi... mà tui chạy não O(0) nên thấy đồ họa càng thấp càng mát 🗿',
+          'Browser\'s about to smoke... my O(0) brain runs way cooler at lower graphics though 🗿'
         )
       );
     });

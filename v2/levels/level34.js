@@ -293,14 +293,14 @@ export const level34 = {
     scene.hotspot('#gate-doors').onClick(onGateOrPrincipalClick);
 
     const guardLines = [
-      L('Tui ngồi ngược quen rồi... nhìn mặt Thầy kia xanh lè rồi kìa 🙃', "I'm fine hanging upside down... look how green the Principal's face is getting 🙃"),
+      L('Tui ngồi ngược quen rồi... máu dồn lên não mà não O(0) nên cũng không thấy gì 🙃🗿', 'I\'m used to hanging upside down... blood rushed to my head, good thing my brain is O(0) 🙃🗿'),
       L(
-        'Đừng dại bấm "Lật về 0°" khi Thầy còn ở đây nha cháu — chờ Thầy chạy vô WC rồi mới lật lại!',
-        'Don\'t hit "Flip to 0°" while he\'s still here kiddo—wait until he runs to the WC first!'
+        'Thấy mặt Thầy kia xanh lè rồi kìa... lỡ lật về 0° sớm quá chắc Thầy tỉnh liền á 🗿',
+        'Principal\'s face is turning green... if someone flips back to 0° too early he\'d probably recover right away 🗿'
       ),
       L(
-        'Cứ treo ngược hoài là chính cháu cũng sảng rồi rơi tuột xuống đất đó 🤡',
-        "Stay upside down too long and you'll get dizzy and fall off yourself 🤡"
+        'Treo ngược lâu quá coi chừng chính cháu chóng mặt rớt cái bịch xuống đất đó 🗿',
+        'Stay upside down too long and you might get dizzy and plop onto the ground yourself 🗿'
       )
     ];
     let guardIdx = 0;

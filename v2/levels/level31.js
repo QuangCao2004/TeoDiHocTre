@@ -534,16 +534,16 @@ export const level31 = {
     // Bác Bảo Vệ (hỏi chuyện & dùng A Kiệt phỏng vấn)
     const guardLines = [
       L(
-        'Ngoài phố có anh Vlogger Trung Quốc mới qua quay clip á... nói tiếng Tàu nhanh như gió luôn 🇨🇳',
-        'A Chinese Vlogger just showed up on the street filming clips... speaking Mandarin faster than the wind 🇨🇳'
+        'Ngoài phố có anh Vlogger Trung Quốc đứng bắn tiếng Tàu nhanh như gió... tui nghe không hiểu chữ nào 🗿🇨🇳',
+        'Some Chinese Vlogger is outside rapid-firing Mandarin... didn\'t understand a single word 🗿🇨🇳'
       ),
       L(
-        'Nghe bảo ảnh khát nước muốn uống Trà Tắc mát lạnh của Cô Xiên Bẩn á 🥤🍋',
-        "Word is he's parched and craving an ice-cold Kumquat Tea from the Street Vendor 🥤🍋"
+        'Thấy ảnh cứ chỉ tay vô cổ họng... chắc khát nước thèm Trà Tắc của Cô Xiên Bẩn rồi 🗿🥤',
+        'Saw him pointing at his throat... probably parched for Kumquat Tea from the Street Vendor 🗿🥤'
       ),
       L(
-        'Thầy Hiệu Trưởng sĩ diện mạng xã hội lắm, gặp ống kính livestream là diễn sâu liền 🤡',
-        'The Principal cares way too much about social media clout — put him on a livestream and he starts acting saintly 🤡'
+        'Ông Hiệu Trưởng thấy ống kính livestream là hay giả vờ hiền khô à... tui ngồi chốt quen mặt rồi 🗿',
+        'The Principal always acts super saintly whenever a livestream camera points at him... seen it too many times from this booth 🗿'
       )
     ];
     let guardIdx = 0;
@@ -562,8 +562,8 @@ export const level31 = {
         vlogger.setMood('normal', '叔叔请问您每天在保安亭发呆累不累？🎤🎥');
         guard.say(
           L(
-            '... Vô tri nhưng lên hình vẫn đẹp trai nha cháu ✌️🗿 (Thử dùng A Kiệt lên Thầy kìa!)',
-            '...Clueless, yet still handsome on camera kiddo ✌️🗿 (Try using A Jie on the Principal!)'
+            '... (Đứng đơ nhìn ống kính vô tri, không biết ảnh hỏi gì luôn) 🗿🎥',
+            '... (Stares blankly at the lens, zero clue what he just asked) 🗿🎥'
           )
         );
         return false;

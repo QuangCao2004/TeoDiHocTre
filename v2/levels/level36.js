@@ -72,8 +72,8 @@ export const level36 = {
     guard: {
       mood: 'blank',
       speech: {
-        vi: 'Thầy mới đặt ly Trà Tắc bên Phố á... hễ thấy Shipper mặc đồ xanh bưng đơn tới là Thầy mở cổng liền 🛵',
-        en: 'The Principal just ordered a Kumquat Tea from the street... the second a green-jacketed delivery rider shows up, he opens the gate 🛵'
+        vi: 'Thấy Thầy mới đặt ly Trà Tắc bên Phố... hễ thấy áo xanh giao hàng tới là Thầy mở cổng liền á 🗿🛵',
+        en: 'Principal just ordered a Kumquat Tea from the street... the second a green delivery jacket shows up, he opens the gate 🗿🛵'
       }
     },
     teo: {
@@ -324,14 +324,14 @@ export const level36 = {
 
     // Bẫy đưa đồ cho Bác Bảo Vệ
     const guardLines = [
-      L('Thầy Hiệu Trưởng đang đợi anh Shipper giao Trà Tắc đó cháu... 🗿', 'The Principal is waiting on his Kumquat Tea delivery guy... 🗿'),
+      L('Thầy Hiệu Trưởng đang ngóng ly Trà Tắc giao tới cổng... tui ngồi coi ké thôi 🗿', 'The Principal is waiting on his Kumquat Tea delivery... I\'m just watching 🗿'),
       L(
-        'Không mặc đồ Shipper che mặt mà đi giao là Thầy nhận ra ngay cái mặt đi trễ của cháu liền á!',
-        "If you deliver without a delivery helmet hiding your face, he'll recognize your tardy mug instantly!"
+        'Ông Shipper nào không đội nón bảo hiểm che mặt chắc Thầy nhận ra mặt quen liền á 🗿',
+        'Any delivery rider without a helmet hiding their face would probably get spotted immediately 🗿'
       ),
       L(
-        'Nghe bảo ông anh Shipper bỏ quên áo với mũ ngay trước Quán Net bên Phố kìa.',
-        'Heard the delivery rider left his jacket and helmet right outside the Cyber Cafe on the Street.'
+        'Hồi nãy thấy ông Shipper bỏ quên áo với mũ ngoài Quán Net bên Phố xong đi đâu mất tiêu... tui cũng không rảnh lượm 🗿',
+        'Saw a delivery rider leave his jacket and helmet outside the Cyber Cafe earlier and wander off... too lazy to grab it 🗿'
       )
     ];
     let guardIdx = 0;

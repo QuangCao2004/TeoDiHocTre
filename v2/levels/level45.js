@@ -276,8 +276,8 @@ export const level45 = {
     // TƯƠNG TÁC CÁC NHÂN VẬT
     // ---------------------------------------------------------------------
     const guardLines = [
-      L('Khò... nay Chủ Nhật trường đóng cửa nghỉ mà... cháu vác cặp tới chi sớm vậy 🗿💤', 'Zzz... it\'s Sunday and school is closed... why\'d you bring a backpack so early 🗿💤'),
-      L('Thầy Hiệu Trưởng cũng đang ngủ ở nhà rồi! Đừng có dại trèo tường vô trường ngày Chủ Nhật nha cháu 🗿', 'The Principal is sleeping at home too! Don\'t climb into school on a Sunday, kiddo 🗿')
+      L('Khò... nay Chủ Nhật trường đóng cửa nghỉ mà... vác cặp tới chi vậy 🗿💤', 'Zzz... it\'s Sunday and school is closed... why bring a backpack 🗿💤'),
+      L('Khò... quy định Chủ Nhật ai trèo tường vô là tui phải bấm nút báo phụ huynh á... mà tui buồn ngủ quá 🗿', 'Zzz... Sunday rule says anyone climbing the wall gets the parent-alert button... so sleepy though 🗿')
     ];
     let guardIdx = 0;
     guard.onClick(
@@ -400,8 +400,8 @@ export const level45 = {
         guard.setMood(
           'stare',
           L(
-            'CHÁU KIA!! HÔM NAY LÀ CHỦ NHẬT TRƯỜNG NGHỈ MÀ TRÈO TƯỜNG ĐỘT NHẬP LÀM GÌ?! TƯỞNG TRỘM RỒI — ĐỨNG YÊN ĐÓ CHÚ BÁO PHỤ HUYNH!! 🚨🗿',
-            'HEY KIDDO!! TODAY IS SUNDAY—SCHOOL IS CLOSED! WHY ARE YOU BREAKING IN?! STAY RIGHT THERE WHILE I CALL YOUR PARENTS!! 🚨🗿'
+            'Ủa nay Chủ Nhật trường nghỉ mà trèo vô chi vậy... thôi đúng quy trình là bấm nút báo phụ huynh... *tít* 🗿🚨',
+            'Wait, school is closed on Sunday why climb in... anyway, policy says press the parent-alert button... *beep* 🗿🚨'
           )
         );
         await ctx.shakeStage(320);

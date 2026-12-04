@@ -2152,9 +2152,10 @@
 
 #m38-cam-hud {
   position: absolute;
-  top: 66px;
+  top: calc(10px + 56px * var(--tk-ui-scale, 1));
   left: 50%;
-  transform: translateX(-50%);
+  transform-origin: top center;
+  transform: translateX(-50%) scale(var(--tk-ui-scale, 1));
   display: none;
   background: rgba(15, 23, 42, 0.92);
   color: #7dd3fc;
@@ -2182,6 +2183,7 @@
   position: absolute;
   inset: 0;
   background: rgba(15, 23, 42, 0.68);
+  backdrop-filter: blur(4px);
   display: none;
   align-items: center;
   justify-content: center;
@@ -2194,15 +2196,28 @@
   display: flex;
 }
 
-.m38-paper-card,
-.m38-wire-card {
-  width: min(500px, 92vw);
+.m38-paper-card {
+  width: min(500px, 92cqw);
+  max-height: 88cqh;
+  overflow-y: auto;
   background: #ffffff;
   color: #0f172a;
   border: 3.5px solid #0f172a;
   border-radius: 18px;
   padding: 16px 18px;
   box-shadow: 6px 6px 0 #0f172a;
+}
+
+.m38-wire-card {
+  width: min(680px, 92cqw, 128cqh);
+  max-height: 92cqh;
+  overflow-y: auto;
+  background: #f8fafc;
+  color: #0f172a;
+  border: 4px solid #0f172a;
+  border-radius: 20px;
+  padding: 14px 16px;
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.58), 6px 6px 0 #0f172a;
 }
 
 .m38-paper-head {
@@ -2213,7 +2228,11 @@
   font-size: 0.94rem;
   font-weight: 900;
   color: #0284c7;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
+}
+
+.m38-wire-card .m38-paper-head {
+  color: #0f172a;
 }
 
 .m38-paper-body {
@@ -2235,65 +2254,169 @@
 }
 
 .m38-wire-sub {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 700;
-  color: #475569;
-  margin-bottom: 12px;
+  color: #b45309;
+  background: #fef3c7;
+  border: 2px solid #0f172a;
+  border-radius: 10px;
+  padding: 6px 10px;
+  margin-bottom: 10px;
 }
 
-.m38-wire-list {
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
+/* Màn 38: Hộp Mạch Camera IP68 + Tem Bảo Hành che Dây Tím */
+.m38-box-stage {
+  position: relative;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 3px solid #0f172a;
+  background: #0f172a;
+  box-shadow: inset 0 4px 14px rgba(0, 0, 0, 0.55);
+}
+
+#m38-box-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+@keyframes m38RecBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.m38-led-blink {
+  animation: m38RecBlink 0.9s infinite ease-in-out;
 }
 
 .m38-wire-btn {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 9px 12px;
-  border-radius: 10px;
-  border: 2.5px solid #0f172a;
-  background: #f8fafc;
-  color: #0f172a;
-  cursor: pointer;
-  box-shadow: 3px 3px 0 #0f172a;
-  font-size: 0.85rem;
-  font-weight: 800;
-  transition: transform 0.12s ease, background 0.12s ease;
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24'><text y='20' font-size='20'>✂️</text></svg>") 8 14, pointer;
+  transition: filter 0.15s ease;
+}
+
+.m38-wire-btn .wire-cut {
+  display: none;
+}
+
+.m38-wire-btn .wire-scissors-badge {
+  opacity: 0;
+  transform: scale(0.75);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  pointer-events: none;
 }
 
 .m38-wire-btn:hover {
-  transform: translate(-1px, -1px);
-  background: #fef9c3;
+  filter: drop-shadow(0 0 7px rgba(250, 204, 21, 0.95));
 }
 
-.m38-wire-bar {
-  width: 28px;
-  height: 10px;
-  border-radius: 999px;
-  border: 2px solid #0f172a;
-  flex-shrink: 0;
+.m38-wire-btn:hover .wire-core {
+  stroke-width: 10.5px;
 }
 
-.wire-red .m38-wire-bar { background: #ef4444; }
-.wire-yellow .m38-wire-bar { background: #facc15; }
-.wire-green .m38-wire-bar { background: #22c55e; }
-.wire-purple .m38-wire-bar { background: #9333ea; }
-
-.m38-wire-label {
-  flex: 1;
-  text-align: left;
+.m38-wire-btn:hover .wire-scissors-badge {
+  opacity: 1;
+  transform: scale(1.1);
 }
 
-.m38-wire-cut {
-  background: #fde047;
-  border: 2px solid #0f172a;
-  border-radius: 6px;
-  padding: 2px 8px;
-  font-size: 0.76rem;
-  font-weight: 900;
+.m38-wire-btn.is-cut {
+  cursor: default;
+  filter: none;
+}
+
+.m38-wire-btn.is-cut .wire-intact {
+  display: none;
+}
+
+.m38-wire-btn.is-cut .wire-cut {
+  display: block;
+}
+
+#m38-reset-btn {
+  cursor: pointer;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+#m38-reset-btn:hover {
+  filter: drop-shadow(0 0 5px rgba(248, 113, 113, 0.9));
+}
+
+#m38-warranty-seal {
+  cursor: not-allowed;
+  transform-box: fill-box;
+  transform-origin: left center;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.48s ease;
+}
+
+#m38-warranty-seal.can-peel {
+  cursor: pointer;
+}
+
+#m38-warranty-seal.can-peel:hover {
+  filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.9));
+}
+
+#m38-warranty-seal.peeled {
+  transform: translate(54px, -38px) rotate(-18deg) scale(0.92);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes m38PeelPulse {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-2px, -2px) scale(1.07); }
+}
+
+#m38-warranty-seal.can-peel .seal-dogear-pulse {
+  animation: m38PeelPulse 1.1s infinite ease-in-out;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes m38SealWiggle {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  20% { transform: translateX(-4px) rotate(-1deg); }
+  40% { transform: translateX(4px) rotate(1deg); }
+  60% { transform: translateX(-3px) rotate(-0.8deg); }
+  80% { transform: translateX(3px) rotate(0.8deg); }
+}
+
+#m38-warranty-seal.seal-wiggle {
+  animation: m38SealWiggle 0.34s ease-in-out;
+}
+
+#m38-pcb-board {
+  transition: filter 0.4s ease;
+}
+
+#m38-pcb-board.powered-off {
+  filter: brightness(0.62) saturate(0.5);
+}
+
+@keyframes m38Shake {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  20% { transform: translate(-5px, 2px) rotate(-1.2deg); }
+  40% { transform: translate(5px, -2px) rotate(1.2deg); }
+  60% { transform: translate(-4px, -1px) rotate(-0.8deg); }
+  80% { transform: translate(4px, 2px) rotate(0.8deg); }
+}
+
+.m38-shaking {
+  animation: m38Shake 0.38s ease-in-out;
+}
+
+@keyframes m38BtnShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2.5px); }
+  75% { transform: translateX(2.5px); }
+}
+
+.m38-btn-shake {
+  animation: m38BtnShake 0.22s ease-in-out 2;
 }
 
 /* Màn 39: Đột biến Sinh học Cây Đậu Hà Lan (Mendel) */
