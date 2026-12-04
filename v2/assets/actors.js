@@ -251,14 +251,14 @@ export const guardActor = {
       if (isOutside) {
         el.style.left = '44%';
         el.style.bottom = '13%';
-        el.style.width = 'clamp(126px, 12.6vw, 178px)';
-        el.style.height = 'clamp(182px, 18.2vw, 256px)';
+        el.style.width = 'clamp(69px, 12.6cqw, 178px)';
+        el.style.height = 'clamp(100px, 18.2cqw, 256px)';
         el.style.zIndex = '10';
       } else {
         el.style.left = '52.5%';
-        el.style.bottom = 'max(20.45vw, 36.35vh)';
-        el.style.width = 'clamp(78px, 8vw, 112px)';
-        el.style.height = 'clamp(72px, 7.5vw, 104px)';
+        el.style.bottom = 'max(20.45cqw, 36.35cqh)';
+        el.style.width = 'clamp(43px, 8cqw, 112px)';
+        el.style.height = 'clamp(40px, 7.5cqw, 104px)';
         el.style.zIndex = '5';
       }
     },
