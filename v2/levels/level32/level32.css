@@ -1,0 +1,61 @@
+/* Màn 32: Camera Cổng Sau, Tia quét đỏ, Tia nước bắn & Khói chập mạch */
+#m32-cam-hud {
+  position: absolute;
+  top: 66px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: none;
+  background: rgba(15, 23, 42, 0.92);
+  color: #fca5a5;
+  border: 2.5px solid #dc2626;
+  border-radius: 999px;
+  padding: 5px 15px;
+  font-size: 0.84rem;
+  font-weight: 900;
+  z-index: 26;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.3);
+}
+
+#m32-cam-hud.show {
+  display: block;
+}
+
+#m32-cam-hud.offline {
+  color: #86efac;
+  border-color: #16a34a;
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+}
+
+#m32-cam-smoke {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  pointer-events: none;
+  z-index: 18;
+  display: none;
+}
+
+#m32-cam-smoke .m32-smoke-puff {
+  position: absolute;
+  font-size: 1.55rem;
+  animation: acSmokeRise 1.05s infinite ease-out;
+}
+
+#m32-cam-smoke .m32-smoke-puff:nth-child(2) {
+  left: 20px;
+  animation-delay: 0.45s;
+}
+
+#m32-water-jet {
+  position: absolute;
+  height: 8px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, #bae6fd, #fef08a);
+  border: 2px solid #0f172a;
+  transform-origin: left center;
+  z-index: 22;
+  pointer-events: none;
+  display: none;
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.8);
+}

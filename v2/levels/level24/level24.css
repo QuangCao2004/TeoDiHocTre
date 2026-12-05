@@ -1,0 +1,147 @@
+/* Màn 24: Chế độ Tiếng Pháp & Chuyển giới tính đồ vật (♂️ / ♀️) */
+#french-toggle-btn {
+  position: absolute;
+  top: 66px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #2563eb;
+  color: #ffffff;
+  border: 3px solid #0f172a;
+  border-radius: 999px;
+  padding: 7px 18px;
+  font-size: 0.9rem;
+  font-weight: 900;
+  box-shadow: 3px 3px 0 #0f172a;
+  z-index: 35;
+  cursor: pointer;
+}
+
+#french-toggle-btn:hover {
+  background: #1d4ed8;
+}
+
+#french-toggle-btn.is-french {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+.tk-stage.french-mode .tk-backdrop,
+.tk-stage.french-mode .tk-actor-teo,
+.tk-stage.french-mode .tk-actor-principal,
+.tk-stage.french-mode .tk-actor-guard {
+  opacity: 0.14 !important;
+  pointer-events: none;
+}
+
+#french-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  display: none;
+}
+
+.tk-stage.french-mode #french-layer {
+  display: block;
+}
+
+#french-legend {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(15, 23, 42, 0.92);
+  color: #f8fafc;
+  border: 2.5px solid #0f172a;
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 3px 3px 0 #0f172a;
+  z-index: 27;
+}
+
+.french-card {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 102px;
+  padding: 5px 10px;
+  background: #fffbeb;
+  color: #0f172a;
+  border: 3px solid #0f172a;
+  border-radius: 12px;
+  box-shadow: 3.5px 3.5px 0 #0f172a;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.15s ease;
+  z-index: 28;
+}
+
+.french-card:hover {
+  transform: translateY(-2px) scale(1.04);
+}
+
+.french-card-word {
+  font-size: 0.92rem;
+  font-weight: 900;
+  letter-spacing: 0.2px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.french-gender-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 2px solid #0f172a;
+  font-size: 0.78rem;
+  font-weight: 900;
+}
+
+.french-gender-badge.male {
+  background: #bfdbfe;
+  color: #1e3a8a;
+}
+
+.french-gender-badge.female {
+  background: #fbcfe8;
+  color: #831843;
+}
+
+.french-card-sub {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #475569;
+}
+
+.french-card.swapped {
+  background: #fef08a;
+  border-color: #2563eb;
+  box-shadow: 0 0 18px rgba(37, 99, 235, 0.5), 4px 4px 0 #0f172a;
+  transform: scale(1.06);
+}
+
+.french-card.swapped .french-card-sub {
+  color: #1d4ed8;
+}
+
+@keyframes pendulumSwing {
+  0%, 100% { transform: rotate(-28deg); }
+  50% { transform: rotate(28deg); }
+}
+
+#hypnosis-pendulum {
+  position: absolute;
+  width: 64px;
+  height: 175px;
+  transform-origin: top center;
+  animation: pendulumSwing 1.15s infinite ease-in-out;
+  pointer-events: none;
+  z-index: 4;
+}

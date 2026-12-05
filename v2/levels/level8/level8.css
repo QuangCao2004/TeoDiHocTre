@@ -1,0 +1,167 @@
+/* Màn 8: Chế độ Tiếng Trung & Cưỡi Mây */
+#hanzi-toggle-btn {
+  position: absolute;
+  top: 62px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #ef4444;
+  color: #fef08a;
+  border: 3px solid #0f172a;
+  border-radius: 999px;
+  padding: 7px 18px;
+  font-size: 0.9rem;
+  font-weight: 900;
+  box-shadow: 3px 3px 0 #0f172a;
+  z-index: 35;
+  cursor: pointer;
+}
+
+#hanzi-toggle-btn:hover {
+  background: #dc2626;
+}
+
+#hanzi-toggle-btn.is-hanzi {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+.tk-stage.hanzi-mode .tk-backdrop,
+.tk-stage.hanzi-mode .tk-actor-teo,
+.tk-stage.hanzi-mode .tk-actor-principal,
+.tk-stage.hanzi-mode .tk-actor-guard {
+  opacity: 0.07 !important;
+  pointer-events: none;
+}
+
+#hanzi-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  display: none;
+}
+
+.tk-stage.hanzi-mode #hanzi-layer {
+  display: block;
+}
+
+#hanzi-drag-tip {
+  position: absolute;
+  top: 108px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(15, 23, 42, 0.88);
+  color: #fef08a;
+  border: 2px solid #facc15;
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 26;
+  display: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.tk-stage.hanzi-mode #hanzi-drag-tip {
+  display: block;
+}
+
+.hanzi-card {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 82px;
+  height: 82px;
+  padding: 8px 14px;
+  background: #fffbeb;
+  color: #0f172a;
+  border: 3.5px solid #0f172a;
+  border-radius: 16px;
+  box-shadow: 4px 4px 0 #0f172a;
+  font-family: 'Noto Serif SC', 'Songti SC', 'PingFang SC', serif;
+  font-size: 2.5rem;
+  font-weight: 900;
+  line-height: 1;
+  user-select: none;
+  touch-action: none;
+}
+
+.hanzi-card.draggable {
+  cursor: grab;
+  z-index: 28;
+  transition: transform 0.14s ease, box-shadow 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+}
+
+.hanzi-card.draggable::after {
+  content: '✥';
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 900;
+  color: #94a3b8;
+  pointer-events: none;
+}
+
+.hanzi-card.draggable:hover {
+  transform: translateY(-4px) scale(1.06);
+  background: #fef9c3;
+  box-shadow: 0 0 14px rgba(250, 204, 21, 0.75), 5px 5px 0 #0f172a;
+}
+
+.hanzi-card.dragging {
+  cursor: grabbing;
+  transform: scale(1.16);
+  background: #fef08a;
+  z-index: 32;
+  transition: none;
+}
+
+.hanzi-card.merge-candidate {
+  border-color: #16a34a;
+  background: #dcfce7;
+  animation: hanziMergeGlow 0.95s infinite ease-in-out;
+}
+
+.hanzi-card.merge-candidate.merge-hover {
+  transform: scale(1.14);
+  background: #bbf7d0;
+  border-color: #15803d;
+  box-shadow: 0 0 26px rgba(34, 197, 94, 0.95), 4px 4px 0 #0f172a;
+}
+
+@keyframes hanziMergeGlow {
+  0%, 100% {
+    box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.45), 0 0 16px rgba(34, 197, 94, 0.75), 4px 4px 0 #0f172a;
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(74, 222, 128, 0.8), 0 0 28px rgba(34, 197, 94, 0.95), 4px 4px 0 #0f172a;
+  }
+}
+
+.hanzi-card.merged-hui {
+  background: #fde047;
+  border-color: #dc2626;
+  color: #b91c1c;
+  transform: scale(1.15);
+  box-shadow: 0 0 22px rgba(250, 204, 21, 0.85), 4px 4px 0 #0f172a;
+}
+
+.hanzi-card.merged-hui::after {
+  display: none;
+}
+
+#teo-cloud {
+  position: absolute;
+  left: 50%;
+  bottom: -18px;
+  transform: translateX(-50%);
+  width: 155px;
+  height: 62px;
+  pointer-events: none;
+  z-index: -1;
+}

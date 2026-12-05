@@ -1,0 +1,29 @@
+/* ========================================================================= */
+/* Design Tokens dùng chung cho toàn bộ game Tèo Đi Học Trễ (v2)             */
+/* Các file CSS riêng của từng màn kế thừa trực tiếp qua CSS Custom Props.   */
+/* ========================================================================= */
+:root {
+  --v2-ink: #0f172a;
+  --v2-ink-muted: #475569;
+  --v2-surface: #ffffff;
+  --v2-surface-alt: #f8fafc;
+  --v2-accent: #fde047;
+  --v2-accent-hover: #facc15;
+  --v2-danger: #ef4444;
+  --v2-info: #0284c7;
+  --v2-success: #16a34a;
+
+  --v2-border-w: 3px;
+  --v2-border: var(--v2-border-w) solid var(--v2-ink);
+  --v2-border-thick: 3.5px solid var(--v2-ink);
+  --v2-shadow-sm: 3px 3px 0 var(--v2-ink);
+  --v2-shadow: 4px 4px 0 var(--v2-ink);
+  --v2-shadow-lg: 6px 6px 0 var(--v2-ink);
+
+  --v2-radius-sm: 10px;
+  --v2-radius: 16px;
+  --v2-radius-lg: 20px;
+
+  --v2-backdrop-bg: rgba(15, 23, 42, 0.68);
+  --v2-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}

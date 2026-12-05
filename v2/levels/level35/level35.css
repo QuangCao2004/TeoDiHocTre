@@ -1,0 +1,25 @@
+/* Màn 35: Cọng tóc dính trên màn hình (4th-wall breaking) */
+#m35-screen-hair {
+  position: absolute;
+  left: 44%;
+  top: 28%;
+  width: 112px;
+  height: 84px;
+  z-index: 29;
+  cursor: default;
+  filter: drop-shadow(0 0.7px 0.6px rgba(0, 0, 0, 0.28));
+  transition: transform 0.22s ease;
+}
+
+#m35-screen-hair.nudged {
+  transform: translate(12px, -6px) rotate(11deg);
+}
+
+#m35-boss-hair {
+  position: absolute;
+  width: 34px;
+  height: 30px;
+  z-index: 15;
+  pointer-events: none;
+  display: none;
+}

@@ -1,0 +1,18 @@
+/* Màn 37: Tủ kính bẫy & Thùng Carton Tập Huấn */
+#m37-glass-box {
+  position: absolute;
+  width: clamp(43px, 7.8cqw, 108px);
+  height: clamp(47px, 8.6cqw, 120px);
+  z-index: 12;
+  cursor: pointer;
+  display: none;
+}
+
+#m37-big-crate {
+  position: absolute;
+  width: clamp(53px, 9.6cqw, 134px);
+  height: clamp(48px, 8.8cqw, 124px);
+  z-index: 12;
+  cursor: pointer;
+  display: none;
+}

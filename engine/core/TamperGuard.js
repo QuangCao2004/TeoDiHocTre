@@ -77,6 +77,14 @@ export class TamperGuard {
     );
   }
 
+  allowStyleNode(node) {
+    if (node) this._allowedStyleNodes.add(node);
+  }
+
+  disallowStyleNode(node) {
+    if (node) this._allowedStyleNodes.delete(node);
+  }
+
   /**
    * Temporarily pause tamper detection while the engine performs legitimate
    * lifecycle operations (mount, loadLevel, setScene, cleanup).

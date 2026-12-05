@@ -1,0 +1,57 @@
+/* Màn 31: Livestream HUD, Danmaku & Bảng Đạo Diễn A Kiệt */
+#m31-live-hud {
+  position: absolute;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: none;
+  align-items: center;
+  gap: 8px;
+  background: rgba(15, 23, 42, 0.92);
+  color: #ffffff;
+  border: 2.5px solid #ef4444;
+  border-radius: 999px;
+  padding: 5px 14px;
+  font-size: 0.84rem;
+  font-weight: 900;
+  z-index: 26;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.35);
+}
+
+#m31-live-hud.show {
+  display: inline-flex;
+}
+
+#m31-danmaku-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 24;
+  display: none;
+}
+
+#m31-danmaku-layer.show {
+  display: block;
+}
+
+#m31-prank-panel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -52%);
+  width: min(560px, 92vw);
+  background: #ffffff;
+  color: #0f172a;
+  border: 3.5px solid #0f172a;
+  border-radius: 18px;
+  padding: 14px 16px 16px;
+  box-shadow: 6px 6px 0 #0f172a;
+  z-index: 42;
+  display: none;
+}
+
+#m31-prank-panel.show {
+  display: block;
+}

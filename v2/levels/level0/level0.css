@@ -1,0 +1,25 @@
+/* Màn 0: Tiền Truyện (Phòng ngủ của Tèo) */
+
+@keyframes roomAlarmRing {
+  0%, 100% {
+    transform: rotate(0deg) translateY(0);
+  }
+  20% {
+    transform: rotate(-5deg) translateY(-2px);
+  }
+  40% {
+    transform: rotate(5deg) translateY(-2px);
+  }
+  60% {
+    transform: rotate(-4deg) translateY(-1px);
+  }
+  80% {
+    transform: rotate(4deg) translateY(-1px);
+  }
+}
+
+#room-alarm-clock.ringing {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: roomAlarmRing 0.55s infinite ease-in-out;
+}

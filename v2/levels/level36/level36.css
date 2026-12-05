@@ -1,0 +1,18 @@
+/* Màn 36: Cải trang Shipper Hỏa Tốc */
+#m36-shipper-gear {
+  position: absolute;
+  left: 20.5%;
+  bottom: 14%;
+  width: clamp(35px, 6.4cqw, 90px);
+  height: clamp(35px, 6.4cqw, 90px);
+  z-index: 11;
+  cursor: pointer;
+  display: none;
+}
+
+#m36-teo-disguise {
+  position: absolute;
+  z-index: 11;
+  pointer-events: none;
+  display: none;
+}

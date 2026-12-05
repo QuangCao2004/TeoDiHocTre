@@ -1,0 +1,42 @@
+/* Màn 34: Thế giới lộn ngược 180° */
+.tk-stage.m34-active .tk-backdrop,
+.tk-stage.m34-active .tk-actors-layer {
+  transform: rotate(var(--m34-angle, 180deg));
+  transform-origin: center center;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tk-stage.m34-active .tk-hud-badge {
+  transform: rotate(var(--m34-angle, 180deg));
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tk-stage.m34-active .tk-speech {
+  transform: translateX(-50%) rotate(calc(-1 * var(--m34-angle, 180deg)));
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#m34-rot-bar {
+  position: absolute;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(15, 23, 42, 0.94);
+  color: #f8fafc;
+  border: 2.5px solid #0f172a;
+  border-radius: 999px;
+  padding: 5px 10px 5px 14px;
+  box-shadow: 4px 4px 0 #0f172a;
+  z-index: 32;
+  white-space: nowrap;
+}
+
+#m34-angle-label {
+  font-size: 0.82rem;
+  font-weight: 900;
+  color: #fde047;
+  padding-right: 4px;
+}

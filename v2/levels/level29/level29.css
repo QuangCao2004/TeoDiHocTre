@@ -1,0 +1,147 @@
+/* Màn 29: Vòng Lắc Hông & Vòng Xuyên Thấu Einstein */
+#hula-hoop-prop {
+  position: absolute;
+  left: 65%;
+  bottom: 11.5%;
+  width: clamp(36px, 6.6cqw, 94px);
+  height: clamp(36px, 6.6cqw, 94px);
+  z-index: 12;
+  cursor: pointer;
+  transition: transform 0.16s ease;
+}
+
+#hula-hoop-prop:hover {
+  transform: scale(1.12) rotate(-6deg);
+}
+
+#pass-through-hoop {
+  position: absolute;
+  width: clamp(38px, 6.8cqw, 96px);
+  height: clamp(50px, 9.2cqw, 130px);
+  z-index: 3;
+  pointer-events: none;
+  animation: portalPop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#pass-through-hoop .portal-ring {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  padding: 9px;
+  background: conic-gradient(from 0deg, #ec4899, #a855f7, #38bdf8, #fde047, #ec4899);
+  border: 3.5px solid #0f172a;
+  box-shadow: 0 0 22px rgba(168, 85, 247, 0.85), 4px 4px 0 #0f172a;
+  animation: portalPulse 1.6s infinite ease-in-out;
+}
+
+#pass-through-hoop .portal-void {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 38%, #312e81 0%, #0f172a 55%, #020617 100%);
+  border: 2.5px solid #0f172a;
+  box-shadow: inset 0 0 18px rgba(56, 189, 248, 0.75);
+}
+
+.tk-actor-teo.portal-enter {
+  transform: scale(0.35);
+  transition: transform 0.45s ease-in, opacity 0.45s ease-in;
+}
+
+@keyframes portalPop {
+  0% { transform: scale(0.2); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes portalPulse {
+  0%, 100% { filter: hue-rotate(0deg) brightness(1); }
+  50% { filter: hue-rotate(25deg) brightness(1.15); }
+}
+
+#pass-through-hoop.blackhole-collapse .portal-ring {
+  background: #020617;
+  border-color: #ef4444;
+  box-shadow: 0 0 42px #000000, 0 0 18px #ef4444;
+  transform: scale(2.2);
+  transition: transform 0.55s ease-in, background 0.3s ease;
+}
+
+#pass-through-hoop.portal-shut .portal-ring {
+  transform: scale(0.05);
+  opacity: 0;
+  transition: transform 0.35s ease-in, opacity 0.35s ease-in;
+}
+
+#wormhole-calibrator {
+  position: absolute;
+  top: 72px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(420px, 92vw);
+  background: #ffffff;
+  color: #0f172a;
+  border: 3.5px solid #0f172a;
+  border-radius: 18px;
+  padding: 12px 16px 14px;
+  box-shadow: 5px 5px 0 #7c3aed;
+  z-index: 36;
+  display: none;
+  text-align: center;
+}
+
+#wormhole-calibrator.show {
+  display: block;
+}
+
+.wh-title {
+  font-size: 0.96rem;
+  font-weight: 900;
+  margin-bottom: 4px;
+}
+
+.wh-eq {
+  display: inline-block;
+  background: #f1f5f9;
+  border: 2px solid #0f172a;
+  border-radius: 8px;
+  padding: 3px 10px;
+  font-family: 'Times New Roman', Georgia, serif;
+  font-size: 0.86rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.wh-rules {
+  text-align: left;
+  background: #fef9c3;
+  border: 2px solid #0f172a;
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  margin-bottom: 10px;
+}
+
+.wh-slider-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+#wormhole-slider {
+  flex: 1;
+  accent-color: #7c3aed;
+  cursor: pointer;
+}
+
+#wormhole-r-val {
+  min-width: 52px;
+  background: #0f172a;
+  color: #fde047;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-weight: 900;
+}

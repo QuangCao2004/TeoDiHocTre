@@ -1,0 +1,869 @@
+/* ========================================================================= */
+/* Shared CSS cho Scenes, Animations & UI Components dùng chung (v2)         */
+/* ========================================================================= */
+
+/* Cánh cổng trường (schoolScene) */
+#gate-left {
+  transition: transform 0.35s ease;
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+
+#gate-right {
+  transition: transform 0.35s ease;
+  transform-box: fill-box;
+  transform-origin: right center;
+}
+
+/* Nút chuyển cảnh dùng chung (Cổng Trước <-> Cổng Sau <-> Phố) */
+#scene-switch-btn,
+.tk-scene-nav-btn,
+.v2-scene-nav-btn {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform-origin: right center;
+  transform: translateY(-50%) scale(var(--tk-ui-scale, 1));
+  background: var(--v2-accent);
+  color: var(--v2-ink);
+  border: var(--v2-border);
+  border-radius: 14px;
+  padding: 10px 14px;
+  font-size: 0.88rem;
+  font-weight: 900;
+  box-shadow: var(--v2-shadow);
+  z-index: 32;
+  cursor: pointer;
+}
+
+#scene-switch-btn:hover,
+.tk-scene-nav-btn:hover,
+.v2-scene-nav-btn:hover {
+  background: var(--v2-accent-hover);
+}
+
+#scene-switch-btn.is-left,
+.tk-scene-nav-btn.is-left,
+.v2-scene-nav-btn.is-left {
+  right: auto;
+  left: 16px;
+  transform-origin: left center;
+}
+
+.tk-scene-nav-btn.is-right,
+.v2-scene-nav-btn.is-right {
+  left: auto;
+  right: 16px;
+}
+
+#scene-switch-btn.is-street-return,
+.tk-scene-nav-btn.is-street-return,
+.v2-scene-nav-btn.is-street-return {
+  top: 26%;
+}
+
+/* Rung bụi cây dùng chung (nhiều màn) */
+@keyframes bushRustle {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px) rotate(-1deg); }
+  75% { transform: translateX(5px) rotate(1deg); }
+}
+
+.bush-rustle {
+  animation: bushRustle 0.16s 3;
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+/* Tèo phát sáng như bóng đèn khi bị giật điện / hóa bóng đèn */
+@keyframes flashGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 18px #fde047) drop-shadow(0 0 38px #facc15) brightness(1.35);
+  }
+  50% {
+    filter: drop-shadow(0 0 34px #ffffff) drop-shadow(0 0 60px #fde047) brightness(1.85);
+  }
+}
+
+.tk-actor-teo.teo-flash svg {
+  animation: flashGlow 0.35s infinite ease-in-out;
+}
+
+/* Tia quét Camera AI Cổng Sau (dùng ở Màn 32, Màn 38...) */
+@keyframes m32CamScan {
+  0%, 100% {
+    transform: rotate(-4deg);
+    opacity: 0.85;
+  }
+  50% {
+    transform: rotate(10deg);
+    opacity: 0.6;
+  }
+}
+
+#m32-cam-cone,
+.v2-cam-cone {
+  position: absolute;
+  width: 240px;
+  height: 280px;
+  pointer-events: none;
+  z-index: 4;
+  display: none;
+  background: linear-gradient(
+    180deg,
+    rgba(239, 68, 68, 0.42) 0%,
+    rgba(239, 68, 68, 0.08) 78%,
+    rgba(239, 68, 68, 0) 100%
+  );
+  clip-path: polygon(10% 0%, 16% 0%, 100% 100%, 0% 100%);
+  animation: m32CamScan 2.6s infinite ease-in-out;
+  transform-origin: 12% 0%;
+}
+
+/* ==================== Shared Modal / Card / Drag Primitives ==================== */
+.v2-modal {
+  position: absolute;
+  inset: 0;
+  background: var(--v2-backdrop-bg);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 44;
+  padding: 16px;
+}
+
+.v2-modal.show {
+  display: flex;
+}
+
+.v2-card {
+  width: min(520px, 92cqw);
+  max-height: 88cqh;
+  overflow-y: auto;
+  background: var(--v2-surface);
+  color: var(--v2-ink);
+  border: var(--v2-border-thick);
+  border-radius: 18px;
+  padding: 16px 18px;
+  box-shadow: var(--v2-shadow-lg);
+}
+
+.v2-card--wide {
+  width: min(680px, 92cqw, 128cqh);
+  max-height: 92cqh;
+  background: var(--v2-surface-alt);
+  border: 4px solid var(--v2-ink);
+  border-radius: var(--v2-radius-lg);
+  padding: 14px 16px;
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.58), var(--v2-shadow-lg);
+}
+
+.v2-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.94rem;
+  font-weight: 900;
+  color: var(--v2-ink);
+  margin-bottom: 8px;
+}
+
+.v2-card-body {
+  font-size: 0.86rem;
+  line-height: 1.48;
+  font-weight: 600;
+}
+
+.v2-card-body p {
+  margin: 0 0 8px;
+}
+
+.v2-draggable {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.v2-draggable:active {
+  cursor: grabbing;
+}
+
+.interactive-prop {
+  cursor: pointer;
+}
+
+/* Chữ H biến thành thang (Màn 2, Màn 12, Màn 45) */
+#ladder-h {
+  position: absolute;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+#ladder-h.as-ladder {
+  width: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0 !important;
+  z-index: 3;
+  cursor: default;
+  background:
+    linear-gradient(#facc15, #facc15) left center / 10px 100% no-repeat,
+    linear-gradient(#facc15, #facc15) right center / 10px 100% no-repeat,
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 22px,
+      #facc15 22px,
+      #facc15 30px
+    );
+  border-left: 3px solid #0f172a;
+  border-right: 3px solid #0f172a;
+  box-shadow: 3px 3px 0 rgba(15, 23, 42, 0.35);
+}
+
+
+/* Thế giới / Nhân vật lộn ngược (Màn 7, 34, 48) */
+.upside-down svg {
+  transform: rotate(180deg);
+  transform-origin: center center;
+  transition: transform 0.45s ease-in-out;
+}
+
+/* Nhân vật phụ NPCs (Màn 9+, 19, 29, 45) */
+/* Nhân vật phụ (NPCs) dùng cho Màn 9+ */
+.npc-char {
+  position: absolute;
+  width: clamp(54px, 9.8cqw, 138px);
+  height: clamp(78px, 14.2cqw, 200px);
+  cursor: pointer;
+  transform-origin: center bottom;
+  transition: transform 0.2s ease, left 0.9s ease, opacity 0.5s ease;
+}
+
+.npc-char:hover {
+  transform: scale(1.04);
+}
+
+.npc-char.quiet .speech,
+.tk-actor.quiet .tk-speech {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.npc-char.dragging {
+  cursor: grabbing;
+  transform: scale(1.07);
+  z-index: 30 !important;
+  transition: none !important;
+}
+
+
+/* Khói điều hòa (Màn 23, Màn 32) */
+@keyframes acSmokeRise {
+  0% {
+    transform: translateY(8px) scale(0.7);
+    opacity: 0.25;
+  }
+  50% {
+    transform: translateY(-10px) scale(1.08);
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(-28px) scale(1.25);
+    opacity: 0;
+  }
+}
+
+/* BSOD Overlay dùng chung (Màn 16, 29, 44, 48, 49) */
+#bsod-overlay {
+  position: absolute;
+  inset: 0;
+  background: #1d4ed8;
+  color: #ffffff;
+  font-family: monospace;
+  padding: 48px 10%;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  cursor: pointer;
+  z-index: 44;
+}
+
+#bsod-overlay.show {
+  display: flex;
+}
+
+#bsod-overlay .bsod-sad {
+  font-size: 4rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+#bsod-overlay .bsod-title {
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+#bsod-overlay .bsod-code {
+  font-size: 0.95rem;
+  color: #bfdbfe;
+  line-height: 1.5;
+}
+
+
+/* DevTools Inspect Box & Poof Badge (Màn 25, 27, 34, 43, 48, 50) */
+/* Màn 25: DevTools Inspect Box & Poof khi Cáo xóa cổng */
+#debug-inspect-box {
+  position: absolute;
+  border: 3px dashed #38bdf8;
+  background: rgba(56, 189, 248, 0.22);
+  border-radius: 6px;
+  z-index: 24;
+  pointer-events: none;
+  box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.45);
+  transition: opacity 0.28s ease, transform 0.28s ease;
+}
+
+#debug-inspect-box .debug-inspect-tag {
+  position: absolute;
+  top: -28px;
+  left: 0;
+  background: #0f172a;
+  color: #38bdf8;
+  border: 2px solid #38bdf8;
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 2px 2px 0 rgba(15, 23, 42, 0.6);
+}
+
+#debug-inspect-box.deleting {
+  border-color: #ef4444;
+  background: rgba(239, 68, 68, 0.35);
+  transform: scale(0.82);
+  opacity: 0;
+}
+
+.debug-poof-badge {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: #fef08a;
+  color: #0f172a;
+  border: 3px solid #0f172a;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.95rem;
+  font-weight: 900;
+  box-shadow: 3px 3px 0 #0f172a;
+  z-index: 25;
+  pointer-events: none;
+  animation: debugPoofFloat 0.9s ease-out forwards;
+}
+
+@keyframes debugPoofFloat {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -30%) scale(0.6);
+  }
+  25% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.12);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -115%) scale(0.95);
+  }
+}
+
+
+/* Cửa phòng ngủ Tèo (teoBedroomScene) */
+#room-door-panel {
+  transition: transform 0.35s ease;
+  transform-box: fill-box;
+  transform-origin: right center;
+}
+
+/* Livestream Danmaku & Panel dùng chung (Màn 31, Màn 42) */
+.m31-live-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ef4444;
+  animation: m31LivePulse 1s infinite ease-in-out;
+}
+
+@keyframes m31LivePulse {
+  0%, 100% {
+    transform: scale(0.9);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 1;
+  }
+}
+
+@keyframes m31DanmakuFly {
+  0% {
+    transform: translateX(102cqw);
+  }
+  100% {
+    transform: translateX(-110%);
+  }
+}
+
+.m31-danmaku {
+  position: absolute;
+  left: 0;
+  white-space: nowrap;
+  font-size: 1.05rem;
+  font-weight: 900;
+  text-shadow:
+    -1.5px -1.5px 0 #0f172a,
+    1.5px -1.5px 0 #0f172a,
+    -1.5px 1.5px 0 #0f172a,
+    1.5px 1.5px 0 #0f172a;
+  animation-name: m31DanmakuFly;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+
+.m31-panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.96rem;
+  font-weight: 900;
+  color: #dc2626;
+  margin-bottom: 6px;
+}
+
+.m31-panel-sub {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #334155;
+  margin-bottom: 12px;
+}
+
+.m31-prank-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.m31-prank-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 3px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 2.5px solid #0f172a;
+  background: #fef9c3;
+  color: #0f172a;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 #0f172a;
+  transition: transform 0.12s ease, background 0.12s ease;
+}
+
+.m31-prank-btn:hover {
+  transform: translate(-1px, -1px);
+  background: #fde047;
+}
+
+.m31-prank-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 #0f172a;
+}
+
+.m31-prank-cn {
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: #dc2626;
+}
+
+.m31-prank-btn b {
+  font-size: 0.86rem;
+  line-height: 1.25;
+}
+
+.m31-prank-btn small {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #475569;
+  line-height: 1.25;
+}
+
+
+/* oppositeStreetScene, roadCrossingGame & Xe bus chạy ngang (Màn 41, 42, 44, 45, 47) */
+/* ========================================================================= */
+/* oppositeStreetScene & Màn 41: Băng Qua Đường Xịt Sơn                      */
+/* ========================================================================= */
+@keyframes pumpShake {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-1.8px, 0.8px); }
+  50% { transform: translate(1.8px, -0.8px); }
+  75% { transform: translate(-1px, -0.6px); }
+}
+
+.pump-running {
+  animation: pumpShake 0.11s infinite linear;
+  transform-origin: center;
+}
+
+@keyframes airPuff {
+  0% { opacity: 0.95; transform: translate(0, 0) scale(0.8); }
+  100% { opacity: 0; transform: translate(-20px, -14px) scale(1.4); }
+}
+
+.puff-active {
+  animation: airPuff 0.6s infinite ease-out;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+#passing-bus {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+  transform: translateX(680px);
+  opacity: 0;
+}
+
+#passing-bus.bus-in,
+#m41-passing-bus.bus-in {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+#m41-bus-fg {
+  position: absolute;
+  z-index: 12;
+  pointer-events: none;
+  display: none;
+  overflow: visible;
+}
+
+#m41-passing-bus {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+  transform: translateX(680px);
+  opacity: 0;
+}
+
+#m41-passing-bus.bus-out {
+  transition: transform 0.75s cubic-bezier(0.4, 0, 1, 1), opacity 0.55s ease;
+  transform: translateX(-780px);
+  opacity: 0;
+}
+
+#m41-cross-btn {
+  position: absolute;
+  right: 22px;
+  bottom: 20px;
+  z-index: 36;
+  background: linear-gradient(135deg, #facc15, #f59e0b);
+  color: #0f172a;
+  border: 3px solid #0f172a;
+  border-radius: 14px;
+  padding: 10px 16px;
+  font-size: 0.9rem;
+  font-weight: 900;
+  box-shadow: 4px 4px 0 #0f172a;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+
+#m41-cross-btn:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #fde047, #fbbf24);
+}
+
+#m41-cross-btn:active {
+  transform: translateY(1px);
+  box-shadow: 2px 2px 0 #0f172a;
+}
+
+
+#m41-crossing-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 20;
+  pointer-events: none;
+  display: none;
+}
+
+#m41-crossing-hud {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  z-index: 36;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  background: rgba(15, 23, 42, 0.94);
+  color: #f8fafc;
+  border: 3px solid #0f172a;
+  border-radius: 16px;
+  padding: 8px 12px;
+  box-shadow: 4px 4px 0 #0f172a;
+}
+
+#m41-crossing-hud.show {
+  display: flex;
+}
+
+.m41-cross-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.m41-cross-title {
+  font-size: 0.84rem;
+  font-weight: 900;
+  color: #fde047;
+}
+
+.m41-cross-sub {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+.m41-cross-pad {
+  display: flex;
+  gap: 6px;
+}
+
+.m41-pad-btn {
+  width: 38px;
+  height: 36px;
+  border-radius: 10px;
+  border: 2.5px solid #0f172a;
+  background: #38bdf8;
+  color: #0f172a;
+  font-size: 1rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 #0f172a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.m41-pad-btn:hover {
+  background: #7dd3fc;
+}
+
+.m41-pad-btn:active {
+  transform: translateY(1px);
+  box-shadow: 1px 1px 0 #0f172a;
+}
+
+.m41-back-btn {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 2.5px solid #0f172a;
+  background: #fde047;
+  color: #0f172a;
+  font-size: 0.8rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 #0f172a;
+  white-space: nowrap;
+}
+
+.m41-back-btn:hover {
+  background: #fef08a;
+}
+
+.m41-back-btn:active {
+  transform: translateY(1px);
+  box-shadow: 1px 1px 0 #0f172a;
+}
+
+.m41-back-btn.is-locked {
+  opacity: 0.48;
+  cursor: not-allowed;
+  filter: grayscale(0.45);
+  box-shadow: none;
+}
+
+.m41-back-btn.is-locked:hover,
+.m41-back-btn.is-locked:active {
+  background: #fde047;
+  transform: none;
+  box-shadow: none;
+}
+
+
+#m42-bus-fg {
+  position: absolute;
+  z-index: 12;
+  pointer-events: none;
+  display: none;
+  overflow: visible;
+}
+
+#m42-passing-bus {
+  pointer-events: auto;
+  cursor: pointer;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+  transform: translateX(680px);
+  opacity: 0;
+}
+
+#m42-passing-bus.bus-in {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+#m42-passing-bus.bus-out {
+  pointer-events: none;
+  transition: transform 0.75s cubic-bezier(0.4, 0, 1, 1), opacity 0.55s ease;
+  transform: translateX(-780px);
+  opacity: 0;
+}
+
+#m42-bus-hud {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  z-index: 36;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  background: rgba(15, 23, 42, 0.95);
+  color: #f8fafc;
+  border: 3px solid #0f172a;
+  border-radius: 16px;
+  padding: 8px 12px;
+  box-shadow: 4px 4px 0 #0f172a;
+}
+
+#m42-bus-hud.show {
+  display: flex;
+}
+
+.m42-bus-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 34px;
+  padding: 0 8px;
+  border-radius: 10px;
+  border: 2.5px solid #0f172a;
+  background: #334155;
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.m42-bus-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 150px;
+}
+
+.m42-bus-route {
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: #fde047;
+}
+
+.m42-bus-status {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+.m42-bus-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.m42-bus-btn {
+  padding: 7px 11px;
+  border-radius: 10px;
+  border: 2.5px solid #0f172a;
+  font-size: 0.78rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 #0f172a;
+  white-space: nowrap;
+}
+
+.m42-bus-btn.hail {
+  background: #4ade80;
+  color: #0f172a;
+}
+
+.m42-bus-btn.hail:hover:not(:disabled) {
+  background: #86efac;
+}
+
+.m42-bus-btn.hail:disabled {
+  background: #475569;
+  color: #94a3b8;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.m42-bus-btn.skip {
+  background: #38bdf8;
+  color: #0f172a;
+}
+
+.m42-bus-btn.skip:hover {
+  background: #7dd3fc;
+}
+
+
+#m44-bus-fg {
+  position: absolute;
+  z-index: 12;
+  pointer-events: none;
+  display: none;
+  overflow: visible;
+}
+
+#m44-passing-bus {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+  transform: translateX(680px);
+  opacity: 0;
+}
+
+#m44-passing-bus.bus-in {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+#m44-passing-bus.bus-out {
+  transition: transform 0.75s cubic-bezier(0.4, 0, 1, 1), opacity 0.55s ease;
+  transform: translateX(-780px);
+  opacity: 0;
+}
+
+
+/* Sun Pulse animation (Màn 44, Màn 50) */
+@keyframes m44SunPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.18); }
+}
