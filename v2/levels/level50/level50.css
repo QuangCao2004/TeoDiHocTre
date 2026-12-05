@@ -1,0 +1,349 @@
+/* ========================================================================= */
+/* Màn 50: Đi Học Simulator (Roblox AI Slop Parody)                          */
+/* ========================================================================= */
+.m50-left-stack {
+  position: absolute;
+  left: 14px;
+  top: 196px;
+  z-index: 18;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.m50-cash-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: rgba(15, 23, 42, 0.92);
+  color: #4ade80;
+  border: 2.5px solid #0f172a;
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 0.84rem;
+  font-weight: 900;
+  box-shadow: 3px 3px 0 #0f172a;
+}
+
+.m50-cash-plus {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #22c55e;
+  color: #0f172a;
+  border: 2px solid #0f172a;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.m50-slop-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 3px solid #0f172a;
+  font-size: 0.76rem;
+  font-weight: 900;
+  color: #ffffff;
+  text-shadow: 1px 1px 0 #0f172a;
+  box-shadow: 3px 3px 0 #0f172a;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.m50-slop-btn:hover {
+  transform: scale(1.06);
+}
+
+.m50-slop-btn.shop { background: linear-gradient(180deg, #4ade80, #16a34a); }
+.m50-slop-btn.rebirth { background: linear-gradient(180deg, #38bdf8, #0284c7); }
+.m50-slop-btn.luck { background: linear-gradient(180deg, #f472b6, #9333ea); }
+.m50-slop-btn.invite { background: linear-gradient(180deg, #c084fc, #7e22ce); }
+
+.m50-right-panel {
+  position: absolute;
+  right: 14px;
+  top: 138px;
+  z-index: 18;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.m50-leaderboard {
+  background: rgba(15, 23, 42, 0.85);
+  color: #f8fafc;
+  border: 2.5px solid #334155;
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  min-width: 170px;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.4);
+}
+
+.m50-lb-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+#m50-autodel-btn {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 12px;
+  border: 3px solid #0f172a;
+  background: #fef08a;
+  color: #0f172a;
+  font-size: 0.8rem;
+  font-weight: 900;
+  box-shadow: 3px 3px 0 #0f172a;
+  cursor: pointer;
+}
+
+#m50-autodel-btn.show {
+  display: inline-flex;
+}
+
+#m50-autodel-btn.active {
+  background: #ef4444;
+  color: #ffffff;
+  animation: m44SunPulse 0.7s infinite ease-in-out;
+}
+
+@keyframes m50NukeGarish {
+  0% {
+    background: linear-gradient(180deg, #ff0055, #b91c1c);
+    border-color: #fde047;
+    box-shadow: 0 0 18px #ff0055, 0 0 34px #fde047, 3px 3px 0 #0f172a;
+    transform: translateX(-50%) scale(1);
+  }
+  33% {
+    background: linear-gradient(180deg, #facc15, #ea580c);
+    border-color: #22d3ee;
+    box-shadow: 0 0 24px #facc15, 0 0 42px #22d3ee, 3px 3px 0 #0f172a;
+    transform: translateX(-50%) scale(1.09);
+  }
+  66% {
+    background: linear-gradient(180deg, #d946ef, #7e22ce);
+    border-color: #4ade80;
+    box-shadow: 0 0 22px #d946ef, 0 0 38px #4ade80, 3px 3px 0 #0f172a;
+    transform: translateX(-50%) scale(1.03);
+  }
+  100% {
+    background: linear-gradient(180deg, #ff0055, #b91c1c);
+    border-color: #fde047;
+    box-shadow: 0 0 18px #ff0055, 0 0 34px #fde047, 3px 3px 0 #0f172a;
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+#m50-nuke-btn {
+  position: absolute;
+  left: 50%;
+  bottom: 88px;
+  transform: translateX(-50%);
+  z-index: 20;
+  padding: 9px 18px;
+  border-radius: 12px;
+  border: 3.5px solid #fde047;
+  color: #ffffff;
+  text-shadow: 1.5px 1.5px 0 #0f172a;
+  font-size: 0.9rem;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  animation: m50NukeGarish 0.55s infinite linear;
+}
+
+#m50-nuke-btn:hover {
+  filter: brightness(1.15);
+}
+
+#m50-egg-booth {
+  position: absolute;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  transform: translate(-50%, -100%);
+  cursor: pointer;
+}
+
+.m50-odds-card {
+  background: rgba(15, 23, 42, 0.9);
+  color: #f8fafc;
+  border: 2px solid #0f172a;
+  border-radius: 8px;
+  padding: 3px 7px;
+  font-size: 0.64rem;
+  font-weight: 900;
+  text-align: center;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.m50-egg-price {
+  background: #22c55e;
+  color: #0f172a;
+  border: 2px solid #0f172a;
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 0.68rem;
+  font-weight: 900;
+}
+
+#m50-paywall {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  border: 3.5px solid #0f172a;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.94), rgba(6, 182, 212, 0.94));
+  color: #ffffff;
+  text-align: center;
+  box-shadow: 0 0 22px rgba(34, 211, 238, 0.75), 4px 4px 0 #0f172a;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+
+.m50-pw-title {
+  font-size: 0.85rem;
+  font-weight: 900;
+  text-shadow: 1.5px 1.5px 0 #0f172a;
+  white-space: nowrap;
+}
+
+.m50-pw-btn {
+  background: #fde047;
+  color: #0f172a;
+  border: 2.5px solid #0f172a;
+  border-radius: 8px;
+  padding: 3px 10px;
+  font-size: 0.75rem;
+  font-weight: 900;
+}
+
+#m50-arrows {
+  position: absolute;
+  z-index: 14;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+@keyframes m50ArrowPulse {
+  0%, 100% { opacity: 0.55; transform: translateX(0); }
+  50% { opacity: 1; transform: translateX(6px); }
+}
+
+.m50-arrow-tri {
+  font-size: 1.35rem;
+  color: #22d3ee;
+  text-shadow: -2px -2px 0 #0f172a, 2px -2px 0 #0f172a, -2px 2px 0 #0f172a, 2px 2px 0 #0f172a;
+  animation: m50ArrowPulse 0.75s infinite ease-in-out;
+}
+
+#m50-teo-tag {
+  position: absolute;
+  left: 50%;
+  bottom: -24px;
+  transform: translateX(-50%);
+  background: rgba(15, 23, 42, 0.88);
+  color: #fde047;
+  border: 2px solid #0f172a;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 0.68rem;
+  font-weight: 900;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* Chế độ Auto Delete (khịa "Click a skin to auto delete") */
+.tk-stage.m50-delete-mode {
+  cursor: crosshair;
+}
+
+.tk-stage.m50-delete-mode .m50-deletable:hover {
+  outline: 3.5px dashed #ef4444 !important;
+  outline-offset: 3px;
+  filter: drop-shadow(0 0 10px rgba(239, 68, 68, 0.9)) !important;
+}
+
+.tk-stage.m50-delete-mode .tk-actor-teo:hover,
+.tk-stage.m50-delete-mode .tk-actor-principal:hover,
+.tk-stage.m50-delete-mode #school-building:hover {
+  filter: drop-shadow(0 0 12px #ef4444) !important;
+  cursor: crosshair;
+}
+
+/* Quả cầu Nuke vàng phèn (ref 2) */
+#m50-nuke-ball {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fef08a 30%, #facc15 70%, #f97316 100%);
+  border: 4px solid #ffffff;
+  box-shadow: 0 0 60px #fde047;
+  transform: translate(-50%, -50%) scale(0);
+  z-index: 44;
+  pointer-events: none;
+  display: none;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#m50-nuke-ball.boom {
+  display: block;
+  transform: translate(-50%, -50%) scale(22);
+}
+
+/* Modal quay Gacha giả */
+#m50-gacha-modal {
+  position: absolute;
+  inset: 0;
+  z-index: 41;
+  background: rgba(15, 23, 42, 0.72);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+#m50-gacha-modal.show {
+  display: flex;
+}
+
+.m50-gacha-card {
+  width: min(440px, 92vw);
+  background: linear-gradient(180deg, #4c1d95, #1e1b4b);
+  color: #ffffff;
+  border: 4px solid #fde047;
+  border-radius: 20px;
+  padding: 16px 18px;
+  text-align: center;
+  box-shadow: 0 0 30px rgba(250, 204, 21, 0.45), 6px 6px 0 #0f172a;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}

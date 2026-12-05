@@ -1,5 +1,6 @@
 export const level36 = {
   id: 'level_36',
+  styles: [new URL('./level36.css', import.meta.url).href],
   category: 'craft',
   title: { vi: 'Màn 36: Cơn Thèm Giữa Giờ', en: 'Level 36: Urgent Gate Craving' },
   hint: {

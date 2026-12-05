@@ -1,5 +1,6 @@
 export const level28 = {
   id: 'level_28',
+  styles: [new URL('./level28.css', import.meta.url).href],
   category: 'meta',
   title: {
     vi: 'Màn 28: Mới 07:20 Thôi Mà!',

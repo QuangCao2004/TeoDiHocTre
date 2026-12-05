@@ -2,6 +2,7 @@ import { worldToStage } from '../../assets/roadCrossingGame.js';
 
 export const level46 = {
   id: 'level_46',
+  styles: [new URL('./level46.css', import.meta.url).href],
   category: 'academic',
   title: {
     vi: 'Màn 46: Ngữ Pháp Tiếng Nga',

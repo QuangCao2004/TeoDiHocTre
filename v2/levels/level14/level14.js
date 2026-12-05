@@ -31,6 +31,7 @@ function classifyBigO(raw) {
 
 export const level14 = {
   id: 'level_14',
+  styles: [new URL('./level14.css', import.meta.url).href],
   category: 'academic',
   title: {
     vi: 'Màn 14: Thuật Toán Hiệu Trưởng',

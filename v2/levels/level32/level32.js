@@ -1,5 +1,6 @@
 export const level32 = {
   id: 'level_32',
+  styles: [new URL('./level32.css', import.meta.url).href],
   category: 'craft',
   title: { vi: 'Màn 32: Tắt Cam Cổng Sau', en: 'Level 32: Short-Circuit the Back Cam' },
   hint: {

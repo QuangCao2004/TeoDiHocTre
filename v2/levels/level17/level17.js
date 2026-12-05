@@ -1,5 +1,6 @@
 export const level17 = {
   id: 'level_17',
+  styles: [new URL('./level17.css', import.meta.url).href],
   category: 'craft',
   title: {
     vi: 'Màn 17: Cổng Quét FaceID',

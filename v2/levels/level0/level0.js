@@ -1,5 +1,6 @@
 export const level0 = {
   id: 'level_0',
+  styles: [new URL('./level0.css', import.meta.url).href],
   category: 'craft',
   num: 0,
   title: {

@@ -1,5 +1,6 @@
 export const level23 = {
   id: 'level_23',
+  styles: [new URL('./level23.css', import.meta.url).href],
   category: 'craft',
   title: {
     vi: 'Màn 23: Trưa Quên Giờ Net',

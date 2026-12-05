@@ -1,5 +1,6 @@
 export const level8 = {
   id: 'level_8',
+  styles: [new URL('./level8.css', import.meta.url).href],
   category: 'academic',
   title: {
     vi: 'Màn 8: Chiết Tự Tiếng Trung',

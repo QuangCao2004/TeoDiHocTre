@@ -1,5 +1,6 @@
 export const level48 = {
   id: 'level_48',
+  styles: [new URL('./level48.css', import.meta.url).href],
   category: 'meta',
   title: {
     vi: 'Màn 48: Build Lỗi 404?!',

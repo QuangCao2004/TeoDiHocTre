@@ -1,5 +1,6 @@
 export const level39 = {
   id: 'level_39',
+  styles: [new URL('./level39.css', import.meta.url).href],
   category: 'academic',
   title: { vi: 'Màn 39: Đột Biến Đậu Hà Lan', en: 'Level 39: Mendel Pea Gene Hack' },
   hint: {

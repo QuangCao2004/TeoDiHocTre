@@ -1,0 +1,4 @@
+.tk-actor-teo.imaginary {
+  opacity: 0.52 !important;
+  filter: drop-shadow(0 0 12px #38bdf8) saturate(1.3);
+}

@@ -1,5 +1,6 @@
 export const level30 = {
   id: 'level_30',
+  styles: [new URL('./level30.css', import.meta.url).href],
   category: 'academic',
   title: {
     vi: 'Màn 30: Đường Ai Nấy Đi',

@@ -1,5 +1,6 @@
 export const level27 = {
   id: 'level_27',
+  styles: [new URL('./level27.css', import.meta.url).href],
   category: 'academic',
   title: {
     vi: 'Màn 27: Thống Kê Trường Học',

@@ -2,6 +2,7 @@ import { createRoadCrossingController, getBackdropMetrics, worldToStage } from '
 
 export const level45 = {
   id: 'level_45',
+  styles: [new URL('./level45.css', import.meta.url).href],
   category: 'craft',
   title: {
     vi: 'Màn 45: Trường Vắng Hoe?!',

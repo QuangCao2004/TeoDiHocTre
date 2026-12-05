@@ -1,5 +1,6 @@
 export const level34 = {
   id: 'level_34',
+  styles: [new URL('./level34.css', import.meta.url).href],
   category: 'meta',
   title: { vi: 'Màn 34: Thế Giới Lộn Ngược', en: 'Level 34: Upside-Down World' },
   hint: {

@@ -1,0 +1,33 @@
+/* Màn 19: Rào chắn Đang Sửa Cổng */
+#gate-repair-sign {
+  position: absolute;
+  left: 65%;
+  bottom: 14%;
+  width: 240px;
+  height: 82px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #facc15,
+    #facc15 16px,
+    #0f172a 16px,
+    #0f172a 32px
+  );
+  border: 4px solid #0f172a;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 4px 4px 0 rgba(15, 23, 42, 0.45);
+  z-index: 12;
+  cursor: pointer;
+}
+
+#gate-repair-sign span {
+  background: #ffffff;
+  color: #dc2626;
+  border: 3px solid #0f172a;
+  border-radius: 8px;
+  padding: 5px 12px;
+  font-size: 0.9rem;
+  font-weight: 900;
+}

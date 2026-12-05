@@ -2,6 +2,7 @@ import { getBackdropMetrics, worldToStage } from '../../assets/roadCrossingGame.
 
 export const level43 = {
   id: 'level_43',
+  styles: [new URL('./level43.css', import.meta.url).href],
   category: 'academic',
   title: {
     vi: 'Màn 43: Git Tree Giao Hàng (Git Troll)',

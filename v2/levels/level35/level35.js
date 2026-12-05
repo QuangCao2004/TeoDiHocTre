@@ -1,5 +1,6 @@
 export const level35 = {
   id: 'level_35',
+  styles: [new URL('./level35.css', import.meta.url).href],
   category: 'meta',
   title: { vi: 'Màn 35: Có Gì Sai Sai...', en: 'Level 35: Something Feels Off...' },
   hint: {

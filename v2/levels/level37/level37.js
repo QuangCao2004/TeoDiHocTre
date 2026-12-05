@@ -1,5 +1,6 @@
 export const level37 = {
   id: 'level_37',
+  styles: [new URL('./level37.css', import.meta.url).href],
   category: 'craft',
   title: { vi: 'Màn 37: Chuyến Hàng Tập Huấn', en: 'Level 37: Workshop Delivery' },
   hint: {

@@ -1,5 +1,6 @@
 export const level7 = {
   id: 'level_7',
+  styles: [new URL('./level7.css', import.meta.url).href],
   category: 'academic',
   title: {
     vi: 'Màn 7: Tồn Tại Hay Không Tồn Tại?',

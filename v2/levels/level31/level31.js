@@ -1,5 +1,6 @@
 export const level31 = {
   id: 'level_31',
+  styles: [new URL('./level31.css', import.meta.url).href],
   category: 'craft',
   title: { vi: 'Màn 31: Idol Đỉnh Lưu Trung Hoa', en: 'Level 31: Top Chinese Livestream Idol' },
   hint: {

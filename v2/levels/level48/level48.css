@@ -1,0 +1,124 @@
+/* ========================================================================= */
+/* Màn 48: Dev Quên Code / Broken Beta Build (Meta Troll)                    */
+/* ========================================================================= */
+@keyframes m48FloatGlitch {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
+}
+
+.m48-glitch-float {
+  animation: m48FloatGlitch 2.2s ease-in-out infinite;
+}
+
+#m48-dev-modal {
+  position: absolute;
+  inset: 0;
+  z-index: 28;
+  background: rgba(15, 23, 42, 0.56);
+  backdrop-filter: blur(2px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+#m48-dev-modal.show {
+  display: flex;
+}
+
+.m48-dev-card {
+  position: relative;
+  width: min(490px, 92vw);
+  background: #fefce8;
+  color: #0f172a;
+  border: 4px solid #0f172a;
+  border-radius: 18px;
+  padding: 16px 18px 18px;
+  box-shadow: 7px 7px 0 #0f172a;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.m48-dev-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.m48-dev-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #dc2626;
+  color: #ffffff;
+  border: 2.5px solid #0f172a;
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 0.84rem;
+  font-weight: 900;
+}
+
+#m48-dev-close {
+  border: 2.5px solid #0f172a;
+  background: #e2e8f0;
+  color: #0f172a;
+  border-radius: 8px;
+  padding: 3px 9px;
+  font-size: 0.8rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+#m48-dev-close:hover {
+  background: #cbd5e1;
+}
+
+.m48-dev-log {
+  background: #0f172a;
+  color: #4ade80;
+  border: 2.5px solid #334155;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
+.m48-dev-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.m48-dev-btn {
+  flex: 1 1 135px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 2.5px solid #0f172a;
+  font-size: 0.82rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 #0f172a;
+  transition: transform 0.12s ease;
+}
+
+.m48-dev-btn:hover {
+  transform: translateY(-2px);
+}
+
+.m48-dev-btn.bug {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.m48-dev-btn.skip {
+  background: #fde047;
+  color: #0f172a;
+}
+
+.m48-dev-btn.fix {
+  background: #dbeafe;
+  color: #1e3a8a;
+}

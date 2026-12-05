@@ -1,5 +1,6 @@
 export const level49 = {
   id: 'level_49',
+  styles: [new URL('./level49.css', import.meta.url).href],
   category: 'meta',
   title: {
     vi: 'Màn 49: Siêu Phẩm GTA 7?!',

@@ -1,0 +1,20 @@
+/* Màn 13: Trời âm u Thứ 6 ngày 13 */
+.tk-stage.gloomy-mode .tk-backdrop {
+  filter: saturate(0.68) contrast(1.06) brightness(0.88);
+}
+
+@keyframes lightningFlash {
+  0%, 100% { background: rgba(255, 255, 255, 0); }
+  20%, 60% { background: rgba(254, 240, 138, 0.72); }
+}
+
+#lightning-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+}
+
+#lightning-overlay.flash {
+  animation: lightningFlash 0.45s ease-out;
+}

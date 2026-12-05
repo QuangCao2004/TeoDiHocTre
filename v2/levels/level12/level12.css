@@ -1,0 +1,12 @@
+/* Chó dữ đuổi Tèo ở Màn 12 */
+
+#chase-dog {
+  position: absolute;
+  left: 72%;
+  bottom: 13%;
+  width: 115px;
+  height: 92px;
+  z-index: 15;
+  display: none;
+  transition: left 1.2s ease-in;
+}

@@ -1,5 +1,6 @@
 export const level19 = {
   id: 'level_19',
+  styles: [new URL('./level19.css', import.meta.url).href],
   category: 'craft',
   title: {
     vi: 'Màn 19: Kẹt Xe Cổng Sau',

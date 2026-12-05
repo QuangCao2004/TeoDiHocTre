@@ -1,5 +1,6 @@
 export const level16 = {
   id: 'level_16',
+  styles: [new URL('./level16.css', import.meta.url).href],
   category: 'academic',
   title: {
     vi: 'Màn 16: Ánh Xạ Không Gian',

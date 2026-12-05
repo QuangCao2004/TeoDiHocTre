@@ -2,6 +2,7 @@ import { createRoadCrossingController, getBackdropMetrics } from '../../assets/r
 
 export const level42 = {
   id: 'level_42',
+  styles: [new URL('./level42.css', import.meta.url).href],
   category: 'craft',
   title: {
     vi: 'Màn 42: Đợi Đúng Xe Tìm A Kiệt',

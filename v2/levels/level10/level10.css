@@ -1,0 +1,74 @@
+/* Màn 10: Kính chỉnh mù màu */
+#colorblind-bar {
+  position: absolute;
+  top: 62px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  background: rgba(15, 23, 42, 0.92);
+  border: 3px solid #0f172a;
+  border-radius: 16px;
+  padding: 7px 12px;
+  box-shadow: 4px 4px 0 #0f172a;
+  z-index: 34;
+  white-space: nowrap;
+}
+
+.cb-label {
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: #fde047;
+  margin-right: 4px;
+}
+
+.cb-btn.active {
+  background: #fde047;
+  outline: 2.5px solid #f97316;
+}
+
+.tk-stage.cb-green .tk-backdrop,
+.tk-stage.cb-green .tk-actor-teo,
+.tk-stage.cb-green .tk-actor-principal,
+.tk-stage.cb-green .tk-actor-guard {
+  filter: sepia(0.5) hue-rotate(55deg) saturate(1.5);
+}
+
+.tk-stage.cb-red .tk-backdrop,
+.tk-stage.cb-red .tk-actor-teo,
+.tk-stage.cb-red .tk-actor-principal,
+.tk-stage.cb-red .tk-actor-guard {
+  filter: sepia(0.6) hue-rotate(-35deg) saturate(1.7);
+}
+
+.tk-stage.cb-blue .tk-backdrop,
+.tk-stage.cb-blue .tk-actor-teo,
+.tk-stage.cb-blue .tk-actor-principal,
+.tk-stage.cb-blue .tk-actor-guard {
+  filter: sepia(0.55) hue-rotate(175deg) saturate(1.6);
+}
+
+#secret-hole {
+  position: absolute;
+  left: 44%;
+  bottom: 13%;
+  width: 96px;
+  height: 54px;
+  display: none;
+  cursor: pointer;
+  z-index: 9;
+}
+
+#secret-key {
+  position: absolute;
+  left: 29%;
+  bottom: 18%;
+  width: 56px;
+  height: 56px;
+  display: none;
+  cursor: pointer;
+  z-index: 14;
+  animation: pulsePrompt 1.1s infinite ease-in-out;
+}

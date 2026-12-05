@@ -1,0 +1,173 @@
+/* Màn 27: Thanh công cụ Xác Suất Thống Kê & Biểu đồ Chuẩn */
+#stats-toolbar {
+  position: absolute;
+  top: calc(10px + 52px * var(--tk-ui-scale, 1));
+  left: 50%;
+  transform-origin: top center;
+  transform: translateX(-50%) scale(var(--tk-ui-scale, 1));
+  max-width: calc(100cqw / var(--tk-ui-scale, 1) - 280px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: rgba(15, 23, 42, 0.92);
+  border: 2.5px solid #334155;
+  border-radius: 14px;
+  padding: 8px 14px;
+  z-index: 35;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+.stats-toolbar-head,
+.stats-toolbar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#stats-toolbar .stat-label {
+  font-size: 0.85rem;
+  font-weight: 900;
+  color: #fde047;
+  margin-right: 2px;
+}
+
+.stat-prob-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 2px solid #0f172a;
+  font-size: 0.78rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.stat-prob-pill.is-danger {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.stat-prob-pill.is-success {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+#stats-toolbar .stat-btn {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 2px solid #0f172a;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 #0f172a;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+#stats-toolbar .stat-btn:hover {
+  background: #fef08a;
+  transform: translateY(-1px);
+}
+
+#stats-toolbar .stat-btn.active {
+  background: #38bdf8;
+  color: #0f172a;
+}
+
+#stats-toolbar .stat-btn-clean {
+  background: #dcfce7;
+}
+
+#stats-toolbar .stat-btn-clean:hover {
+  background: #86efac;
+}
+
+#stats-chart-panel {
+  position: absolute;
+  top: 156px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(470px, 92vw);
+  background: #ffffff;
+  color: #0f172a;
+  border: 3.5px solid #0f172a;
+  border-radius: 18px;
+  padding: 12px 14px 14px;
+  box-shadow: 5px 5px 0 #0f172a;
+  z-index: 36;
+  display: none;
+}
+
+#stats-chart-panel.show {
+  display: block;
+}
+
+.stats-chart-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.92rem;
+  font-weight: 900;
+  margin-bottom: 4px;
+}
+
+.stats-chart-close {
+  border: 2px solid #0f172a;
+  background: #fee2e2;
+  color: #0f172a;
+  border-radius: 8px;
+  padding: 2px 8px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.stats-chart-sub {
+  font-size: 0.78rem;
+  color: #475569;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.stats-chart-svg-wrap {
+  background: #f8fafc;
+  border: 2.5px solid #0f172a;
+  border-radius: 12px;
+  padding: 4px;
+  height: 195px;
+}
+
+.stat-dot {
+  cursor: pointer;
+}
+
+.stat-dot:hover circle {
+  filter: brightness(1.1);
+}
+
+.stat-dot.selected circle {
+  stroke: #facc15;
+  stroke-width: 4.5;
+  filter: drop-shadow(0 0 8px #f59e0b);
+}
+
+.stats-chart-status {
+  margin-top: 8px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: #e0f2fe;
+  border: 2px solid #0f172a;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.tk-actor.outlier-erased {
+  filter: grayscale(1) blur(1px);
+  transform: scale(0.72) rotate(12deg);
+  transition: transform 0.65s ease, opacity 0.65s ease, filter 0.65s ease;
+}

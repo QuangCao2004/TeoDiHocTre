@@ -1,0 +1,58 @@
+/* Màn 16: Thanh ánh xạ không gian R^n, R^1 nằm dẹt, Lỗ chuột & BSOD Crash */
+#dim-map-bar {
+  position: absolute;
+  top: 62px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(15, 23, 42, 0.94);
+  color: #f8fafc;
+  border: 3px solid #0f172a;
+  border-radius: 16px;
+  padding: 7px 14px;
+  box-shadow: 4px 4px 0 #0f172a;
+  z-index: 35;
+  white-space: nowrap;
+}
+
+.dim-label {
+  font-size: 0.85rem;
+  font-weight: 900;
+  color: #fde047;
+  margin-right: 4px;
+}
+
+.dim-btn.active {
+  background: #fde047;
+  outline: 2.5px solid #f97316;
+}
+
+.tk-actor-teo.dim-r1 svg {
+  transform: scaleX(1.35) scaleY(0.14);
+  transform-origin: center bottom;
+  transition: transform 0.55s ease-in-out;
+}
+
+.tk-actor-teo.dim-r0 svg {
+  transform: scale(0.06);
+  transform-origin: center bottom;
+  transition: transform 0.55s ease-in-out;
+}
+
+#mouse-hole {
+  position: absolute;
+  left: 51%;
+  bottom: 24.5%;
+  width: 82px;
+  height: 54px;
+  cursor: pointer;
+  z-index: 9;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+
+#mouse-hole:hover {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 8px rgba(254, 240, 138, 0.85));
+}

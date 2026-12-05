@@ -1,5 +1,6 @@
 export const level29 = {
   id: 'level_29',
+  styles: [new URL('./level29.css', import.meta.url).href],
   category: 'academic',
   title: {
     vi: 'Màn 29: Vòng Xuyên Thấu Einstein',

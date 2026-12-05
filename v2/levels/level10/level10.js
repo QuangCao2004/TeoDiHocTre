@@ -1,5 +1,6 @@
 export const level10 = {
   id: 'level_10',
+  styles: [new URL('./level10.css', import.meta.url).href],
   category: 'meta',
   title: {
     vi: 'Màn 10: Kính Mù Màu Ảo Ma',

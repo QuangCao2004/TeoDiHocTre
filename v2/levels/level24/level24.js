@@ -1,5 +1,6 @@
 export const level24 = {
   id: 'level_24',
+  styles: [new URL('./level24.css', import.meta.url).href],
   category: 'academic',
   title: {
     vi: 'Màn 24: Ngữ Pháp Tiếng Pháp',

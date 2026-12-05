@@ -1,0 +1,87 @@
+/* Màn 28: Tag trạng thái Bảng Nội Quy & Modal chọn chữ viết lại */
+#rules-board-tag {
+  position: absolute;
+  transform: translateX(-50%);
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 2.5px solid #0f172a;
+  font-size: 0.74rem;
+  font-weight: 900;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 16;
+  box-shadow: 2px 2px 0 #0f172a;
+}
+
+#rules-board-tag.rules-tag-orig {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+#rules-board-tag.rules-tag-erased {
+  background: #f8fafc;
+  color: #475569;
+  border-style: dashed;
+}
+
+#rules-board-tag.rules-tag-edited {
+  background: #fef08a;
+  color: #0f172a;
+}
+
+#rules-write-modal {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.7);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 44;
+  padding: 16px;
+}
+
+#rules-write-modal.show {
+  display: flex;
+}
+
+.rules-write-card {
+  width: min(400px, 92vw);
+  background: #ffffff;
+  color: #0f172a;
+  border: 4px solid #0f172a;
+  border-radius: 20px;
+  padding: 18px 20px;
+  text-align: center;
+  box-shadow: 6px 6px 0 #0ea5e9;
+}
+
+.rules-write-title {
+  font-size: 1.15rem;
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+
+.rules-write-sub {
+  font-size: 0.85rem;
+  color: #475569;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.rules-write-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.rules-opt-btn {
+  justify-content: center;
+  padding: 9px 12px;
+  font-size: 0.88rem;
+  background: #fef9c3;
+}
+
+.rules-opt-btn:hover {
+  background: #fde047;
+}

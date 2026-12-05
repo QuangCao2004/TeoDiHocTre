@@ -1,5 +1,6 @@
 export const level33 = {
   id: 'level_33',
+  styles: [new URL('./level33.css', import.meta.url).href],
   category: 'craft',
   title: { vi: 'Màn 33: Cổng Trường Đóng Kín!', en: 'Level 33: School Gate Sealed Shut!' },
   hint: {

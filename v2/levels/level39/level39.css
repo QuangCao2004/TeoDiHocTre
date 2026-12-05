@@ -1,0 +1,274 @@
+/* Màn 39: Đột biến Sinh học Cây Đậu Hà Lan (Mendel) */
+#m39-pea-plant {
+  position: absolute;
+  left: 26%;
+  bottom: 23.5%;
+  width: clamp(47px, 8.6cqw, 120px);
+  height: clamp(58px, 10.6cqw, 148px);
+  z-index: 9;
+  cursor: pointer;
+  transition: transform 0.35s ease, filter 0.35s ease;
+  transform-origin: center bottom;
+}
+
+#m39-pea-plant.wilted {
+  transform: rotate(62deg) scaleY(0.7);
+  filter: sepia(0.85) brightness(0.65);
+}
+
+#m39-pea-plant.blob {
+  transform: scale(1.35, 0.55);
+  filter: hue-rotate(240deg) saturate(1.4);
+}
+
+#m39-pea-plant.snapped {
+  transform: rotate(84deg) translateY(16px);
+}
+
+#m39-pea-plant.stunted {
+  transform: scale(0.85, 0.45);
+}
+
+.m39-codon-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 4px 0 6px;
+}
+
+.m39-prime,
+.m39-dot {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.85rem;
+  font-weight: 900;
+  color: #475569;
+}
+
+.m39-codon-btn {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88rem;
+  font-weight: 900;
+  padding: 3px 7px;
+  border-radius: 6px;
+  border: 2px solid #0f172a;
+  background: #ffffff;
+  color: #0f172a;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 #0f172a;
+  transition: transform 0.1s ease, background 0.1s ease;
+}
+
+.m39-codon-btn:hover {
+  background: #fef08a;
+  transform: translateY(-1px);
+}
+
+.m39-codon-btn.fixed {
+  background: #dcfce7;
+  border-color: #16a34a;
+  color: #15803d;
+}
+
+.m39-mut-guide {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #0284c7;
+  margin-top: 3px;
+}
+
+.m39-mut-btn.selected {
+  background: #fde047;
+  border-color: #0f172a;
+}
+
+#m39-vine-ground {
+  position: absolute;
+  left: 26%;
+  bottom: 23.5%;
+  width: clamp(110px, 20cqw, 280px);
+  height: clamp(34px, 6.2cqw, 86px);
+  z-index: 9;
+  cursor: pointer;
+  display: none;
+}
+
+#m39-vine-wall {
+  position: absolute;
+  left: 26%;
+  bottom: 23.5%;
+  width: clamp(62px, 11.2cqw, 156px);
+  height: clamp(112px, 21.5cqw, 300px);
+  z-index: 9;
+  pointer-events: none;
+  display: none;
+}
+
+#m39-sunbeam {
+  position: absolute;
+  width: 140px;
+  height: 150px;
+  background: linear-gradient(150deg, rgba(254, 240, 138, 0.75) 0%, rgba(250, 204, 21, 0.18) 70%, rgba(250, 204, 21, 0) 100%);
+  clip-path: polygon(0% 0%, 28% 0%, 100% 100%, 40% 100%);
+  z-index: 8;
+  pointer-events: none;
+  display: none;
+}
+
+#m39-gene-modal {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.7);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 44;
+  padding: 16px;
+}
+
+#m39-gene-modal.show {
+  display: flex;
+}
+
+.m39-gene-card {
+  width: min(560px, 94vw);
+  background: #ffffff;
+  color: #0f172a;
+  border: 3.5px solid #0f172a;
+  border-radius: 18px;
+  padding: 15px 18px 17px;
+  box-shadow: 6px 6px 0 #0f172a;
+}
+
+.m39-gene-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.94rem;
+  font-weight: 900;
+  color: #15803d;
+  margin-bottom: 10px;
+}
+
+.m39-seq-box {
+  background: #f0fdf4;
+  border: 2px solid #0f172a;
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin-bottom: 11px;
+  text-align: center;
+}
+
+.m39-seq-label {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #475569;
+  margin-bottom: 3px;
+}
+
+#m39-seq-code {
+  display: block;
+  font-size: 0.92rem;
+  font-weight: 900;
+  color: #0f172a;
+  margin-bottom: 3px;
+}
+
+.m39-seq-status {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #b45309;
+}
+
+.m39-seq-status.ok {
+  color: #15803d;
+}
+
+.m39-step-block {
+  border: 2px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  background: #f8fafc;
+}
+
+.m39-step-block.disabled {
+  opacity: 0.48;
+  pointer-events: none;
+}
+
+.m39-step-title {
+  font-size: 0.82rem;
+  font-weight: 900;
+  color: #0f172a;
+  margin-bottom: 8px;
+}
+
+.m39-mut-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.m39-mut-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 2px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 2.5px solid #0f172a;
+  background: #ffffff;
+  color: #0f172a;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 #0f172a;
+  font-size: 0.78rem;
+}
+
+.m39-mut-btn:hover {
+  background: #fef9c3;
+}
+
+.m39-mut-btn.done {
+  background: #dcfce7;
+  border-color: #16a34a;
+}
+
+.m39-mut-btn small {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.m39-hormone-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  margin-bottom: 7px;
+  flex-wrap: wrap;
+}
+
+.m39-pill-group {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.m39-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 2px solid #0f172a;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.m39-pill.active {
+  background: #fde047;
+}

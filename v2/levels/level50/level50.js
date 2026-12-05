@@ -2,6 +2,7 @@ import { worldToStage } from '../../assets/roadCrossingGame.js';
 
 export const level50 = {
   id: 'level_50',
+  styles: [new URL('./level50.css', import.meta.url).href],
   category: 'meta',
   title: {
     vi: 'Màn 50: Đi Học Simulator',
