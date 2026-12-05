@@ -17,40 +17,36 @@ export const level43 = {
       en: 'The Principal only opens the gate for deliveries! Click the 💻 Laptop on the sidewalk desk beside Tèo to open the Git Tree Dispatch Hacker.'
     },
     {
-      vi: 'Trong hệ thống app giao hàng có 2 nhánh đang bị gộp lỗi: "feat/phuong-tien" (dính 🚨 Còi Cảnh Sát) và "feat/don-hang" (dính 🐟 Cá Mắm Thối). Hãy bấm "✂️ Split" cả 2 nhánh đó, rồi chỉ "🔀 Merge" đúng 2 nhánh sạch là 🚕 Vỏ Taxi + 📦 Thùng Giao Hàng (tránh 🔥 Nitro ra nhé)!',
-      en: 'Inside the dispatch app, two branches are bundled with traps: "feat/phuong-tien" (has 🚨 Police Siren) and "feat/don-hang" (has 🐟 Rotten Fish). Click "✂️ Split" on both, then "🔀 Merge" ONLY 🚕 Yellow Taxi + 📦 Delivery Box (skip 🔥 Nitro)!'
+      vi: 'Trong Laptop có cây Git Graph với 2 nhánh đang bị kẹp commit bẫy: "feat/xe" (dính 🚨 Còi Cảnh Sát) và "feat/hang" (dính 🐟 Cá Mắm Thối). Hãy bấm từng node tròn để soi commit, rồi dùng "🍒 git cherry-pick" bốc lẻ ĐÚNG 2 commit sạch là f1a2c3 (🚕 Vỏ Taxi) + d4e5f6 (📦 Thùng Giao Hàng) — đừng bấm "🔀 git merge" kẻo kéo luôn commit bẫy đó!',
+      en: 'Inside the Laptop Git Graph, two branches contain trap commits: "feat/xe" (has 🚨 Police Siren) and "feat/hang" (has 🐟 Rotten Fish). Click each commit circle to inspect it, then use "🍒 git cherry-pick" to pick ONLY the 2 clean commits: f1a2c3 (🚕 Yellow Taxi) + d4e5f6 (📦 Delivery Box)—avoid "🔀 git merge" or 🔥 Nitro!'
     },
     {
       text: {
-        vi: '1) Bấm 💻 Laptop trên bàn gỗ (#m43-git-laptop) để hack app điều phối xe.\n2) Bấm ✂️ Split ở nhánh feat/phuong-tien và feat/don-hang.\n3) Bấm 🔀 Merge ở đúng 2 node: 🚕 Vỏ Taxi Vàng và 📦 Thùng Giao Hàng.\n4) Bấm "🚀 Merge & Gọi Xe Tới Cổng!" để gửi đơn hàng troll dụ Thầy mở cổng!',
-        en: '1) Click the 💻 Laptop on the desk (#m43-git-laptop) to hack the dispatch app.\n2) Click ✂️ Split on both feat/phuong-tien and feat/don-hang.\n3) Click 🔀 Merge on ONLY 🚕 Yellow Taxi and 📦 Delivery Box.\n4) Click "🚀 Merge & Summon Vehicle!" to send a prank delivery and bait The Principal!'
+        vi: '1) Bấm 💻 Laptop trên bàn gỗ (#m43-git-laptop) để mở Git Graph.\n2) Bấm soi commit f1a2c3 (feat/xe) rồi bấm "🍒 git cherry-pick f1a2c3".\n3) Bấm soi commit d4e5f6 (feat/hang) rồi bấm "🍒 git cherry-pick d4e5f6".\n4) Bấm "🚀 git push & Gọi Xe Tới Cổng!" để gửi đơn hàng troll dụ Thầy mở cổng!',
+        en: '1) Click the 💻 Laptop on the desk (#m43-git-laptop) to open the Git Graph.\n2) Inspect commit f1a2c3 (feat/xe) and click "🍒 git cherry-pick f1a2c3".\n3) Inspect commit d4e5f6 (feat/hang) and click "🍒 git cherry-pick d4e5f6".\n4) Click "🚀 git push & Summon Vehicle!" to send a prank delivery and bait The Principal!'
       },
       getTargets: ctx => {
         const s = ctx.state.getHintState?.() || {};
         if (!s.modalOpen) {
-          return [{ el: '#m43-git-laptop', label: ctx.L('1️⃣ Mở Laptop Git Tree!', '1️⃣ Open Git Tree Laptop!') }];
+          return [{ el: '#m43-git-laptop', label: ctx.L('1️⃣ Mở Laptop Git Graph!', '1️⃣ Open Git Graph Laptop!') }];
         }
-        if (!s.splitVeh) {
-          return [{ el: '#m43-split-veh', label: ctx.L('2️⃣ Bấm Split tách nhánh xe!', '2️⃣ Split vehicle bundle!') }];
+        const parts = s.getEffectiveParts?.() || new Set();
+        if (parts.has('police') || parts.has('fish') || parts.has('nitro')) {
+          return [{ el: '#m43-reset-btn', label: ctx.L('⚠️ Lỡ dính commit lỗi — bấm Reset!', '⚠️ Buggy commit merged — Reset!') }];
         }
-        if (!s.splitPkg) {
-          return [{ el: '#m43-split-pkg', label: ctx.L('2️⃣ Bấm Split tách nhánh hàng!', '2️⃣ Split cargo bundle!') }];
+        if (!parts.has('taxi')) {
+          if (s.selectedId !== 'taxi') {
+            return [{ selector: '.git-node-group[data-commit-id="taxi"]', label: ctx.L('2️⃣ Bấm soi commit f1a2c3!', '2️⃣ Inspect commit f1a2c3!') }];
+          }
+          return [{ el: '#m43-btn-cherry', label: ctx.L('2️⃣ Cherry-pick 🚕 Vỏ Taxi!', '2️⃣ Cherry-pick 🚕 Taxi!') }];
         }
-        if (!s.merged.has('taxi')) {
-          return [{ el: '#m43-merge-taxi', label: ctx.L('3️⃣ Merge 🚕 Vỏ Taxi Vàng!', '3️⃣ Merge 🚕 Yellow Taxi!') }];
+        if (!parts.has('delivery')) {
+          if (s.selectedId !== 'delivery') {
+            return [{ selector: '.git-node-group[data-commit-id="delivery"]', label: ctx.L('3️⃣ Bấm soi commit d4e5f6!', '3️⃣ Inspect commit d4e5f6!') }];
+          }
+          return [{ el: '#m43-btn-cherry', label: ctx.L('3️⃣ Cherry-pick 📦 Giao Hàng!', '3️⃣ Cherry-pick 📦 Delivery!') }];
         }
-        if (!s.merged.has('delivery')) {
-          return [{ el: '#m43-merge-delivery', label: ctx.L('3️⃣ Merge 📦 Thùng Giao Hàng!', '3️⃣ Merge 📦 Delivery Box!') }];
-        }
-        if (s.merged.has('police') || s.merged.has('fish') || s.merged.has('nitro')) {
-          const badId = s.merged.has('police')
-            ? '#m43-merge-police'
-            : s.merged.has('fish')
-              ? '#m43-merge-fish'
-              : '#m43-merge-nitro';
-          return [{ el: badId, label: ctx.L('⚠️ Bỏ nhánh lỗi này ra!', '⚠️ Unmerge this buggy branch!') }];
-        }
-        return [{ el: '#m43-deploy-btn', label: ctx.L('4️⃣ Bấm Gọi Xe Taxi Giao Hàng!', '4️⃣ Deploy Delivery Taxi!') }];
+        return [{ el: '#m43-deploy-btn', label: ctx.L('4️⃣ Push & Gọi Xe Taxi Giao Hàng!', '4️⃣ Push & Summon Taxi!') }];
       }
     }
   ],
@@ -101,13 +97,124 @@ export const level43 = {
     });
     police.setVisible(false);
 
-    let splitVeh = false;
-    let splitPkg = false;
     let modalOpen = false;
     let deployed = false;
-    const merged = new Set(); // 'veh_bundle', 'pkg_bundle', 'taxi', 'police', 'delivery', 'fish', 'nitro'
+    const inspected = new Set(['c0']);
+    let selectedId = null;
+    let mainHistory = [];
 
-    ctx.state.getHintState = () => ({ modalOpen, splitVeh, splitPkg, merged });
+    const LANES = {
+      main: { x: 76, color: '#38bdf8', label: 'main' },
+      'feat/xe': { x: 186, color: '#facc15', label: 'feat/xe' },
+      'feat/hang': { x: 292, color: '#4ade80', label: 'feat/hang' },
+      'hotfix/nitro': { x: 396, color: '#f97316', label: 'hotfix/nitro' }
+    };
+
+    const SOURCE_COMMITS = [
+      {
+        id: 'c0',
+        hash: '0000a1',
+        branch: 'main',
+        x: LANES.main.x,
+        y: 318,
+        part: 'chassis',
+        icon: '🚗',
+        title: L('init: Khung xe cơ bản', 'init: Base vehicle chassis'),
+        author: 'system_root',
+        time: L('10 phút trước', '10m ago'),
+        diffs: ['+ chassis_frame.obj', '+ 4_wheels_basic.mesh'],
+        isRoot: true,
+        isTip: false
+      },
+      {
+        id: 'taxi',
+        hash: 'f1a2c3',
+        branch: 'feat/xe',
+        x: LANES['feat/xe'].x,
+        y: 230,
+        part: 'taxi',
+        icon: '🚕',
+        title: L('feat: lắp 🚕 Vỏ Taxi Vàng', 'feat: install 🚕 Yellow Taxi body'),
+        author: 'teo_dev',
+        time: L('6 phút trước', '6m ago'),
+        diffs: ['+ taxi_body.obj', '+ shiny_wheels.png'],
+        isRoot: false,
+        isTip: false
+      },
+      {
+        id: 'police',
+        hash: '999bad',
+        branch: 'feat/xe',
+        x: LANES['feat/xe'].x,
+        y: 132,
+        part: 'police',
+        icon: '🚨',
+        title: L('fix: gắn thêm 🚨 Còi Cảnh Sát cho oách', 'fix: bolt on 🚨 Police Siren for vibes'),
+        author: 'thuc_tap_sinh',
+        time: L('2 phút trước', '2m ago'),
+        diffs: ['+ siren_113.mp3', '+ red_blue_strobe.svg'],
+        isRoot: false,
+        isTip: true,
+        branchParts: ['taxi', 'police']
+      },
+      {
+        id: 'delivery',
+        hash: 'd4e5f6',
+        branch: 'feat/hang',
+        x: LANES['feat/hang'].x,
+        y: 230,
+        part: 'delivery',
+        icon: '📦',
+        title: L('feat: chất 📦 Thùng Giao Hàng', 'feat: load 📦 Delivery Box'),
+        author: 'teo_dev',
+        time: L('5 phút trước', '5m ago'),
+        diffs: ['+ cardboard_box.obj', '+ principal_order.pdf'],
+        isRoot: false,
+        isTip: false
+      },
+      {
+        id: 'fish',
+        hash: '666thoi',
+        branch: 'feat/hang',
+        x: LANES['feat/hang'].x,
+        y: 132,
+        part: 'fish',
+        icon: '🐟',
+        title: L('chore: nhét thêm 🐟 Cá Mắm Thối', 'chore: stuff in 🐟 Rotten Fish'),
+        author: 'anh_ba_cho_ca',
+        time: L('1 phút trước', '1m ago'),
+        diffs: ['+ rotten_fish_100y.bin', '+ lethal_stench.fx'],
+        isRoot: false,
+        isTip: true,
+        branchParts: ['delivery', 'fish']
+      },
+      {
+        id: 'nitro',
+        hash: '777bom',
+        branch: 'hotfix/nitro',
+        x: LANES['hotfix/nitro'].x,
+        y: 184,
+        part: 'nitro',
+        icon: '🔥',
+        title: L('hotfix: độ 🔥 Tên Lửa Nitro giao cho lẹ', 'hotfix: strap 🔥 Nitro Rocket for fast shipping'),
+        author: 'teo_toc_do',
+        time: L('vừa xong', 'just now'),
+        diffs: ['+ jet_thruster.obj', '+ rocket_fuel.cfg'],
+        isRoot: false,
+        isTip: true,
+        branchParts: ['nitro']
+      }
+    ];
+
+    const getEffectiveParts = () => {
+      const parts = new Set();
+      mainHistory.forEach(entry => {
+        entry.parts.forEach(p => parts.add(p));
+      });
+      return parts;
+    };
+
+    ctx.state.getHintState = () => ({ modalOpen, selectedId, getEffectiveParts });
 
     ctx.scene.setState('gateOpen', false);
     hud.setBadge(L('⏰ 07:25 (TRỄ!)', '⏰ 07:25 (LATE!)'), {
@@ -165,249 +272,146 @@ export const level43 = {
     treeModalEl.innerHTML = `
       <div class="m43-modal-card">
         <div class="m43-modal-header">
-          <div class="m43-modal-title">${L('🌳 GIT TREE ĐIỀU PHỐI XE — SPLIT & MERGE', '🌳 GIT TREE DISPATCHER — SPLIT & MERGE')}</div>
+          <div class="m43-modal-title">${L('🌳 GIT GRAPH ĐIỀU PHỐI XE — CHERRY-PICK & MERGE', '🌳 GIT GRAPH DISPATCHER — CHERRY-PICK & MERGE')}</div>
           <button type="button" id="m43-modal-close" class="tk-btn">${L('✖ Đóng', '✖ Close')}</button>
         </div>
-        <div class="m43-modal-sub">${L('Tách (Split) các nhánh bị dính bug rồi nối (Merge) đúng các nhánh sạch vào HEAD để tạo đơn giao hàng hợp lệ!', 'Split the buggy feature bundles, then Merge ONLY the clean branches into HEAD to dispatch a proper delivery!')}</div>
+        <div class="m43-modal-sub">${L('Bấm vào từng node tròn để soi commit bên trong. Dùng <strong class="is-cherry">🍒 Cherry-pick</strong> để bốc lẻ từng commit sạch, hoặc <strong class="is-merge">🔀 Merge</strong> cả nhánh vào <code>HEAD</code>!', 'Click each commit circle to inspect it. Use <strong class="is-cherry">🍒 Cherry-pick</strong> to grab clean commits, or <strong class="is-merge">🔀 Merge</strong> the whole branch into <code>HEAD</code>!')}</div>
 
         <div class="m43-head-bar" id="m43-head-bar"></div>
 
-        <div class="m43-graph-wrap" id="m43-graph-wrap">
-          <svg id="m43-graph-svg"></svg>
-          <div class="m43-graph-cols">
-            <!-- Cột 1: Root -->
-            <div class="m43-col">
-              <div class="m43-col-label">${L('1. Nhánh Gốc', '1. Root')}</div>
-              <div class="m43-node is-root" id="m43-node-root">
-                <span class="m43-node-tag">main • C0</span>
-                <div class="m43-node-title">🚗 ${L('Khung Xe Cơ Bản', 'Base Chassis')}</div>
-              </div>
+        <div class="m43-main-grid">
+          <div class="m43-graph-panel">
+            <div class="m43-panel-label">
+              <span>${L('🌿 Git Graph (Bấm node tròn để soi)', '🌿 Git Graph (Click circle to inspect)')}</span>
+              <span class="m43-panel-hint">${L('? = chưa soi', '? = uninspected')}</span>
             </div>
+            <svg id="m43-git-svg" viewBox="0 0 460 360" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg"></svg>
+          </div>
 
-            <!-- Cột 2: Cụm nhánh nguồn (Bundles) -->
-            <div class="m43-col">
-              <div class="m43-col-label">${L('2. Nhánh Nguồn', '2. Feature Bundles')}</div>
-              <div class="m43-node" id="m43-node-veh-bundle">
-                <span class="m43-node-tag">feat/phuong-tien</span>
-                <div class="m43-node-title" id="m43-veh-bundle-title">🚕 ${L('Vỏ Taxi', 'Taxi Body')} + 🚨 ${L('Còi Cảnh Sát', 'Police Siren')}</div>
-                <div class="m43-node-actions">
-                  <button type="button" class="m43-mini-btn split" id="m43-split-veh">✂️ Split</button>
-                  <button type="button" class="m43-mini-btn merge" id="m43-merge-veh-bundle">🔀 Merge</button>
-                </div>
-              </div>
-
-              <div class="m43-node" id="m43-node-pkg-bundle">
-                <span class="m43-node-tag">feat/don-hang</span>
-                <div class="m43-node-title" id="m43-pkg-bundle-title">📦 ${L('Thùng Giao Hàng', 'Delivery Box')} + 🐟 ${L('Cá Mắm Thối', 'Rotten Fish')}</div>
-                <div class="m43-node-actions">
-                  <button type="button" class="m43-mini-btn split" id="m43-split-pkg">✂️ Split</button>
-                  <button type="button" class="m43-mini-btn merge" id="m43-merge-pkg-bundle">🔀 Merge</button>
-                </div>
-              </div>
-
-              <div class="m43-node" id="m43-node-nitro">
-                <span class="m43-node-tag">hotfix/nitro</span>
-                <div class="m43-node-title">🔥 ${L('Tên Lửa Nitro', 'Nitro Rocket')}</div>
-                <div class="m43-node-actions">
-                  <button type="button" class="m43-mini-btn merge" id="m43-merge-nitro">🔀 Merge</button>
-                </div>
-              </div>
-            </div>
-
-            <!-- Cột 3: Nhánh con sau khi Split -->
-            <div class="m43-col">
-              <div class="m43-col-label">${L('3. Nhánh Sau Split', '3. Split Leaves')}</div>
-              <div class="m43-node" id="m43-node-taxi" style="display:none;">
-                <span class="m43-node-tag">split/taxi</span>
-                <div class="m43-node-title">🚕 ${L('Vỏ Taxi Vàng', 'Yellow Taxi')}</div>
-                <div class="m43-node-actions">
-                  <button type="button" class="m43-mini-btn merge" id="m43-merge-taxi">🔀 Merge</button>
-                </div>
-              </div>
-              <div class="m43-node" id="m43-node-police" style="display:none;">
-                <span class="m43-node-tag">split/coi-hu</span>
-                <div class="m43-node-title">🚨 ${L('Còi Cảnh Sát', 'Police Siren')}</div>
-                <div class="m43-node-actions">
-                  <button type="button" class="m43-mini-btn merge" id="m43-merge-police">🔀 Merge</button>
-                </div>
-              </div>
-
-              <div class="m43-node" id="m43-node-delivery" style="display:none;">
-                <span class="m43-node-tag">split/giao-hang</span>
-                <div class="m43-node-title">📦 ${L('Thùng Giao Hàng', 'Delivery Box')}</div>
-                <div class="m43-node-actions">
-                  <button type="button" class="m43-mini-btn merge" id="m43-merge-delivery">🔀 Merge</button>
-                </div>
-              </div>
-              <div class="m43-node" id="m43-node-fish" style="display:none;">
-                <span class="m43-node-tag">split/ca-thoi</span>
-                <div class="m43-node-title">🐟 ${L('Cá Mắm Thối', 'Rotten Fish')}</div>
-                <div class="m43-node-actions">
-                  <button type="button" class="m43-mini-btn merge" id="m43-merge-fish">🔀 Merge</button>
-                </div>
-              </div>
-
-              <div id="m43-split-placeholder" style="text-align:center;color:#64748b;font-size:0.75rem;font-weight:800;padding:18px 8px;border:2px dashed #334155;border-radius:12px;">
-                ${L('Bấm ✂️ Split ở cột 2 để tách các nhánh con ra!', 'Click ✂️ Split in column 2 to separate branches!')}
-              </div>
-            </div>
-
-            <!-- Cột 4: HEAD Output -->
-            <div class="m43-col">
-              <div class="m43-col-label">${L('4. Kết Quả (HEAD)', '4. Output (HEAD)')}</div>
-              <div class="m43-node is-head" id="m43-node-head">
-                <span class="m43-node-tag">HEAD -> release</span>
-                <div class="m43-node-title" id="m43-head-preview">🚗 ${L('Khung Xe Trống', 'Empty Chassis')}</div>
-              </div>
+          <div class="m43-inspector-panel">
+            <div class="m43-inspector-card" id="m43-inspector-card"></div>
+            <div class="m43-terminal" id="m43-terminal">
+              <div class="m43-term-muted"># TrollKit Git Shell v2.43 — ready</div>
+              <div class="m43-term-cmd">$ git status</div>
+              <div>On branch <span class="m43-term-branch">main</span> (HEAD -&gt; 0000a1)</div>
             </div>
           </div>
         </div>
 
         <div class="m43-modal-footer">
-          <button type="button" id="m43-reset-btn" class="tk-btn">${L('↩️ Reset Tree', '↩️ Reset Tree')}</button>
-          <button type="button" id="m43-deploy-btn" class="tk-btn tk-btn-primary">${L('🚀 Merge & Gọi Xe Tới Cổng!', '🚀 Merge & Summon Vehicle!')}</button>
+          <button type="button" id="m43-reset-btn" class="tk-btn">↩️ git reset --hard C0</button>
+          <button type="button" id="m43-deploy-btn" class="tk-btn tk-btn-primary">${L('🚀 git push & Gọi Xe Tới Cổng!', '🚀 git push & Summon Vehicle!')}</button>
         </div>
       </div>
     `;
     ctx.overlay(treeModalEl);
 
     const headBarEl = treeModalEl.querySelector('#m43-head-bar');
-    const graphWrapEl = treeModalEl.querySelector('#m43-graph-wrap');
-    const graphSvgEl = treeModalEl.querySelector('#m43-graph-svg');
-    const headPreviewEl = treeModalEl.querySelector('#m43-head-preview');
-    const splitPlaceholderEl = treeModalEl.querySelector('#m43-split-placeholder');
+    const svgEl = treeModalEl.querySelector('#m43-git-svg');
+    const inspectorEl = treeModalEl.querySelector('#m43-inspector-card');
+    const terminalEl = treeModalEl.querySelector('#m43-terminal');
 
-    const rootNodeEl = treeModalEl.querySelector('#m43-node-root');
-    const vehBundleEl = treeModalEl.querySelector('#m43-node-veh-bundle');
-    const pkgBundleEl = treeModalEl.querySelector('#m43-node-pkg-bundle');
-    const nitroNodeEl = treeModalEl.querySelector('#m43-node-nitro');
-    const taxiNodeEl = treeModalEl.querySelector('#m43-node-taxi');
-    const policeNodeEl = treeModalEl.querySelector('#m43-node-police');
-    const deliveryNodeEl = treeModalEl.querySelector('#m43-node-delivery');
-    const fishNodeEl = treeModalEl.querySelector('#m43-node-fish');
-    const headNodeEl = treeModalEl.querySelector('#m43-node-head');
+    const getCommitById = id => SOURCE_COMMITS.find(c => c.id === id);
 
-    const splitVehBtn = treeModalEl.querySelector('#m43-split-veh');
-    const splitPkgBtn = treeModalEl.querySelector('#m43-split-pkg');
-    const mergeVehBundleBtn = treeModalEl.querySelector('#m43-merge-veh-bundle');
-    const mergePkgBundleBtn = treeModalEl.querySelector('#m43-merge-pkg-bundle');
-    const mergeNitroBtn = treeModalEl.querySelector('#m43-merge-nitro');
-    const mergeTaxiBtn = treeModalEl.querySelector('#m43-merge-taxi');
-    const mergePoliceBtn = treeModalEl.querySelector('#m43-merge-police');
-    const mergeDeliveryBtn = treeModalEl.querySelector('#m43-merge-delivery');
-    const mergeFishBtn = treeModalEl.querySelector('#m43-merge-fish');
-
-    const getEffectiveParts = () => {
-      const parts = new Set();
-      if (merged.has('veh_bundle')) {
-        parts.add('taxi');
-        parts.add('police');
-      }
-      if (merged.has('pkg_bundle')) {
-        parts.add('delivery');
-        parts.add('fish');
-      }
-      ['taxi', 'police', 'delivery', 'fish', 'nitro'].forEach(k => {
-        if (merged.has(k)) parts.add(k);
-      });
-      return parts;
+    const logTerminal = (cmd, output, isWarn = false) => {
+      const cmdLine = document.createElement('div');
+      cmdLine.className = 'm43-term-cmd';
+      cmdLine.textContent = `$ ${cmd}`;
+      const outLine = document.createElement('div');
+      outLine.className = isWarn ? 'm43-term-warn' : 'm43-term-ok';
+      outLine.textContent = output;
+      terminalEl.appendChild(cmdLine);
+      terminalEl.appendChild(outLine);
+      terminalEl.scrollTop = terminalEl.scrollHeight;
     };
 
-    const drawGraphEdges = () => {
-      if (!modalOpen) return;
-      const wRect = graphWrapEl.getBoundingClientRect();
-      if (!wRect.width || !wRect.height) return;
+    const renderGitGraph = () => {
+      const activeParts = getEffectiveParts();
+      const partsSvg = [];
 
-      const anchor = (el, side) => {
-        const r = el.getBoundingClientRect();
-        return {
-          x: (side === 'right' ? r.right : r.left) - wRect.left,
-          y: r.top + r.height / 2 - wRect.top
-        };
-      };
-
-      const curve = (a, b, color, width = 3, dashed = false) => {
-        const dx = Math.max(26, Math.abs(b.x - a.x) * 0.45);
-        const dash = dashed ? 'stroke-dasharray="6 4"' : '';
-        return `<path d="M ${a.x} ${a.y} C ${a.x + dx} ${a.y}, ${b.x - dx} ${b.y}, ${b.x} ${b.y}" fill="none" stroke="${color}" stroke-width="${width}" stroke-linecap="round" ${dash} />`;
-      };
-
-      const paths = [];
-      const rootOut = anchor(rootNodeEl, 'right');
-      const headIn = anchor(headNodeEl, 'left');
-
-      // Root -> bundles/hotfix
-      [vehBundleEl, pkgBundleEl, nitroNodeEl].forEach(el => {
-        paths.push(curve(rootOut, anchor(el, 'left'), '#334155', 2.5));
+      Object.values(LANES).forEach(lane => {
+        const w = lane.label.length * 6.8 + 18;
+        partsSvg.push(`
+          <g>
+            <rect x="${lane.x - w / 2}" y="12" width="${w}" height="22" rx="11" fill="#0f172a" stroke="${lane.color}" stroke-width="2" />
+            <text x="${lane.x}" y="26.5" text-anchor="middle" fill="${lane.color}" font-family="ui-monospace, monospace" font-size="10" font-weight="900">${lane.label}</text>
+          </g>
+        `);
       });
 
-      // Split edges
-      if (splitVeh) {
-        const bOut = anchor(vehBundleEl, 'right');
-        paths.push(curve(bOut, anchor(taxiNodeEl, 'left'), '#facc15', 2.5, true));
-        paths.push(curve(bOut, anchor(policeNodeEl, 'left'), '#f87171', 2.5, true));
-      }
-      if (splitPkg) {
-        const bOut = anchor(pkgBundleEl, 'right');
-        paths.push(curve(bOut, anchor(deliveryNodeEl, 'left'), '#facc15', 2.5, true));
-        paths.push(curve(bOut, anchor(fishNodeEl, 'left'), '#f87171', 2.5, true));
-      }
+      const c0 = getCommitById('c0');
+      const drawBranchCurve = (x1, y1, x2, y2, color) => {
+        const midY = (y1 + y2) / 2;
+        return `<path d="M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}" fill="none" stroke="${color}" stroke-width="4" stroke-linecap="round" />`;
+      };
 
-      // Active merge edges into HEAD
-      const mergeMap = [
-        { key: 'veh_bundle', el: vehBundleEl, color: '#ef4444' },
-        { key: 'pkg_bundle', el: pkgBundleEl, color: '#ef4444' },
-        { key: 'nitro', el: nitroNodeEl, color: '#f97316' },
-        { key: 'taxi', el: taxiNodeEl, color: '#4ade80' },
-        { key: 'police', el: policeNodeEl, color: '#ef4444' },
-        { key: 'delivery', el: deliveryNodeEl, color: '#4ade80' },
-        { key: 'fish', el: fishNodeEl, color: '#ef4444' }
-      ];
-      let hasAnyMerge = false;
-      mergeMap.forEach(({ key, el, color }) => {
-        if (merged.has(key) && el.style.display !== 'none') {
-          hasAnyMerge = true;
-          paths.push(curve(anchor(el, 'right'), headIn, color, 3.5));
-        }
+      partsSvg.push(drawBranchCurve(c0.x, c0.y, LANES['feat/xe'].x, 230, LANES['feat/xe'].color));
+      partsSvg.push(`<line x1="${LANES['feat/xe'].x}" y1="230" x2="${LANES['feat/xe'].x}" y2="132" stroke="${LANES['feat/xe'].color}" stroke-width="4" stroke-linecap="round" />`);
+      partsSvg.push(drawBranchCurve(c0.x, c0.y, LANES['feat/hang'].x, 230, LANES['feat/hang'].color));
+      partsSvg.push(`<line x1="${LANES['feat/hang'].x}" y1="230" x2="${LANES['feat/hang'].x}" y2="132" stroke="${LANES['feat/hang'].color}" stroke-width="4" stroke-linecap="round" />`);
+      partsSvg.push(drawBranchCurve(c0.x, c0.y, LANES['hotfix/nitro'].x, 184, LANES['hotfix/nitro'].color));
+
+      const stepY = mainHistory.length > 3 ? 48 : 62;
+      let prevMainY = c0.y;
+      const mainNodesCoords = [];
+
+      mainHistory.forEach((entry, idx) => {
+        const ny = Math.max(58, c0.y - (idx + 1) * stepY);
+        mainNodesCoords.push({ ...entry, x: LANES.main.x, y: ny });
+        partsSvg.push(`<line x1="${LANES.main.x}" y1="${prevMainY}" x2="${LANES.main.x}" y2="${ny}" stroke="${LANES.main.color}" stroke-width="4.5" stroke-linecap="round" />`);
+        entry.sourceNodes.forEach(src => {
+          const ctrlX = (src.x + LANES.main.x) / 2;
+          partsSvg.push(`<path d="M ${src.x} ${src.y} C ${ctrlX} ${src.y}, ${ctrlX} ${ny}, ${LANES.main.x} ${ny}" fill="none" stroke="${entry.color}" stroke-width="2.6" stroke-dasharray="5 4" opacity="0.88" />`);
+        });
+        prevMainY = ny;
       });
-      if (!hasAnyMerge) {
-        paths.push(curve(rootOut, headIn, '#475569', 2, true));
-      }
 
-      graphSvgEl.setAttribute('viewBox', `0 0 ${wRect.width} ${wRect.height}`);
-      graphSvgEl.innerHTML = paths.join('');
+      SOURCE_COMMITS.forEach(node => {
+        const laneColor = LANES[node.branch].color;
+        const isSeen = inspected.has(node.id);
+        const isSelected = selectedId === node.id;
+        const isPicked = !node.isRoot && activeParts.has(node.part);
+        const centerText = isSeen ? node.icon : '?';
+        const fontSize = isSeen ? '14' : '15';
+
+        partsSvg.push(`
+          <g class="git-node-group" data-commit-id="${node.id}">
+            ${isSelected ? `<circle cx="${node.x}" cy="${node.y}" r="22" fill="none" stroke="#ffffff" stroke-width="2.8" stroke-dasharray="4 3" class="node-selected-halo" />` : ''}
+            <circle class="git-node-circle" cx="${node.x}" cy="${node.y}" r="16" fill="${isSeen ? '#1e293b' : '#0f172a'}" stroke="${laneColor}" stroke-width="4" />
+            <text x="${node.x}" y="${node.y + 5.5}" text-anchor="middle" fill="${isSeen ? '#ffffff' : laneColor}" font-family="'Segoe UI', sans-serif" font-size="${fontSize}" font-weight="900">${centerText}</text>
+            <rect x="${node.x - 24}" y="${node.y + 20}" width="48" height="15" rx="4" fill="#020617" stroke="#334155" stroke-width="1" />
+            <text x="${node.x}" y="${node.y + 30.5}" text-anchor="middle" fill="#cbd5e1" font-family="ui-monospace, monospace" font-size="9" font-weight="700">${node.hash}</text>
+            ${isPicked ? `
+              <circle cx="${node.x + 13}" cy="${node.y - 13}" r="7.5" fill="#22c55e" stroke="#0f172a" stroke-width="2" />
+              <text x="${node.x + 13}" y="${node.y - 9.5}" text-anchor="middle" fill="#0f172a" font-size="9.5" font-weight="900">✓</text>
+            ` : ''}
+          </g>
+        `);
+      });
+
+      mainNodesCoords.forEach(mn => {
+        const iconLabel = mn.type === 'merge' ? '🔀' : '🍒';
+        partsSvg.push(`
+          <g>
+            <circle cx="${mn.x}" cy="${mn.y}" r="14" fill="#0c4a6e" stroke="${LANES.main.color}" stroke-width="3.5" />
+            <text x="${mn.x}" y="${mn.y + 4.5}" text-anchor="middle" font-size="11">${iconLabel}</text>
+            <text x="${mn.x - 20}" y="${mn.y + 3.5}" text-anchor="end" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="8.5" font-weight="800">${mn.hash}</text>
+          </g>
+        `);
+      });
+
+      const headY = mainNodesCoords.length ? mainNodesCoords[mainNodesCoords.length - 1].y : c0.y;
+      partsSvg.push(`
+        <g transform="translate(8, ${headY - 29})">
+          <rect x="0" y="0" width="60" height="17" rx="5" fill="#facc15" stroke="#0f172a" stroke-width="2" />
+          <text x="30" y="11.5" text-anchor="middle" fill="#0f172a" font-family="ui-monospace, monospace" font-size="8.5" font-weight="900">HEAD ▼</text>
+        </g>
+      `);
+
+      svgEl.innerHTML = partsSvg.join('');
     };
 
-    const renderTreeUI = () => {
-      splitPlaceholderEl.style.display = !splitVeh && !splitPkg ? 'block' : 'none';
-
-      vehBundleEl.classList.toggle('is-split', splitVeh);
-      splitVehBtn.style.display = splitVeh ? 'none' : 'inline-block';
-      mergeVehBundleBtn.style.display = splitVeh ? 'none' : 'inline-block';
-      taxiNodeEl.style.display = splitVeh ? 'flex' : 'none';
-      policeNodeEl.style.display = splitVeh ? 'flex' : 'none';
-
-      pkgBundleEl.classList.toggle('is-split', splitPkg);
-      splitPkgBtn.style.display = splitPkg ? 'none' : 'inline-block';
-      mergePkgBundleBtn.style.display = splitPkg ? 'none' : 'inline-block';
-      deliveryNodeEl.style.display = splitPkg ? 'flex' : 'none';
-      fishNodeEl.style.display = splitPkg ? 'flex' : 'none';
-
-      const toggleMergeBtn = (nodeEl, btnEl, key) => {
-        const on = merged.has(key);
-        nodeEl.classList.toggle('is-merged', on);
-        btnEl.classList.toggle('active', on);
-        btnEl.textContent = on ? L('✖ Bỏ Merge', '✖ Unmerge') : '🔀 Merge';
-      };
-
-      toggleMergeBtn(vehBundleEl, mergeVehBundleBtn, 'veh_bundle');
-      toggleMergeBtn(pkgBundleEl, mergePkgBundleBtn, 'pkg_bundle');
-      toggleMergeBtn(nitroNodeEl, mergeNitroBtn, 'nitro');
-      toggleMergeBtn(taxiNodeEl, mergeTaxiBtn, 'taxi');
-      toggleMergeBtn(policeNodeEl, mergePoliceBtn, 'police');
-      toggleMergeBtn(deliveryNodeEl, mergeDeliveryBtn, 'delivery');
-      toggleMergeBtn(fishNodeEl, mergeFishBtn, 'fish');
-
+    const renderHeadBar = () => {
       const parts = getEffectiveParts();
       const chips = [`<span class="m43-chip">🚗 ${L('Khung Xe', 'Chassis')}</span>`];
       if (parts.has('taxi')) chips.push(`<span class="m43-chip good">🚕 ${L('Vỏ Taxi', 'Taxi')}</span>`);
@@ -416,25 +420,82 @@ export const level43 = {
       if (parts.has('fish')) chips.push(`<span class="m43-chip warn">🐟 ${L('Cá Thối', 'Rotten Fish')}</span>`);
       if (parts.has('nitro')) chips.push(`<span class="m43-chip warn">🔥 ${L('Nitro', 'Nitro')}</span>`);
 
-      headBarEl.innerHTML = `<span style="color:#fde047;">HEAD:</span> ${chips.join('<span>+</span>')}`;
+      let previewText = L('🚗 Khung Xe Trống', '🚗 Empty Chassis');
+      if (parts.has('nitro')) previewText = L('🔥 Xe Tên Lửa Nitro', '🔥 Nitro Rocket Car');
+      else if (parts.has('police')) previewText = L('🚓 Xe Cảnh Sát 113', '🚓 113 Police Cruiser');
+      else if (parts.has('fish')) previewText = L('🚛 Xe Chở Cá Thối', '🚛 Rotten Fish Truck');
+      else if (parts.has('taxi') && parts.has('delivery')) previewText = L('🚕 Taxi Giao Hàng (Chuẩn!)', '🚕 Delivery Taxi (Ready!)');
+      else if (parts.has('taxi')) previewText = L('🚕 Taxi Thường', '🚕 Passenger Taxi');
+      else if (parts.has('delivery')) previewText = L('📦 Xe Ba Gác Chở Hàng', '📦 Cargo Pushcart');
 
-      if (parts.has('nitro')) {
-        headPreviewEl.textContent = L('🔥 Xe Tên Lửa Nitro', '🔥 Nitro Rocket Car');
-      } else if (parts.has('police')) {
-        headPreviewEl.textContent = L('🚓 Xe Cảnh Sát Tuần Tra', '🚓 Police Patrol Car');
-      } else if (parts.has('fish')) {
-        headPreviewEl.textContent = L('🚛 Xe Chở Cá Thối', '🚛 Rotten Fish Truck');
-      } else if (parts.has('taxi') && parts.has('delivery')) {
-        headPreviewEl.textContent = L('🚕 Taxi Giao Hàng (Chuẩn!)', '🚕 Delivery Taxi (Ready!)');
-      } else if (parts.has('taxi')) {
-        headPreviewEl.textContent = L('🚕 Taxi Chở Khách Thường', '🚕 Passenger Taxi');
-      } else if (parts.has('delivery')) {
-        headPreviewEl.textContent = L('📦 Xe Ba Gác Chở Hàng', '📦 Cargo Cart');
-      } else {
-        headPreviewEl.textContent = L('🚗 Khung Xe Trống', '🚗 Empty Chassis');
+      headBarEl.innerHTML = `
+        <div class="m43-head-chips">
+          <span class="m43-head-label">HEAD:</span>
+          ${chips.join('<span class="m43-head-plus">+</span>')}
+        </div>
+        <div class="m43-head-preview-badge">${previewText}</div>
+      `;
+    };
+
+    const renderInspector = () => {
+      if (!selectedId) {
+        inspectorEl.innerHTML = `
+          <div class="m43-insp-empty">
+            <div class="m43-insp-empty-icon">🔍</div>
+            <div class="m43-insp-empty-title">Commit Inspector</div>
+            <p class="m43-insp-empty-desc">
+              ${L('👈 Bấm vào 1 hình tròn commit trên cây Git để soi code bên trong!', '👈 Click any commit circle on the Git graph to inspect its code!')}
+            </p>
+          </div>
+        `;
+        return;
       }
 
-      requestAnimationFrame(drawGraphEdges);
+      const node = getCommitById(selectedId);
+      const lane = LANES[node.branch];
+      const activeParts = getEffectiveParts();
+      const alreadyPicked = !node.isRoot && activeParts.has(node.part);
+      const alreadyMergedAll = node.isTip && node.branchParts.every(p => activeParts.has(p));
+
+      inspectorEl.innerHTML = `
+        <div class="m43-insp-body">
+          <div class="m43-insp-top">
+            <span class="m43-insp-branch" style="color:${lane.color};border-color:${lane.color};">${node.branch}</span>
+            <span class="m43-insp-hash">commit <strong>${node.hash}</strong></span>
+          </div>
+          <div class="m43-insp-title">${node.title}</div>
+          <div class="m43-insp-meta">
+            <span>👤 <strong>${node.author}</strong></span>
+            <span>🕒 ${node.time}</span>
+          </div>
+          <div class="m43-diff-box">
+            <div class="m43-diff-head">Files changed (+${node.diffs.length}):</div>
+            ${node.diffs.map(d => `<div>${d}</div>`).join('')}
+          </div>
+        </div>
+        <div class="m43-action-row">
+          ${node.isRoot ? `
+            <div class="m43-root-note">
+              ${L('🏁 Đây là commit gốc C0 trên nhánh main', '🏁 Base commit C0 on main branch')}
+            </div>
+          ` : `
+            <button type="button" id="m43-btn-cherry" class="m43-git-btn cherry" ${alreadyPicked ? 'disabled' : ''}>
+              ${alreadyPicked ? L('✅ Đã có trên main', '✅ Already on main') : `🍒 git cherry-pick ${node.hash}`}
+            </button>
+            ${node.isTip ? `
+              <button type="button" id="m43-btn-merge" class="m43-git-btn merge" ${alreadyMergedAll ? 'disabled' : ''}>
+                ${alreadyMergedAll ? L('✅ Đã merge nhánh', '✅ Branch merged') : `🔀 git merge ${node.branch}`}
+              </button>
+            ` : ''}
+          `}
+        </div>
+      `;
+    };
+
+    const renderGraphUI = () => {
+      renderGitGraph();
+      renderHeadBar();
+      renderInspector();
     };
 
     const syncOverlays = () => {
@@ -453,8 +514,6 @@ export const level43 = {
       const bp = worldToStage(stageEl, 675, 520);
       prankBoxEl.style.left = `${Math.round(bp.x)}px`;
       prankBoxEl.style.top = `${Math.round(bp.y)}px`;
-
-      if (modalOpen) drawGraphEdges();
     };
 
     ctx.onCleanup(() => {
@@ -467,14 +526,14 @@ export const level43 = {
     syncOverlays();
 
     // ---------------------------------------------------------------------
-    // TƯƠNG TÁC MODAL GIT TREE
+    // TƯƠNG TÁC MODAL GIT GRAPH (CHERRY-PICK & MERGE)
     // ---------------------------------------------------------------------
     const openModal = () => {
       if (ctx.isFinished() || deployed) return;
       sfx.click();
       modalOpen = true;
       treeModalEl.classList.add('show');
-      renderTreeUI();
+      renderGraphUI();
     };
 
     const closeModal = () => {
@@ -493,49 +552,77 @@ export const level43 = {
       closeModal();
     });
 
-    ctx.on(splitVehBtn, 'click', e => {
+    ctx.on(svgEl, 'click', e => {
+      const g = e.target.closest?.('.git-node-group');
+      if (!g) return;
       e.stopPropagation();
-      if (splitVeh) return;
-      sfx.combine();
-      splitVeh = true;
-      merged.delete('veh_bundle');
-      renderTreeUI();
+      const cid = g.dataset.commitId;
+      if (!cid) return;
+      sfx.click();
+      selectedId = cid;
+      inspected.add(cid);
+      renderGraphUI();
     });
 
-    ctx.on(splitPkgBtn, 'click', e => {
-      e.stopPropagation();
-      if (splitPkg) return;
-      sfx.combine();
-      splitPkg = true;
-      merged.delete('pkg_bundle');
-      renderTreeUI();
-    });
-
-    const bindMergeToggle = (btnEl, key) => {
-      ctx.on(btnEl, 'click', e => {
+    ctx.on(inspectorEl, 'click', e => {
+      const cherryBtn = e.target.closest?.('#m43-btn-cherry');
+      if (cherryBtn && !cherryBtn.disabled) {
         e.stopPropagation();
+        const node = getCommitById(selectedId);
+        if (!node || node.isRoot) return;
+        const lane = LANES[node.branch];
+        const newHash = Math.random().toString(16).slice(2, 8);
+        mainHistory.push({
+          hash: newHash,
+          parts: [node.part],
+          type: 'cherry',
+          color: lane.color,
+          sourceNodes: [node]
+        });
         sfx.blip();
-        if (merged.has(key)) merged.delete(key);
-        else merged.add(key);
-        renderTreeUI();
-      });
-    };
+        logTerminal(`git cherry-pick ${node.hash}`, `[main ${newHash}] ${node.title}`);
+        renderGraphUI();
+        return;
+      }
 
-    bindMergeToggle(mergeVehBundleBtn, 'veh_bundle');
-    bindMergeToggle(mergePkgBundleBtn, 'pkg_bundle');
-    bindMergeToggle(mergeNitroBtn, 'nitro');
-    bindMergeToggle(mergeTaxiBtn, 'taxi');
-    bindMergeToggle(mergePoliceBtn, 'police');
-    bindMergeToggle(mergeDeliveryBtn, 'delivery');
-    bindMergeToggle(mergeFishBtn, 'fish');
+      const mergeBtn = e.target.closest?.('#m43-btn-merge');
+      if (mergeBtn && !mergeBtn.disabled) {
+        e.stopPropagation();
+        const node = getCommitById(selectedId);
+        if (!node || !node.isTip) return;
+        const lane = LANES[node.branch];
+        const newHash = Math.random().toString(16).slice(2, 8);
+        const srcNodes = SOURCE_COMMITS.filter(c => c.branch === node.branch);
+        mainHistory.push({
+          hash: newHash,
+          parts: [...node.branchParts],
+          type: 'merge',
+          color: lane.color,
+          sourceNodes: srcNodes
+        });
+        sfx.combine();
+        logTerminal(
+          `git merge ${node.branch}`,
+          L(
+            `Merge branch '${node.branch}' into main (${newHash}) — gộp ${node.branchParts.length} commit!`,
+            `Merge branch '${node.branch}' into main (${newHash}) — merged ${node.branchParts.length} commits!`
+          ),
+          true
+        );
+        renderGraphUI();
+      }
+    });
 
     ctx.on(treeModalEl.querySelector('#m43-reset-btn'), 'click', e => {
       e.stopPropagation();
       sfx.click();
-      splitVeh = false;
-      splitPkg = false;
-      merged.clear();
-      renderTreeUI();
+      mainHistory = [];
+      terminalEl.innerHTML = `
+        <div class="m43-term-muted"># TrollKit Git Shell v2.43 — reset</div>
+        <div class="m43-term-cmd">$ git reset --hard 0000a1</div>
+        <div class="m43-term-ok">${L('HEAD is now at 0000a1 init: Khung xe cơ bản', 'HEAD is now at 0000a1 init: Base vehicle chassis')}</div>
+      `;
+      renderGraphUI();
     });
 
     // ---------------------------------------------------------------------
@@ -797,8 +884,8 @@ export const level43 = {
           ctx.win(
             L('🎉 QUA MÀN 43!', '🎉 LEVEL 43 CLEARED!'),
             L(
-              'Tách sạch nhánh lỗi rồi gọi đúng Taxi Giao Hàng — dụ Thầy tự mở cổng ký nhận hộp hề lò xo 🤡',
-              'Split out the buggy branches to summon a Delivery Taxi — baiting The Principal into a prank parcel 🤡'
+              'Cherry-pick chuẩn 2 commit sạch (f1a2c3 + d4e5f6) né hết commit bẫy — dụ Thầy tự mở cổng ký nhận hộp hề lò xo 🤡',
+              'Cherry-picked ONLY the 2 clean commits (f1a2c3 + d4e5f6) — baiting The Principal into a prank parcel 🤡'
             )
           );
         });
@@ -818,49 +905,49 @@ export const level43 = {
           await ctx.wait(650);
           ctx.lose(
             L('🔥 MERGE NHÁNH NITRO QUÁ LỐ!', '🔥 OVERPOWERED NITRO MERGE!'),
-            L('Gắn nhánh 🔥 Tên Lửa Nitro làm xe bay tốc độ bàn thờ xuyên qua cổng luôn — không phanh kịp 🤡🚀', 'Merging 🔥 Nitro Rocket sent the vehicle blasting past the gate at Mach 5 🤡🚀')
+            L('Lấy nhầm commit 🔥 Tên Lửa Nitro làm xe bay tốc độ bàn thờ xuyên qua cổng luôn — không phanh kịp 🤡🚀', 'Picking 🔥 Nitro Rocket sent the vehicle blasting past the gate at Mach 5 🤡🚀')
           );
         } else if (kind === 'police') {
           police.setVisible(true);
           police.setMood('shock', L('Ai gọi xe 113 tới cổng trường gây rối trật tự vậy?! Tịch thu laptop!! 🚓🚨', 'Who summoned a 113 police cruiser to the school gate?! Laptop confiscated!! 🚓🚨'));
-          teo.setMood('cry', L('Á em quên Split nhánh 🚨 Còi Cảnh Sát ra mất tiêu 😭', 'Oops I forgot to Split out 🚨 Police Siren 😭'));
+          teo.setMood('cry', L('Á lỡ Merge cả nhánh dính 🚨 Còi Cảnh Sát mất tiêu 😭', 'Oops I merged the whole branch with 🚨 Police Siren 😭'));
           await ctx.wait(1100);
           ctx.lose(
             L('🚓 MERGE NHẦM CÒI CẢNH SÁT!', '🚓 MERGED THE POLICE SIREN!'),
-            L('Chưa Split bỏ 🚨 Còi Cảnh Sát khỏi feat/phuong-tien mà đã Merge — triệu hồi thẳng Chú Công An tới hốt luôn 🤡🚓', 'Forgot to Split 🚨 Police Siren out of feat/phuong-tien before Merging—summoned Traffic Police straight to the gate 🤡🚓')
+            L('Lười bấm 🔀 Merge cả nhánh feat/xe thay vì Cherry-pick lẻ — dính commit 999bad triệu hồi thẳng Chú Công An tới hốt luôn 🤡🚓', 'Merged the whole feat/xe branch instead of cherry-picking—dragged in 999bad and summoned Traffic Police to the gate 🤡🚓')
           );
         } else if (kind === 'fish_truck') {
           await ctx.shakeStage(320);
           principal.setMood('rage', L('ỌE!! XE CÁ MẮM THỐI Ở ĐÂU CHUI TỚI CỔNG TRƯỜNG VẬY?! ĐUỔI NGAY!! 🤢🤬', 'BLEH!! WHO ORDERED A ROTTEN FISH TRUCK TO THE GATE?! EXPELLED!! 🤢🤬'));
-          teo.setMood('cry', L('Quên Split nhánh 🐟 Cá Mắm Thối ra rồi... thúi quá 😭🐟', 'Forgot to Split out 🐟 Rotten Fish... so stinky 😭🐟'));
+          teo.setMood('cry', L('Lỡ Merge cả nhánh dính 🐟 Cá Mắm Thối rồi... thúi quá 😭🐟', 'Merged the whole branch with 🐟 Rotten Fish... so stinky 😭🐟'));
           await ctx.wait(1100);
           ctx.lose(
             L('🐟 MERGE DÍNH CÁ MẮM THỐI!', '🐟 ROTTEN FISH MERGE CONFLICT!'),
-            L('Chưa Split nhánh 🐟 Cá Mắm Thối ra khỏi feat/don-hang — xe bốc mùi hủy diệt làm Thầy nổi điên luôn 🤡🤢', 'Forgot to Split 🐟 Rotten Fish out of feat/don-hang—the toxic stench enraged The Principal 🤡🤢')
+            L('Lười bấm 🔀 Merge cả nhánh feat/hang nên dính commit 666thoi — xe bốc mùi hủy diệt làm Thầy nổi điên luôn 🤡🤢', 'Merged all of feat/hang—commit 666thoi filled the gate with toxic stench and enraged The Principal 🤡🤢')
           );
         } else if (kind === 'plain_taxi') {
           principal.setMood('rage', L('Taxi chở khách thường không có hàng gì giao hết! Đi ra chỗ khác đậu!! 🚕📏', 'Regular passenger taxi with zero deliveries! Clear out of the gate!! 🚕📏'));
-          teo.setMood('cry', L('Ủa quên Merge thêm 📦 Thùng Giao Hàng mất rồi 😭', 'Oops, forgot to Merge 📦 Delivery Box 😭'));
+          teo.setMood('cry', L('Ủa quên Cherry-pick thêm 📦 Thùng Giao Hàng mất rồi 😭', 'Oops, forgot to cherry-pick 📦 Delivery Box 😭'));
           await ctx.wait(1000);
           ctx.lose(
-            L('🚕 THIẾU NHÁNH GIAO HÀNG!', '🚕 MISSING DELIVERY BRANCH!'),
-            L('Mới Merge có 🚕 Vỏ Taxi thôi chứ thiếu 📦 Thùng Giao Hàng — không đủ đồ chơi khăm Thầy mở cổng 🤡', 'You Merged 🚕 Taxi without 📦 Delivery Box—nothing to trick The Principal into opening the gate 🤡')
+            L('🚕 THIẾU COMMIT GIAO HÀNG!', '🚕 MISSING DELIVERY COMMIT!'),
+            L('Mới lấy 🚕 Vỏ Taxi thôi chứ thiếu 📦 Thùng Giao Hàng (d4e5f6) — không đủ đồ chơi khăm Thầy mở cổng 🤡', 'Picked 🚕 Taxi without 📦 Delivery Box (d4e5f6)—nothing to trick The Principal into opening the gate 🤡')
           );
         } else if (kind === 'cart') {
           principal.setMood('rage', L('Xe ba gác cồng kềnh thế này không phải đơn giao hàng của thầy! Về nhà!! 📦📏', 'A bulky pushcart is NOT my delivery! Go home!! 📦📏'));
-          teo.setMood('cry', L('Thiếu mất nhánh 🚕 Vỏ Taxi Vàng rồi 😭', 'Missing the 🚕 Yellow Taxi branch 😭'));
+          teo.setMood('cry', L('Thiếu mất commit 🚕 Vỏ Taxi Vàng rồi 😭', 'Missing the 🚕 Yellow Taxi commit 😭'));
           await ctx.wait(1000);
           ctx.lose(
-            L('📦 THIẾU NHÁNH TAXI!', '📦 MISSING TAXI BRANCH!'),
-            L('Mới Merge 📦 Thùng Giao Hàng mà quên Merge 🚕 Vỏ Taxi Vàng — Thầy không cho đậu trước cổng đâu 🤡', 'Merged 📦 Delivery Box without 🚕 Yellow Taxi—rejected at the gate 🤡')
+            L('📦 THIẾU COMMIT TAXI!', '📦 MISSING TAXI COMMIT!'),
+            L('Mới lấy 📦 Thùng Giao Hàng mà quên cherry-pick 🚕 Vỏ Taxi Vàng (f1a2c3) — Thầy không cho đậu trước cổng đâu 🤡', 'Picked 📦 Delivery Box without 🚕 Yellow Taxi (f1a2c3)—rejected at the gate 🤡')
           );
         } else {
           principal.setMood('rage', L('Đẩy cái khung xe trống trơn tới cổng trường phá rối hả?! Cút ngay!! 📏', 'Pushing an empty metal frame to the school gate?! Get out!! 📏'));
-          teo.setMood('cry', L('Chưa Merge nhánh nào đã bấm Deploy rồi 😭', 'Hit Deploy before Merging anything 😭'));
+          teo.setMood('cry', L('Chưa cherry-pick commit nào đã bấm Push rồi 😭', 'Hit Push before picking anything 😭'));
           await ctx.wait(1000);
           ctx.lose(
-            L('⚠️ TREE TRỐNG RỖNG!', '⚠️ EMPTY MERGE TREE!'),
-            L('Chưa Merge nhánh nào hết mà đã gọi xe — triệu hồi ra đúng cái khung sắt trống trơn 🤡', 'Deployed without Merging any branches—summoned a bare metal frame 🤡')
+            L('⚠️ TREE TRỐNG RỖNG!', '⚠️ EMPTY GIT MAIN!'),
+            L('Chưa cherry-pick commit nào hết mà đã gọi xe — triệu hồi ra đúng cái khung sắt trống trơn 🤡', 'Pushed without picking any commits—summoned a bare metal frame 🤡')
           );
         }
       });
@@ -914,7 +1001,7 @@ export const level43 = {
 
     teo.onClick(() => {
       if (ctx.isFinished() || deployed) return;
-      teo.say(L('Bấm 💻 Laptop trên bàn gỗ cạnh mình để hack Git Tree, tách nhánh lỗi rồi Merge ra 🚕 Taxi Giao Hàng dụ Thầy mở cổng nhé!', 'Click the 💻 Laptop on the desk beside me to hack the Git Tree, split buggy branches, and merge a 🚕 Delivery Taxi!'));
+      teo.say(L('Bấm 💻 Laptop trên bàn gỗ cạnh mình để mở Git Graph, cherry-pick đúng commit sạch tạo 🚕 Taxi Giao Hàng dụ Thầy mở cổng nhé!', 'Click the 💻 Laptop on the desk beside me to open the Git Graph, cherry-pick the clean commits into a 🚕 Delivery Taxi!'));
     });
 
     ctx.scene.hotspot('#rules-board').onClick(() => {
