@@ -4,7 +4,7 @@ import { schoolStreetScene } from './assets/schoolStreetScene.js';
 import { oppositeStreetScene } from './assets/oppositeStreetScene.js';
 import { roadCrossingScene } from './assets/roadCrossingScene.js';
 import { teoBedroomScene } from './assets/teoBedroomScene.js';
-import { teoActor, principalActor, guardActor, authorFoxActor } from './assets/actors.js';
+import { registerCoreActors } from './assets/actors/index.js';
 import { registerSchoolNPCs } from './assets/npcsAdapter.js';
 
 import { level0 } from './levels/level0/level0.js';
@@ -263,11 +263,9 @@ engine
   .registerScene('school_street', schoolStreetScene)
   .registerScene('opposite_street', oppositeStreetScene)
   .registerScene('road_crossing', roadCrossingScene)
-  .registerScene('teo_bedroom', teoBedroomScene)
-  .registerActor('teo', teoActor)
-  .registerActor('principal', principalActor)
-  .registerActor('guard', guardActor)
-  .registerActor('author_fox', authorFoxActor);
+  .registerScene('teo_bedroom', teoBedroomScene);
+
+registerCoreActors(engine);
 
 registerSchoolNPCs(engine);
 
