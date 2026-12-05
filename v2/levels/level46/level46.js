@@ -1,4 +1,4 @@
-import { worldToStage } from '../assets/roadCrossingGame.js';
+import { worldToStage } from '../../assets/roadCrossingGame.js';
 
 export const level46 = {
   id: 'level_46',

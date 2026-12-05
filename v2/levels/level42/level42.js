@@ -1,4 +1,4 @@
-import { createRoadCrossingController, getBackdropMetrics } from '../assets/roadCrossingGame.js';
+import { createRoadCrossingController, getBackdropMetrics } from '../../assets/roadCrossingGame.js';
 
 export const level42 = {
   id: 'level_42',

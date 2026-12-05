@@ -1410,7 +1410,6 @@ export class GameEngine {
     this._runTrusted(() => {
       this._cleanupActiveLevel();
       this._currentIndex = idx;
-      this._finished = false;
       if (this._stageEl && levelDef?.id) {
         this._stageEl.dataset.level = levelDef.id;
       }
@@ -1430,6 +1429,7 @@ export class GameEngine {
   }
 
   _loadLevelInternal(idx) {
+    this._finished = false;
     const levelDef = this._levels[idx];
     const timeline = new Timeline();
     this._activeTimeline = timeline;
@@ -1560,7 +1560,7 @@ export class GameEngine {
         this.#hideHintVisuals();
         this.inventory.clearSelection();
       },
-      isFinished: () => this._finished,
+      isFinished: () => this._finished || timeline.signal.aborted,
       shakeStage: async (duration = 380) => {
         this._stageEl.classList.remove('tk-shake');
         void this._stageEl.offsetWidth;

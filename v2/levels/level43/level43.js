@@ -1,4 +1,4 @@
-import { getBackdropMetrics, worldToStage } from '../assets/roadCrossingGame.js';
+import { getBackdropMetrics, worldToStage } from '../../assets/roadCrossingGame.js';
 
 export const level43 = {
   id: 'level_43',
