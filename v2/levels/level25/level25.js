@@ -1,3 +1,5 @@
+import { showDebugInspectBox, spawnPoofBadge } from '../../shared/ui.js';
+
 export const level25 = {
   id: 'level_25',
   category: 'meta',
@@ -423,35 +425,23 @@ export const level25 = {
             await ctx.wait(1100);
 
             const gateEl = backdropEl.querySelector('#gate-doors');
-            let inspectEl = null;
-            if (gateEl) {
-              const gRect = gateEl.getBoundingClientRect();
-              const sRect = stageEl.getBoundingClientRect();
-              inspectEl = document.createElement('div');
-              inspectEl.id = 'debug-inspect-box';
-              inspectEl.style.left = `${Math.round(gRect.left - sRect.left - 6)}px`;
-              inspectEl.style.top = `${Math.round(gRect.top - sRect.top - 6)}px`;
-              inspectEl.style.width = `${Math.round(gRect.width + 12)}px`;
-              inspectEl.style.height = `${Math.round(gRect.height + 12)}px`;
-              inspectEl.innerHTML = `<span class="debug-inspect-tag">&lt;g id="gate-doors"&gt; 🗑️ Delete</span>`;
-              ctx.overlay(inspectEl);
-            }
+            const inspectBox = gateEl
+              ? showDebugInspectBox(ctx, {
+                  targetEl: gateEl,
+                  tagHtml: '&lt;g id="gate-doors"&gt; 🗑️ Delete'
+                })
+              : null;
 
             fox.setMood('caught', L('Chắc kẹt ở #gate-doors rồi... xóa tạm cái cổng ra test flow xem sao 🦊⌨️', 'Probably stuck on #gate-doors... let me delete the gate temporarily to test the flow 🦊⌨️'));
             await ctx.wait(1250);
 
             sfx.zap();
             ctx.shakeStage(260);
-            if (inspectEl) inspectEl.classList.add('deleting');
+            inspectBox?.triggerDelete();
             if (gateEl) gateEl.remove();
 
-            if (inspectEl) {
-              const poof = document.createElement('div');
-              poof.className = 'debug-poof-badge';
-              poof.textContent = '💨 DELETED!';
-              poof.style.left = `${parseFloat(inspectEl.style.left) + parseFloat(inspectEl.style.width) / 2}px`;
-              poof.style.top = `${parseFloat(inspectEl.style.top) + parseFloat(inspectEl.style.height) / 2}px`;
-              ctx.overlay(poof);
+            if (inspectBox) {
+              spawnPoofBadge(ctx, { inspectBox });
             }
 
             await ctx.wait(350);

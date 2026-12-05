@@ -1,3 +1,5 @@
+import { createSceneSwitchBtn } from '../../shared/ui.js';
+
 export const level21 = {
   id: 'level_21',
   category: 'craft',
@@ -183,12 +185,45 @@ export const level21 = {
     });
 
     // Nút chuyển map: Ở Cổng Trường nằm bên TRÁI UI -> sang Phố Cổng Trường; ở Phố nằm bên PHẢI -> về Cổng Trường
-    const switchBtn = document.createElement('button');
-    switchBtn.id = 'scene-switch-btn';
-    switchBtn.type = 'button';
-    switchBtn.className = 'is-left';
-    switchBtn.textContent = L('⬅️ Phố Cổng Trường', '⬅️ School Street');
-    ctx.overlay(switchBtn);
+    const switchBtnCtrl = createSceneSwitchBtn(ctx, {
+      className: 'is-left',
+      initialText: L('⬅️ Phố Cổng Trường', '⬅️ School Street'),
+      onClick: () => {
+        sfx.click();
+        currentScene = currentScene === 'front' ? 'street' : 'front';
+
+        if (currentScene === 'street') {
+          ctx.setScene('school_street');
+          ctx.scene.setState('copierRunning', false);
+          switchBtnCtrl.setState(L('➡️ Về Cổng Trường', '➡️ Back to School Gate'), {
+            left: false,
+            streetReturn: true
+          });
+          wireStreetScene();
+          teo.setMood(
+            'confused',
+            copied100
+              ? L('Photo xong rồi, về Cổng Trường nộp Thầy thôi!', 'Copies are done! Back to the School Gate to submit!')
+              : L('Phố Cổng Trường đông vui ghê! Cybernet, Tiệm Photo, Nhà Sách, Xiên Que đủ cả 👀', 'School Street is lively! Cybernet, Copy Shop, Bookstore, Street Skewers—everything\'s here 👀')
+          );
+        } else {
+          ctx.setScene('school_front');
+          ctx.scene.setState('gateOpen', false);
+          switchBtnCtrl.setState(L('⬅️ Phố Cổng Trường', '⬅️ School Street'), {
+            left: true,
+            streetReturn: false
+          });
+          wireFrontScene();
+          teo.setMood(
+            copied100 ? 'troll' : 'confused',
+            copied100
+              ? L('Đủ 100 tờ rồi, đưa cho Thầy Hiệu Trưởng thôi! 📚🤡', 'Got all 100 sheets—time to hand them to The Principal! 📚🤡')
+              : L('Quay lại Cổng Trường rồi!', 'Back at the School Gate!')
+          );
+        }
+      }
+    });
+    const switchBtn = switchBtnCtrl.el;
 
     // Tương tác với Thầy Hiệu Trưởng (gắn 1 lần trên actor)
     principal.onClick(() => {
@@ -452,42 +487,5 @@ export const level21 = {
     }
 
     wireFrontScene();
-
-    // Chuyển qua lại Cổng Trường <-> Phố Cổng Trường (bên tay trái UI)
-    ctx.on(switchBtn, 'click', e => {
-      e.stopPropagation();
-      if (ctx.isFinished()) return;
-
-      sfx.click();
-      currentScene = currentScene === 'front' ? 'street' : 'front';
-
-      if (currentScene === 'street') {
-        ctx.setScene('school_street');
-        ctx.scene.setState('copierRunning', false);
-        switchBtn.classList.remove('is-left');
-        switchBtn.classList.add('is-street-return');
-        switchBtn.textContent = L('➡️ Về Cổng Trường', '➡️ Back to School Gate');
-        wireStreetScene();
-        teo.setMood(
-          'confused',
-          copied100
-            ? L('Photo xong rồi, về Cổng Trường nộp Thầy thôi!', 'Copies are done! Back to the School Gate to submit!')
-            : L('Phố Cổng Trường đông vui ghê! Cybernet, Tiệm Photo, Nhà Sách, Xiên Que đủ cả 👀', 'School Street is lively! Cybernet, Copy Shop, Bookstore, Street Skewers—everything\'s here 👀')
-        );
-      } else {
-        ctx.setScene('school_front');
-        ctx.scene.setState('gateOpen', false);
-        switchBtn.classList.remove('is-street-return');
-        switchBtn.classList.add('is-left');
-        switchBtn.textContent = L('⬅️ Phố Cổng Trường', '⬅️ School Street');
-        wireFrontScene();
-        teo.setMood(
-          copied100 ? 'troll' : 'confused',
-          copied100
-            ? L('Đủ 100 tờ rồi, đưa cho Thầy Hiệu Trưởng thôi! 📚🤡', 'Got all 100 sheets—time to hand them to The Principal! 📚🤡')
-            : L('Quay lại Cổng Trường rồi!', 'Back at the School Gate!')
-        );
-      }
-    });
   }
 };

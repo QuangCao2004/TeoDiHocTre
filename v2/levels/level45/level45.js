@@ -1,4 +1,5 @@
 import { createRoadCrossingController, getBackdropMetrics, worldToStage } from '../../assets/roadCrossingGame.js';
+import { createSceneSwitchBtn } from '../../shared/ui.js';
 
 export const level45 = {
   id: 'level_45',
@@ -157,18 +158,35 @@ export const level45 = {
     // ---------------------------------------------------------------------
     // OVERLAYS: Nút Phố Cổng Trường, Nút Qua Đường, Biển Bảo Trì Net, Xe Buýt & HUD
     // ---------------------------------------------------------------------
-    const switchBtn = document.createElement('button');
-    switchBtn.id = 'scene-switch-btn';
-    switchBtn.className = 'tk-scene-nav-btn is-left';
-    switchBtn.type = 'button';
-    switchBtn.textContent = L('⬅️ Phố Cổng Trường', '⬅️ School Street');
-    ctx.overlay(switchBtn);
+    const switchBtnCtrl = createSceneSwitchBtn(ctx, {
+      className: 'tk-scene-nav-btn is-left',
+      initialText: L('⬅️ Phố Cổng Trường', '⬅️ School Street'),
+      onClick: () => {
+        if (busy || crossingCtrl.isActive()) return;
+        sfx.click();
+        if (currentScene === 'front') {
+          wireStreetScene();
+        } else if (currentScene === 'street') {
+          wireFrontScene();
+        }
+      }
+    });
+    const switchBtn = switchBtnCtrl.el;
 
-    const crossBtn = document.createElement('button');
-    crossBtn.id = 'm41-cross-btn';
-    crossBtn.type = 'button';
-    crossBtn.textContent = L('⬇️ Băng Qua Đường', '⬇️ Cross the Street');
-    ctx.overlay(crossBtn);
+    const crossBtnCtrl = createSceneSwitchBtn(ctx, {
+      id: 'm41-cross-btn',
+      initialText: L('⬇️ Băng Qua Đường', '⬇️ Cross the Street'),
+      onClick: () => {
+        if (busy || crossingCtrl.isActive()) return;
+        sfx.click();
+        if (currentScene === 'front') {
+          startRoadCrossing('to_opposite');
+        } else if (currentScene === 'opposite') {
+          startRoadCrossing('to_front');
+        }
+      }
+    });
+    const crossBtn = crossBtnCtrl.el;
 
     const netClosedEl = document.createElement('div');
     netClosedEl.id = 'm45-cybernet-closed';
@@ -434,8 +452,7 @@ export const level45 = {
       if (signH) signH.style.opacity = pickedLadder ? '0' : '1';
 
       switchBtn.style.display = 'inline-flex';
-      switchBtn.className = 'tk-scene-nav-btn is-left';
-      switchBtn.textContent = L('⬅️ Phố Cổng Trường', '⬅️ School Street');
+      switchBtnCtrl.setState(L('⬅️ Phố Cổng Trường', '⬅️ School Street'), { left: true });
 
       crossBtn.style.display = 'inline-flex';
       crossBtn.textContent = L('⬇️ Băng Qua Đường', '⬇️ Cross the Street');
@@ -554,8 +571,7 @@ export const level45 = {
       teo.setPos({ left: '84%', bottom: '13%', zIndex: 10 });
 
       switchBtn.style.display = 'inline-flex';
-      switchBtn.className = 'tk-scene-nav-btn is-right is-street-return';
-      switchBtn.textContent = L('➡️ Cổng Trường', '➡️ School Gate');
+      switchBtnCtrl.setState(L('➡️ Cổng Trường', '➡️ School Gate'), { right: true, streetReturn: true });
 
       crossBtn.style.display = 'none';
       syncOverlays();
@@ -854,28 +870,6 @@ export const level45 = {
         }
       });
     };
-
-    ctx.on(switchBtn, 'click', e => {
-      e.stopPropagation();
-      if (ctx.isFinished() || busy || crossingCtrl.isActive()) return;
-      sfx.click();
-      if (currentScene === 'front') {
-        wireStreetScene();
-      } else if (currentScene === 'street') {
-        wireFrontScene();
-      }
-    });
-
-    ctx.on(crossBtn, 'click', e => {
-      e.stopPropagation();
-      if (ctx.isFinished() || busy || crossingCtrl.isActive()) return;
-      sfx.click();
-      if (currentScene === 'front') {
-        startRoadCrossing('to_opposite');
-      } else if (currentScene === 'opposite') {
-        startRoadCrossing('to_front');
-      }
-    });
 
     wireFrontScene();
   }

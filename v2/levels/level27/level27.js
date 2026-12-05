@@ -1,3 +1,5 @@
+import { showDebugInspectBox, spawnPoofBadge } from '../../shared/ui.js';
+
 export const level27 = {
   id: 'level_27',
   styles: [new URL('./level27.css', import.meta.url).href],
@@ -403,16 +405,10 @@ export const level27 = {
             await fox.fadeIn(350);
             await ctx.wait(1050);
 
-            const tRect = teo.el.getBoundingClientRect();
-            const sRect = stageEl.getBoundingClientRect();
-            const inspectEl = document.createElement('div');
-            inspectEl.id = 'debug-inspect-box';
-            inspectEl.style.left = `${Math.round(tRect.left - sRect.left - 6)}px`;
-            inspectEl.style.top = `${Math.round(tRect.top - sRect.top - 6)}px`;
-            inspectEl.style.width = `${Math.round(tRect.width + 12)}px`;
-            inspectEl.style.height = `${Math.round(tRect.height + 12)}px`;
-            inspectEl.innerHTML = `<span class="debug-inspect-tag">&lt;div class="tk-actor-teo"&gt; 🗑️ Delete</span>`;
-            ctx.overlay(inspectEl);
+            const inspectBox = showDebugInspectBox(ctx, {
+              targetEl: teo.el,
+              tagHtml: '&lt;div class="tk-actor-teo"&gt; 🗑️ Delete'
+            });
 
             fox.setMood('caught', L('Khoan để tui xóa đại một node ra debug coi kẹt chỗ nào... 🦊⌨️', 'Hold on, let me delete a random node to see where it\'s stuck... 🦊⌨️'));
             teo.setMood('panic', L('Khoan đã anh Cáo!! Sao cái khung chọn nó lại bọc lên người em vậy?! 😱', 'Wait Mr. Fox!! Why is that selection box around ME?! 😱'));
@@ -420,15 +416,10 @@ export const level27 = {
 
             sfx.zap();
             ctx.shakeStage(260);
-            inspectEl.classList.add('deleting');
+            inspectBox.triggerDelete();
             teo.setVisible(false);
 
-            const poof = document.createElement('div');
-            poof.className = 'debug-poof-badge';
-            poof.textContent = '💨 DELETED!';
-            poof.style.left = `${parseFloat(inspectEl.style.left) + parseFloat(inspectEl.style.width) / 2}px`;
-            poof.style.top = `${parseFloat(inspectEl.style.top) + parseFloat(inspectEl.style.height) / 2}px`;
-            ctx.overlay(poof);
+            spawnPoofBadge(ctx, { inspectBox });
 
             await ctx.wait(450);
             fox.setMood('rage', L('ỦA CHẾT CHA!! Tay nhanh hơn não xóa nhầm luôn Tèo khỏi DOM rồi!! 🦊😱', 'OH CRAP!! My fingers moved faster than my brain and deleted Tèo from the DOM!! 🦊😱'));

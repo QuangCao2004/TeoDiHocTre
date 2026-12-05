@@ -1,3 +1,5 @@
+import { createSceneSwitchBtn } from '../../shared/ui.js';
+
 export const level36 = {
   id: 'level_36',
   styles: [new URL('./level36.css', import.meta.url).href],
@@ -203,12 +205,28 @@ export const level36 = {
       disguiseEl.style.height = teo.el.style.height;
     };
 
-    const switchBtn = document.createElement('button');
-    switchBtn.id = 'scene-switch-btn';
-    switchBtn.type = 'button';
-    switchBtn.className = 'is-left';
-    switchBtn.textContent = L('⬅️ Phố Cổng Trường', '⬅️ School Street');
-    ctx.overlay(switchBtn);
+    const switchBtnCtrl = createSceneSwitchBtn(ctx, {
+      className: 'is-left',
+      initialText: L('⬅️ Phố Cổng Trường', '⬅️ School Street'),
+      onClick: () => {
+        sfx.click();
+        if (currentScene === 'front') {
+          currentScene = 'street';
+          ctx.setScene('school_street');
+          switchBtnCtrl.setState(L('➡️ Về Cổng Trường', '➡️ Back to Gate'), {
+            right: true,
+            streetReturn: true
+          });
+          wireStreetScene();
+        } else {
+          currentScene = 'front';
+          ctx.setScene('school_front');
+          switchBtnCtrl.setState(L('⬅️ Phố Cổng Trường', '⬅️ School Street'), { left: true });
+          wireFrontScene();
+        }
+      }
+    });
+    const switchBtn = switchBtnCtrl.el;
 
     ctx.onCleanup(() => {
       gearEl.style.display = 'none';
@@ -740,24 +758,6 @@ export const level36 = {
         teo.say(L('Máy photo không in ra ly trà tắc được đâu!', "A photocopier can't print a cup of kumquat tea!"));
       });
     }
-
-    ctx.on(switchBtn, 'click', () => {
-      if (ctx.isFinished()) return;
-      sfx.click();
-      if (currentScene === 'front') {
-        currentScene = 'street';
-        ctx.setScene('school_street');
-        switchBtn.className = 'is-right is-street-return';
-        switchBtn.textContent = L('➡️ Về Cổng Trường', '➡️ Back to Gate');
-        wireStreetScene();
-      } else {
-        currentScene = 'front';
-        ctx.setScene('school_front');
-        switchBtn.className = 'is-left';
-        switchBtn.textContent = L('⬅️ Phố Cổng Trường', '⬅️ School Street');
-        wireFrontScene();
-      }
-    });
 
     hud.setBadge(L('⏰ 07:25 (TRỄ!)', '⏰ 07:25 (LATE!)'), {
       variant: 'danger',

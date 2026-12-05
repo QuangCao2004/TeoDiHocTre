@@ -1,3 +1,5 @@
+import { createBsodOverlay } from '../../shared/ui.js';
+
 export const level49 = {
   id: 'level_49',
   styles: [new URL('./level49.css', import.meta.url).href],
@@ -193,18 +195,17 @@ export const level49 = {
     `;
     ctx.overlay(rawHtmlEl);
 
-    const bsodEl = document.createElement('div');
-    bsodEl.id = 'bsod-overlay';
-    bsodEl.innerHTML = `
-      <div class="bsod-sad">:(</div>
-      <div class="bsod-title" id="m49-bsod-title">FATAL ERROR: WEBGL_MELTDOWN_PANIC</div>
-      <div class="bsod-code" id="m49-bsod-code">
+    const bsod = createBsodOverlay(ctx, {
+      titleId: 'm49-bsod-title',
+      title: 'FATAL ERROR: WEBGL_MELTDOWN_PANIC',
+      codeId: 'm49-bsod-code',
+      codeHtml: `
         Error Code: ERR_WEBGL_MELTDOWN<br>
         Module: Chrome_DOM_Renderer.js<br>
         ${L('Reason: Trinh duyet HTML/CSS/JS da boc khoi vi co render Ray-Tracing GTA 7 bang 1 acc Pro.', 'Reason: Vanilla HTML/CSS/JS browser melted trying to render GTA 7 Ray-Tracing with 1 Pro account.')}
-      </div>
-    `;
-    ctx.overlay(bsodEl);
+      `
+    });
+    const bsodEl = bsod.el;
 
     const syncGatePanel = () => {
       if (!rawMode && !ctx.isFinished()) {

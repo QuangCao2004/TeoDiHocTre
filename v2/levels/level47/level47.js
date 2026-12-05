@@ -1,4 +1,6 @@
-import { createRoadCrossingController, getBackdropMetrics, worldToStage } from '../../assets/roadCrossingGame.js';
+import { createRoadCrossingController } from '../../assets/roadCrossingGame.js';
+import { observeStageLayout } from '../../shared/layout.js';
+import { createPassingBusFg, createSceneSwitchBtn } from '../../shared/ui.js';
 
 export const level47 = {
   id: 'level_47',
@@ -130,45 +132,22 @@ export const level47 = {
     // ---------------------------------------------------------------------
     // OVERLAYS: Nút qua đường, Tủ điện 220V, Găng tay, Kéo cắt điện, Bus & Modal
     // ---------------------------------------------------------------------
-    const crossBtn = document.createElement('button');
-    crossBtn.id = 'm41-cross-btn';
-    crossBtn.type = 'button';
-    crossBtn.textContent = L('⬇️ Băng Qua Đường', '⬇️ Cross the Street');
-    ctx.overlay(crossBtn);
+    const crossBtnCtrl = createSceneSwitchBtn(ctx, {
+      id: 'm41-cross-btn',
+      initialText: L('⬇️ Băng Qua Đường', '⬇️ Cross the Street'),
+      onClick: () => {
+        if (busy || crossingCtrl.isActive()) return;
+        sfx.click();
+        if (currentScene === 'front') {
+          startRoadCrossing('to_opposite');
+        } else if (currentScene === 'opposite') {
+          startRoadCrossing('to_front');
+        }
+      }
+    });
+    const crossBtn = crossBtnCtrl.el;
 
-    const busFgEl = document.createElement('div');
-    busFgEl.id = 'm44-bus-fg';
-    busFgEl.innerHTML = `
-      <svg viewBox="0 0 1280 720" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
-        <g id="m44-passing-bus">
-          <g stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.85">
-            <line x1="654" y1="572" x2="742" y2="572" />
-            <line x1="668" y1="606" x2="778" y2="606" />
-            <line x1="658" y1="648" x2="730" y2="648" />
-          </g>
-          <ellipse cx="425" cy="706" rx="235" ry="12" fill="rgba(15,23,42,0.45)" />
-          <path d="M196 544 Q196 520 228 520 L634 520 Q652 520 652 538 L652 678 Q652 688 640 688 L204 688 Q192 688 192 676 Z" fill="#0284c7" stroke="#0f172a" stroke-width="4" stroke-linejoin="round" />
-          <rect x="195" y="616" width="454" height="32" fill="#f8fafc" />
-          <rect x="195" y="644" width="454" height="10" fill="#facc15" />
-          <rect x="210" y="530" width="136" height="24" rx="4" fill="#0f172a" stroke="#334155" stroke-width="2" />
-          <text x="278" y="546" text-anchor="middle" fill="#facc15" font-family="'Segoe UI', sans-serif" font-size="11.5" font-weight="900">08 • P. TRỄ HỌC</text>
-          <rect x="206" y="560" width="84" height="50" rx="5" fill="#bae6fd" stroke="#0f172a" stroke-width="3" />
-          <rect x="302" y="560" width="82" height="50" rx="4" fill="#bae6fd" stroke="#0f172a" stroke-width="3" />
-          <rect x="396" y="560" width="82" height="50" rx="4" fill="#bae6fd" stroke="#0f172a" stroke-width="3" />
-          <rect x="490" y="560" width="82" height="50" rx="4" fill="#bae6fd" stroke="#0f172a" stroke-width="3" />
-          <rect x="584" y="560" width="54" height="50" rx="4" fill="#bae6fd" stroke="#0f172a" stroke-width="3" />
-          <rect x="192" y="656" width="14" height="14" rx="3" fill="#fef08a" stroke="#0f172a" stroke-width="2.5" />
-          <g stroke="#0f172a" stroke-width="3.5">
-            <circle cx="290" cy="686" r="24" fill="#1e293b" />
-            <circle cx="290" cy="686" r="11" fill="#cbd5e1" stroke-width="2.5" />
-            <circle cx="556" cy="686" r="24" fill="#1e293b" />
-            <circle cx="556" cy="686" r="11" fill="#cbd5e1" stroke-width="2.5" />
-          </g>
-        </g>
-      </svg>
-    `;
-    ctx.overlay(busFgEl);
-    const busFgGroup = busFgEl.querySelector('#m44-passing-bus');
+    const busFg = createPassingBusFg(ctx);
 
     const wireModalEl = document.createElement('div');
     wireModalEl.id = 'm47-wire-modal';
@@ -512,24 +491,14 @@ export const level47 = {
     };
 
     const syncOverlays = () => {
-      if (currentScene === 'opposite') {
-        const m = getBackdropMetrics(stageEl);
-        busFgEl.style.left = `${Math.round(m.offsetX)}px`;
-        busFgEl.style.top = `${Math.round(m.offsetY)}px`;
-        busFgEl.style.width = `${Math.round(1280 * m.scale)}px`;
-        busFgEl.style.height = `${Math.round(720 * m.scale)}px`;
-      } else {
-        busFgEl.style.display = 'none';
-      }
+      busFg.sync(currentScene === 'opposite');
     };
 
-    ctx.on(window, 'resize', syncOverlays);
+    observeStageLayout(ctx, syncOverlays);
 
     ctx.onCleanup(() => {
       modalOpen = false;
       wireModalEl.classList.remove('show');
-      busFgEl.style.display = 'none';
-      busFgGroup?.classList.remove('bus-in', 'bus-out');
       teo.el.classList.remove('teo-flash');
       teo.el.querySelector('#m47-bulb-head')?.remove();
     });
@@ -1068,17 +1037,14 @@ export const level47 = {
         const bgBus = ctx.backdropEl.querySelector('#passing-bus');
         if (bgBus) bgBus.style.display = 'none';
         ctx.scene.setState('busArriving', true);
-        busFgEl.style.display = 'block';
-        busFgGroup?.classList.remove('bus-out');
-        void busFgEl.offsetWidth;
-        busFgGroup?.classList.add('bus-in');
+        busFg.enter();
         teo.setMood('troll', L('Xe buýt 08 tới kìa! Thôi lên xe về ngủ đỡ suy nghĩ dây Nóng dây Nguội 🚌🤡', 'Bus 08 is here! Skipping electrical engineering to go back to sleep 🚌🤡'));
 
         ctx.run(async () => {
           await ctx.wait(750);
           await teo.moveTo({ left: '24%', bottom: '13%', duration: 600 });
           await teo.fadeOut(220);
-          busFgGroup?.classList.add('bus-out');
+          busFg.leave();
           await ctx.wait(700);
           ctx.lose(
             L('🚌 LÊN NHẦM TUYẾN 08: P. NGỦ NƯỚNG!', '🚌 BOARDED BUS 08 TO SLEEPY WARD!'),
@@ -1110,7 +1076,7 @@ export const level47 = {
           currentScene = 'crossing';
           crossBtn.blur?.();
           crossBtn.style.display = 'none';
-          busFgEl.style.display = 'none';
+          busFg.el.style.display = 'none';
           inventory.setVisible(false);
 
           guard.setVisible(false);
@@ -1153,17 +1119,6 @@ export const level47 = {
         }
       });
     };
-
-    ctx.on(crossBtn, 'click', e => {
-      e.stopPropagation();
-      if (ctx.isFinished() || busy || crossingCtrl.isActive()) return;
-      sfx.click();
-      if (currentScene === 'front') {
-        startRoadCrossing('to_opposite');
-      } else if (currentScene === 'opposite') {
-        startRoadCrossing('to_front');
-      }
-    });
 
     wireFrontScene();
   }

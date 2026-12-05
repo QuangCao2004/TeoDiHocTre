@@ -1,4 +1,5 @@
-import { worldToStage } from '../../assets/roadCrossingGame.js';
+import { worldToStage } from '../../shared/layout.js';
+import { spawnPoofBadge } from '../../shared/ui.js';
 
 export const level50 = {
   id: 'level_50',
@@ -254,14 +255,7 @@ export const level50 = {
     // Helper xóa rác UI với hiệu ứng poof!
     const deleteUiElement = (el, onAfterDelete) => {
       sfx.zap();
-      const poof = document.createElement('div');
-      poof.className = 'debug-poof-badge';
-      poof.textContent = '💨 DELETED!';
-      const r = el.getBoundingClientRect();
-      const sr = stageEl.getBoundingClientRect();
-      poof.style.left = `${Math.round(r.left - sr.left + r.width / 2)}px`;
-      poof.style.top = `${Math.round(r.top - sr.top + r.height / 2)}px`;
-      ctx.overlay(poof);
+      spawnPoofBadge(ctx, { targetEl: el });
       el.style.display = 'none';
       onAfterDelete?.();
     };

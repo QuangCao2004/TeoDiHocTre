@@ -1,3 +1,5 @@
+import { createSceneSwitchBtn } from '../../shared/ui.js';
+
 export const level32 = {
   id: 'level_32',
   styles: [new URL('./level32.css', import.meta.url).href],
@@ -156,11 +158,25 @@ export const level32 = {
     waterJetEl.id = 'm32-water-jet';
     ctx.overlay(waterJetEl);
 
-    const switchBtn = document.createElement('button');
-    switchBtn.id = 'scene-switch-btn';
-    switchBtn.type = 'button';
-    switchBtn.textContent = L('➡️ Sang Cổng Sau', '➡️ Go to Back Gate');
-    ctx.overlay(switchBtn);
+    const switchBtnCtrl = createSceneSwitchBtn(ctx, {
+      initialText: L('➡️ Sang Cổng Sau', '➡️ Go to Back Gate'),
+      onClick: () => {
+        if (busy) return;
+        sfx.click();
+        if (currentScene === 'front') {
+          currentScene = 'back';
+          ctx.setScene('school_back');
+          switchBtnCtrl.setState(L('⬅️ Về Cổng Trước', '⬅️ Back to Front Gate'), { left: true });
+          wireBackScene();
+        } else {
+          currentScene = 'front';
+          ctx.setScene('school_front');
+          switchBtnCtrl.setState(L('➡️ Sang Cổng Sau', '➡️ Go to Back Gate'));
+          wireFrontScene();
+        }
+      }
+    });
+    const switchBtn = switchBtnCtrl.el;
 
     const syncCameraOverlay = () => {
       if (currentScene !== 'back') {
@@ -677,24 +693,6 @@ export const level32 = {
         );
       });
     }
-
-    ctx.on(switchBtn, 'click', () => {
-      if (ctx.isFinished() || busy) return;
-      sfx.click();
-      if (currentScene === 'front') {
-        currentScene = 'back';
-        ctx.setScene('school_back');
-        switchBtn.className = 'is-left';
-        switchBtn.textContent = L('⬅️ Về Cổng Trước', '⬅️ Back to Front Gate');
-        wireBackScene();
-      } else {
-        currentScene = 'front';
-        ctx.setScene('school_front');
-        switchBtn.className = '';
-        switchBtn.textContent = L('➡️ Sang Cổng Sau', '➡️ Go to Back Gate');
-        wireFrontScene();
-      }
-    });
 
     hud.setBadge(L('⏰ 07:35 (TRỄ!)', '⏰ 07:35 (LATE!)'), {
       variant: 'danger',

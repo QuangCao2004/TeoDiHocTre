@@ -1,4 +1,5 @@
 import { createRoadCrossingController, getBackdropMetrics } from '../../assets/roadCrossingGame.js';
+import { createSceneSwitchBtn } from '../../shared/ui.js';
 
 export const level42 = {
   id: 'level_42',
@@ -176,11 +177,20 @@ export const level42 = {
     // ---------------------------------------------------------------------
     // OVERLAYS
     // ---------------------------------------------------------------------
-    const crossBtn = document.createElement('button');
-    crossBtn.id = 'm41-cross-btn';
-    crossBtn.type = 'button';
-    crossBtn.textContent = L('⬇️ Băng Qua Đường', '⬇️ Cross the Street');
-    ctx.overlay(crossBtn);
+    const crossBtnCtrl = createSceneSwitchBtn(ctx, {
+      id: 'm41-cross-btn',
+      initialText: L('⬇️ Băng Qua Đường', '⬇️ Cross the Street'),
+      onClick: () => {
+        if (busy || crossingCtrl.isActive()) return;
+        sfx.click();
+        if (currentScene === 'front') {
+          startRoadCrossing('to_opposite');
+        } else if (currentScene === 'opposite') {
+          startRoadCrossing('to_front');
+        }
+      }
+    });
+    const crossBtn = crossBtnCtrl.el;
 
     const busFgEl = document.createElement('div');
     busFgEl.id = 'm42-bus-fg';
@@ -895,17 +905,6 @@ export const level42 = {
         }
       });
     };
-
-    ctx.on(crossBtn, 'click', e => {
-      e.stopPropagation();
-      if (ctx.isFinished() || busy || crossingCtrl.isActive()) return;
-      sfx.click();
-      if (currentScene === 'front') {
-        startRoadCrossing('to_opposite');
-      } else if (currentScene === 'opposite') {
-        startRoadCrossing('to_front');
-      }
-    });
 
     wireFrontScene();
   }

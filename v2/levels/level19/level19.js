@@ -1,3 +1,5 @@
+import { createSceneSwitchBtn } from '../../shared/ui.js';
+
 export const level19 = {
   id: 'level_19',
   styles: [new URL('./level19.css', import.meta.url).href],
@@ -135,11 +137,39 @@ export const level19 = {
     });
 
     // Nút chuyển Cổng Trước <-> Cổng Sau
-    const switchBtn = document.createElement('button');
-    switchBtn.id = 'scene-switch-btn';
-    switchBtn.type = 'button';
-    switchBtn.textContent = L('➡️ Sang Cổng Sau', '➡️ Go to Back Gate');
-    ctx.overlay(switchBtn);
+    const switchBtnCtrl = createSceneSwitchBtn(ctx, {
+      initialText: L('➡️ Sang Cổng Sau', '➡️ Go to Back Gate'),
+      onClick: () => {
+        currentScene = currentScene === 'front' ? 'back' : 'front';
+        ctx.setScene(currentScene === 'front' ? 'school_front' : 'school_back');
+        ctx.scene.setState('gateOpen', currentScene === 'back');
+        switchBtnCtrl.setState(
+          currentScene === 'front'
+            ? L('➡️ Sang Cổng Sau', '➡️ Go to Back Gate')
+            : L('⬅️ Về Cổng Trước', '⬅️ Back to Front Gate'),
+          { left: currentScene === 'back' }
+        );
+
+        if (currentScene === 'front') {
+          wireFrontScene();
+          teo.say(
+            L(
+              'Cổng Trước đang sửa, kiếm coi có đồ gì mang sang Cổng Sau giải tán đám đông không!',
+              'Front Gate is under repair — let\'s look for something to clear that Back Gate crowd!'
+            )
+          );
+        } else {
+          wireBackScene();
+          teo.say(
+            L(
+              'Cổng Sau mở toang mà thầy cô đứng chật kín rồi!! 😱',
+              'The Back Gate is wide open, but teachers are jamming the whole entrance!! 😱'
+            )
+          );
+        }
+      }
+    });
+    const switchBtn = switchBtnCtrl.el;
 
     // Tạo dàn thầy cô & học sinh chật kín trước Cổng Sau
     const crowdSpecs = [
@@ -611,39 +641,6 @@ export const level19 = {
         }
       });
     };
-
-    // Chuyển Cổng Trước <-> Cổng Sau
-    ctx.on(switchBtn, 'click', e => {
-      e.stopPropagation();
-      if (ctx.isFinished()) return;
-
-      currentScene = currentScene === 'front' ? 'back' : 'front';
-      ctx.setScene(currentScene === 'front' ? 'school_front' : 'school_back');
-      ctx.scene.setState('gateOpen', currentScene === 'back');
-      switchBtn.textContent =
-        currentScene === 'front'
-          ? L('➡️ Sang Cổng Sau', '➡️ Go to Back Gate')
-          : L('⬅️ Về Cổng Trước', '⬅️ Back to Front Gate');
-      switchBtn.classList.toggle('is-left', currentScene === 'back');
-
-      if (currentScene === 'front') {
-        wireFrontScene();
-        teo.say(
-          L(
-            'Cổng Trước đang sửa, kiếm coi có đồ gì mang sang Cổng Sau giải tán đám đông không!',
-            'Front Gate is under repair — let\'s look for something to clear that Back Gate crowd!'
-          )
-        );
-      } else {
-        wireBackScene();
-        teo.say(
-          L(
-            'Cổng Sau mở toang mà thầy cô đứng chật kín rồi!! 😱',
-            'The Back Gate is wide open, but teachers are jamming the whole entrance!! 😱'
-          )
-        );
-      }
-    });
 
     wireFrontScene();
   }

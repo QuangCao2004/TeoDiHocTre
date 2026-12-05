@@ -1,3 +1,5 @@
+import { showDebugInspectBox } from '../../shared/ui.js';
+
 export const level34 = {
   id: 'level_34',
   styles: [new URL('./level34.css', import.meta.url).href],
@@ -439,14 +441,17 @@ export const level34 = {
             }
 
             const sRect = stageEl.getBoundingClientRect();
-            const inspectEl = document.createElement('div');
-            inspectEl.id = 'debug-inspect-box';
-            inspectEl.style.left = '24px';
-            inspectEl.style.top = '72px';
-            inspectEl.style.width = `${Math.max(120, Math.round(sRect.width - 48))}px`;
-            inspectEl.style.height = `${Math.max(120, Math.round(sRect.height - 96))}px`;
-            inspectEl.innerHTML = `<span class="debug-inspect-tag">.tk-stage { transform: rotate(180deg → 0deg); }</span>`;
-            ctx.overlay(inspectEl);
+            const inspectBox = showDebugInspectBox(ctx, {
+              rect: {
+                left: 24,
+                top: 72,
+                width: Math.max(120, Math.round(sRect.width - 48)),
+                height: Math.max(120, Math.round(sRect.height - 96))
+              },
+              padding: 0,
+              tagHtml: '.tk-stage { transform: rotate(180deg → 0deg); }'
+            });
+            const inspectEl = inspectBox.el;
 
             fox.setMood(
               'caught',

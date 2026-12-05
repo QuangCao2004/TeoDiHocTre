@@ -1,3 +1,5 @@
+import { createBsodOverlay, createSceneSwitchBtn } from '../../shared/ui.js';
+
 export const level29 = {
   id: 'level_29',
   styles: [new URL('./level29.css', import.meta.url).href],
@@ -240,18 +242,16 @@ export const level29 = {
     ctx.overlay(portalEl);
 
     // Màn hình BSOD giả lập khi scale vòng <= r_s -> Sập thành Blackhole!
-    const bsodEl = document.createElement('div');
-    bsodEl.id = 'bsod-overlay';
-    bsodEl.innerHTML = `
-      <div class="bsod-sad">:(</div>
-      <div class="bsod-title">FATAL ERROR: WORMHOLE COLLAPSED INTO BLACKHOLE!</div>
-      <div class="bsod-code" id="wormhole-bsod-code">
+    const bsod = createBsodOverlay(ctx, {
+      title: 'FATAL ERROR: WORMHOLE COLLAPSED INTO BLACKHOLE!',
+      codeId: 'wormhole-bsod-code',
+      codeHtml: `
         Error Code: ERR_SCHWARZSCHILD_SINGULARITY<br>
         Module: EinsteinGeneralRelativity_v2.js<br>
         ${L('Reason: Ban kinh nho hon nguong Schwarzschild — Wormhole sap thanh BLACKHOLE hut bay ca game engine.', 'Reason: Radius below Schwarzschild threshold — Wormhole collapsed into a BLACKHOLE and devoured the entire game engine.')}
-      </div>
-    `;
-    ctx.overlay(bsodEl);
+      `
+    });
+    const bsodEl = bsod.el;
 
     // Bảng tinh chỉnh phương trình Wormhole khi gắn vòng lên tường
     const calibEl = document.createElement('div');
@@ -298,12 +298,24 @@ export const level29 = {
     });
 
     // Nút chuyển map bên tay trái UI
-    const switchBtn = document.createElement('button');
-    switchBtn.id = 'scene-switch-btn';
-    switchBtn.type = 'button';
-    switchBtn.className = 'is-left';
-    switchBtn.textContent = L('⬅️ Phố Cổng Trường', '⬅️ School Street');
-    ctx.overlay(switchBtn);
+    const switchBtnCtrl = createSceneSwitchBtn(ctx, {
+      className: 'is-left',
+      initialText: L('⬅️ Phố Cổng Trường', '⬅️ School Street'),
+      onClick: () => {
+        if (enchanting) return;
+        sfx.click();
+        if (currentScene === 'front') {
+          currentScene = 'street';
+          ctx.setScene('school_street');
+          wireStreetScene();
+        } else {
+          currentScene = 'front';
+          ctx.setScene('school_front');
+          wireFrontScene();
+        }
+      }
+    });
+    const switchBtn = switchBtnCtrl.el;
 
     hud.setBadge(L('⏰ 09:00 (TRỄ!)', '⏰ 09:00 (LATE!)'), { variant: 'danger', date: L('Thứ 3, 11/03/20XX', 'Tue, 11/03/20XX') });
 
@@ -729,8 +741,7 @@ export const level29 = {
         });
       });
 
-      switchBtn.textContent = L('⬅️ Phố Cổng Trường', '⬅️ School Street');
-      switchBtn.className = 'is-left';
+      switchBtnCtrl.setState(L('⬅️ Phố Cổng Trường', '⬅️ School Street'), { left: true });
     }
 
     function wireStreetScene() {
@@ -836,23 +847,8 @@ export const level29 = {
         { allowWithItem: true }
       );
 
-      switchBtn.textContent = L('➡️ Về Cổng Trường', '➡️ Back to School Gate');
-      switchBtn.className = 'is-street-return';
+      switchBtnCtrl.setState(L('➡️ Về Cổng Trường', '➡️ Back to School Gate'), { streetReturn: true });
     }
-
-    ctx.on(switchBtn, 'click', () => {
-      if (ctx.isFinished() || enchanting) return;
-      sfx.click();
-      if (currentScene === 'front') {
-        currentScene = 'street';
-        ctx.setScene('school_street');
-        wireStreetScene();
-      } else {
-        currentScene = 'front';
-        ctx.setScene('school_front');
-        wireFrontScene();
-      }
-    });
 
     wireFrontScene();
   }

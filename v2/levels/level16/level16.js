@@ -1,3 +1,5 @@
+import { createBsodOverlay, createSceneSwitchBtn } from '../../shared/ui.js';
+
 export const level16 = {
   id: 'level_16',
   styles: [new URL('./level16.css', import.meta.url).href],
@@ -96,11 +98,39 @@ export const level16 = {
     ctx.overlay(dimBarEl);
 
     // Nút sang Cổng Sau
-    const switchBtn = document.createElement('button');
-    switchBtn.id = 'scene-switch-btn';
-    switchBtn.type = 'button';
-    switchBtn.textContent = L('➡️ Sang Cổng Sau', '➡️ Go to Back Gate');
-    ctx.overlay(switchBtn);
+    const switchBtnCtrl = createSceneSwitchBtn(ctx, {
+      initialText: L('➡️ Sang Cổng Sau', '➡️ Go to Back Gate'),
+      onClick: () => {
+        currentScene = currentScene === 'front' ? 'back' : 'front';
+        ctx.setScene(currentScene === 'front' ? 'school_front' : 'school_back');
+        ctx.scene.setState('gateOpen', false);
+        switchBtnCtrl.setState(
+          currentScene === 'front'
+            ? L('➡️ Sang Cổng Sau', '➡️ Go to Back Gate')
+            : L('⬅️ Về Cổng Trước', '⬅️ Back to Front Gate'),
+          { left: currentScene === 'back' }
+        );
+
+        if (currentScene === 'front') {
+          wireFrontScene();
+          teo.say(L('Quay lại Cổng Trước rồi!', 'Back at the Front Gate!'));
+        } else {
+          wireBackScene();
+          teo.say(
+            currentDim === 1
+              ? L(
+                  'Ối! Cổng Sau có cái lỗ chuột vừa khít với người ℝ¹ nằm dẹt nè! 🐭',
+                  'Whoa! There\'s a mouse hole at the Back Gate that fits my flat ℝ¹ self! 🐭'
+                )
+              : L(
+                  'Cổng Sau khóa luôn... dưới chân tường có cái lỗ chuột bé tí kìa!',
+                  'Back Gate is locked too... hey, there\'s a tiny mouse hole at the base of the wall!'
+                )
+          );
+        }
+      }
+    });
+    const switchBtn = switchBtnCtrl.el;
 
     // Lỗ chuột ở Cổng Sau
     const mouseHoleEl = document.createElement('div');
@@ -145,24 +175,21 @@ export const level16 = {
     ctx.overlay(mouseHoleEl);
 
     // Màn hình BSOD giả lập khi ánh xạ lên R^3
-    const bsodEl = document.createElement('div');
-    bsodEl.id = 'bsod-overlay';
-    bsodEl.innerHTML = `
-      <div class="bsod-sad">:(</div>
-      <div class="bsod-title">${L(
+    const bsod = createBsodOverlay(ctx, {
+      title: L(
         'FATAL ERROR: GAME 2D KHÔNG RENDER NỔI KHÔNG GIAN ℝ³!',
         'FATAL ERROR: 2D GAME CANNOT RENDER ℝ³ SPACE!'
-      )}</div>
-      <div class="bsod-code">
+      ),
+      codeHtml: `
         Error Code: ERR_DIMENSION_OVERFLOW_R3<br>
         Module: TeoDiHocTre_2D_Engine.js<br>
         ${L(
           'Reason: Tèo vừa được ánh xạ lên 3D làm sập card đồ họa SVG...',
           'Reason: Tèo was mapped to 3D and fried the SVG graphics card...'
         )}
-      </div>
-    `;
-    ctx.overlay(bsodEl);
+      `
+    });
+    const bsodEl = bsod.el;
 
     const dimBtns = Array.from(dimBarEl.querySelectorAll('.dim-btn'));
 
@@ -367,39 +394,6 @@ export const level16 = {
           )
         );
       });
-    });
-
-    // Chuyển qua lại Cổng Trước <-> Cổng Sau
-    ctx.on(switchBtn, 'click', e => {
-      e.stopPropagation();
-      if (ctx.isFinished()) return;
-
-      currentScene = currentScene === 'front' ? 'back' : 'front';
-      ctx.setScene(currentScene === 'front' ? 'school_front' : 'school_back');
-      ctx.scene.setState('gateOpen', false);
-      switchBtn.textContent =
-        currentScene === 'front'
-          ? L('➡️ Sang Cổng Sau', '➡️ Go to Back Gate')
-          : L('⬅️ Về Cổng Trước', '⬅️ Back to Front Gate');
-      switchBtn.classList.toggle('is-left', currentScene === 'back');
-
-      if (currentScene === 'front') {
-        wireFrontScene();
-        teo.say(L('Quay lại Cổng Trước rồi!', 'Back at the Front Gate!'));
-      } else {
-        wireBackScene();
-        teo.say(
-          currentDim === 1
-            ? L(
-                'Ối! Cổng Sau có cái lỗ chuột vừa khít với người ℝ¹ nằm dẹt nè! 🐭',
-                'Whoa! There\'s a mouse hole at the Back Gate that fits my flat ℝ¹ self! 🐭'
-              )
-            : L(
-                'Cổng Sau khóa luôn... dưới chân tường có cái lỗ chuột bé tí kìa!',
-                'Back Gate is locked too... hey, there\'s a tiny mouse hole at the base of the wall!'
-              )
-        );
-      }
     });
 
     wireFrontScene();

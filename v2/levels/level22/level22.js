@@ -1,3 +1,5 @@
+import { createSceneSwitchBtn } from '../../shared/ui.js';
+
 export const level22 = {
   id: 'level_22',
   category: 'craft',
@@ -193,12 +195,38 @@ export const level22 = {
     });
 
     // Nút chuyển map bên tay trái UI
-    const switchBtn = document.createElement('button');
-    switchBtn.id = 'scene-switch-btn';
-    switchBtn.type = 'button';
-    switchBtn.className = 'is-left';
-    switchBtn.textContent = L('⬅️ Phố Cổng Trường', '⬅️ School Street');
-    ctx.overlay(switchBtn);
+    const switchBtnCtrl = createSceneSwitchBtn(ctx, {
+      className: 'is-left',
+      initialText: L('⬅️ Phố Cổng Trường', '⬅️ School Street'),
+      onClick: () => {
+        sfx.click();
+        currentScene = currentScene === 'front' ? 'street' : 'front';
+
+        if (currentScene === 'street') {
+          ctx.setScene('school_street');
+          ctx.scene.setState('copierRunning', false);
+          switchBtnCtrl.setState(L('➡️ Về Cổng Trường', '➡️ Back to School Gate'), {
+            left: false,
+            streetReturn: true
+          });
+          wireStreetScene();
+          teo.setMood(
+            'confused',
+            L('Kìa Mr. John thầy giáo người Anh mới về! Dụ thầy bưng ly trà đặc biệt mời sếp thôi 🤡', 'Look, it\'s Mr. John the new English teacher! Let\'s trick him into serving a special tea to the boss 🤡')
+          );
+        } else {
+          ctx.setScene('school_front');
+          ctx.scene.setState('gateOpen', false);
+          switchBtnCtrl.setState(L('⬅️ Phố Cổng Trường', '⬅️ School Street'), {
+            left: true,
+            streetReturn: false
+          });
+          wireFrontScene();
+          teo.setMood('confused', L('Quay lại Cổng Trường rồi!', 'Back at the School Gate!'));
+        }
+      }
+    });
+    const switchBtn = switchBtnCtrl.el;
 
     function prepareFrontCutscene() {
       switchBtn.style.display = 'none';
@@ -506,34 +534,5 @@ export const level22 = {
     }
 
     wireFrontScene();
-
-    ctx.on(switchBtn, 'click', e => {
-      e.stopPropagation();
-      if (ctx.isFinished()) return;
-
-      sfx.click();
-      currentScene = currentScene === 'front' ? 'street' : 'front';
-
-      if (currentScene === 'street') {
-        ctx.setScene('school_street');
-        ctx.scene.setState('copierRunning', false);
-        switchBtn.classList.remove('is-left');
-        switchBtn.classList.add('is-street-return');
-        switchBtn.textContent = L('➡️ Về Cổng Trường', '➡️ Back to School Gate');
-        wireStreetScene();
-        teo.setMood(
-          'confused',
-          L('Kìa Mr. John thầy giáo người Anh mới về! Dụ thầy bưng ly trà đặc biệt mời sếp thôi 🤡', 'Look, it\'s Mr. John the new English teacher! Let\'s trick him into serving a special tea to the boss 🤡')
-        );
-      } else {
-        ctx.setScene('school_front');
-        ctx.scene.setState('gateOpen', false);
-        switchBtn.classList.remove('is-street-return');
-        switchBtn.classList.add('is-left');
-        switchBtn.textContent = L('⬅️ Phố Cổng Trường', '⬅️ School Street');
-        wireFrontScene();
-        teo.setMood('confused', L('Quay lại Cổng Trường rồi!', 'Back at the School Gate!'));
-      }
-    });
   }
 };

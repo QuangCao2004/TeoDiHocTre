@@ -1,3 +1,5 @@
+import { createSceneSwitchBtn } from '../../shared/ui.js';
+
 export const level35 = {
   id: 'level_35',
   styles: [new URL('./level35.css', import.meta.url).href],
@@ -97,12 +99,28 @@ export const level35 = {
     vendor.setVisible(false);
 
     // Nút chuyển cảnh sang Phố Cổng Trường <-> Cổng Trường
-    const switchBtn = document.createElement('button');
-    switchBtn.id = 'scene-switch-btn';
-    switchBtn.type = 'button';
-    switchBtn.className = 'is-left';
-    switchBtn.textContent = L('⬅️ Phố Cổng Trường', '⬅️ School Street');
-    ctx.overlay(switchBtn);
+    const switchBtnCtrl = createSceneSwitchBtn(ctx, {
+      className: 'is-left',
+      initialText: L('⬅️ Phố Cổng Trường', '⬅️ School Street'),
+      onClick: () => {
+        sfx.click();
+        if (currentScene === 'front') {
+          currentScene = 'street';
+          ctx.setScene('school_street');
+          switchBtnCtrl.setState(L('➡️ Về Cổng Trường', '➡️ Back to Gate'), {
+            right: true,
+            streetReturn: true
+          });
+          wireStreetScene();
+        } else {
+          currentScene = 'front';
+          ctx.setScene('school_front');
+          switchBtnCtrl.setState(L('⬅️ Phố Cổng Trường', '⬅️ School Street'), { left: true });
+          wireFrontScene();
+        }
+      }
+    });
+    const switchBtn = switchBtnCtrl.el;
 
     // Cọng tóc giả siêu thật dính trên "mặt kính màn hình" (giữ nguyên vị trí qua cả 2 cảnh!)
     const hairEl = document.createElement('div');
@@ -471,24 +489,6 @@ export const level35 = {
         teo.say(L('Máy photo không in ra tóc giả được đâu!', "A photocopier can't print out a wig!"));
       });
     }
-
-    ctx.on(switchBtn, 'click', () => {
-      if (ctx.isFinished()) return;
-      sfx.click();
-      if (currentScene === 'front') {
-        currentScene = 'street';
-        ctx.setScene('school_street');
-        switchBtn.className = 'is-right is-street-return';
-        switchBtn.textContent = L('➡️ Về Cổng Trường', '➡️ Back to Gate');
-        wireStreetScene();
-      } else {
-        currentScene = 'front';
-        ctx.setScene('school_front');
-        switchBtn.className = 'is-left';
-        switchBtn.textContent = L('⬅️ Phố Cổng Trường', '⬅️ School Street');
-        wireFrontScene();
-      }
-    });
 
     wireFrontScene();
   }

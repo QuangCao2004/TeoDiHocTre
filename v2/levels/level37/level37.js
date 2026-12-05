@@ -1,3 +1,5 @@
+import { createSceneSwitchBtn } from '../../shared/ui.js';
+
 export const level37 = {
   id: 'level_37',
   styles: [new URL('./level37.css', import.meta.url).href],
@@ -189,12 +191,29 @@ export const level37 = {
     `;
     ctx.overlay(crateEl);
 
-    const switchBtn = document.createElement('button');
-    switchBtn.id = 'scene-switch-btn';
-    switchBtn.type = 'button';
-    switchBtn.className = 'is-left';
-    switchBtn.textContent = L('⬅️ Phố Cổng Trường', '⬅️ School Street');
-    ctx.overlay(switchBtn);
+    const switchBtnCtrl = createSceneSwitchBtn(ctx, {
+      className: 'is-left',
+      initialText: L('⬅️ Phố Cổng Trường', '⬅️ School Street'),
+      onClick: () => {
+        if (busy) return;
+        sfx.click();
+        if (currentScene === 'front') {
+          currentScene = 'street';
+          ctx.setScene('school_street');
+          switchBtnCtrl.setState(L('➡️ Về Cổng Trường', '➡️ Back to Gate'), {
+            right: true,
+            streetReturn: true
+          });
+          wireStreetScene();
+        } else {
+          currentScene = 'front';
+          ctx.setScene('school_front');
+          switchBtnCtrl.setState(L('⬅️ Phố Cổng Trường', '⬅️ School Street'), { left: true });
+          wireFrontScene();
+        }
+      }
+    });
+    const switchBtn = switchBtnCtrl.el;
 
     ctx.onCleanup(() => {
       glassBoxEl.style.display = 'none';
@@ -746,24 +765,6 @@ export const level37 = {
         });
       });
     }
-
-    ctx.on(switchBtn, 'click', () => {
-      if (ctx.isFinished() || busy) return;
-      sfx.click();
-      if (currentScene === 'front') {
-        currentScene = 'street';
-        ctx.setScene('school_street');
-        switchBtn.className = 'is-right is-street-return';
-        switchBtn.textContent = L('➡️ Về Cổng Trường', '➡️ Back to Gate');
-        wireStreetScene();
-      } else {
-        currentScene = 'front';
-        ctx.setScene('school_front');
-        switchBtn.className = 'is-left';
-        switchBtn.textContent = L('⬅️ Phố Cổng Trường', '⬅️ School Street');
-        wireFrontScene();
-      }
-    });
 
     hud.setBadge(L('⏰ 09:05 (TRỄ!)', '⏰ 09:05 (LATE!)'), {
       variant: 'danger',

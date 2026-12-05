@@ -1,3 +1,5 @@
+import { createBsodOverlay, showDebugInspectBox } from '../../shared/ui.js';
+
 export const level48 = {
   id: 'level_48',
   styles: [new URL('./level48.css', import.meta.url).href],
@@ -168,22 +170,20 @@ export const level48 = {
     `;
     ctx.overlay(devModalEl);
 
-    const bsodEl = document.createElement('div');
-    bsodEl.id = 'bsod-overlay';
-    bsodEl.innerHTML = `
-      <div class="bsod-sad">:(</div>
-      <div class="bsod-title" id="m48-bsod-title">FATAL ERROR: DEV_PANIC_UNPLUGGED_SERVER</div>
-      <div class="bsod-code" id="m48-bsod-code">
+    const bsod = createBsodOverlay(ctx, {
+      titleId: 'm48-bsod-title',
+      title: 'FATAL ERROR: DEV_PANIC_UNPLUGGED_SERVER',
+      codeId: 'm48-bsod-code',
+      codeHtml: `
         Error Code: ERR_BUG_REPORT_RECEIVED<br>
         ${L('Status: Dev hoang qua rut phich cam server di ngu luon roi.', 'Status: Dev panicked at your bug report and unplugged the server.')}
-      </div>
-    `;
-    ctx.overlay(bsodEl);
+      `
+    });
+    const bsodEl = bsod.el;
 
     ctx.onCleanup(() => {
       modalOpen = false;
       devModalEl.classList.remove('show');
-      bsodEl.classList.remove('show');
       [teo, principal, guard, vendor, john, aKiet].forEach(a => {
         a.el.classList.remove('m48-glitch-float');
         a.el.style.transform = '';
@@ -439,19 +439,12 @@ export const level48 = {
             await ctx.wait(1050);
 
             const gateEl = ctx.backdropEl.querySelector('#gate-doors');
-            let inspectEl = null;
-            if (gateEl) {
-              const gRect = gateEl.getBoundingClientRect();
-              const sRect = stageEl.getBoundingClientRect();
-              inspectEl = document.createElement('div');
-              inspectEl.id = 'debug-inspect-box';
-              inspectEl.style.left = `${Math.round(gRect.left - sRect.left - 6)}px`;
-              inspectEl.style.top = `${Math.round(gRect.top - sRect.top - 6)}px`;
-              inspectEl.style.width = `${Math.round(gRect.width + 12)}px`;
-              inspectEl.style.height = `${Math.round(gRect.height + 12)}px`;
-              inspectEl.innerHTML = `<span class="debug-inspect-tag">gateOpen: true → false; lockGate(220V);</span>`;
-              ctx.overlay(inspectEl);
-            }
+            const inspectBox = gateEl
+              ? showDebugInspectBox(ctx, {
+                  targetEl: gateEl,
+                  tagHtml: 'gateOpen: true → false; lockGate(220V);'
+                })
+              : null;
 
             fox.setMood(
               'caught',
@@ -466,7 +459,7 @@ export const level48 = {
             sfx.zap();
             ctx.shakeStage(280);
             ctx.scene.setState('gateOpen', false);
-            if (inspectEl) inspectEl.classList.add('deleting');
+            inspectBox?.triggerDelete();
 
             // Bật lại trọng lực cho cả đám rơi bộp xuống đất
             [teo, principal, guard, vendor, john, aKiet].forEach(a => {

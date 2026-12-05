@@ -1,3 +1,5 @@
+import { createSceneSwitchBtn } from '../../shared/ui.js';
+
 export const level31 = {
   id: 'level_31',
   styles: [new URL('./level31.css', import.meta.url).href],
@@ -321,12 +323,30 @@ export const level31 = {
     `;
     ctx.overlay(prankPanelEl);
 
-    const switchBtn = document.createElement('button');
-    switchBtn.id = 'scene-switch-btn';
-    switchBtn.type = 'button';
-    switchBtn.className = 'is-left';
-    switchBtn.textContent = L('⬅️ Phố Cổng Trường', '⬅️ School Street');
-    ctx.overlay(switchBtn);
+    const switchBtnCtrl = createSceneSwitchBtn(ctx, {
+      className: 'is-left',
+      initialText: L('⬅️ Phố Cổng Trường', '⬅️ School Street'),
+      onClick: () => {
+        if (busy) return;
+        sfx.click();
+        closePrankPanel(true);
+        if (currentScene === 'front') {
+          currentScene = 'street';
+          ctx.setScene('school_street');
+          switchBtnCtrl.setState(L('➡️ Về Cổng Trường', '➡️ Back to Gate'), {
+            right: true,
+            streetReturn: true
+          });
+          wireStreetScene();
+        } else {
+          currentScene = 'front';
+          ctx.setScene('school_front');
+          switchBtnCtrl.setState(L('⬅️ Phố Cổng Trường', '⬅️ School Street'), { left: true });
+          wireFrontScene();
+        }
+      }
+    });
+    const switchBtn = switchBtnCtrl.el;
 
     ctx.onCleanup(() => {
       liveHudEl.classList.remove('show');
@@ -866,25 +886,6 @@ export const level31 = {
         );
       });
     }
-
-    ctx.on(switchBtn, 'click', () => {
-      if (ctx.isFinished() || busy) return;
-      sfx.click();
-      closePrankPanel(true);
-      if (currentScene === 'front') {
-        currentScene = 'street';
-        ctx.setScene('school_street');
-        switchBtn.className = 'is-right is-street-return';
-        switchBtn.textContent = L('➡️ Về Cổng Trường', '➡️ Back to Gate');
-        wireStreetScene();
-      } else {
-        currentScene = 'front';
-        ctx.setScene('school_front');
-        switchBtn.className = 'is-left';
-        switchBtn.textContent = L('⬅️ Phố Cổng Trường', '⬅️ School Street');
-        wireFrontScene();
-      }
-    });
 
     hud.setBadge(L('⏰ 07:30 (TRỄ!)', '⏰ 07:30 (LATE!)'), {
       variant: 'danger',

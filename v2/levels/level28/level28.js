@@ -1,3 +1,5 @@
+import { createSceneSwitchBtn } from '../../shared/ui.js';
+
 export const level28 = {
   id: 'level_28',
   styles: [new URL('./level28.css', import.meta.url).href],
@@ -281,12 +283,23 @@ export const level28 = {
     });
 
     // Nút chuyển map bên tay trái UI
-    const switchBtn = document.createElement('button');
-    switchBtn.id = 'scene-switch-btn';
-    switchBtn.type = 'button';
-    switchBtn.className = 'is-left';
-    switchBtn.textContent = L('⬅️ Phố Cổng Trường', '⬅️ School Street');
-    ctx.overlay(switchBtn);
+    const switchBtnCtrl = createSceneSwitchBtn(ctx, {
+      className: 'is-left',
+      initialText: L('⬅️ Phố Cổng Trường', '⬅️ School Street'),
+      onClick: () => {
+        sfx.click();
+        if (currentScene === 'front') {
+          currentScene = 'street';
+          ctx.setScene('school_street');
+          wireStreetScene();
+        } else {
+          currentScene = 'front';
+          ctx.setScene('school_front');
+          wireFrontScene();
+        }
+      }
+    });
+    const switchBtn = switchBtnCtrl.el;
 
     hud.setBadge(L('⏰ 07:20 (TRỄ!)', '⏰ 07:20 (LATE!)'), { variant: 'danger', date: L('Thứ 2, 10/03/20XX', 'Mon, 10/03/20XX') });
 
@@ -624,8 +637,7 @@ export const level28 = {
         { consume: false }
       );
 
-      switchBtn.textContent = L('⬅️ Phố Cổng Trường', '⬅️ School Street');
-      switchBtn.className = 'is-left';
+      switchBtnCtrl.setState(L('⬅️ Phố Cổng Trường', '⬅️ School Street'), { left: true });
       requestAnimationFrame(syncBoardTag);
     }
 
@@ -754,24 +766,8 @@ export const level28 = {
         { allowWithItem: true }
       );
 
-      switchBtn.textContent = L('➡️ Về Cổng Trường', '➡️ Back to School Gate');
-      switchBtn.className = 'is-street-return';
+      switchBtnCtrl.setState(L('➡️ Về Cổng Trường', '➡️ Back to School Gate'), { streetReturn: true });
     }
-
-    // Nút chuyển cảnh
-    ctx.on(switchBtn, 'click', () => {
-      if (ctx.isFinished()) return;
-      sfx.click();
-      if (currentScene === 'front') {
-        currentScene = 'street';
-        ctx.setScene('school_street');
-        wireStreetScene();
-      } else {
-        currentScene = 'front';
-        ctx.setScene('school_front');
-        wireFrontScene();
-      }
-    });
 
     wireFrontScene();
   }

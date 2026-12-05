@@ -1,3 +1,5 @@
+import { createSceneSwitchBtn } from '../../shared/ui.js';
+
 export const level12 = {
   id: 'level_12',
   styles: [new URL('./level12.css', import.meta.url).href],
@@ -105,11 +107,44 @@ export const level12 = {
     ctx.state.getHintState = () => ({ currentScene, pickedLadder, manholeOpen, manholeOpenOverlay });
 
     // Nút chuyển qua lại giữa Cổng Trước <-> Cổng Sau
-    const switchBtn = document.createElement('button');
-    switchBtn.id = 'scene-switch-btn';
-    switchBtn.type = 'button';
-    switchBtn.textContent = L('➡️ Sang Cổng Sau', '➡️ Go to Back Gate');
-    ctx.overlay(switchBtn);
+    const switchBtnCtrl = createSceneSwitchBtn(ctx, {
+      initialText: L('➡️ Sang Cổng Sau', '➡️ Go to Back Gate'),
+      onClick: () => {
+        currentScene = currentScene === 'front' ? 'back' : 'front';
+        ctx.setScene(currentScene === 'front' ? 'school_front' : 'school_back');
+        ctx.scene.setState('gateOpen', false);
+        switchBtnCtrl.setState(
+          currentScene === 'front'
+            ? L('➡️ Sang Cổng Sau', '➡️ Go to Back Gate')
+            : L('⬅️ Về Cổng Trước', '⬅️ Back to Front Gate'),
+          { left: currentScene === 'back' }
+        );
+
+        if (manholeOpenOverlay?.parentNode) {
+          manholeOpenOverlay.parentNode.removeChild(manholeOpenOverlay);
+          manholeOpenOverlay = null;
+        }
+        if (ladderEl) ladderEl.style.display = 'none';
+        manholeOpen = false;
+
+        wireGateTraps();
+        if (currentScene === 'front') {
+          guard.setVisible(true);
+          setupFrontScene();
+          teo.say(L('Quay lại Cổng Trước rồi!', 'Back at the Front Gate!'));
+        } else {
+          guard.setVisible(false);
+          setupBackScene();
+          teo.say(
+            L(
+              'Cổng Sau khóa luôn... trên tường ghi "CẤM TRÈO TƯỜNG (CÓ CHÓ DỮ)" kìa! 🤔',
+              'Back Gate is locked too... and the wall says "NO CLIMBING (GUARD DOG)"! 🤔'
+            )
+          );
+        }
+      }
+    });
+    const switchBtn = switchBtnCtrl.el;
 
     // Con chó dữ (chỉ xuất hiện khi trèo tường ở Cổng Sau)
     const dogEl = document.createElement('div');
@@ -381,43 +416,5 @@ export const level12 = {
 
     wireGateTraps();
     setupFrontScene();
-
-    // Chuyển qua lại Cổng Trước <-> Cổng Sau
-    ctx.on(switchBtn, 'click', e => {
-      e.stopPropagation();
-      if (ctx.isFinished()) return;
-
-      currentScene = currentScene === 'front' ? 'back' : 'front';
-      ctx.setScene(currentScene === 'front' ? 'school_front' : 'school_back');
-      ctx.scene.setState('gateOpen', false);
-      switchBtn.textContent =
-        currentScene === 'front'
-          ? L('➡️ Sang Cổng Sau', '➡️ Go to Back Gate')
-          : L('⬅️ Về Cổng Trước', '⬅️ Back to Front Gate');
-      switchBtn.classList.toggle('is-left', currentScene === 'back');
-
-      if (manholeOpenOverlay?.parentNode) {
-        manholeOpenOverlay.parentNode.removeChild(manholeOpenOverlay);
-        manholeOpenOverlay = null;
-      }
-      if (ladderEl) ladderEl.style.display = 'none';
-      manholeOpen = false;
-
-      wireGateTraps();
-      if (currentScene === 'front') {
-        guard.setVisible(true);
-        setupFrontScene();
-        teo.say(L('Quay lại Cổng Trước rồi!', 'Back at the Front Gate!'));
-      } else {
-        guard.setVisible(false);
-        setupBackScene();
-        teo.say(
-          L(
-            'Cổng Sau khóa luôn... trên tường ghi "CẤM TRÈO TƯỜNG (CÓ CHÓ DỮ)" kìa! 🤔',
-            'Back Gate is locked too... and the wall says "NO CLIMBING (GUARD DOG)"! 🤔'
-          )
-        );
-      }
-    });
   }
 };
