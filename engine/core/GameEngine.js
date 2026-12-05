@@ -61,10 +61,12 @@ export class GameEngine {
     this._levelSelectModalEl = null;
 
     this._currentIndex = 0;
+    this._loadToken = 0;
     this._activeTimeline = null;
     this._activeScene = null;
     this._spawnedActors = new Map();
     this._overlays = [];
+    this._levelStyleEls = [];
     this._cleanupFns = [];
     this._finished = false;
     this._pendingContinueCleanup = null;
@@ -828,6 +830,7 @@ export class GameEngine {
   }
 
   openMainMenu() {
+    this._loadToken++;
     this._runTrusted(() => {
       this._inMenu = true;
       this._finished = false;
@@ -1332,6 +1335,14 @@ export class GameEngine {
     this._cleanupFns = [];
     this._overlays.forEach(el => el.remove());
     this._overlays = [];
+    this._levelStyleEls.forEach(el => {
+      this._tamperGuard?.disallowStyleNode(el);
+      el.remove();
+    });
+    this._levelStyleEls = [];
+    if (this._stageEl) {
+      delete this._stageEl.dataset.level;
+    }
     this._spawnedActors.forEach(actor => actor.destroy());
     this._spawnedActors.clear();
     if (this._activeScene) {
@@ -1348,7 +1359,37 @@ export class GameEngine {
     this._badgeEl.title = '';
   }
 
-  loadLevel(indexOrId) {
+  _mountLevelStyles(styles) {
+    const waitPromises = [];
+    styles.forEach(href => {
+      if (!href) return;
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.dataset.tkLevelStyle = 'true';
+      link.href = href;
+      this._tamperGuard?.allowStyleNode(link);
+      this._levelStyleEls.push(link);
+
+      waitPromises.push(
+        new Promise(resolve => {
+          let settled = false;
+          const done = () => {
+            if (settled) return;
+            settled = true;
+            resolve();
+          };
+          link.addEventListener('load', done, { once: true });
+          link.addEventListener('error', done, { once: true });
+          setTimeout(done, 2000);
+        })
+      );
+
+      document.head.appendChild(link);
+    });
+    return waitPromises;
+  }
+
+  async loadLevel(indexOrId) {
     const idx =
       typeof indexOrId === 'number'
         ? indexOrId
@@ -1356,10 +1397,32 @@ export class GameEngine {
 
     if (idx < 0 || idx >= this._levels.length) return;
 
+    const token = ++this._loadToken;
     this._clearTamperOverlay();
     this._tamperGuard?.reset();
     this._inMenu = false;
     this._mainMenuEl?.classList.remove('show');
+
+    const levelDef = this._levels[idx];
+    const styles = Array.isArray(levelDef?.styles) ? levelDef.styles.filter(Boolean) : [];
+    let stylePromises = [];
+
+    this._runTrusted(() => {
+      this._cleanupActiveLevel();
+      this._currentIndex = idx;
+      this._finished = false;
+      if (this._stageEl && levelDef?.id) {
+        this._stageEl.dataset.level = levelDef.id;
+      }
+      if (styles.length > 0) {
+        stylePromises = this._mountLevelStyles(styles);
+      }
+    });
+
+    if (stylePromises.length > 0) {
+      await Promise.all(stylePromises);
+      if (token !== this._loadToken || this._inMenu) return;
+    }
 
     this._runTrusted(() => {
       this._loadLevelInternal(idx);
@@ -1367,10 +1430,6 @@ export class GameEngine {
   }
 
   _loadLevelInternal(idx) {
-    this._cleanupActiveLevel();
-    this._currentIndex = idx;
-    this._finished = false;
-
     const levelDef = this._levels[idx];
     const timeline = new Timeline();
     this._activeTimeline = timeline;

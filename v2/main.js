@@ -8,7 +8,7 @@ import { teoActor, principalActor, guardActor, authorFoxActor } from './assets/a
 import { registerSchoolNPCs } from './assets/npcsAdapter.js';
 
 import { level0 } from './levels/level0.js';
-import { level1 } from './levels/level1.js';
+import { level1 } from './levels/level1/level1.js';
 import { level2 } from './levels/level2.js';
 import { level3 } from './levels/level3.js';
 import { level4 } from './levels/level4.js';
@@ -22,7 +22,7 @@ import { level11 } from './levels/level11.js';
 import { level12 } from './levels/level12.js';
 import { level13 } from './levels/level13.js';
 import { level14 } from './levels/level14.js';
-import { level15 } from './levels/level15.js';
+import { level15 } from './levels/level15/level15.js';
 import { level16 } from './levels/level16.js';
 import { level17 } from './levels/level17.js';
 import { level18 } from './levels/level18.js';
@@ -45,7 +45,7 @@ import { level34 } from './levels/level34.js';
 import { level35 } from './levels/level35.js';
 import { level36 } from './levels/level36.js';
 import { level37 } from './levels/level37.js';
-import { level38 } from './levels/level38.js';
+import { level38 } from './levels/level38/level38.js';
 import { level39 } from './levels/level39.js';
 import { level40 } from './levels/level40.js';
 import { level41 } from './levels/level41.js';

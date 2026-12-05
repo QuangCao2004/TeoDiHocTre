@@ -3,6 +3,10 @@
  * Used by levels connecting school_front <-> opposite_street via road_crossing.
  */
 
+import { getBackdropMetrics, worldToStage } from '../shared/layout.js';
+
+export { getBackdropMetrics, worldToStage };
+
 export const LANE_Y = [68, 178, 288, 360, 432, 544, 662];
 
 const TRAFFIC_LANES = [
@@ -19,24 +23,6 @@ const VEHICLE_SPECS = {
   truck: { w: 158, h: 60, hitW: 140, hitH: 46, colors: ['#f8fafc', '#cbd5e1'] },
   bus: { w: 208, h: 64, hitW: 190, hitH: 50, colors: ['#0284c7'] }
 };
-
-export function getBackdropMetrics(stageEl) {
-  const w = stageEl.clientWidth || 1280;
-  const h = stageEl.clientHeight || 720;
-  const scale = Math.max(w / 1280, h / 720);
-  const offsetX = (w - 1280 * scale) / 2;
-  const offsetY = h - 720 * scale;
-  return { w, h, scale, offsetX, offsetY };
-}
-
-export function worldToStage(stageEl, wx, wy) {
-  const m = getBackdropMetrics(stageEl);
-  return {
-    x: m.offsetX + wx * m.scale,
-    y: m.offsetY + wy * m.scale,
-    scale: m.scale
-  };
-}
 
 function drawTopDownVehicle(c2d, v) {
   const spec = VEHICLE_SPECS[v.type];

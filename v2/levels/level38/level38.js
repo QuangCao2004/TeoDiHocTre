@@ -1,5 +1,10 @@
+import { getElementStageRect, observeStageLayout } from '../../shared/layout.js';
+import { makeDraggable } from '../../shared/drag.js';
+import { createModal, createSceneSwitchBtn } from '../../shared/ui.js';
+
 export const level38 = {
   id: 'level_38',
+  styles: [new URL('./level38.css', import.meta.url).href],
   category: 'craft',
   title: { vi: 'Màn 38: Camera Chống Nước IP68', en: 'Level 38: Waterproof AI Cam' },
   hint: {
@@ -125,8 +130,6 @@ export const level38 = {
 
     ctx.onCleanup(() => {
       teo.el.classList.remove('teo-flash');
-      manualModalEl.classList.remove('show');
-      wireModalEl.classList.remove('show');
       camHudEl.classList.remove('show', 'offline');
       camConeEl.style.display = 'none';
       slidingBoardEl.style.display = 'none';
@@ -163,14 +166,9 @@ export const level38 = {
         slidingBoardEl.style.display = 'none';
         return;
       }
-      const origBoard = ctx.backdropEl.querySelector('#rules-board');
-      if (!origBoard) return;
-      const sRect = stageEl.getBoundingClientRect();
-      const bRect = origBoard.getBoundingClientRect();
-      const left = Math.round(bRect.left - sRect.left);
-      const top = Math.round(bRect.top - sRect.top);
-      const width = Math.round(bRect.width);
-      const height = Math.round(bRect.height);
+      const rect = getElementStageRect(stageEl, ctx.backdropEl.querySelector('#rules-board'));
+      if (!rect) return;
+      const { left, top, width, height } = rect;
 
       secretNoteEl.style.left = `${left + Math.round(width * 0.14)}px`;
       secretNoteEl.style.top = `${top + Math.round(height * 0.12)}px`;
@@ -186,41 +184,30 @@ export const level38 = {
     };
 
     // Cho phép kéo trượt Bảng Nội Quy ra để lộ Sơ Đồ Thật phía sau!
-    let dragStart = null;
-    let boardDx = 0;
-    let boardDy = 0;
-    ctx.on(slidingBoardEl, 'pointerdown', e => {
-      if (currentScene !== 'front' || ctx.isFinished() || busy) return;
-      e.stopPropagation();
-      slidingBoardEl.setPointerCapture?.(e.pointerId);
-      dragStart = { x: e.clientX - boardDx, y: e.clientY - boardDy };
-    });
-    ctx.on(slidingBoardEl, 'pointermove', e => {
-      if (!dragStart || ctx.isFinished() || busy) return;
-      boardDx = Math.max(-180, Math.min(180, e.clientX - dragStart.x));
-      boardDy = Math.max(-110, Math.min(110, e.clientY - dragStart.y));
-      slidingBoardEl.style.transform = `translate(${boardDx}px, ${boardDy}px)`;
-      if (!boardMoved && Math.hypot(boardDx, boardDy) > 52) {
-        boardMoved = true;
-        sfx.blip();
-        teo.say(
-          L(
-            'Ơ ĐẰNG SAU BẢNG NỘI QUY CÓ TỜ GIẤY BÍ MẬT GÌ DÁN TRÊN TƯỜNG KÌA!! 📄👀',
-            "HEY, THERE'S A SECRET NOTE TAPED TO THE WALL BEHIND THE RULEBOARD!! 📄👀"
-          )
-        );
-      }
-    });
-    ctx.on(slidingBoardEl, 'pointerup', () => {
-      if (!dragStart) return;
-      dragStart = null;
-      if (!boardMoved) {
-        teo.say(
-          L(
-            'Bảng Nội Quy này lỏng ốc kéo dịch sang bên được nè... kéo mạnh ra xem có gì đằng sau không! ✋',
-            'The screws on this Ruleboard are loose—drag it harder to see what is behind it! ✋'
-          )
-        );
+    makeDraggable(ctx, slidingBoardEl, {
+      bounds: { minX: -180, maxX: 180, minY: -110, maxY: 110 },
+      canDrag: () => currentScene === 'front' && !busy,
+      onMove: ({ distance }) => {
+        if (!boardMoved && distance > 52) {
+          boardMoved = true;
+          sfx.blip();
+          teo.say(
+            L(
+              'Ơ ĐẰNG SAU BẢNG NỘI QUY CÓ TỜ GIẤY BÍ MẬT GÌ DÁN TRÊN TƯỜNG KÌA!! 📄👀',
+              "HEY, THERE'S A SECRET NOTE TAPED TO THE WALL BEHIND THE RULEBOARD!! 📄👀"
+            )
+          );
+        }
+      },
+      onEnd: () => {
+        if (!boardMoved) {
+          teo.say(
+            L(
+              'Bảng Nội Quy này lỏng ốc kéo dịch sang bên được nè... kéo mạnh ra xem có gì đằng sau không! ✋',
+              'The screws on this Ruleboard are loose—drag it harder to see what is behind it! ✋'
+            )
+          );
+        }
       }
     });
 
@@ -251,28 +238,20 @@ export const level38 = {
     });
 
     // Modal đọc Manual Hướng Dẫn tìm thấy trong Bụi Cây
-    const manualModalEl = document.createElement('div');
-    manualModalEl.id = 'm38-manual-modal';
-    manualModalEl.innerHTML = `
-      <div class="m38-paper-card">
-        <div class="m38-paper-head">
-          <span>${L('📘 MANUAL CAMERA CHỐNG NƯỚC IP68', '📘 IP68 WATERPROOF CAMERA MANUAL')}</span>
-          <button type="button" id="m38-manual-close" class="tk-btn">${L('✖ Đóng', '✖ Close')}</button>
-        </div>
-        <div class="m38-paper-body">
-          <p>${L('<b>1. Khả năng chống nước:</b> Chuẩn IP68 — súng nước hay trà đá bắn vào chỉ trôi tuột thôi nhé 💧', '<b>1. Waterproofing:</b> IP68 rated — water guns or iced tea will slide right off harmlessly 💧')}</p>
-          <p>${L('<b>2. Cách ngắt nguồn:</b> Phải dùng <b>Kéo cắt dây</b> (giấu đâu đó ngoài Bãi Rác) mở hộp mạch cắt đúng 1 sợi dây nguồn.', '<b>2. Power Shutoff:</b> Use <b>Wire Cutters</b> (tossed somewhere in the Trash Area) to open the junction box and cut the 1 true power wire.')}</p>
-          <p class="m38-warn">${L('⚠️ <b>CHÚ Ý CHỐNG TRỘM:</b> Các nhãn dán trên 4 dây trong hộp mạch đều là <b>NHÃN LỪA</b>! Cắt nhầm là điện 220V giật phát sáng như bóng đèn luôn ⚡', '⚠️ <b>ANTI-TAMPER NOTICE:</b> All 4 wire labels inside the box are <b>DECOYS</b>! Cut the wrong wire and 220V will light you up like a bulb ⚡')}</p>
-          <p>${L('<b>3. Xem dây thật ở đâu?</b> Tờ <i>Sơ Đồ Đấu Dây Thật</i> đã được thợ điện giấu kỹ phía sau tấm <b>BẢNG NỘI QUY</b> ở Cổng Trước — hãy <b>kéo tấm bảng đó sang một bên</b> để lộ tờ giấy!', '<b>3. Where is the real schematic?</b> The <i>True Wiring Diagram</i> was hidden by the electrician behind the <b>RULEBOARD</b> at the Front Gate — <b>drag that board aside</b> to reveal it!')}</p>
-        </div>
-      </div>
-    `;
-    ctx.overlay(manualModalEl);
-    ctx.on(manualModalEl.querySelector('#m38-manual-close'), 'click', e => {
-      e.stopPropagation();
-      sfx.click();
-      manualModalEl.classList.remove('show');
+    const manualModal = createModal(ctx, {
+      id: 'm38-manual-modal',
+      cardClass: 'm38-paper-card',
+      headClass: 'm38-paper-head',
+      closeId: 'm38-manual-close',
+      title: L('📘 MANUAL CAMERA CHỐNG NƯỚC IP68', '📘 IP68 WATERPROOF CAMERA MANUAL'),
+      bodyHtml: `
+        <p>${L('<b>1. Khả năng chống nước:</b> Chuẩn IP68 — súng nước hay trà đá bắn vào chỉ trôi tuột thôi nhé 💧', '<b>1. Waterproofing:</b> IP68 rated — water guns or iced tea will slide right off harmlessly 💧')}</p>
+        <p>${L('<b>2. Cách ngắt nguồn:</b> Phải dùng <b>Kéo cắt dây</b> (giấu đâu đó ngoài Bãi Rác) mở hộp mạch cắt đúng 1 sợi dây nguồn.', '<b>2. Power Shutoff:</b> Use <b>Wire Cutters</b> (tossed somewhere in the Trash Area) to open the junction box and cut the 1 true power wire.')}</p>
+        <p class="m38-warn">${L('⚠️ <b>CHÚ Ý CHỐNG TRỘM:</b> Các nhãn dán trên 4 dây trong hộp mạch đều là <b>NHÃN LỪA</b>! Cắt nhầm là điện 220V giật phát sáng như bóng đèn luôn ⚡', '⚠️ <b>ANTI-TAMPER NOTICE:</b> All 4 wire labels inside the box are <b>DECOYS</b>! Cut the wrong wire and 220V will light you up like a bulb ⚡')}</p>
+        <p>${L('<b>3. Xem dây thật ở đâu?</b> Tờ <i>Sơ Đồ Đấu Dây Thật</i> đã được thợ điện giấu kỹ phía sau tấm <b>BẢNG NỘI QUY</b> ở Cổng Trước — hãy <b>kéo tấm bảng đó sang một bên</b> để lộ tờ giấy!', '<b>3. Where is the real schematic?</b> The <i>True Wiring Diagram</i> was hidden by the electrician behind the <b>RULEBOARD</b> at the Front Gate — <b>drag that board aside</b> to reveal it!')}</p>
+      `
     });
+    const manualModalEl = manualModal.el;
 
     // HUD Camera + Tia quét đỏ ở Cổng Sau
     const camHudEl = document.createElement('div');
@@ -295,12 +274,10 @@ export const level38 = {
         ? L('⚫ CAM IP68: ĐÃ CẮT DÂY NGUỒN!', '⚫ IP68 CAM: POWER WIRE CUT!')
         : L('🛡️ CAM AI CHỐNG NƯỚC IP68: ĐANG QUAY', '🛡️ IP68 WATERPROOF AI CAM: RECORDING');
 
-      const camEl = ctx.backdropEl.querySelector('#back-camera');
-      if (!camEl) return;
-      const stageRect = stageEl.getBoundingClientRect();
-      const camRect = camEl.getBoundingClientRect();
-      const originX = camRect.left - stageRect.left + camRect.width * 0.25;
-      const originY = camRect.top - stageRect.top + camRect.height * 0.65;
+      const camRect = getElementStageRect(stageEl, ctx.backdropEl.querySelector('#back-camera'));
+      if (!camRect) return;
+      const originX = camRect.left + camRect.width * 0.25;
+      const originY = camRect.top + camRect.height * 0.65;
 
       if (!camDisabled) {
         camConeEl.style.display = 'block';
@@ -312,14 +289,17 @@ export const level38 = {
     };
 
     // Minigame Cắt Dây Camera IP68 (Hộp mạch SVG + Tem Bảo Hành che Dây Tím)
-    const wireModalEl = document.createElement('div');
-    wireModalEl.id = 'm38-wire-modal';
-    wireModalEl.innerHTML = `
-      <div class="m38-wire-card">
-        <div class="m38-paper-head">
-          <span>${L('✂️ HỘP MẠCH CAMERA IP68 — CHỌN 1 DÂY ĐỂ CẮT', '✂️ IP68 CAMERA JUNCTION BOX — PICK 1 WIRE TO CUT')}</span>
-          <button type="button" id="m38-wire-close" class="tk-btn">${L('✖ Đóng', '✖ Close')}</button>
-        </div>
+    const wireModal = createModal(ctx, {
+      id: 'm38-wire-modal',
+      cardClass: 'v2-card--wide m38-wire-card',
+      headClass: 'm38-paper-head',
+      closeId: 'm38-wire-close',
+      title: L('✂️ HỘP MẠCH CAMERA IP68 — CHỌN 1 DÂY ĐỂ CẮT', '✂️ IP68 CAMERA JUNCTION BOX — PICK 1 WIRE TO CUT'),
+      canClose: () => !busy && !cutLocked,
+      onClose: () => {
+        wireModalOpen = false;
+      },
+      bodyHtml: `
         <div class="m38-wire-sub">${L('Cẩn thận: Cắt nhầm dây cao áp 220V là Tèo phát sáng như bóng đèn Màn 8 luôn đó! ⚡', 'Careful: Snip the wrong 220V high-voltage wire and Tèo glows like a Level 8 lightbulb! ⚡')}</div>
         <div class="m38-box-stage">
           <svg id="m38-box-svg" viewBox="0 0 640 370" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
@@ -609,9 +589,9 @@ export const level38 = {
             </g>
           </svg>
         </div>
-      </div>
-    `;
-    ctx.overlay(wireModalEl);
+      `
+    });
+    const wireModalEl = wireModal.el;
 
     const wireCardEl = wireModalEl.querySelector('.m38-wire-card');
     const pcbEl = wireModalEl.querySelector('#m38-pcb-board');
@@ -632,17 +612,7 @@ export const level38 = {
       }
     };
 
-    const closeWireModal = () => {
-      wireModalOpen = false;
-      wireModalEl.classList.remove('show');
-    };
-
-    ctx.on(wireModalEl.querySelector('#m38-wire-close'), 'click', e => {
-      e.stopPropagation();
-      if (busy || cutLocked) return;
-      sfx.click();
-      closeWireModal();
-    });
+    const closeWireModal = () => wireModal.close();
 
     // Tương tác lột Tem Bảo Hành che Dây Tím
     ctx.on(warrantySealEl, 'click', e => {
@@ -774,13 +744,29 @@ export const level38 = {
     });
 
     // Nút chuyển cảnh Cổng Trước <-> Cổng Sau
-    const switchBtn = document.createElement('button');
-    switchBtn.id = 'scene-switch-btn';
-    switchBtn.type = 'button';
-    switchBtn.textContent = L('➡️ Sang Cổng Sau', '➡️ Go to Back Gate');
-    ctx.overlay(switchBtn);
+    const switchBtnCtrl = createSceneSwitchBtn(ctx, {
+      initialText: L('➡️ Sang Cổng Sau', '➡️ Go to Back Gate'),
+      onClick: () => {
+        if (busy) return;
+        sfx.click();
+        manualModal.close();
+        closeWireModal();
+        if (currentScene === 'front') {
+          currentScene = 'back';
+          ctx.setScene('school_back');
+          switchBtnCtrl.setState(L('⬅️ Về Cổng Trước', '⬅️ Back to Front Gate'), { left: true });
+          wireBackScene();
+        } else {
+          currentScene = 'front';
+          ctx.setScene('school_front');
+          switchBtnCtrl.setState(L('➡️ Sang Cổng Sau', '➡️ Go to Back Gate'), { left: false });
+          wireFrontScene();
+        }
+      }
+    });
+    const switchBtn = switchBtnCtrl.el;
 
-    ctx.on(window, 'resize', () => {
+    observeStageLayout(ctx, () => {
       syncBoardPos();
       syncCameraOverlay();
     });
@@ -1196,26 +1182,6 @@ export const level38 = {
         );
       }
     );
-
-    ctx.on(switchBtn, 'click', () => {
-      if (ctx.isFinished() || busy) return;
-      sfx.click();
-      manualModalEl.classList.remove('show');
-      closeWireModal();
-      if (currentScene === 'front') {
-        currentScene = 'back';
-        ctx.setScene('school_back');
-        switchBtn.className = 'is-left';
-        switchBtn.textContent = L('⬅️ Về Cổng Trước', '⬅️ Back to Front Gate');
-        wireBackScene();
-      } else {
-        currentScene = 'front';
-        ctx.setScene('school_front');
-        switchBtn.className = '';
-        switchBtn.textContent = L('➡️ Sang Cổng Sau', '➡️ Go to Back Gate');
-        wireFrontScene();
-      }
-    });
 
     hud.setBadge(L('⏰ 07:40 (TRỄ!)', '⏰ 07:40 (LATE!)'), {
       variant: 'danger',

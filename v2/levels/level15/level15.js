@@ -1,3 +1,5 @@
+import { createSceneSwitchBtn } from '../../shared/ui.js';
+
 export const level15 = {
   id: 'level_15',
   category: 'craft',
@@ -93,11 +95,38 @@ export const level15 = {
     };
     ctx.state.getHintState = () => ({ currentScene, foundKinhVien: found.kinh_vien });
 
-    const switchBtn = document.createElement('button');
-    switchBtn.id = 'scene-switch-btn';
-    switchBtn.type = 'button';
-    switchBtn.textContent = L('➡️ Sang Cổng Sau', '➡️ Go to Back Gate');
-    ctx.overlay(switchBtn);
+    const switchBtn = createSceneSwitchBtn(ctx, {
+      initialText: L('➡️ Sang Cổng Sau', '➡️ Go to Back Gate'),
+      onClick: () => {
+        currentScene = currentScene === 'front' ? 'back' : 'front';
+        ctx.setScene(currentScene === 'front' ? 'school_front' : 'school_back');
+        ctx.scene.setState('gateOpen', currentScene === 'front');
+        switchBtn.setState(
+          currentScene === 'front'
+            ? L('➡️ Sang Cổng Sau', '➡️ Go to Back Gate')
+            : L('⬅️ Về Cổng Trước', '⬅️ Back to Front Gate'),
+          { left: currentScene === 'back' }
+        );
+
+        if (currentScene === 'front') {
+          setupFrontScene();
+          teo.say(
+            L(
+              'Về Cổng Trước rồi! Thử kính lên Thầy xem sao!',
+              'Back at the Front Gate! Let\'s try the glasses on The Principal!'
+            )
+          );
+        } else {
+          setupBackScene();
+          teo.say(
+            L(
+              'Sang Cổng Sau lục thùng rác với bụi cây kiếm kính thử coi! 🔍',
+              'Let\'s search the trash and bushes at the Back Gate for more glasses! 🔍'
+            )
+          );
+        }
+      }
+    });
 
     const triggerFrontCaught = () => {
       if (ctx.isFinished() || currentScene !== 'front') return;
@@ -406,39 +435,6 @@ export const level15 = {
         { allowWithItem: true }
       );
     }
-
-    // Chuyển qua lại Cổng Trước <-> Cổng Sau
-    ctx.on(switchBtn, 'click', e => {
-      e.stopPropagation();
-      if (ctx.isFinished()) return;
-
-      currentScene = currentScene === 'front' ? 'back' : 'front';
-      ctx.setScene(currentScene === 'front' ? 'school_front' : 'school_back');
-      ctx.scene.setState('gateOpen', currentScene === 'front');
-      switchBtn.textContent =
-        currentScene === 'front'
-          ? L('➡️ Sang Cổng Sau', '➡️ Go to Back Gate')
-          : L('⬅️ Về Cổng Trước', '⬅️ Back to Front Gate');
-      switchBtn.classList.toggle('is-left', currentScene === 'back');
-
-      if (currentScene === 'front') {
-        setupFrontScene();
-        teo.say(
-          L(
-            'Về Cổng Trước rồi! Thử kính lên Thầy xem sao!',
-            'Back at the Front Gate! Let\'s try the glasses on The Principal!'
-          )
-        );
-      } else {
-        setupBackScene();
-        teo.say(
-          L(
-            'Sang Cổng Sau lục thùng rác với bụi cây kiếm kính thử coi! 🔍',
-            'Let\'s search the trash and bushes at the Back Gate for more glasses! 🔍'
-          )
-        );
-      }
-    });
 
     setupFrontScene();
   }

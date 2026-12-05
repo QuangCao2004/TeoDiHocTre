@@ -1,0 +1,293 @@
+/* ========================================================================= */
+/* Màn 38: Camera Chống Nước IP68 (kế thừa tokens.css & shared.css)          */
+/* ========================================================================= */
+
+#m38-secret-note {
+  position: absolute;
+  z-index: 3;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #fef08a;
+  color: var(--v2-ink);
+  border: 2.5px solid var(--v2-ink);
+  border-radius: 6px;
+  padding: 4px;
+  box-shadow: 2px 2px 0 rgba(15, 23, 42, 0.45);
+  cursor: pointer;
+  text-align: center;
+}
+
+.m38-note-pin {
+  font-size: 0.7rem;
+  line-height: 1;
+}
+
+.m38-note-title {
+  font-size: 0.65rem;
+  font-weight: 900;
+  color: #dc2626;
+}
+
+.m38-note-line {
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+#m38-sliding-board {
+  position: absolute;
+  z-index: 4;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--v2-surface-alt);
+  border: var(--v2-border);
+  border-radius: 6px;
+  padding: 5px 8px;
+  box-shadow: 3px 3px 0 rgba(15, 23, 42, 0.35);
+}
+
+.m38-board-head {
+  width: 100%;
+  background: var(--v2-danger);
+  color: var(--v2-surface);
+  font-size: 0.68rem;
+  font-weight: 900;
+  text-align: center;
+  border-radius: 3px;
+  padding: 2px 0;
+}
+
+.m38-board-lines {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 0 4px;
+}
+
+.m38-board-lines span {
+  display: block;
+  height: 3px;
+  border-radius: 2px;
+  background: #64748b;
+}
+
+.m38-board-drag-tip {
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: var(--v2-ink-muted);
+}
+
+#m38-cam-hud {
+  position: absolute;
+  top: calc(10px + 56px * var(--tk-ui-scale, 1));
+  left: 50%;
+  transform-origin: top center;
+  transform: translateX(-50%) scale(var(--tk-ui-scale, 1));
+  display: none;
+  background: rgba(15, 23, 42, 0.92);
+  color: #7dd3fc;
+  border: 2.5px solid var(--v2-info);
+  border-radius: 999px;
+  padding: 5px 15px;
+  font-size: 0.84rem;
+  font-weight: 900;
+  z-index: 26;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.32);
+}
+
+#m38-cam-hud.show {
+  display: block;
+}
+
+#m38-cam-hud.offline {
+  color: #86efac;
+  border-color: var(--v2-success);
+}
+
+/* Kế thừa .v2-modal, .v2-card, .v2-card-head, .v2-card-body từ shared.css */
+.m38-paper-card {
+  width: min(500px, 92cqw);
+}
+
+.m38-paper-card .m38-paper-head {
+  color: var(--v2-info);
+}
+
+.m38-warn {
+  background: #fef2f2;
+  border: 2px solid var(--v2-danger);
+  border-radius: 8px;
+  padding: 6px 10px;
+  color: #991b1b;
+}
+
+.m38-wire-sub {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #b45309;
+  background: #fef3c7;
+  border: 2px solid var(--v2-ink);
+  border-radius: var(--v2-radius-sm);
+  padding: 6px 10px;
+  margin-bottom: 10px;
+}
+
+/* Hộp Mạch Camera IP68 + Tem Bảo Hành che Dây Tím */
+.m38-box-stage {
+  position: relative;
+  width: 100%;
+  border-radius: 14px;
+  overflow: hidden;
+  border: var(--v2-border);
+  background: var(--v2-ink);
+  box-shadow: inset 0 4px 14px rgba(0, 0, 0, 0.55);
+}
+
+#m38-box-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+@keyframes m38RecBlink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.25; }
+}
+
+.m38-led-blink {
+  animation: m38RecBlink 0.9s infinite ease-in-out;
+}
+
+.m38-wire-btn {
+  cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 24 24'><text y='20' font-size='20'>✂️</text></svg>") 8 14, pointer;
+  transition: filter 0.15s ease;
+}
+
+.m38-wire-btn .wire-cut {
+  display: none;
+}
+
+.m38-wire-btn .wire-scissors-badge {
+  opacity: 0;
+  transform: scale(0.75);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+  pointer-events: none;
+}
+
+.m38-wire-btn:hover {
+  filter: drop-shadow(0 0 7px rgba(250, 204, 21, 0.95));
+}
+
+.m38-wire-btn:hover .wire-core {
+  stroke-width: 10.5px;
+}
+
+.m38-wire-btn:hover .wire-scissors-badge {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+.m38-wire-btn.is-cut {
+  cursor: default;
+  filter: none;
+}
+
+.m38-wire-btn.is-cut .wire-intact {
+  display: none;
+}
+
+.m38-wire-btn.is-cut .wire-cut {
+  display: block;
+}
+
+#m38-reset-btn {
+  cursor: pointer;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+#m38-reset-btn:hover {
+  filter: drop-shadow(0 0 5px rgba(248, 113, 113, 0.9));
+}
+
+#m38-warranty-seal {
+  cursor: not-allowed;
+  transform-box: fill-box;
+  transform-origin: left center;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.48s ease;
+}
+
+#m38-warranty-seal.can-peel {
+  cursor: pointer;
+}
+
+#m38-warranty-seal.can-peel:hover {
+  filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.9));
+}
+
+#m38-warranty-seal.peeled {
+  transform: translate(54px, -38px) rotate(-18deg) scale(0.92);
+  opacity: 0;
+  pointer-events: none;
+}
+
+@keyframes m38PeelPulse {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-2px, -2px) scale(1.07); }
+}
+
+#m38-warranty-seal.can-peel .seal-dogear-pulse {
+  animation: m38PeelPulse 1.1s infinite ease-in-out;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@keyframes m38SealWiggle {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  20% { transform: translateX(-4px) rotate(-1deg); }
+  40% { transform: translateX(4px) rotate(1deg); }
+  60% { transform: translateX(-3px) rotate(-0.8deg); }
+  80% { transform: translateX(3px) rotate(0.8deg); }
+}
+
+#m38-warranty-seal.seal-wiggle {
+  animation: m38SealWiggle 0.34s ease-in-out;
+}
+
+#m38-pcb-board {
+  transition: filter 0.4s ease;
+}
+
+#m38-pcb-board.powered-off {
+  filter: brightness(0.62) saturate(0.5);
+}
+
+@keyframes m38Shake {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  20% { transform: translate(-5px, 2px) rotate(-1.2deg); }
+  40% { transform: translate(5px, -2px) rotate(1.2deg); }
+  60% { transform: translate(-4px, -1px) rotate(-0.8deg); }
+  80% { transform: translate(4px, 2px) rotate(0.8deg); }
+}
+
+.m38-shaking {
+  animation: m38Shake 0.38s ease-in-out;
+}
+
+@keyframes m38BtnShake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-2.5px); }
+  75% { transform: translateX(2.5px); }
+}
+
+.m38-btn-shake {
+  animation: m38BtnShake 0.22s ease-in-out 2;
+}
