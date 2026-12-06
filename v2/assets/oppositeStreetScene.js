@@ -321,78 +321,6 @@ export const oppositeStreetScene = {
       <rect x="1068" y="434" width="20" height="24" rx="3" fill="#16a34a" />
       <rect x="1098" y="434" width="20" height="24" rx="3" fill="#f59e0b" />
     </g>
-
-    <!-- Vũng nhớt đen bóng (interactive-prop, toggle qua oilSpillVisible) -->
-    <g id="oil-spill" class="interactive-prop">
-      <ellipse cx="904" cy="574" rx="60" ry="13" fill="#0f172a" opacity="0.9" />
-      <ellipse cx="898" cy="572" rx="42" ry="7.5" fill="#1e293b" />
-      <path d="M872 570 Q896 566 922 571" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round" opacity="0.7" />
-      <circle cx="946" cy="578" r="5" fill="#0f172a" opacity="0.85" />
-    </g>
-
-    <!-- MÁY BƠM HƠI / NÉN KHÍ ĐỎ-CAM (interactive-prop) -->
-    <g id="air-compressor" class="interactive-prop">
-      <ellipse cx="776" cy="554" rx="54" ry="7" fill="rgba(15,23,42,0.24)" />
-      <!-- Dây hơi xoắn -->
-      <path d="M734 518 Q714 522 720 534 Q726 544 710 548 Q696 552 704 560" fill="none" stroke="#0f172a" stroke-width="6.5" stroke-linecap="round" />
-      <path d="M734 518 Q714 522 720 534 Q726 544 710 548 Q696 552 704 560" fill="none" stroke="#f97316" stroke-width="3.2" stroke-linecap="round" />
-      <!-- Thân máy (rung khi airPumpRunning = true) -->
-      <g id="compressor-body">
-        <circle cx="746" cy="544" r="11" fill="#1e293b" stroke="#0f172a" stroke-width="2.5" />
-        <circle cx="746" cy="544" r="4.5" fill="#cbd5e1" />
-        <rect x="796" y="536" width="12" height="16" rx="2" fill="#334155" stroke="#0f172a" stroke-width="2.5" />
-        <rect x="732" y="500" width="88" height="40" rx="18" fill="#ea580c" stroke="#0f172a" stroke-width="3.2" />
-        <path d="M746 509 L806 509" stroke="#fdba74" stroke-width="4" stroke-linecap="round" opacity="0.65" />
-        <rect x="750" y="478" width="46" height="22" rx="4" fill="#334155" stroke="#0f172a" stroke-width="2.8" />
-        <line x1="758" y1="484" x2="788" y2="484" stroke="#94a3b8" stroke-width="2.5" />
-        <line x1="758" y1="491" x2="788" y2="491" stroke="#94a3b8" stroke-width="2.5" />
-        <!-- Đồng hồ áp suất -->
-        <line x1="804" y1="500" x2="804" y2="486" stroke="#0f172a" stroke-width="3" />
-        <circle cx="804" cy="478" r="10" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" />
-        <line x1="804" y1="478" x2="809" y2="473" stroke="#dc2626" stroke-width="2" stroke-linecap="round" />
-      </g>
-      <!-- Tia hơi xì ra (hiện khi airPumpRunning = true) -->
-      <g id="air-puff-lines" style="display: none;">
-        <circle cx="696" cy="554" r="8" fill="#ffffff" opacity="0.88" />
-        <circle cx="684" cy="545" r="11" fill="#e0f2fe" opacity="0.78" />
-        <circle cx="672" cy="536" r="7" fill="#ffffff" opacity="0.68" />
-      </g>
-    </g>
-
-    <!-- THAU NƯỚC THỬ SĂM (interactive-prop) -->
-    <g id="water-basin" class="interactive-prop">
-      <ellipse cx="1008" cy="554" rx="34" ry="6" fill="rgba(15,23,42,0.22)" />
-      <path d="M974 528 L1042 528 L1034 552 L982 552 Z" fill="#0284c7" stroke="#0f172a" stroke-width="3" stroke-linejoin="round" />
-      <ellipse cx="1008" cy="528" rx="34" ry="8" fill="#38bdf8" stroke="#0f172a" stroke-width="2.8" />
-      <ellipse cx="1008" cy="528" rx="28" ry="5.5" fill="#7dd3fc" />
-      <circle cx="998" cy="522" r="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" />
-      <circle cx="1010" cy="516" r="5.5" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" />
-      <circle cx="1020" cy="523" r="3" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" />
-    </g>
-
-    <!-- CHỒNG LỐP XE CŨ (interactive-prop) -->
-    <g id="tire-stack" class="interactive-prop">
-      <ellipse cx="1102" cy="552" rx="42" ry="7" fill="rgba(15,23,42,0.24)" />
-      <rect x="1064" y="528" width="76" height="22" rx="9" fill="#1e293b" stroke="#0f172a" stroke-width="3" />
-      <line x1="1078" y1="534" x2="1078" y2="544" stroke="#475569" stroke-width="2.5" />
-      <line x1="1098" y1="534" x2="1098" y2="544" stroke="#475569" stroke-width="2.5" />
-      <line x1="1118" y1="534" x2="1118" y2="544" stroke="#475569" stroke-width="2.5" />
-      <rect x="1068" y="508" width="72" height="22" rx="9" fill="#334155" stroke="#0f172a" stroke-width="3" />
-      <rect x="1062" y="488" width="74" height="22" rx="9" fill="#1e293b" stroke="#0f172a" stroke-width="3" />
-      <ellipse cx="1099" cy="492" rx="22" ry="4" fill="#0f172a" />
-    </g>
-
-    <!-- BIỂN CHỮ A "VÁ ÉP 5K" (interactive-prop) -->
-    <g id="repair-a-sign" class="interactive-prop">
-      <ellipse cx="1196" cy="604" rx="42" ry="6" fill="rgba(15,23,42,0.24)" />
-      <line x1="1216" y1="534" x2="1230" y2="600" stroke="#0f172a" stroke-width="5" stroke-linecap="round" />
-      <polygon points="1164,532 1220,532 1226,602 1158,602" fill="#facc15" stroke="#0f172a" stroke-width="3.2" stroke-linejoin="round" />
-      <rect x="1167" y="538" width="50" height="18" rx="2" fill="#dc2626" />
-      <text x="1192" y="551" text-anchor="middle" fill="#ffffff" font-family="'Segoe UI', sans-serif" font-size="10.5" font-weight="900">VÁ ÉP 5K</text>
-      <text x="1192" y="572" text-anchor="middle" fill="#0f172a" font-family="'Segoe UI', sans-serif" font-size="8.5" font-weight="900">BƠM HƠI</text>
-      <text x="1192" y="586" text-anchor="middle" fill="#dc2626" font-family="'Segoe UI', sans-serif" font-size="9" font-weight="900">MIỄN PHÍ*</text>
-      <text x="1192" y="597" text-anchor="middle" fill="#475569" font-family="'Segoe UI', sans-serif" font-size="6.5" font-weight="800">(*NẾU VUI)</text>
-    </g>
   </g>
 
   <!-- ===================================================================== -->
@@ -430,6 +358,79 @@ export const oppositeStreetScene = {
     <polygon points="180,694 270,694 266,704 174,704" />
     <polygon points="560,694 650,694 650,704 560,704" />
     <polygon points="940,694 1030,694 1034,704 944,704" />
+  </g>
+
+  <!-- Đạo cụ đặt trên vỉa hè tiệm sửa xe (vẽ SAU vỉa hè để không bị che) -->
+  <!-- Vũng nhớt đen bóng (interactive-prop, toggle qua oilSpillVisible) -->
+  <g id="oil-spill" class="interactive-prop">
+    <ellipse cx="904" cy="574" rx="60" ry="13" fill="#0f172a" opacity="0.9" />
+    <ellipse cx="898" cy="572" rx="42" ry="7.5" fill="#1e293b" />
+    <path d="M872 570 Q896 566 922 571" fill="none" stroke="#64748b" stroke-width="2.5" stroke-linecap="round" opacity="0.7" />
+    <circle cx="946" cy="578" r="5" fill="#0f172a" opacity="0.85" />
+  </g>
+
+  <!-- MÁY BƠM HƠI / NÉN KHÍ ĐỎ-CAM (interactive-prop) -->
+  <g id="air-compressor" class="interactive-prop">
+    <ellipse cx="776" cy="554" rx="54" ry="7" fill="rgba(15,23,42,0.24)" />
+    <!-- Dây hơi xoắn -->
+    <path d="M734 518 Q714 522 720 534 Q726 544 710 548 Q696 552 704 560" fill="none" stroke="#0f172a" stroke-width="6.5" stroke-linecap="round" />
+    <path d="M734 518 Q714 522 720 534 Q726 544 710 548 Q696 552 704 560" fill="none" stroke="#f97316" stroke-width="3.2" stroke-linecap="round" />
+    <!-- Thân máy (rung khi airPumpRunning = true) -->
+    <g id="compressor-body">
+      <circle cx="746" cy="544" r="11" fill="#1e293b" stroke="#0f172a" stroke-width="2.5" />
+      <circle cx="746" cy="544" r="4.5" fill="#cbd5e1" />
+      <rect x="796" y="536" width="12" height="16" rx="2" fill="#334155" stroke="#0f172a" stroke-width="2.5" />
+      <rect x="732" y="500" width="88" height="40" rx="18" fill="#ea580c" stroke="#0f172a" stroke-width="3.2" />
+      <path d="M746 509 L806 509" stroke="#fdba74" stroke-width="4" stroke-linecap="round" opacity="0.65" />
+      <rect x="750" y="478" width="46" height="22" rx="4" fill="#334155" stroke="#0f172a" stroke-width="2.8" />
+      <line x1="758" y1="484" x2="788" y2="484" stroke="#94a3b8" stroke-width="2.5" />
+      <line x1="758" y1="491" x2="788" y2="491" stroke="#94a3b8" stroke-width="2.5" />
+      <!-- Đồng hồ áp suất -->
+      <line x1="804" y1="500" x2="804" y2="486" stroke="#0f172a" stroke-width="3" />
+      <circle cx="804" cy="478" r="10" fill="#ffffff" stroke="#0f172a" stroke-width="2.5" />
+      <line x1="804" y1="478" x2="809" y2="473" stroke="#dc2626" stroke-width="2" stroke-linecap="round" />
+    </g>
+    <!-- Tia hơi xì ra (hiện khi airPumpRunning = true) -->
+    <g id="air-puff-lines" style="display: none;">
+      <circle cx="696" cy="554" r="8" fill="#ffffff" opacity="0.88" />
+      <circle cx="684" cy="545" r="11" fill="#e0f2fe" opacity="0.78" />
+      <circle cx="672" cy="536" r="7" fill="#ffffff" opacity="0.68" />
+    </g>
+  </g>
+
+  <!-- THAU NƯỚC THỬ SĂM (interactive-prop) -->
+  <g id="water-basin" class="interactive-prop">
+    <ellipse cx="1008" cy="554" rx="34" ry="6" fill="rgba(15,23,42,0.22)" />
+    <path d="M974 528 L1042 528 L1034 552 L982 552 Z" fill="#0284c7" stroke="#0f172a" stroke-width="3" stroke-linejoin="round" />
+    <ellipse cx="1008" cy="528" rx="34" ry="8" fill="#38bdf8" stroke="#0f172a" stroke-width="2.8" />
+    <ellipse cx="1008" cy="528" rx="28" ry="5.5" fill="#7dd3fc" />
+    <circle cx="998" cy="522" r="4" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" />
+    <circle cx="1010" cy="516" r="5.5" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" />
+    <circle cx="1020" cy="523" r="3" fill="#ffffff" stroke="#0284c7" stroke-width="1.5" />
+  </g>
+
+  <!-- CHỒNG LỐP XE CŨ (interactive-prop) -->
+  <g id="tire-stack" class="interactive-prop">
+    <ellipse cx="1102" cy="552" rx="42" ry="7" fill="rgba(15,23,42,0.24)" />
+    <rect x="1064" y="528" width="76" height="22" rx="9" fill="#1e293b" stroke="#0f172a" stroke-width="3" />
+    <line x1="1078" y1="534" x2="1078" y2="544" stroke="#475569" stroke-width="2.5" />
+    <line x1="1098" y1="534" x2="1098" y2="544" stroke="#475569" stroke-width="2.5" />
+    <line x1="1118" y1="534" x2="1118" y2="544" stroke="#475569" stroke-width="2.5" />
+    <rect x="1068" y="508" width="72" height="22" rx="9" fill="#334155" stroke="#0f172a" stroke-width="3" />
+    <rect x="1062" y="488" width="74" height="22" rx="9" fill="#1e293b" stroke="#0f172a" stroke-width="3" />
+    <ellipse cx="1099" cy="492" rx="22" ry="4" fill="#0f172a" />
+  </g>
+
+  <!-- BIỂN CHỮ A "VÁ ÉP 5K" (interactive-prop) -->
+  <g id="repair-a-sign" class="interactive-prop">
+    <ellipse cx="1196" cy="604" rx="42" ry="6" fill="rgba(15,23,42,0.24)" />
+    <line x1="1216" y1="534" x2="1230" y2="600" stroke="#0f172a" stroke-width="5" stroke-linecap="round" />
+    <polygon points="1164,532 1220,532 1226,602 1158,602" fill="#facc15" stroke="#0f172a" stroke-width="3.2" stroke-linejoin="round" />
+    <rect x="1167" y="538" width="50" height="18" rx="2" fill="#dc2626" />
+    <text x="1192" y="551" text-anchor="middle" fill="#ffffff" font-family="'Segoe UI', sans-serif" font-size="10.5" font-weight="900">VÁ ÉP 5K</text>
+    <text x="1192" y="572" text-anchor="middle" fill="#0f172a" font-family="'Segoe UI', sans-serif" font-size="8.5" font-weight="900">BƠM HƠI</text>
+    <text x="1192" y="586" text-anchor="middle" fill="#dc2626" font-family="'Segoe UI', sans-serif" font-size="9" font-weight="900">MIỄN PHÍ*</text>
+    <text x="1192" y="597" text-anchor="middle" fill="#475569" font-family="'Segoe UI', sans-serif" font-size="6.5" font-weight="800">(*NẾU VUI)</text>
   </g>
 
   <!-- ===================================================================== -->

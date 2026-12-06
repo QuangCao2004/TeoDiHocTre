@@ -1,0 +1,78 @@
+/* Màn 51: Mưu Hèn Kế Cũ (Chó dữ Cổng Sau, Nắp Cống & Cảnh Kẹt Xe Troll) */
+
+#chase-dog {
+  position: absolute;
+  left: 72%;
+  bottom: 13%;
+  width: 115px;
+  height: 92px;
+  z-index: 15;
+  display: none;
+  transition: left 1.2s ease-in;
+}
+
+#m51-manhole-open {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, #0f172a 0%, #020617 72%);
+  border: 3px solid #0f172a;
+  box-shadow: inset 0 6px 12px rgba(0, 0, 0, 0.75);
+  z-index: 8;
+  cursor: pointer;
+  display: none;
+}
+
+#m51-jam-teo-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 20;
+  pointer-events: none;
+  display: none;
+}
+
+#m51-jam-teo-group {
+  transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#m51-jam-speech {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 30;
+  max-width: min(88%, 460px);
+  background: #ffffff;
+  color: #0f172a;
+  border: 3px solid #0f172a;
+  border-radius: 16px;
+  padding: 8px 14px;
+  box-shadow: 4px 4px 0 #0f172a;
+  font-size: 0.88rem;
+  font-weight: 900;
+  text-align: center;
+  pointer-events: none;
+  display: none;
+}
+
+@keyframes m51HonkJiggle {
+  0%, 100% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.08) rotate(-2deg);
+  }
+  50% {
+    transform: scale(0.96) rotate(2deg);
+  }
+  75% {
+    transform: scale(1.05) rotate(-1deg);
+  }
+}
+
+.m51-honks-jiggle .honk-bubble {
+  animation: m51HonkJiggle 0.32s ease-in-out 2;
+  transform-box: fill-box;
+  transform-origin: center;
+}

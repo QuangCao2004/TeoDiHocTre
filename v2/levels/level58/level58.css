@@ -1,0 +1,77 @@
+/* ============================================================================
+ * Màn 58: Hội Đồng AI Mở Cổng (CSS riêng)
+ * ========================================================================= */
+
+/* Nhãn tên nổi phía dưới chân mỗi Robot AI */
+.m58-bot-tag {
+  position: absolute;
+  left: 50%;
+  bottom: -10px;
+  transform: translateX(-50%);
+  background: #0f172a;
+  color: #f8fafc;
+  border: 2px solid #facc15;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 10.5px;
+  font-weight: 900;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.35);
+}
+
+.m58-bot-tag.is-gpt {
+  border-color: #34d399;
+  color: #6ee7b7;
+}
+
+.m58-bot-tag.is-gemini {
+  border-color: #818cf8;
+  color: #c7d2fe;
+}
+
+.m58-bot-tag.is-claude {
+  border-color: #fb923c;
+  color: #fed7aa;
+}
+
+.m58-bot-tag.is-grok {
+  border-color: #facc15;
+  color: #fef08a;
+}
+
+/* Hiệu ứng terminal hack / báo động 220V trước cổng trường */
+#m58-gate-fx {
+  position: absolute;
+  left: 50%;
+  top: 22%;
+  transform: translate(-50%, -10px) scale(0.92);
+  z-index: 36;
+  background: rgba(15, 23, 42, 0.94);
+  color: #4ade80;
+  border: 3px solid #0f172a;
+  border-radius: 14px;
+  padding: 10px 16px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: clamp(11.5px, 1.35cqw, 14px);
+  font-weight: 800;
+  box-shadow: 4px 4px 0 #0f172a;
+  pointer-events: none;
+  opacity: 0;
+  display: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  text-align: center;
+  max-width: min(86%, 500px);
+}
+
+#m58-gate-fx.show {
+  display: block;
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+#m58-gate-fx.is-danger {
+  color: #fca5a5;
+  border-color: #ef4444;
+  background: rgba(127, 29, 29, 0.95);
+}

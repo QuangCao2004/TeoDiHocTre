@@ -1,0 +1,406 @@
+/* Màn 55: Troll Dijkstra — Lộ Trình Xe Buýt Chuẩn Lore (8 Node + 2 Ngõ Cụt) */
+
+@keyframes m55AlarmRing {
+  0%,
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+  20% {
+    transform: rotate(-5deg) translateY(-2px);
+  }
+  40% {
+    transform: rotate(5deg) translateY(-2px);
+  }
+  60% {
+    transform: rotate(-4deg) translateY(-1px);
+  }
+  80% {
+    transform: rotate(4deg) translateY(-1px);
+  }
+}
+
+#room-alarm-clock.ringing {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: m55AlarmRing 0.55s infinite ease-in-out;
+}
+
+/* Modal Bản Đồ Dijkstra */
+#m55-map-modal .v2-card {
+  width: min(860px, 95cqw);
+  max-height: 92cqh;
+  padding: 13px 16px;
+}
+
+.m55-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 11px;
+  border-radius: 13px;
+  border: 2.5px solid #0f172a;
+  background: #f8fafc;
+  margin-bottom: 7px;
+}
+
+.m55-path-readout {
+  font-size: 0.81rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.35;
+}
+
+.m55-time-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 2.5px solid #0f172a;
+  background: #fef08a;
+  color: #0f172a;
+  font-size: 0.8rem;
+  font-weight: 900;
+  white-space: nowrap;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.m55-time-pill.is-ok {
+  background: #bbf7d0;
+  color: #14532d;
+}
+
+.m55-time-pill.is-late {
+  background: #fecaca;
+  color: #7f1d1d;
+}
+
+/* Chú thích 4 tuyến biểu tượng */
+.m55-legend-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 7px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #334155;
+}
+
+.m55-legend-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 2px solid #0f172a;
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 0.69rem;
+}
+
+/* Khung bản đồ SVG 860x450 */
+.m55-graph-wrap {
+  position: relative;
+  border-radius: 15px;
+  border: 3px solid #0f172a;
+  background: linear-gradient(180deg, #f0f9ff 0%, #f8fafc 100%);
+  padding: 4px;
+  margin-bottom: 8px;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.95);
+  overflow: hidden;
+}
+
+#m55-graph-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+
+.m55-edge-group {
+  cursor: default;
+  transition: opacity 0.16s ease;
+}
+
+.m55-edge-group.is-available {
+  cursor: pointer;
+}
+
+.m55-edge-line {
+  fill: none;
+  stroke: #cbd5e1;
+  stroke-width: 3;
+  stroke-linecap: round;
+  transition: stroke 0.16s ease, stroke-width 0.16s ease;
+}
+
+.m55-edge-group.is-available .m55-edge-line {
+  stroke: #0284c7;
+  stroke-width: 4;
+}
+
+.m55-edge-group.is-chosen .m55-edge-line {
+  stroke: #ea580c;
+  stroke-width: 5.2;
+}
+
+.m55-edge-group.is-dimmed {
+  opacity: 0.62;
+}
+
+.m55-edge-group.is-available:hover .m55-edge-line {
+  stroke: #f59e0b;
+  stroke-width: 5;
+}
+
+.m55-edge-pill-bg {
+  fill: #ffffff;
+  stroke: #94a3b8;
+  stroke-width: 1.8;
+  transition: fill 0.15s ease, stroke 0.15s ease;
+}
+
+.m55-edge-group.is-available .m55-edge-pill-bg {
+  fill: #fef9c3;
+  stroke: #0f172a;
+  stroke-width: 2.2;
+}
+
+.m55-edge-group.is-chosen .m55-edge-pill-bg {
+  fill: #ffedd5;
+  stroke: #c2410c;
+  stroke-width: 2.2;
+}
+
+.m55-edge-group.is-available:hover .m55-edge-pill-bg {
+  fill: #fde047;
+}
+
+/* Node trạm hình tròn */
+.m55-node-group {
+  cursor: pointer;
+}
+
+.m55-node-circle {
+  fill: #ffffff;
+  stroke: #0f172a;
+  stroke-width: 2.8;
+  transition: fill 0.15s ease, stroke 0.15s ease, transform 0.15s ease;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.m55-node-group:hover .m55-node-circle {
+  transform: scale(1.06);
+}
+
+.m55-node-group.is-visited .m55-node-circle {
+  fill: #fed7aa;
+  stroke: #c2410c;
+}
+
+.m55-node-group.is-current .m55-node-circle {
+  fill: #fde047;
+  stroke: #0f172a;
+  stroke-width: 3.4;
+}
+
+.m55-node-group.is-available .m55-node-circle {
+  fill: #bae6fd;
+  stroke: #0284c7;
+  stroke-width: 3.2;
+}
+
+.m55-node-group.is-available:hover .m55-node-circle {
+  fill: #fef08a;
+  stroke: #0f172a;
+}
+
+.m55-node-group.is-goal-ready .m55-node-circle {
+  fill: #bbf7d0;
+  stroke: #15803d;
+  stroke-width: 3.4;
+}
+
+.m55-node-group.is-deadend-trapped .m55-node-circle {
+  fill: #fecaca;
+  stroke: #dc2626;
+  stroke-width: 3.6;
+  stroke-dasharray: 6 4;
+}
+
+@keyframes m55InspectSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.m55-inspect-ring {
+  fill: none;
+  stroke: #0284c7;
+  stroke-width: 2.4;
+  stroke-dasharray: 5 4;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: m55InspectSpin 14s linear infinite;
+  pointer-events: none;
+}
+
+/* Thẻ thông tin hành chính trạm đang soi */
+.m55-station-info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: 13px;
+  border: 2.5px solid #0f172a;
+  background: #eff6ff;
+  margin-bottom: 7px;
+}
+
+.m55-station-info.is-deadend-alert {
+  background: #fef2f2;
+  border-color: #dc2626;
+}
+
+.m55-station-main {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex: 1;
+  min-width: 220px;
+}
+
+.m55-station-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 2px solid #0f172a;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  flex-shrink: 0;
+}
+
+.m55-station-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.m55-station-name {
+  font-size: 0.86rem;
+  font-weight: 900;
+  color: #0f172a;
+}
+
+.m55-admin-badge {
+  padding: 1.5px 7px;
+  border-radius: 999px;
+  border: 1.5px solid #0f172a;
+  font-size: 0.66rem;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.m55-admin-badge.ward {
+  background: #dbeafe;
+  color: #1e40af;
+}
+
+.m55-admin-badge.district {
+  background: #ffedd5;
+  color: #9a3412;
+}
+
+.m55-station-hier {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #0369a1;
+  margin-top: 1px;
+}
+
+.m55-station-buses {
+  font-size: 0.71rem;
+  font-weight: 800;
+  color: #475569;
+  margin-top: 2px;
+}
+
+.m55-station-vibe {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #334155;
+  font-style: italic;
+  max-width: 320px;
+}
+
+.m55-feed {
+  font-size: 0.79rem;
+  font-weight: 800;
+  color: #334155;
+  min-height: 1.35em;
+  margin-bottom: 8px;
+  padding: 0 2px;
+}
+
+.m55-feed.is-danger {
+  color: #dc2626;
+}
+
+.m55-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.m55-btn {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 2.5px solid #0f172a;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.83rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 2.5px 2.5px 0 #0f172a;
+  transition: transform 0.1s ease, background 0.12s ease;
+}
+
+.m55-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #fef9c3;
+}
+
+.m55-btn:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 1px 1px 0 #0f172a;
+}
+
+.m55-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.m55-btn.primary {
+  background: #22c55e;
+  color: #ffffff;
+}
+
+.m55-btn.primary:hover:not(:disabled) {
+  background: #16a34a;
+}

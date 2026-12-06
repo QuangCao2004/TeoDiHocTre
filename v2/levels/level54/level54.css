@@ -1,0 +1,49 @@
+/* Màn 54: Màn Mưa, Dù Anh Quốc & Ninja Lead Tập 2 */
+
+@keyframes m54RainFall {
+  0% {
+    background-position: 0 0;
+  }
+  100% {
+    background-position: -36px 170px;
+  }
+}
+
+#m54-rain-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 25;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.34), rgba(30, 41, 59, 0.16));
+  overflow: hidden;
+}
+
+#m54-rain-fx::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    102deg,
+    transparent 0 18px,
+    rgba(186, 230, 253, 0.52) 18px 20px,
+    transparent 20px 46px
+  );
+  background-size: 68px 170px;
+  animation: m54RainFall 0.28s linear infinite;
+}
+
+#m54-rain-fx.is-hidden {
+  display: none;
+}
+
+#m54-mary-umbrella {
+  position: absolute;
+  left: 50%;
+  top: -36px;
+  width: 96px;
+  height: 76px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  display: none;
+  z-index: 2;
+}

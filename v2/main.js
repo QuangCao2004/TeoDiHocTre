@@ -3,8 +3,9 @@ import { schoolFrontScene, schoolBackScene } from './assets/schoolScene.js';
 import { schoolStreetScene } from './assets/schoolStreetScene.js';
 import { oppositeStreetScene } from './assets/oppositeStreetScene.js';
 import { roadCrossingScene } from './assets/roadCrossingScene.js';
+import { roadTrafficJamScene } from './assets/roadTrafficJamScene.js';
 import { teoBedroomScene } from './assets/teoBedroomScene.js';
-import { teoActor, principalActor, guardActor, authorFoxActor } from './assets/actors.js';
+import { registerCoreActors } from './assets/actors/index.js';
 import { registerSchoolNPCs } from './assets/npcsAdapter.js';
 
 import { level0 } from './levels/level0/level0.js';
@@ -58,6 +59,16 @@ import { level47 } from './levels/level47/level47.js';
 import { level48 } from './levels/level48/level48.js';
 import { level49 } from './levels/level49/level49.js';
 import { level50 } from './levels/level50/level50.js';
+import { level51 } from './levels/level51/level51.js';
+import { level52 } from './levels/level52/level52.js';
+import { level53 } from './levels/level53/level53.js';
+import { level54 } from './levels/level54/level54.js';
+import { level55 } from './levels/level55/level55.js';
+import { level56 } from './levels/level56/level56.js';
+import { level57 } from './levels/level57/level57.js';
+import { level58 } from './levels/level58/level58.js';
+import { level59 } from './levels/level59/level59.js';
+import { level60 } from './levels/level60/level60.js';
 // Giữ lại folder levelBonus & levelShowcase trong v2/levels/ để tái sử dụng cơ chế sau, tạm ẩn khỏi bản public
 // import { levelBonus } from './levels/levelBonus/levelBonus.js';
 // import { levelShowcase } from './levels/levelShowcase/levelShowcase.js';
@@ -81,7 +92,7 @@ const engine = new GameEngine({
   },
   menu: {
     enabled: true,
-    version: 'P2.3.4',
+    version: 'P2.4.0',
     kicker: {
       vi: '🤡 GAME GIẢI ĐỐ TROLL',
       en: '🤡 TROLL PUZZLE GAME'
@@ -263,11 +274,10 @@ engine
   .registerScene('school_street', schoolStreetScene)
   .registerScene('opposite_street', oppositeStreetScene)
   .registerScene('road_crossing', roadCrossingScene)
-  .registerScene('teo_bedroom', teoBedroomScene)
-  .registerActor('teo', teoActor)
-  .registerActor('principal', principalActor)
-  .registerActor('guard', guardActor)
-  .registerActor('author_fox', authorFoxActor);
+  .registerScene('road_traffic_jam', roadTrafficJamScene)
+  .registerScene('teo_bedroom', teoBedroomScene);
+
+registerCoreActors(engine);
 
 registerSchoolNPCs(engine);
 
@@ -322,7 +332,17 @@ const ALL_LEVELS = [
   level47,
   level48,
   level49,
-  level50
+  level50,
+  level51,
+  level52,
+  level53,
+  level54,
+  level55,
+  level56,
+  level57,
+  level58,
+  level59,
+  level60
   // levelBonus,
   // levelShowcase
 ];

@@ -243,16 +243,44 @@ function drawTopDownVehicle(c2d, v) {
   c2d.restore();
 }
 
-function drawTopDownTeo(c2d, x, y, dirY, hopScale, { carryingSpray = false, carryingVlogger = false, crashed = false } = {}) {
+function drawTopDownTeo(
+  c2d,
+  x,
+  y,
+  dirY,
+  hopScale,
+  {
+    carryingSpray = false,
+    carryingVlogger = false,
+    carryingUmbrella = false,
+    umbrellaOpen = false,
+    flyHeight = 0,
+    crashed = false,
+    rot = 0
+  } = {}
+) {
+  if (flyHeight > 0.01) {
+    c2d.save();
+    c2d.fillStyle = `rgba(15, 23, 42, ${Math.max(0.14, 0.3 - flyHeight * 0.14).toFixed(2)})`;
+    c2d.beginPath();
+    c2d.ellipse(x + flyHeight * 34, y + 6 + flyHeight * 34, 22, 18, 0, 0, Math.PI * 2);
+    c2d.fill();
+    c2d.restore();
+  }
+
   c2d.save();
   c2d.translate(x, y);
-  c2d.scale(hopScale, hopScale);
+  if (rot) c2d.rotate(rot);
+  const finalScale = hopScale * (1 + flyHeight * 1.15);
+  c2d.scale(finalScale, finalScale);
   if (dirY < 0) c2d.rotate(Math.PI);
 
-  c2d.fillStyle = 'rgba(15, 23, 42, 0.3)';
-  c2d.beginPath();
-  c2d.ellipse(0, 4, 21, 18, 0, 0, Math.PI * 2);
-  c2d.fill();
+  if (flyHeight <= 0.01) {
+    c2d.fillStyle = 'rgba(15, 23, 42, 0.3)';
+    c2d.beginPath();
+    c2d.ellipse(0, 4, 21, 18, 0, 0, Math.PI * 2);
+    c2d.fill();
+  }
 
   c2d.strokeStyle = '#0f172a';
   c2d.lineWidth = 3;
@@ -327,6 +355,289 @@ function drawTopDownTeo(c2d, x, y, dirY, hopScale, { carryingSpray = false, carr
     c2d.fillText('💫💥', 0, -28);
   }
 
+  if (umbrellaOpen) {
+    c2d.save();
+    c2d.strokeStyle = '#0f172a';
+    c2d.lineWidth = 3;
+    c2d.fillStyle = '#1e3a8a';
+    c2d.beginPath();
+    c2d.arc(0, 0, 29, 0, Math.PI * 2);
+    c2d.fill();
+    c2d.stroke();
+
+    // Múi đỏ-trắng kiểu dù Anh Quốc
+    c2d.fillStyle = '#dc2626';
+    for (let i = 0; i < 4; i++) {
+      c2d.beginPath();
+      c2d.moveTo(0, 0);
+      c2d.arc(0, 0, 28, (i * Math.PI) / 2 - 0.3, (i * Math.PI) / 2 + 0.3);
+      c2d.closePath();
+      c2d.fill();
+    }
+    c2d.strokeStyle = '#f8fafc';
+    c2d.lineWidth = 2;
+    for (let i = 0; i < 8; i++) {
+      const ang = (i * Math.PI) / 4;
+      c2d.beginPath();
+      c2d.moveTo(0, 0);
+      c2d.lineTo(Math.cos(ang) * 28, Math.sin(ang) * 28);
+      c2d.stroke();
+    }
+    c2d.fillStyle = '#facc15';
+    c2d.strokeStyle = '#0f172a';
+    c2d.lineWidth = 2.2;
+    c2d.beginPath();
+    c2d.arc(0, 0, 4.5, 0, Math.PI * 2);
+    c2d.fill();
+    c2d.stroke();
+    c2d.restore();
+  } else if (carryingUmbrella) {
+    c2d.fillStyle = '#1e3a8a';
+    c2d.strokeStyle = '#0f172a';
+    c2d.lineWidth = 2.4;
+    c2d.beginPath();
+    c2d.roundRect(14, -10, 8, 22, 4);
+    c2d.fill();
+    c2d.stroke();
+    c2d.fillStyle = '#facc15';
+    c2d.beginPath();
+    c2d.arc(18, -11, 3, 0, Math.PI * 2);
+    c2d.fill();
+  }
+
+  c2d.restore();
+}
+
+export function drawTopDownNinjaLead(c2d, v, nowMs = performance.now()) {
+  const blinkOn = Math.floor(nowMs / 95) % 2 === 0;
+  c2d.save();
+  c2d.translate(v.x, v.y);
+
+  c2d.save();
+  if (v.dir < 0) c2d.scale(-1, 1);
+
+  if (v.speed !== 0) {
+    c2d.strokeStyle = 'rgba(255, 255, 255, 0.78)';
+    c2d.lineWidth = 3.2;
+    c2d.lineCap = 'round';
+    c2d.beginPath();
+    c2d.moveTo(-48, -16);
+    c2d.lineTo(-145, -16);
+    c2d.moveTo(-54, 0);
+    c2d.lineTo(-175, 0);
+    c2d.moveTo(-48, 16);
+    c2d.lineTo(-138, 16);
+    c2d.stroke();
+
+    const beamGrad = c2d.createLinearGradient(36, 0, 140, 0);
+    beamGrad.addColorStop(0, 'rgba(254, 240, 138, 0.7)');
+    beamGrad.addColorStop(1, 'rgba(254, 240, 138, 0)');
+    c2d.fillStyle = beamGrad;
+    c2d.beginPath();
+    c2d.moveTo(36, -7);
+    c2d.lineTo(140, -34);
+    c2d.lineTo(140, 34);
+    c2d.lineTo(36, 7);
+    c2d.closePath();
+    c2d.fill();
+  }
+
+  c2d.fillStyle = 'rgba(15, 23, 42, 0.38)';
+  c2d.beginPath();
+  c2d.roundRect(-42, -16, 86, 40, 16);
+  c2d.fill();
+
+  c2d.strokeStyle = '#0f172a';
+  c2d.lineWidth = 3;
+
+  c2d.fillStyle = '#0f172a';
+  c2d.beginPath();
+  c2d.roundRect(-44, -6, 18, 12, 5);
+  c2d.roundRect(26, -6, 18, 12, 5);
+  c2d.fill();
+
+  c2d.fillStyle = '#fef3c7';
+  c2d.beginPath();
+  c2d.roundRect(-40, -18, 76, 36, 15);
+  c2d.fill();
+  c2d.stroke();
+
+  c2d.fillStyle = '#9f1239';
+  c2d.beginPath();
+  c2d.roundRect(14, -15, 22, 30, 10);
+  c2d.fill();
+  c2d.stroke();
+
+  c2d.fillStyle = '#cbd5e1';
+  c2d.beginPath();
+  c2d.ellipse(20, -17, 5, 3, 0.4, 0, Math.PI * 2);
+  c2d.ellipse(20, 17, 5, 3, -0.4, 0, Math.PI * 2);
+  c2d.fill();
+  c2d.stroke();
+
+  c2d.fillStyle = '#fef08a';
+  c2d.beginPath();
+  c2d.arc(36, 0, 5.5, 0, Math.PI * 2);
+  c2d.fill();
+  c2d.stroke();
+
+  if (blinkOn) {
+    c2d.fillStyle = 'rgba(249, 115, 22, 0.45)';
+    c2d.beginPath();
+    c2d.arc(30, -15, 13, 0, Math.PI * 2);
+    c2d.fill();
+  }
+  c2d.fillStyle = blinkOn ? '#fb923c' : '#7c2d12';
+  c2d.beginPath();
+  c2d.arc(30, -14, 4.5, 0, Math.PI * 2);
+  c2d.fill();
+  c2d.stroke();
+
+  c2d.fillStyle = '#f9a8d4';
+  c2d.beginPath();
+  c2d.ellipse(-8, 0, 22, 17, 0, 0, Math.PI * 2);
+  c2d.fill();
+  c2d.stroke();
+
+  c2d.fillStyle = '#ffffff';
+  [
+    [-18, -7],
+    [-12, 8],
+    [-4, -10],
+    [2, 7],
+    [-22, 2],
+    [-2, 1]
+  ].forEach(([px, py]) => {
+    c2d.beginPath();
+    c2d.arc(px, py, 2.2, 0, Math.PI * 2);
+    c2d.fill();
+  });
+
+  c2d.fillStyle = '#ec4899';
+  c2d.beginPath();
+  c2d.arc(2, 0, 11.5, 0, Math.PI * 2);
+  c2d.fill();
+  c2d.stroke();
+
+  c2d.fillStyle = '#0f172a';
+  c2d.beginPath();
+  c2d.arc(6, 0, 7.5, -0.85, 0.85);
+  c2d.fill();
+  c2d.restore();
+
+  if (v.speech) {
+    c2d.font = '900 13px "Segoe UI", sans-serif';
+    const boxW = c2d.measureText(v.speech).width + 22;
+    c2d.fillStyle = '#fef08a';
+    c2d.strokeStyle = '#0f172a';
+    c2d.lineWidth = 2.8;
+    c2d.beginPath();
+    c2d.roundRect(-boxW / 2, -56, boxW, 28, 9);
+    c2d.fill();
+    c2d.stroke();
+    c2d.fillStyle = '#dc2626';
+    c2d.textAlign = 'center';
+    c2d.textBaseline = 'middle';
+    c2d.fillText(v.speech, 0, -41.5);
+  }
+  c2d.restore();
+}
+
+function drawTopDownPolice(c2d, p) {
+  c2d.save();
+  c2d.translate(p.x, p.y);
+
+  c2d.fillStyle = 'rgba(15, 23, 42, 0.32)';
+  c2d.beginPath();
+  c2d.ellipse(0, 4, 22, 18, 0, 0, Math.PI * 2);
+  c2d.fill();
+
+  c2d.strokeStyle = '#0f172a';
+  c2d.lineWidth = 3;
+
+  // Quân phục xanh lá Công an + cầu vai đỏ
+  c2d.fillStyle = '#15803d';
+  c2d.beginPath();
+  c2d.ellipse(0, 0, 22, 14, 0, 0, Math.PI * 2);
+  c2d.fill();
+  c2d.stroke();
+
+  c2d.fillStyle = '#dc2626';
+  c2d.fillRect(-18, -5, 8, 10);
+  c2d.fillRect(10, -5, 8, 10);
+
+  // Dùi cui chỉ huy
+  c2d.fillStyle = '#1e293b';
+  c2d.beginPath();
+  c2d.roundRect(14, -22, 6, 20, 3);
+  c2d.fill();
+  c2d.stroke();
+
+  // Mũ kê-pi xanh đậm + vành đỏ + sao vàng
+  c2d.fillStyle = '#166534';
+  c2d.beginPath();
+  c2d.arc(0, -1, 14, 0, Math.PI * 2);
+  c2d.fill();
+  c2d.stroke();
+
+  c2d.fillStyle = '#dc2626';
+  c2d.beginPath();
+  c2d.arc(0, -1, 5.5, 0, Math.PI * 2);
+  c2d.fill();
+
+  c2d.fillStyle = '#facc15';
+  c2d.beginPath();
+  c2d.arc(0, -1, 2.4, 0, Math.PI * 2);
+  c2d.fill();
+
+  if (p.speech) {
+    c2d.font = '900 12px "Segoe UI", sans-serif';
+    const boxW = c2d.measureText(p.speech).width + 20;
+    c2d.fillStyle = '#dcfce7';
+    c2d.strokeStyle = '#0f172a';
+    c2d.lineWidth = 2.6;
+    c2d.beginPath();
+    c2d.roundRect(-boxW / 2, -52, boxW, 26, 8);
+    c2d.fill();
+    c2d.stroke();
+    c2d.fillStyle = '#14532d';
+    c2d.textAlign = 'center';
+    c2d.textBaseline = 'middle';
+    c2d.fillText(p.speech, 0, -38.5);
+  }
+  c2d.restore();
+}
+
+function drawTopDownDecoy(c2d, d) {
+  c2d.save();
+  c2d.translate(d.x, d.y);
+  if (d.rot) c2d.rotate(d.rot);
+
+  c2d.fillStyle = 'rgba(15, 23, 42, 0.3)';
+  c2d.beginPath();
+  c2d.ellipse(0, 4, 22, 18, 0, 0, Math.PI * 2);
+  c2d.fill();
+
+  c2d.strokeStyle = '#0f172a';
+  c2d.lineWidth = 3;
+  c2d.fillStyle = '#1e293b';
+  c2d.beginPath();
+  c2d.arc(0, 0, 18, 0, Math.PI * 2);
+  c2d.fill();
+  c2d.stroke();
+
+  c2d.fillStyle = '#facc15';
+  c2d.beginPath();
+  c2d.roundRect(-14, -12, 28, 24, 5);
+  c2d.fill();
+  c2d.stroke();
+
+  c2d.fillStyle = '#dc2626';
+  c2d.font = '900 13px "Segoe UI", sans-serif';
+  c2d.textAlign = 'center';
+  c2d.textBaseline = 'middle';
+  c2d.fillText('🎎', 0, 1);
+
   c2d.restore();
 }
 
@@ -353,6 +664,7 @@ export function createRoadCrossingController(ctx) {
       <div class="m41-cross-sub" id="m41-cross-sub">${L('Dùng phím ⬆️ / ⬇️ (hoặc bấm nút) để né xe!', 'Use ⬆️ / ⬇️ keys (or buttons) to dodge traffic!')}</div>
     </div>
     <div class="m41-cross-pad">
+      <button type="button" class="m41-pad-btn m41-decoy-btn" id="m41-btn-decoy" style="display:none;"></button>
       <button type="button" class="m41-pad-btn" id="m41-btn-up" aria-label="${L('Đi lên', 'Move up')}">⬆️</button>
       <button type="button" class="m41-pad-btn" id="m41-btn-down" aria-label="${L('Đi xuống', 'Move down')}">⬇️</button>
     </div>
@@ -362,6 +674,7 @@ export function createRoadCrossingController(ctx) {
   const crossDirEl = hudEl.querySelector('#m41-cross-dir');
   const crossSubEl = hudEl.querySelector('#m41-cross-sub');
   const btnBack = hudEl.querySelector('#m41-btn-back');
+  const btnDecoy = hudEl.querySelector('#m41-btn-decoy');
   const btnUp = hudEl.querySelector('#m41-btn-up');
   const btnDown = hudEl.querySelector('#m41-btn-down');
 
@@ -392,7 +705,9 @@ export function createRoadCrossingController(ctx) {
     direction,
     carryingSpray = false,
     carryingVlogger = false,
+    carryingUmbrella = false,
     speedMultiplier = 1.0,
+    scriptedNinjaLead = null,
     onBeforeStart = null,
     onSuccess = null,
     onBack = null,
@@ -435,6 +750,54 @@ export function createRoadCrossingController(ctx) {
     let reachedGoal = false;
     let crashTextPos = null;
 
+    const nlCfg = scriptedNinjaLead || null;
+    const isYellowLineAmbush = nlCfg?.mode === 'yellow_line';
+    const triggerStep = nlCfg?.triggerStep ?? (isYellowLineAmbush ? 3 : 5);
+    const ambushY = nlCfg?.laneY ?? (isYellowLineAmbush ? LANE_Y[3] : 544);
+    const activeLanes = nlCfg
+      ? nlCfg.mode === 'all_empty'
+        ? []
+        : isYellowLineAmbush
+          ? TRAFFIC_LANES
+          : TRAFFIC_LANES.slice(0, 3)
+      : TRAFFIC_LANES;
+    const isAlreadyCleared = Boolean(
+      nlCfg && (typeof nlCfg.alreadyCleared === 'function' ? nlCfg.alreadyCleared() : nlCfg.alreadyCleared)
+    );
+    const isPoliceAmbush = Boolean(
+      nlCfg && (typeof nlCfg.policeAmbush === 'function' ? nlCfg.policeAmbush() : nlCfg.policeAmbush)
+    );
+    const isFlyOverAmbush = Boolean(
+      nlCfg && (typeof nlCfg.flyOverAmbush === 'function' ? nlCfg.flyOverAmbush() : nlCfg.flyOverAmbush)
+    );
+
+    let ambushState = nlCfg ? (isAlreadyCleared ? 'cleared' : 'idle') : 'none'; // 'none' | 'idle' | 'charging' | 'flying' | 'busted' | 'cleared'
+    let flyProgress = 0;
+    let ninjaLead = null;
+    let decoy = null;
+    let policeObj =
+      nlCfg && isPoliceAmbush && !isAlreadyCleared
+        ? { x: 865, y: 656, speech: L('Nấp sẵn rồi! 👮', 'Ready to bust! 👮') }
+        : null;
+    let teoLaunch = { x: teoX, y: 544, vx: 0, vy: 0, rot: 0, vrot: 0 };
+    let impactFx = null;
+
+    const syncDecoyBtn = () => {
+      if (!nlCfg || !nlCfg.hasDecoy) {
+        btnDecoy.style.display = 'none';
+        return;
+      }
+      const canShow =
+        Boolean(nlCfg.hasDecoy()) &&
+        ambushState === 'idle' &&
+        !decoy &&
+        teoStep === startStep &&
+        !crashed &&
+        !reachedGoal;
+      btnDecoy.style.display = canShow ? 'inline-flex' : 'none';
+      btnDecoy.textContent = nlCfg.decoyLabel || L('🎎 Đặt Bù Nhìn', '🎎 Drop Decoy');
+    };
+
     const syncBackBtnState = () => {
       const onRoad = teoStep !== startStep;
       btnBack.classList.toggle('is-locked', onRoad);
@@ -444,6 +807,7 @@ export function createRoadCrossingController(ctx) {
             'Already on the road! Step back onto the starting sidewalk to return 🚦'
           )
         : '';
+      syncDecoyBtn();
     };
     syncBackBtnState();
 
@@ -451,7 +815,7 @@ export function createRoadCrossingController(ctx) {
     let nextSpawnId = 1;
     const pickVehicleType = laneCfg => laneCfg.types[Math.floor(Math.random() * laneCfg.types.length)];
     const makeVehicle = (laneIdx, x) => {
-      const laneCfg = TRAFFIC_LANES[laneIdx];
+      const laneCfg = activeLanes[laneIdx];
       const type = pickVehicleType(laneCfg);
       const spec = VEHICLE_SPECS[type];
       const color = spec.colors[Math.floor(Math.random() * spec.colors.length)];
@@ -467,7 +831,7 @@ export function createRoadCrossingController(ctx) {
       };
     };
 
-    TRAFFIC_LANES.forEach((laneCfg, laneIdx) => {
+    activeLanes.forEach((laneCfg, laneIdx) => {
       let cursor = laneCfg.dir > 0 ? 120 : 1160;
       for (let i = 0; i < 3; i++) {
         vehicles.push(makeVehicle(laneIdx, cursor));
@@ -476,17 +840,91 @@ export function createRoadCrossingController(ctx) {
       }
     });
 
-    const laneSpawnTimers = TRAFFIC_LANES.map(() => 0.4 + Math.random() * 0.8);
+    const laneSpawnTimers = activeLanes.map(() => 0.4 + Math.random() * 0.8);
+
+    const startNinjaCharge = () => {
+      if (!nlCfg || ambushState !== 'idle') return;
+      ambushState = 'charging';
+      const reverseDir = nlCfg.reverseDir !== false;
+      const dir = reverseDir ? -1 : 1;
+      ninjaLead = {
+        x: reverseDir ? 1380 : -100,
+        y: ambushY,
+        dir,
+        speed: nlCfg.speed || (isYellowLineAmbush ? 1520 : 1220),
+        speech:
+          nlCfg.speech ||
+          (isYellowLineAmbush
+            ? L('ĐUA TRÊN VẠCH VÀNG LUÔN NÈ!! 🛵💨', 'RACING ON THE YELLOW LINE!! 🛵💨')
+            : reverseDir
+              ? L('XI-NHAN RỒI NHÁ!!', 'BLINKER IS ON!!')
+              : L('TRÁNH RA CÔ ĐI CHỢ!!', 'OUTTA MY WAY!!'))
+      };
+      crossSubEl.textContent =
+        nlCfg.chargeText ||
+        L('⚠️ ỦA CÁI GÌ ĐANG LAO TỚI VẬY?! 🛵💨', '⚠️ WAIT WHAT IS FLYING AT ME?! 🛵💨');
+      sfx.blip();
+      syncDecoyBtn();
+    };
+
+    const triggerPoliceBust = () => {
+      if (ambushState !== 'charging' || !ninjaLead) return;
+      ambushState = 'busted';
+      ninjaLead.speed = 0;
+      ninjaLead.speech = L('Á công an ở đâu chui ra vậy?! 🛵💦', 'Whoa where did the Police pop out from?! 🛵💦');
+      policeObj = {
+        x: teoX + (ninjaLead.dir < 0 ? -95 : 95),
+        y: 544,
+        speech: L('🚨 TUÝT TUÝT!! ĐỨNG LẠI!!', '🚨 STOP!! WRONG-WAY SPEEDING!!')
+      };
+      sfx.pickup();
+      nlCfg?.onPoliceBust?.();
+      crossSubEl.textContent = L(
+        '🚨 Chú Công An đã tóm gọn Ninja Lead! Đợi lập biên bản chút...',
+        '🚨 Police intercepted the Ninja Lead! Writing up the ticket...'
+      );
+      ctx.run(async () => {
+        await ctx.wait(1250);
+        if (!active || ctx.isFinished() || signal.aborted) return;
+        ambushState = 'cleared';
+        ninjaLead = null;
+        decoy = null;
+        policeObj = { x: 1020, y: 656, speech: L('Qua đi cháu! 👮👍', 'All clear, go ahead! 👮👍') };
+        crossSubEl.textContent = L(
+          '✅ Đường an toàn rồi! Né xe 3 làn trên để qua Cổng Trường thôi! ⬆️',
+          '✅ Lane 4 is safe! Dodge the upper 3 lanes to reach School! ⬆️'
+        );
+        syncDecoyBtn();
+      });
+    };
 
     const moveStep = delta => {
-      if (!active || crashed || reachedGoal || ctx.isFinished()) return;
+      if (!active || crashed || reachedGoal || ctx.isFinished() || ambushState === 'flying') return;
+      if (ambushState === 'charging' && isYellowLineAmbush) {
+        sfx.click();
+        crossSubEl.textContent = L(
+          '😱 Á ĐÙ!! Đua trên vạch vàng luôn kìa — đứng hình không kịp chạy!! 🛵💨',
+          '😱 WHAT?! Racing ON the yellow line — frozen in shock!! 🛵💨'
+        );
+        return;
+      }
+      if (ambushState === 'charging' && delta < 0) {
+        sfx.click();
+        crossSubEl.textContent = L(
+          '⚠️ Xe đang lao tới trước mặt — lùi lại ⬇️ mau!!',
+          '⚠️ Incoming scooter ahead — step BACK ⬇️ NOW!!'
+        );
+        return;
+      }
       const next = Math.max(0, Math.min(LANE_Y.length - 1, teoStep + delta));
       if (next === teoStep) return;
       teoStep = next;
       hopTimer = 0.14;
       sfx.blip();
       syncBackBtnState();
-      if (teoStep === startStep) {
+      if (ambushState === 'idle' && teoStep === triggerStep) {
+        startNinjaCharge();
+      } else if (teoStep === startStep && ambushState !== 'charging' && ambushState !== 'busted') {
         crossSubEl.textContent = defaultSubText;
       }
     };
@@ -530,10 +968,29 @@ export function createRoadCrossingController(ctx) {
       });
     };
 
+    const onDecoyBtn = e => {
+      e.stopPropagation();
+      if (!active || crashed || reachedGoal || ctx.isFinished()) return;
+      if (!nlCfg || ambushState !== 'idle' || decoy || teoStep !== startStep) return;
+      if (!isPoliceAmbush) {
+        sfx.click();
+        crossSubEl.textContent = L(
+          '⚠️ Chưa rủ Chú Công An ra nấp sẵn! Quay lại bấm vào Chú Công An trước đã! 👮',
+          '⚠️ Ask the Police Officer to hide first before dropping the decoy! 👮'
+        );
+        return;
+      }
+      sfx.click();
+      decoy = { x: teoX, y: 544, hit: false, vx: 0, vy: 0, rot: 0, vrot: 0 };
+      nlCfg.onPlaceDecoy?.();
+      startNinjaCharge();
+    };
+
     crossingAbort = new AbortController();
     const { signal } = crossingAbort;
 
     window.addEventListener('keydown', onKeyDown, { signal });
+    btnDecoy.addEventListener('click', onDecoyBtn, { signal });
     btnUp.addEventListener('click', onUpBtn, { signal });
     btnDown.addEventListener('click', onDownBtn, { signal });
     btnBack.addEventListener('click', onBackBtn, { signal });
@@ -555,13 +1012,31 @@ export function createRoadCrossingController(ctx) {
             lastTs = now;
 
             const targetY = LANE_Y[teoStep];
-            teoY += (targetY - teoY) * Math.min(1, dt * 20);
-            if (Math.abs(targetY - teoY) < 0.8) teoY = targetY;
+            if (ambushState !== 'flying') {
+              teoY += (targetY - teoY) * Math.min(1, dt * 20);
+              if (Math.abs(targetY - teoY) < 0.8) teoY = targetY;
+            }
             if (hopTimer > 0) hopTimer = Math.max(0, hopTimer - dt);
 
+            if (crashed && ninjaLead) {
+              teoLaunch.x += teoLaunch.vx * dt;
+              teoLaunch.y += teoLaunch.vy * dt;
+              teoLaunch.rot += teoLaunch.vrot * dt;
+              ninjaLead.x += ninjaLead.dir * ninjaLead.speed * dt;
+            }
+            if (decoy?.hit) {
+              decoy.x += decoy.vx * dt;
+              decoy.y += decoy.vy * dt;
+              decoy.rot += decoy.vrot * dt;
+            }
+            if (impactFx) {
+              impactFx.timer -= dt;
+              if (impactFx.timer <= 0) impactFx = null;
+            }
+
             if (!crashed && !reachedGoal) {
-              for (let li = 0; li < TRAFFIC_LANES.length; li++) {
-                const cfg = TRAFFIC_LANES[li];
+              for (let li = 0; li < activeLanes.length; li++) {
+                const cfg = activeLanes[li];
                 laneSpawnTimers[li] -= dt;
                 if (laneSpawnTimers[li] <= 0) {
                   const spawnX = cfg.dir > 0 ? -150 : 1430;
@@ -587,14 +1062,99 @@ export function createRoadCrossingController(ctx) {
                 }
               }
 
-              for (const v of vehicles) {
-                const spec = VEHICLE_SPECS[v.type];
-                const hitX = Math.abs(teoX - v.x) < spec.hitW / 2 + 13;
-                const hitY = Math.abs(teoY - v.y) < spec.hitH / 2 + 13;
-                if (hitX && hitY) {
+              if (ambushState === 'flying') {
+                flyProgress = Math.min(1, flyProgress + dt / 1.15);
+                const ease =
+                  flyProgress < 0.5
+                    ? 2 * flyProgress * flyProgress
+                    : 1 - Math.pow(-2 * flyProgress + 2, 2) / 2;
+                teoY = 544 + (LANE_Y[goalStep] - 544) * ease;
+                if (ninjaLead) {
+                  ninjaLead.x += ninjaLead.dir * ninjaLead.speed * dt;
+                }
+                if (flyProgress >= 1) {
+                  teoStep = goalStep;
+                  teoY = LANE_Y[goalStep];
+                  reachedGoal = true;
+                }
+              } else if (ambushState === 'charging' && ninjaLead) {
+                ninjaLead.x += ninjaLead.dir * ninjaLead.speed * dt;
+
+                if (isFlyOverAmbush && teoStep === 5 && Math.abs(ninjaLead.x - teoX) < 220) {
+                  ambushState = 'flying';
+                  flyProgress = 0;
+                  sfx.pickup();
+                  ninjaLead.speech = L(
+                    'Ủa ai mới bay trên đầu vậy?! 🛵😱',
+                    'Wait who just flew over my head?! 🛵😱'
+                  );
+                  crossSubEl.textContent = L(
+                    '🌬️☂️ BUNG DÙ PHẢN LỰC MARY POPPINS!! BAY QUA ĐẦU LUÔN!!',
+                    '🌬️☂️ MARY POPPINS JET UMBRELLA!! SOARING RIGHT OVER HER!!'
+                  );
+                } else if (decoy && !decoy.hit && Math.abs(ninjaLead.x - decoy.x) < 52) {
+                  decoy.hit = true;
+                  decoy.vx = ninjaLead.dir * 520;
+                  decoy.vy = -360;
+                  decoy.vrot = ninjaLead.dir * 12;
+                  impactFx = { x: decoy.x, y: 514, timer: 0.7 };
+                  sfx.zap();
+                  ctx.shakeStage(260);
+                  if (isPoliceAmbush) {
+                    triggerPoliceBust();
+                  } else {
+                    ninjaLead.speech = L('Cái gì vướng đường vậy?! 🛵💨', 'What was that?! 🛵💨');
+                  }
+                } else if (teoStep === triggerStep && Math.abs(ninjaLead.x - teoX) < 52) {
                   crashed = true;
+                  ninjaLead.speech = isYellowLineAmbush
+                    ? L('Vạch vàng cũng là làn của cô nha!! 🛵💨', 'Yellow line is MY lane too!! 🛵💨')
+                    : L('Ủa ai đứng đó vậy? 🛵💨', 'Huh, someone was there? 🛵💨');
+                  teoLaunch = {
+                    x: teoX + ninjaLead.dir * 32,
+                    y: teoY - 14,
+                    vx: ninjaLead.dir * 720,
+                    vy: -420,
+                    rot: ninjaLead.dir * 0.65,
+                    vrot: ninjaLead.dir * 14
+                  };
                   crashTextPos = { x: teoX, y: teoY - 36 };
-                  break;
+                  impactFx = { x: teoX, y: teoY - 30, timer: 0.9 };
+                } else if (
+                  !decoy &&
+                  teoStep === 6 &&
+                  ((ninjaLead.dir < 0 && ninjaLead.x < teoX - 75) ||
+                    (ninjaLead.dir > 0 && ninjaLead.x > teoX + 75))
+                ) {
+                  if (isPoliceAmbush) {
+                    triggerPoliceBust();
+                  } else if (ninjaLead.x < -280 || ninjaLead.x > 1560) {
+                    ninjaLead = null;
+                    ambushState = 'idle';
+                    syncDecoyBtn();
+                    crossSubEl.textContent = L(
+                      '😰 Hú hồn!! Bà Ninja Lead lao sượt qua luôn! Phải nhờ Chú Công An mai phục mới bắt được!',
+                      '😰 Close call!! Gotta get the Police Officer to ambush her!'
+                    );
+                  }
+                } else if (ninjaLead.x < -280 || ninjaLead.x > 1560) {
+                  ninjaLead = null;
+                  decoy = null;
+                  ambushState = 'idle';
+                  syncDecoyBtn();
+                }
+              }
+
+              if (ambushState !== 'flying') {
+                for (const v of vehicles) {
+                  const spec = VEHICLE_SPECS[v.type];
+                  const hitX = Math.abs(teoX - v.x) < spec.hitW / 2 + 13;
+                  const hitY = Math.abs(teoY - v.y) < spec.hitH / 2 + 13;
+                  if (hitX && hitY) {
+                    crashed = true;
+                    crashTextPos = { x: teoX, y: teoY - 36 };
+                    break;
+                  }
                 }
               }
 
@@ -632,12 +1192,43 @@ export function createRoadCrossingController(ctx) {
 
               vehicles.forEach(v => drawTopDownVehicle(c2d, v));
 
+              if (decoy) {
+                drawTopDownDecoy(c2d, decoy);
+              }
+              if (policeObj) {
+                drawTopDownPolice(c2d, policeObj);
+              }
+
               const hopScale = hopTimer > 0 ? 1 + Math.sin((hopTimer / 0.14) * Math.PI) * 0.18 : 1;
-              drawTopDownTeo(c2d, teoX, teoY, direction === 'to_opposite' ? 1 : -1, hopScale, {
-                carryingSpray,
-                carryingVlogger,
-                crashed
-              });
+              const isFlying = ambushState === 'flying';
+              const flyHeight = isFlying ? Math.sin(flyProgress * Math.PI) : 0;
+
+              if (isFlying && ninjaLead && ninjaLead.x > -300 && ninjaLead.x < 1600) {
+                drawTopDownNinjaLead(c2d, ninjaLead, now);
+              }
+
+              if (crashed && ninjaLead) {
+                drawTopDownTeo(c2d, teoLaunch.x, teoLaunch.y, direction === 'to_opposite' ? 1 : -1, 1.05, {
+                  carryingSpray,
+                  carryingVlogger,
+                  carryingUmbrella,
+                  crashed: true,
+                  rot: teoLaunch.rot
+                });
+              } else {
+                drawTopDownTeo(c2d, teoX, teoY, direction === 'to_opposite' ? 1 : -1, hopScale, {
+                  carryingSpray,
+                  carryingVlogger,
+                  carryingUmbrella,
+                  umbrellaOpen: isFlying || (Boolean(carryingUmbrella) && teoStep === 5),
+                  flyHeight,
+                  crashed
+                });
+              }
+
+              if (!isFlying && ninjaLead && ninjaLead.x > -300 && ninjaLead.x < 1600) {
+                drawTopDownNinjaLead(c2d, ninjaLead, now);
+              }
 
               if (crashed && crashTextPos) {
                 c2d.save();
@@ -648,6 +1239,16 @@ export function createRoadCrossingController(ctx) {
                 c2d.textAlign = 'center';
                 c2d.strokeText('💥 RẦM!!', crashTextPos.x, crashTextPos.y);
                 c2d.fillText('💥 RẦM!!', crashTextPos.x, crashTextPos.y);
+                c2d.restore();
+              } else if (impactFx) {
+                c2d.save();
+                c2d.fillStyle = '#fde047';
+                c2d.strokeStyle = '#0f172a';
+                c2d.lineWidth = 4;
+                c2d.font = '900 28px "Segoe UI", sans-serif';
+                c2d.textAlign = 'center';
+                c2d.strokeText('💥 RẦM!!', impactFx.x, impactFx.y);
+                c2d.fillText('💥 RẦM!!', impactFx.x, impactFx.y);
                 c2d.restore();
               }
             }
@@ -660,7 +1261,7 @@ export function createRoadCrossingController(ctx) {
               ctx.run(async () => {
                 await ctx.wait(720);
                 if (onCrash) {
-                  onCrash();
+                  onCrash(Boolean(ninjaLead));
                 } else {
                   ctx.lose(
                     L('💥 ĐỤNG XE GIỮA ĐƯỜNG!', '💥 HIT BY TRAFFIC!'),
