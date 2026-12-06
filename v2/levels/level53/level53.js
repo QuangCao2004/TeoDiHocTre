@@ -6,12 +6,12 @@ export const level53 = {
   styles: [new URL('./level53.css', import.meta.url).href],
   category: 'academic',
   title: {
-    vi: 'Màn 53: Chỉnh Khí Hậu Qua Cổng',
-    en: 'Level 53: Geography Climate Hack'
+    vi: 'Màn 53: Nắng Đẹp Quá Thầy Ơi!',
+    en: 'Level 53: Too Sunny to Skip!'
   },
   hint: {
-    vi: 'Trời đẹp quá nên Thầy canh cổng tới trưa luôn! Nghe đồn Cô Sử - Địa đang cầm Quả Địa Cầu ngoài Phố Cổng Trường... 🌍🤡',
-    en: 'Nice weather keeps The Principal camping the gate! Word is the History-Geo teacher has a Globe out on School Street... 🌍🤡'
+    vi: 'Trời nắng đẹp quá nên Thầy đứng canh tới trưa luôn! Giá mà đổi được thời tiết nhỉ... ☀️🤡',
+    en: 'Weather is so nice The Principal might camp the gate till noon! If only we could change it... ☀️🤡'
   },
   hints: [
     {

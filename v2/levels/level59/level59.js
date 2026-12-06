@@ -18,8 +18,8 @@ export const level59 = {
     en: 'Level 59: Temporal Paradox Gate'
   },
   hint: {
-    vi: 'Chỉ có 1 cổng trường thôi — nhưng Time Badge góc phải có thể tua giữa Quá khứ (D-1), Hiện tại (D) và Tương lai (D+1)! ⏳🤡',
-    en: 'Only one Front Gate—yet your corner Time Badge shifts between Past (D-1), Present (D), and Future (D+1)! ⏳🤡'
+    vi: 'Thầy gác cổng khóa số 220V cực gắt! Thử nghịch nút tua ngày ở góc phải xem sao... ⏳🤡',
+    en: 'A 220V PIN gate and a strict Principal! Try messing with that time-shift badge... ⏳🤡'
   },
   hints: [
     {

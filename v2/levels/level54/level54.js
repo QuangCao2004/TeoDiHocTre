@@ -7,12 +7,12 @@ export const level54 = {
   styles: [new URL('./level54.css', import.meta.url).href],
   category: 'craft',
   title: {
-    vi: 'Màn 54: Mưa Tầm Tã & Dù Anh Quốc',
-    en: 'Level 54: Rainstorm & British Umbrella'
+    vi: 'Màn 54: Mưa Tầm Tã Quá Tèo Ơi!',
+    en: 'Level 54: Caught in a Downpour'
   },
   hint: {
-    vi: 'Trời mưa xối xả ở Trạm Xe mà Tèo quên mang dù! Đợi đúng chuyến xe buýt xin dù từ Mr. John, nhưng cẩn thận đường mưa vẫn có biến... 🌧️☂️',
-    en: 'Pouring rain at the Bus Stop and Tèo forgot his umbrella! Catch the right bus for Mr. John\'s umbrella, though the rainy street still holds a trap... 🌧️☂️'
+    vi: 'Trời mưa xối xả mà Tèo quên mang dù mất rồi! Làm sao băng qua đường về trường đây?! 🌧️😰',
+    en: 'Pouring rain and Tèo forgot his umbrella! How do we cross the street to school now?! 🌧️😰'
   },
   hints: [
     {

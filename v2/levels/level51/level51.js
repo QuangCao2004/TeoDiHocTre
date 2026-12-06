@@ -10,8 +10,8 @@ export const level51 = {
     en: 'Level 51: Back to the Old Tricks'
   },
   hint: {
-    vi: 'Cổng khóa, Thầy canh gắt, ngoài đường thì kẹt xe... Tèo định dùng lại chiêu gì đây?! 🤡🪜',
-    en: 'Gate locked, Principal on watch, traffic gridlocked outside... what old scheme is Tèo pulling this time?! 🤡🪜'
+    vi: 'Cổng khóa, Thầy canh gắt, ngoài đường thì kẹt xe... Tèo định giở lại chiêu gì đây?! 🤡🤔',
+    en: 'Gate locked, Principal on watch, traffic gridlocked... what old trick is Tèo pulling?! 🤡🤔'
   },
   hints: [
     {

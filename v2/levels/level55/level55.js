@@ -38,12 +38,12 @@ export const level55 = {
   styles: [new URL('./level55.css', import.meta.url).href],
   category: 'academic',
   title: {
-    vi: 'Màn 55: Dijkstra Bằng Cơm & Chuyến Xe 06:59',
-    en: 'Level 55: Dijkstra Bus Map & 06:59 Clutch'
+    vi: 'Màn 55: Dijkstra Bằng Cơm',
+    en: 'Level 55: Hand-Cranked Dijkstra'
   },
   hint: {
-    vi: 'Dậy trễ lúc 06:45 mà 07:00 cổng trường đóng! Chộp cặp rồi mở Bản Đồ Xe Buýt trước cửa — coi chừng bẫy Tham Lam và 2 ngõ cụt dist = ∞! 🚌📐',
-    en: 'Woke up at 06:45 and the gate locks at 07:00! Grab your backpack and solve the Bus Map by the door—watch out for Greedy traps & ∞ dead ends! 🚌📐'
+    vi: 'Dậy trễ lúc 06:45 mà 07:00 cổng trường đóng rồi! Vào trường kịp giờ bằng cách nào đây?! ⏰🚌',
+    en: 'Woke up at 06:45 and the gate locks at 07:00! How on earth do we make it in time?! ⏰🚌'
   },
   hints: [
     {

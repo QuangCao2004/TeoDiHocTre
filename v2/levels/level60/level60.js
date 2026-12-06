@@ -11,8 +11,8 @@ export const level60 = {
     en: 'Level 60: Canteen Ice Cream Party (Part 3 Finale)'
   },
   hint: {
-    vi: 'Cô Căn Tin tặng 1 ly kem miễn phí trước cổng ngày Tổng Kết Part 3! Đi quanh trường kiếm đúng 1 nguyên liệu bá đạo nhất (nhưng mấy món đồ uống/xiên que dễ kiếm đều là bẫy đấy nhé!) 🍦🍈🤡',
-    en: 'Canteen Auntie is making 1 FREE ice cream cone for Part 3 Finale! Hunt around campus for the ONE secret ingredient—beware, all the obvious snacks and drinks are hilarious traps! 🍦🍈🤡'
+    vi: '06:45 đi siêu sớm ngày Tổng Kết Part 3, cổng mở toang lại có kem free... làm 1 ly rồi vô lớp! 🍦',
+    en: '06:45 super early for Part 3 Finale—gate wide open plus FREE ice cream... grab a cone first! 🍦'
   },
   hints: [
     {

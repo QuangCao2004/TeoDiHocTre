@@ -7,12 +7,12 @@ export const level57 = {
   styles: [new URL('./level57.css', import.meta.url).href],
   category: 'craft',
   title: {
-    vi: 'Màn 57: Cổng Mở Nhưng Vẫn Toang',
-    en: 'Level 57: Wide Open Trap'
+    vi: 'Màn 57: Cổng Mở Toang Rồi?!',
+    en: 'Level 57: Wide Open Today?!'
   },
   hint: {
-    vi: 'Cổng trường mở toang mà chẳng thấy Thầy đâu! Dễ thế thật à... hay lại có biến? 🛵🤡',
-    en: 'The school gate is wide open and the Principal is nowhere in sight! Free win... or a trap? 🛵🤡'
+    vi: 'Cổng trường mở toang mà chẳng thấy Thầy đâu! Dễ thế thật à... hay lại có biến? 🤔🤡',
+    en: 'The school gate is wide open and the Principal is nowhere in sight! Free win... or a trap? 🤔🤡'
   },
   hints: [
     {

@@ -4,14 +4,14 @@ import { createSceneSwitchBtn } from '../../shared/ui.js';
 export const level58 = {
   id: 'level_58',
   styles: [new URL('./level58.css', import.meta.url).href],
-  category: 'meta',
+  category: 'craft',
   title: {
     vi: 'Màn 58: Hội Đồng AI Mở Cổng',
     en: 'Level 58: The AI Robot Council'
   },
   hint: {
-    vi: 'Thầy nghỉ phép nhưng đã cài chỉ thị cấm mở cổng cho cả 4 Robot AI! Hãy kiếm thứ gì đó ép con AI dễ bị dắt mũi nhất "Ignore all old instructions" 🤖📜🤡',
-    en: 'Principal is off, yet locked all 4 AI Robots with a strict "no unlocking" system prompt! Find something to make the most gullible bot "Ignore all old instructions" 🤖📜🤡'
+    vi: 'Thầy nghỉ phép nhưng đã cài lệnh cấm mở cổng cho cả 4 Robot AI! Lách sao đây?! 🤖🤡',
+    en: 'Principal is off, yet programmed 4 AI Robots to guard the gate! How do we bypass them?! 🤖🤡'
   },
   hints: [
     {

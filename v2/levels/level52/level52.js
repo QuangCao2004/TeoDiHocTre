@@ -6,12 +6,12 @@ export const level52 = {
   styles: [new URL('./level52.css', import.meta.url).href],
   category: 'craft',
   title: {
-    vi: 'Màn 52: Cú Tạt Đầu Tốc Độ Bàn Thờ',
-    en: 'Level 52: Warp-Speed Ninja Lead Ambush'
+    vi: 'Màn 52: Làn Đường "Vắng Tanh"',
+    en: 'Level 52: The "Empty" Lane'
   },
   hint: {
-    vi: '06:55 rồi! Sắp vào học mà đang đứng bên kia đường — coi chừng làn trong "vắng tanh" đó nha 🛵💨',
-    en: '06:55 AM! Class is about to start and you\'re across the street—beware that "empty" inner lane 🛵💨'
+    vi: '06:55 rồi! Sắp vào học mà Tèo vẫn đứng bên kia đường — băng qua nhanh thôi!! 🚦😰',
+    en: '06:55 AM! Class starts any minute and you\'re stuck across the street—hurry over!! 🚦😰'
   },
   hints: [
     {

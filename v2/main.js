@@ -92,7 +92,7 @@ const engine = new GameEngine({
   },
   menu: {
     enabled: true,
-    version: 'P2.3.4',
+    version: 'P2.4.0',
     kicker: {
       vi: '🤡 GAME GIẢI ĐỐ TROLL',
       en: '🤡 TROLL PUZZLE GAME'
