@@ -1,0 +1,373 @@
+/* Màn 56: Troll Meta OS & Thiết Bị (Linux / Windows / macOS / Mobile) */
+
+/* Khung điều khiển hệ điều hành đặt lệch phải cụm Menu trái & dưới banner */
+#m56-os-panel {
+  position: absolute;
+  left: calc(14px + 130px * var(--tk-ui-scale, 1));
+  top: calc(10px + 58px * var(--tk-ui-scale, 1));
+  z-index: 26;
+  width: min(350px, 38cqw);
+  border-radius: 14px;
+  border: 3px solid #0f172a;
+  box-shadow: 4px 4px 0 #0f172a, 0 12px 26px rgba(15, 23, 42, 0.35);
+  overflow: hidden;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+}
+
+#m56-os-panel.v2-draggable {
+  cursor: default;
+}
+
+#m56-os-panel.os-linux {
+  background: #0f172a;
+  color: #e2e8f0;
+}
+
+#m56-os-panel.os-windows {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+#m56-os-panel.os-macos {
+  background: rgba(255, 255, 255, 0.94);
+  color: #0f172a;
+  backdrop-filter: blur(8px);
+}
+
+#m56-os-panel.os-mobile {
+  background: #fff1f2;
+  color: #881337;
+}
+
+.m56-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 11px;
+  font-size: 0.78rem;
+  font-weight: 900;
+  border-bottom: 2px solid #0f172a;
+  cursor: grab;
+  user-select: none;
+}
+
+.m56-panel-head:active {
+  cursor: grabbing;
+}
+
+.os-linux .m56-panel-head {
+  background: #1e293b;
+  color: #4ade80;
+  font-family: ui-monospace, monospace;
+}
+
+.os-windows .m56-panel-head {
+  background: #0284c7;
+  color: #ffffff;
+}
+
+.os-macos .m56-panel-head {
+  background: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
+  color: #0f172a;
+}
+
+.os-mobile .m56-panel-head {
+  background: #e11d48;
+  color: #ffffff;
+}
+
+.m56-mac-dots {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+}
+
+.m56-mac-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  border: 1.5px solid #0f172a;
+}
+
+.m56-panel-body {
+  padding: 10px 11px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.m56-terminal-log {
+  background: #020617;
+  color: #86efac;
+  border: 2px solid #334155;
+  border-radius: 9px;
+  padding: 7px 9px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  line-height: 1.42;
+  min-height: 62px;
+  max-height: 102px;
+  overflow-y: auto;
+  white-space: pre-wrap;
+}
+
+.m56-desc-box {
+  font-size: 0.77rem;
+  font-weight: 700;
+  line-height: 1.4;
+  padding: 7px 9px;
+  border-radius: 9px;
+  border: 2px solid rgba(15, 23, 42, 0.25);
+  background: rgba(241, 245, 249, 0.85);
+  color: #1e293b;
+}
+
+.os-mobile .m56-desc-box {
+  background: #ffe4e6;
+  color: #881337;
+  border-color: #fda4af;
+}
+
+.m56-pw-row {
+  display: none;
+  align-items: center;
+  gap: 6px;
+}
+
+.m56-pw-row.show {
+  display: flex;
+}
+
+.m56-pw-input {
+  flex: 1;
+  min-width: 0;
+  padding: 5px 8px;
+  border-radius: 8px;
+  border: 2px solid #4ade80;
+  background: #020617;
+  color: #f8fafc;
+  font-family: ui-monospace, monospace;
+  font-size: 0.76rem;
+  font-weight: 700;
+  outline: none;
+}
+
+.m56-btn-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.m56-action-btn {
+  width: 100%;
+  text-align: left;
+  padding: 7px 10px;
+  border-radius: 9px;
+  border: 2px solid #0f172a;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.77rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 #0f172a;
+  transition: transform 0.1s ease, background 0.12s ease;
+}
+
+.os-linux .m56-action-btn {
+  background: #1e293b;
+  color: #f8fafc;
+  border-color: #475569;
+  font-family: ui-monospace, monospace;
+  box-shadow: 2px 2px 0 #020617;
+}
+
+.os-linux .m56-action-btn:hover {
+  background: #334155;
+  transform: translateY(-1px);
+}
+
+.m56-action-btn:hover {
+  background: #fef9c3;
+  transform: translateY(-1px);
+}
+
+.m56-action-btn:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.m56-action-btn.primary {
+  background: #22c55e;
+  color: #ffffff;
+  border-color: #0f172a;
+}
+
+.m56-action-btn.primary:hover {
+  background: #16a34a;
+}
+
+.m56-action-btn.danger {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.os-linux .m56-action-btn.danger {
+  background: #450a0a;
+  color: #fca5a5;
+  border-color: #ef4444;
+}
+
+#m56-night-tint {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  background: rgba(15, 23, 42, 0.28);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+#m56-night-tint.show {
+  opacity: 1;
+}
+
+/* Màn Windows Update / Beachball / Kernel Panic / Mobile Dodge overlays */
+#m56-kernel-panic {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(2, 6, 23, 0.52);
+  pointer-events: none;
+}
+
+#m56-kernel-panic.show {
+  display: flex;
+}
+
+.m56-kp-card {
+  max-width: min(440px, 86cqw);
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 3px solid #ef4444;
+  background: #020617;
+  color: #fca5a5;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.78rem;
+  line-height: 1.48;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.55);
+}
+
+.m56-kp-title {
+  color: #f87171;
+  font-size: 0.92rem;
+  font-weight: 900;
+  margin-bottom: 6px;
+}
+
+#m56-win-update {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: rgba(0, 103, 192, 0.88);
+  color: #ffffff;
+  text-align: center;
+  padding: 24px;
+  pointer-events: none;
+}
+
+#m56-win-update.show {
+  display: flex;
+}
+
+@keyframes m56Spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.m56-win-spinner {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 5px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #ffffff;
+  animation: m56Spin 0.9s linear infinite;
+}
+
+.m56-beachball {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(15, 23, 42, 0.72);
+  color: #ffffff;
+  text-align: center;
+  padding: 20px;
+}
+
+.m56-beachball.show {
+  display: flex;
+}
+
+.m56-beachball-disc {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: 3px solid #0f172a;
+  background: conic-gradient(#ef4444, #facc15, #22c55e, #38bdf8, #a855f7, #ef4444);
+  animation: m56Spin 0.6s linear infinite;
+}
+
+/* Nút né ngón tay độc quyền cho ai cố chấp mở bằng Điện thoại */
+#m56-mobile-dodge-btn {
+  position: absolute;
+  z-index: 35;
+  display: none;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 3px solid #0f172a;
+  background: #f43f5e;
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-weight: 900;
+  box-shadow: 4px 4px 0 #0f172a;
+  cursor: pointer;
+  transition: left 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#m56-mobile-dodge-btn.show {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Thẻ đông cứng trên đầu Thầy Hiệu Trưởng lúc dính Windows Update */
+.m56-frozen-tag {
+  position: absolute;
+  left: 50%;
+  top: -26px;
+  transform: translateX(-50%);
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #0284c7;
+  color: #ffffff;
+  border: 2px solid #0f172a;
+  font-size: 0.68rem;
+  font-weight: 900;
+  white-space: nowrap;
+  pointer-events: none;
+}

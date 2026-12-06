@@ -11,6 +11,10 @@ import * as mrJohn from './npcs/mr-john.js';
 import * as scienceTeacher from './npcs/science-teacher.js';
 import * as cnVlogger from './npcs/cn-vlogger.js';
 import * as repairman from './npcs/repairman.js';
+import * as aiChatjpt from './npcs/ai-chatjpt.js';
+import * as aiGeminy from './npcs/ai-geminy.js';
+import * as aiClaudy from './npcs/ai-claudy.js';
+import * as aiGrokx from './npcs/ai-grokx.js';
 
 const ALL_NPCS = [
   maleStudent,
@@ -25,7 +29,11 @@ const ALL_NPCS = [
   mrJohn,
   scienceTeacher,
   cnVlogger,
-  repairman
+  repairman,
+  aiChatjpt,
+  aiGeminy,
+  aiClaudy,
+  aiGrokx
 ];
 
 /**

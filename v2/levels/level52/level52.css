@@ -1,0 +1,14 @@
+/* Màn 52: Ninja Lead Tốc Độ Bàn Thờ */
+
+.m41-pad-btn.m41-decoy-btn {
+  width: auto;
+  padding: 0 11px;
+  background: linear-gradient(135deg, #fde047, #f59e0b);
+  color: #0f172a;
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
+.m41-pad-btn.m41-decoy-btn:hover {
+  background: linear-gradient(135deg, #fef08a, #fbbf24);
+}
