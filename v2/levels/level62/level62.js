@@ -5,7 +5,7 @@ import { createModal, createSceneSwitchBtn } from '../../shared/ui.js';
 export const level62 = {
   id: 'level_62',
   styles: [new URL('./level62.css', import.meta.url).href],
-  category: 'meta',
+  category: 'craft',
   title: {
     vi: 'Màn 62: Đường Cũ Ta Đi',
     en: 'Level 62: The Usual Route'
@@ -203,8 +203,8 @@ export const level62 = {
         </div>
         <div class="m62-keypad-grid">
           ${[1, 2, 3, 4, 5, 6, 7, 8, 9]
-            .map(n => `<button type="button" class="m62-key-btn" data-key="${n}">${n}</button>`)
-            .join('')}
+          .map(n => `<button type="button" class="m62-key-btn" data-key="${n}">${n}</button>`)
+          .join('')}
           <button type="button" class="m62-key-btn is-clear" data-key="C">${L('Xóa', 'CLR')}</button>
           <button type="button" class="m62-key-btn" data-key="0">0</button>
           <button type="button" class="m62-key-btn is-ok" data-key="OK">OK</button>
