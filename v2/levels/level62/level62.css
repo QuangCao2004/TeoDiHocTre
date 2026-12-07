@@ -1,0 +1,92 @@
+/* Màn 62: Đừng Nghĩ Nhiều Quá */
+
+[data-level="level_62"] #scene-switch-btn.is-sewer-nav {
+  top: auto;
+  bottom: 18px;
+  transform: scale(var(--tk-ui-scale, 1));
+  transform-origin: right bottom;
+}
+
+[data-level="level_62"] #scene-switch-btn.is-sewer-nav.is-left {
+  transform-origin: left bottom;
+}
+
+/* Nắp cống đã cạy mở ở Cổng Sau */
+#m62-open-manhole {
+  position: absolute;
+  z-index: 5;
+  display: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+#m62-open-manhole svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+/* Vùng bấm vào Cổng Sau khi đã mở toang */
+#m62-open-gate-zone {
+  position: absolute;
+  z-index: 5;
+  display: none;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+#m62-open-gate-zone:hover {
+  background: rgba(74, 222, 128, 0.16);
+  outline: 2.5px dashed #4ade80;
+}
+
+/* Modal Bàn phím mồi bẫy overthink */
+.m62-pin-screen {
+  background: #0f172a;
+  color: #4ade80;
+  border: 3px solid #334155;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: 8px;
+  text-align: center;
+}
+
+.m62-keypad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.m62-key-btn {
+  border: 2.5px solid #0f172a;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 1.05rem;
+  font-weight: 900;
+  padding: 10px 0;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 #0f172a;
+}
+
+.m62-key-btn:hover {
+  background: #fef08a;
+}
+
+.m62-key-btn:active {
+  transform: translateY(1px);
+  box-shadow: 1px 1px 0 #0f172a;
+}
+
+.m62-key-btn.is-ok {
+  background: #4ade80;
+}
+
+.m62-key-btn.is-clear {
+  background: #fecaca;
+}

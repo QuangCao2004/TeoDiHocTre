@@ -1,0 +1,197 @@
+/* Màn 64: Siêu Lạm Phát Cổng Trường (Academic - Kinh Tế Học) */
+
+#m64-ticker {
+  position: absolute;
+  top: 62px;
+  left: 50%;
+  transform: translateX(-50%) scale(var(--tk-ui-scale, 1));
+  transform-origin: center top;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(15, 23, 42, 0.94);
+  color: #f8fafc;
+  border: 2.5px solid #0f172a;
+  border-radius: 999px;
+  padding: 5px 14px;
+  box-shadow: 4px 4px 0 #0f172a;
+  z-index: 32;
+  white-space: nowrap;
+  font-size: 0.8rem;
+  font-weight: 900;
+}
+
+.m64-ticker-rate {
+  color: #4ade80;
+}
+
+.m64-ticker-inf {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #334155;
+  color: #fde047;
+  border: 1.5px solid #0f172a;
+}
+
+.m64-ticker-inf.is-warning {
+  background: #ea580c;
+  color: #fff7ed;
+}
+
+.m64-ticker-inf.is-hyper {
+  background: #dc2626;
+  color: #fef08a;
+  animation: m64TickerPulse 0.65s ease-in-out infinite;
+}
+
+@keyframes m64TickerPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.07); }
+}
+
+/* Mưa phiếu căn tin bay ngập phố khi Siêu Lạm Phát */
+#m64-voucher-rain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 16;
+  overflow: hidden;
+  display: none;
+}
+
+#m64-voucher-rain.show {
+  display: block;
+}
+
+@keyframes m64VoucherFall {
+  0% { transform: translateY(-10%) rotate(0deg); opacity: 0; }
+  12% { opacity: 0.95; }
+  88% { opacity: 0.95; }
+  100% { transform: translateY(112%) rotate(320deg); opacity: 0; }
+}
+
+.m64-voucher-fly {
+  position: absolute;
+  top: -8%;
+  font-size: clamp(16px, 1.8cqw, 24px);
+  animation: m64VoucherFall linear infinite;
+  filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.35));
+}
+
+/* Modal đọc Bảng Nội Quy */
+.m64-rules-sheet {
+  background: #fefce8;
+  color: #0f172a;
+  border: 3px solid #0f172a;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.55;
+  box-shadow: 3px 3px 0 #0f172a;
+}
+
+.m64-rules-sheet ul {
+  margin: 8px 0 4px;
+  padding-left: 18px;
+}
+
+.m64-rules-highlight {
+  color: #dc2626;
+  font-weight: 900;
+}
+
+/* Minigame vẽ lên giấy A4 */
+.m64-draw-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.m64-draw-canvas {
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 16 / 9;
+  background: #ffffff;
+  border: 3px solid #0f172a;
+  border-radius: 10px;
+  box-shadow: 4px 4px 0 #0f172a;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.m64-draw-tools {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.m64-color-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.m64-color-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 2.5px solid #0f172a;
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.1s ease;
+}
+
+.m64-color-btn.is-active {
+  transform: scale(1.22);
+  outline: 2.5px solid #facc15;
+  outline-offset: 1px;
+}
+
+.m64-draw-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Thẻ xem trước tác phẩm khi nộp cho Thầy */
+#m64-art-preview {
+  position: absolute;
+  left: 50%;
+  top: 24%;
+  transform: translateX(-50%) rotate(-3deg) scale(var(--tk-ui-scale, 1));
+  z-index: 34;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  background: #ffffff;
+  border: 3px solid #0f172a;
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 5px 5px 0 #0f172a;
+  pointer-events: none;
+}
+
+#m64-art-preview.show {
+  display: flex;
+}
+
+#m64-art-preview img {
+  width: 180px;
+  height: 101px;
+  object-fit: contain;
+  border: 2px dashed #94a3b8;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+#m64-art-preview span {
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: #dc2626;
+}

@@ -5,6 +5,10 @@ import { oppositeStreetScene } from './assets/oppositeStreetScene.js';
 import { roadCrossingScene } from './assets/roadCrossingScene.js';
 import { roadTrafficJamScene } from './assets/roadTrafficJamScene.js';
 import { teoBedroomScene } from './assets/teoBedroomScene.js';
+import { sewerFrontScene } from './assets/sewerFrontScene.js';
+import { sewerBackScene } from './assets/sewerBackScene.js';
+import { sewerCrossingScene } from './assets/sewerCrossingScene.js';
+import { cyberVoidScene } from './assets/cyberVoidScene.js';
 import { registerCoreActors } from './assets/actors/index.js';
 import { registerSchoolNPCs } from './assets/npcsAdapter.js';
 
@@ -69,6 +73,10 @@ import { level57 } from './levels/level57/level57.js';
 import { level58 } from './levels/level58/level58.js';
 import { level59 } from './levels/level59/level59.js';
 import { level60 } from './levels/level60/level60.js';
+import { level61 } from './levels/level61/level61.js';
+import { level62 } from './levels/level62/level62.js';
+import { level63 } from './levels/level63/level63.js';
+import { level64 } from './levels/level64/level64.js';
 // Giữ lại folder levelBonus & levelShowcase trong v2/levels/ để tái sử dụng cơ chế sau, tạm ẩn khỏi bản public
 // import { levelBonus } from './levels/levelBonus/levelBonus.js';
 // import { levelShowcase } from './levels/levelShowcase/levelShowcase.js';
@@ -275,7 +283,11 @@ engine
   .registerScene('opposite_street', oppositeStreetScene)
   .registerScene('road_crossing', roadCrossingScene)
   .registerScene('road_traffic_jam', roadTrafficJamScene)
-  .registerScene('teo_bedroom', teoBedroomScene);
+  .registerScene('teo_bedroom', teoBedroomScene)
+  .registerScene('sewer_front', sewerFrontScene)
+  .registerScene('sewer_back', sewerBackScene)
+  .registerScene('sewer_crossing', sewerCrossingScene)
+  .registerScene('cyber_void', cyberVoidScene);
 
 registerCoreActors(engine);
 
@@ -342,7 +354,11 @@ const ALL_LEVELS = [
   level57,
   level58,
   level59,
-  level60
+  level60,
+  level61,
+  level62,
+  level63,
+  level64
   // levelBonus,
   // levelShowcase
 ];
