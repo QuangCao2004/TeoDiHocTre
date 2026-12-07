@@ -87,6 +87,12 @@ export const level50 = {
     let paywallDeleted = false;
     let arrowsDeleted = false;
     let eggDeleted = false;
+    let adDeleted = false;
+    let adOpen = false;
+    let adConfirmOpen = false;
+    let adTimerToken = 0;
+    let lastOfferIdx = -1;
+    let confirmTrollCount = 0;
     let busy = false;
 
     const isDeleteReady = () => deleteMode || inventory.getSelected?.()?.id === 'auto_delete';
@@ -196,6 +202,114 @@ export const level50 = {
     `;
     ctx.overlay(gachaModalEl);
 
+    // Popup quảng cáo slop mỗi 10 giây + popup xác nhận mua lần 2
+    const AD_OFFERS = [
+      {
+        icon: '🚀',
+        badge: L('ƯU ĐÃI CHỚP NHOÁNG • -99%', 'FLASH DEAL • -99%'),
+        name: L('Gamepass Bay Qua Cổng VIP', 'VIP Gate-Skip Gamepass'),
+        price: '199 T$',
+        desc: L(
+          'Bấm 1 cái bay thẳng vô lớp (khỏi cần học bài)!! 🔥',
+          'One click to fly straight into class (homework skipped)!! 🔥'
+        )
+      },
+      {
+        icon: '🪨',
+        badge: L('SIÊU HIẾM • 0.0001%', 'MYTHIC • 0.0001%'),
+        name: L('Pet Cục Đá Thần Thánh', 'Divine Pebble Pet'),
+        price: '499 T$',
+        desc: L(
+          'Đá biết thở! Chỉ số +0% nhưng đứng cạnh rất sang 💎',
+          'Breathing rock! +0% stats but looks ridiculously rich 💎'
+        )
+      },
+      {
+        icon: '📚',
+        badge: L('SIÊU HỜI • P2W', 'BEST VALUE • P2W'),
+        name: L('x1000 Điểm Chăm Chỉ', 'x1000 Study Points'),
+        price: '999 T$',
+        desc: L(
+          'Mua xong tự động hóa con nhà người ta trong 0.5 giây!! 📈',
+          "Instantly become the teacher's favorite in 0.5 seconds!! 📈"
+        )
+      },
+      {
+        icon: '👑',
+        badge: L('ĐỘC QUYỀN MÀN 50', 'LEVEL 50 EXCLUSIVE'),
+        name: L('Skin Hiệu Trưởng Hoàng Kim', 'Golden Principal Skin'),
+        price: '2,500 T$',
+        desc: L(
+          'Cầm thước kẻ dát vàng 24K đi dọa học sinh đi trễ ✨',
+          'Wield a 24K gold-plated ruler to flex on late kids ✨'
+        )
+      },
+      {
+        icon: '💎',
+        badge: L('CHỈ CÒN 00:01 GIÂY!', 'ONLY 00:01 LEFT!'),
+        name: L('Gói Nạp Siêu Hời 999K T$', 'Mega 999K T$ Bundle'),
+        price: '9,999 T$',
+        desc: L(
+          'Nạp ngay kẻo lỡ! Không nạp là mất quyền công dân trường THCS Troll 🤡',
+          'Top up now or miss out! Limited-time slop offer 🤡'
+        )
+      }
+    ];
+    let currentOffer = AD_OFFERS[0];
+
+    const adModalEl = document.createElement('div');
+    adModalEl.id = 'm50-ad-modal';
+    adModalEl.innerHTML = `
+      <div class="m50-ad-card m50-deletable" id="m50-ad-card">
+        <div class="m50-ad-top">
+          <span>📢 ${L('QUẢNG CÁO SIÊU HỜI', 'LIMITED SLOP OFFER')}</span>
+          <span class="m50-ad-badge" id="m50-ad-badge"></span>
+        </div>
+        <div class="m50-ad-offer">
+          <div class="m50-ad-icon" id="m50-ad-icon">🚀</div>
+          <div class="m50-ad-name" id="m50-ad-name"></div>
+          <div class="m50-ad-desc" id="m50-ad-desc"></div>
+          <div class="m50-ad-price" id="m50-ad-price"></div>
+        </div>
+        <div class="m50-ad-actions">
+          <button type="button" class="m50-ad-btn buy" id="m50-ad-buy-btn">🛒 ${L('MUA NGAY', 'BUY NOW')}</button>
+          <button type="button" class="m50-ad-btn cancel" id="m50-ad-cancel-btn">✖ Cancel</button>
+        </div>
+      </div>
+    `;
+    ctx.overlay(adModalEl);
+
+    const adConfirmModalEl = document.createElement('div');
+    adConfirmModalEl.id = 'm50-ad-confirm-modal';
+    adConfirmModalEl.innerHTML = `
+      <div class="m50-ad-confirm-card m50-deletable" id="m50-ad-confirm-card">
+        <div class="m50-ad-confirm-title">⚠️ ${L('XÁC NHẬN MUA HÀNG', 'CONFIRM PURCHASE')}</div>
+        <div class="m50-ad-confirm-q">${L('Bạn có muốn mua vật phẩm này không?', 'Do you want to buy this item?')}</div>
+        <div class="m50-ad-confirm-item" id="m50-ad-confirm-item"></div>
+        <div class="m50-ad-confirm-msg" id="m50-ad-confirm-msg"></div>
+        <div class="m50-ad-actions">
+          <button type="button" class="m50-ad-btn buy" id="m50-ad-confirm-buy-btn">✅ ${L('MUA LUÔN', 'YES, BUY')}</button>
+          <button type="button" class="m50-ad-btn cancel" id="m50-ad-confirm-cancel-btn">✖ Cancel</button>
+        </div>
+      </div>
+    `;
+    ctx.overlay(adConfirmModalEl);
+
+    const adCardEl = adModalEl.querySelector('#m50-ad-card');
+    const adBadgeEl = adModalEl.querySelector('#m50-ad-badge');
+    const adIconEl = adModalEl.querySelector('#m50-ad-icon');
+    const adNameEl = adModalEl.querySelector('#m50-ad-name');
+    const adDescEl = adModalEl.querySelector('#m50-ad-desc');
+    const adPriceEl = adModalEl.querySelector('#m50-ad-price');
+    const adBuyBtn = adModalEl.querySelector('#m50-ad-buy-btn');
+    const adCancelBtn = adModalEl.querySelector('#m50-ad-cancel-btn');
+
+    const adConfirmCardEl = adConfirmModalEl.querySelector('#m50-ad-confirm-card');
+    const adConfirmItemEl = adConfirmModalEl.querySelector('#m50-ad-confirm-item');
+    const adConfirmMsgEl = adConfirmModalEl.querySelector('#m50-ad-confirm-msg');
+    const adConfirmBuyBtn = adConfirmModalEl.querySelector('#m50-ad-confirm-buy-btn');
+    const adConfirmCancelBtn = adConfirmModalEl.querySelector('#m50-ad-confirm-cancel-btn');
+
     const cashTextEl = leftStackEl.querySelector('#m50-cash-text');
     const lbTeoEl = rightPanelEl.querySelector('#m50-lb-teo');
     const pwTitleEl = paywallEl.querySelector('#m50-pw-title');
@@ -238,7 +352,141 @@ export const level50 = {
 
     ctx.on(window, 'resize', syncSlopProps);
 
+    const cancelAdTimer = () => {
+      adTimerToken++;
+    };
+
+    const closeAllAdPopups = ({ restartTimer = false } = {}) => {
+      adConfirmOpen = false;
+      adOpen = false;
+      adConfirmModalEl.classList.remove('show');
+      adModalEl.classList.remove('show');
+      if (restartTimer) {
+        scheduleNextAd();
+      }
+    };
+
+    const stopAdsPermanently = () => {
+      cancelAdTimer();
+      closeAllAdPopups({ restartTimer: false });
+    };
+
+    const openAdPopup = () => {
+      if (adDeleted || adOpen || adConfirmOpen || ctx.isFinished() || busy) return;
+      let idx = Math.floor(Math.random() * AD_OFFERS.length);
+      if (AD_OFFERS.length > 1 && idx === lastOfferIdx) {
+        idx = (idx + 1) % AD_OFFERS.length;
+      }
+      lastOfferIdx = idx;
+      currentOffer = AD_OFFERS[idx];
+
+      adIconEl.textContent = currentOffer.icon;
+      adBadgeEl.textContent = currentOffer.badge;
+      adNameEl.textContent = currentOffer.name;
+      adDescEl.textContent = currentOffer.desc;
+      adPriceEl.textContent = `🪙 ${currentOffer.price}`;
+
+      adConfirmOpen = false;
+      adConfirmModalEl.classList.remove('show');
+      adOpen = true;
+      adModalEl.classList.add('show');
+      sfx.blip();
+    };
+
+    function scheduleNextAd() {
+      if (adDeleted || adOpen || adConfirmOpen || ctx.isFinished() || busy) return;
+      const token = ++adTimerToken;
+      ctx.run(async () => {
+        await ctx.wait(10000);
+        if (token !== adTimerToken) return;
+        if (adDeleted || adOpen || adConfirmOpen || ctx.isFinished() || busy) return;
+        openAdPopup();
+      });
+    }
+
+    ctx.on(adCancelBtn, 'click', e => {
+      e.stopPropagation();
+      if (isDeleteReady() || ctx.isFinished() || busy) return;
+      sfx.click();
+      closeAllAdPopups({ restartTimer: true });
+    });
+
+    ctx.on(adBuyBtn, 'click', e => {
+      e.stopPropagation();
+      if (isDeleteReady() || ctx.isFinished() || busy) return;
+      sfx.blip();
+      confirmTrollCount = 0;
+      adConfirmItemEl.textContent = `${currentOffer.icon} ${currentOffer.name} • ${currentOffer.price}`;
+      adConfirmMsgEl.textContent = '';
+      adConfirmMsgEl.classList.remove('show');
+      adConfirmOpen = true;
+      adConfirmModalEl.classList.add('show');
+    });
+
+    ctx.on(adConfirmBuyBtn, 'click', e => {
+      e.stopPropagation();
+      if (isDeleteReady() || ctx.isFinished() || busy) return;
+      sfx.zap();
+      confirmTrollCount++;
+      if (confirmTrollCount === 1) {
+        adConfirmMsgEl.textContent =
+          cashAmount <= 0
+            ? L(
+                `❌ Ví 0 T$ mà đòi mua "${currentOffer.name}" (${currentOffer.price}) hả?! Bấm Cancel đi bạn ơi 🤡💸`,
+                `❌ 0 T$ in your wallet and you want "${currentOffer.name}" (${currentOffer.price})?! Hit Cancel already 🤡💸`
+              )
+            : L(
+                `❌ Lỗi nạp thẻ: Hệ thống không nhận T$ lượm bụi cây (${cashAmount} T$)! Bấm Cancel đi 🤡💳`,
+                `❌ Card declined: Bush-looted T$ (${cashAmount} T$) is not accepted! Hit Cancel 🤡💳`
+              );
+      } else if (confirmTrollCount === 2) {
+        adConfirmMsgEl.textContent = L(
+          '❌ Giao dịch thất bại! Tèo chưa đủ tuổi mở ví điện tử, xin mời bấm Cancel 🙏🤡',
+          '❌ Transaction failed! Tèo is underage for e-wallets—please hit Cancel 🙏🤡'
+        );
+      } else {
+        adConfirmMsgEl.textContent = L(
+          '❌ Đã bảo KHÔNG BÁN đâu!! Nút Cancel ở ngay bên cạnh kìa bấm giùm đi 😭👉',
+          '❌ Said NOT FOR SALE!! The Cancel button is right next to it, click that 😭👉'
+        );
+      }
+      adConfirmMsgEl.classList.add('show');
+      adConfirmCardEl.classList.remove('m50-ad-shake');
+      void adConfirmCardEl.offsetWidth;
+      adConfirmCardEl.classList.add('m50-ad-shake');
+    });
+
+    ctx.on(adConfirmCancelBtn, 'click', e => {
+      e.stopPropagation();
+      if (isDeleteReady() || ctx.isFinished() || busy) return;
+      sfx.click();
+      adConfirmOpen = false;
+      adConfirmModalEl.classList.remove('show');
+    });
+
+    const handleAdAutoDelete = cardEl => e => {
+      if (!isDeleteReady() || ctx.isFinished() || busy) return;
+      e.stopPropagation();
+      adDeleted = true;
+      cancelAdTimer();
+      sfx.zap();
+      spawnPoofBadge(ctx, { targetEl: cardEl });
+      closeAllAdPopups({ restartTimer: false });
+      sfx.combine();
+      teo.setMood(
+        'troll',
+        L(
+          'Xóa vĩnh viễn luôn cái Popup Quảng Cáo 10 giây rồi!! Hết spam màn hình nha mậy 🤡🗑️',
+          'Permanently deleted that 10-second Ad Popup!! No more screen spam 🤡🗑️'
+        )
+      );
+    };
+    ctx.on(adCardEl, 'click', handleAdAutoDelete(adCardEl), true);
+    ctx.on(adConfirmCardEl, 'click', handleAdAutoDelete(adConfirmCardEl), true);
+
     ctx.onCleanup(() => {
+      stopAdsPermanently();
+      adDeleted = false;
       deleteMode = false;
       stageEl.classList.remove('m50-delete-mode');
       autoDelBtn.classList.remove('show', 'active');
@@ -329,6 +577,7 @@ export const level50 = {
         cashAmount -= 199;
         syncCashUi();
         busy = true;
+        stopAdsPermanently();
         ctx.finish();
         sfx.combine();
         teo.setMood(
@@ -395,6 +644,7 @@ export const level50 = {
     const triggerGachaTrap = sourceLabel => {
       if (ctx.isFinished() || busy) return;
       busy = true;
+      stopAdsPermanently();
       ctx.finish();
       sfx.blip();
       gachaModalEl.classList.add('show');
@@ -445,6 +695,7 @@ export const level50 = {
 
     bindSlopButton('#m50-btn-rebirth', () => {
       busy = true;
+      stopAdsPermanently();
       ctx.finish();
       sfx.clock();
       hud.setBadge(L('⏰ 06:00 (MẪU GIÁO!)', '⏰ 06:00 (PRESCHOOL!)'), {
@@ -511,6 +762,7 @@ export const level50 = {
       cashAmount -= 199;
       syncCashUi();
       busy = true;
+      stopAdsPermanently();
       ctx.finish();
       sfx.zap();
       teo.setMood(
@@ -600,6 +852,7 @@ export const level50 = {
     const winLevel50 = () => {
       if (ctx.isFinished() || busy || !paywallDeleted) return;
       busy = true;
+      stopAdsPermanently();
       deleteMode = false;
       stageEl.classList.remove('m50-delete-mode');
       autoDelBtn.classList.remove('active');
@@ -645,6 +898,7 @@ export const level50 = {
         if (ctx.isFinished() || busy) return;
         if (isDeleteReady()) {
           busy = true;
+          stopAdsPermanently();
           ctx.finish();
           deleteUiElement(teo.el, () => teo.setVisible(false));
           principal.setMood('troll', L('Tự tay Auto-Delete luôn nhân vật chính khỏi game hả em?! Hết cứu 🤡🗑️', 'Auto-Deleted the protagonist straight out of the game?! Unbelievable 🤡🗑️'));
@@ -678,6 +932,7 @@ export const level50 = {
         if (ctx.isFinished() || busy) return;
         if (isDeleteReady()) {
           busy = true;
+          stopAdsPermanently();
           ctx.finish();
           sfx.zap();
           const bld = ctx.backdropEl.querySelector('#school-building');
@@ -726,5 +981,6 @@ export const level50 = {
     );
 
     syncSlopProps();
+    scheduleNextAd();
   }
 };
