@@ -347,3 +347,218 @@
   flex-direction: column;
   gap: 10px;
 }
+
+/* Popup quảng cáo 10 giây + popup xác nhận mua */
+[data-level="level_50"] #m50-ad-modal,
+[data-level="level_50"] #m50-ad-confirm-modal {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.68);
+  backdrop-filter: blur(2px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+[data-level="level_50"] #m50-ad-modal {
+  z-index: 28;
+}
+
+[data-level="level_50"] #m50-ad-confirm-modal {
+  z-index: 29;
+  background: rgba(15, 23, 42, 0.78);
+}
+
+[data-level="level_50"] #m50-ad-modal.show,
+[data-level="level_50"] #m50-ad-confirm-modal.show {
+  display: flex;
+}
+
+@keyframes m50AdPop {
+  0% { transform: scale(0.82); opacity: 0; }
+  70% { transform: scale(1.04); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes m50AdShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px) rotate(-1deg); }
+  40% { transform: translateX(8px) rotate(1deg); }
+  60% { transform: translateX(-6px); }
+  80% { transform: translateX(6px); }
+}
+
+[data-level="level_50"] .m50-ad-card {
+  width: min(410px, 88cqw);
+  background: linear-gradient(165deg, #1e1b4b 0%, #312e81 55%, #4c1d95 100%);
+  color: #ffffff;
+  border: 4px solid #fde047;
+  border-radius: 20px;
+  padding: 14px 16px;
+  box-shadow: 0 0 28px rgba(250, 204, 21, 0.5), 6px 6px 0 #0f172a;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: m50AdPop 0.22s ease-out;
+}
+
+[data-level="level_50"] .m50-ad-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: #fde047;
+  text-shadow: 1.5px 1.5px 0 #0f172a;
+}
+
+[data-level="level_50"] .m50-ad-badge {
+  background: #ef4444;
+  color: #ffffff;
+  border: 2px solid #0f172a;
+  border-radius: 999px;
+  padding: 2px 8px;
+  font-size: 0.68rem;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+[data-level="level_50"] .m50-ad-offer {
+  background: rgba(15, 23, 42, 0.65);
+  border: 2.5px solid #38bdf8;
+  border-radius: 14px;
+  padding: 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+
+[data-level="level_50"] .m50-ad-icon {
+  font-size: 2.3rem;
+  line-height: 1;
+}
+
+[data-level="level_50"] .m50-ad-name {
+  font-size: 1rem;
+  font-weight: 900;
+  color: #f8fafc;
+}
+
+[data-level="level_50"] .m50-ad-desc {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  line-height: 1.35;
+}
+
+[data-level="level_50"] .m50-ad-price {
+  margin-top: 2px;
+  background: #fde047;
+  color: #0f172a;
+  border: 2.5px solid #0f172a;
+  border-radius: 999px;
+  padding: 2px 12px;
+  font-size: 0.84rem;
+  font-weight: 900;
+}
+
+[data-level="level_50"] .m50-ad-actions {
+  display: flex;
+  gap: 10px;
+}
+
+[data-level="level_50"] .m50-ad-btn {
+  flex: 1;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 3px solid #0f172a;
+  font-size: 0.86rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 #0f172a;
+  transition: transform 0.1s ease;
+}
+
+[data-level="level_50"] .m50-ad-btn:hover {
+  transform: translateY(-1px);
+}
+
+[data-level="level_50"] .m50-ad-btn:active {
+  transform: translateY(1px);
+}
+
+[data-level="level_50"] .m50-ad-btn.buy {
+  background: linear-gradient(180deg, #4ade80, #16a34a);
+  color: #ffffff;
+  text-shadow: 1px 1px 0 #0f172a;
+}
+
+[data-level="level_50"] .m50-ad-btn.cancel {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+[data-level="level_50"] .m50-ad-btn.cancel:hover {
+  background: #e2e8f0;
+}
+
+[data-level="level_50"] .m50-ad-confirm-card {
+  width: min(390px, 86cqw);
+  background: #ffffff;
+  color: #0f172a;
+  border: 4px solid #0f172a;
+  border-radius: 18px;
+  padding: 15px 16px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 6px 6px 0 #0f172a;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: center;
+  animation: m50AdPop 0.18s ease-out;
+}
+
+[data-level="level_50"] .m50-ad-confirm-card.m50-ad-shake {
+  animation: m50AdShake 0.34s ease;
+}
+
+[data-level="level_50"] .m50-ad-confirm-title {
+  font-size: 0.94rem;
+  font-weight: 900;
+  color: #b45309;
+}
+
+[data-level="level_50"] .m50-ad-confirm-q {
+  font-size: 0.98rem;
+  font-weight: 900;
+  color: #0f172a;
+}
+
+[data-level="level_50"] .m50-ad-confirm-item {
+  background: #fef9c3;
+  border: 2px solid #0f172a;
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+[data-level="level_50"] .m50-ad-confirm-msg {
+  display: none;
+  background: #fee2e2;
+  color: #991b1b;
+  border: 2px solid #ef4444;
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+[data-level="level_50"] .m50-ad-confirm-msg.show {
+  display: block;
+}
