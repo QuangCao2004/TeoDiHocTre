@@ -220,6 +220,8 @@ export class GameEngine {
                 <button type="button" class="tk-btn tk-menu-settings">${t('menu.settings')}</button>
                 <button type="button" class="tk-btn tk-menu-guide">${t('menu.guide')}</button>
                 <button type="button" class="tk-btn tk-menu-update">${t('menu.update')}</button>
+                <button type="button" class="tk-btn tk-menu-credit">${t('menu.credit')}</button>
+                <button type="button" class="tk-btn tk-menu-changelog">${t('menu.changelog')}</button>
               </div>
             </div>
           </div>
@@ -268,6 +270,11 @@ export class GameEngine {
               <button type="button" class="tk-btn tk-close-levels">${t('levels.close')}</button>
             </div>
             <div class="tk-level-grid"></div>
+            <div class="tk-level-pager">
+              <button type="button" class="tk-btn tk-level-prev">◀</button>
+              <span class="tk-level-page-info"></span>
+              <button type="button" class="tk-btn tk-level-next">▶</button>
+            </div>
           </div>
         </div>
 
@@ -340,6 +347,26 @@ export class GameEngine {
             <div class="tk-info-list tk-update-list"></div>
           </div>
         </div>
+
+        <div class="tk-modal tk-credit-modal">
+          <div class="tk-modal-card tk-info-card">
+            <div class="tk-level-select-header">
+              <h2 class="tk-credit-modal-title">${t('credit.title')}</h2>
+              <button type="button" class="tk-btn tk-close-credit">${t('credit.close')}</button>
+            </div>
+            <div class="tk-info-list tk-credit-list"></div>
+          </div>
+        </div>
+
+        <div class="tk-modal tk-changelog-modal">
+          <div class="tk-modal-card tk-info-card">
+            <div class="tk-level-select-header">
+              <h2 class="tk-changelog-modal-title">${t('changelog.title')}</h2>
+              <button type="button" class="tk-btn tk-close-changelog">${t('changelog.close')}</button>
+            </div>
+            <div class="tk-info-list tk-changelog-list"></div>
+          </div>
+        </div>
       </div>
     `;
 
@@ -362,6 +389,8 @@ export class GameEngine {
     this._settingsModalEl = rootEl.querySelector('.tk-settings-modal');
     this._guideModalEl = rootEl.querySelector('.tk-guide-modal');
     this._updateModalEl = rootEl.querySelector('.tk-update-modal');
+    this._creditModalEl = rootEl.querySelector('.tk-credit-modal');
+    this._changelogModalEl = rootEl.querySelector('.tk-changelog-modal');
 
     this.inventory.mount(this._stageEl);
     this._syncStageScale();
@@ -475,6 +504,29 @@ export class GameEngine {
     };
     rootEl.querySelector('.tk-menu-update')?.addEventListener('click', openUpdateHandler);
     rootEl.querySelector('.tk-menu-version')?.addEventListener('click', openUpdateHandler);
+
+    rootEl.querySelector('.tk-menu-credit')?.addEventListener('click', () => {
+      this.sfx.click();
+      this.openCredit();
+    });
+    rootEl.querySelector('.tk-menu-changelog')?.addEventListener('click', () => {
+      this.sfx.click();
+      this.openChangelog();
+    });
+    rootEl.querySelector('.tk-close-credit')?.addEventListener('click', () => {
+      this.sfx.click();
+      this.closeCredit();
+    });
+    this._creditModalEl?.addEventListener('click', e => {
+      if (e.target === this._creditModalEl) this.closeCredit();
+    });
+    rootEl.querySelector('.tk-close-changelog')?.addEventListener('click', () => {
+      this.sfx.click();
+      this.closeChangelog();
+    });
+    this._changelogModalEl?.addEventListener('click', e => {
+      if (e.target === this._changelogModalEl) this.closeChangelog();
+    });
 
     rootEl.querySelector('.tk-close-guide')?.addEventListener('click', () => {
       this.sfx.click();
@@ -660,6 +712,10 @@ export class GameEngine {
     if (guideBtn) guideBtn.textContent = t('menu.guide');
     const updateBtn = this._mainMenuEl.querySelector('.tk-menu-update');
     if (updateBtn) updateBtn.textContent = t('menu.update');
+    const creditBtn = this._mainMenuEl.querySelector('.tk-menu-credit');
+    if (creditBtn) creditBtn.textContent = t('menu.credit');
+    const changelogBtn = this._mainMenuEl.querySelector('.tk-menu-changelog');
+    if (changelogBtn) changelogBtn.textContent = t('menu.changelog');
     const verBtn = this._mainMenuEl.querySelector('.tk-menu-version');
     if (verBtn) {
       verBtn.title = t('menu.versionTitle');
@@ -746,6 +802,44 @@ export class GameEngine {
     `;
   }
 
+  _renderCreditContent() {
+    const list = this._creditModalEl?.querySelector('.tk-credit-list');
+    if (!list) return;
+    const c = this._menuConfig?.contact || {};
+    const contact = [c.discord ? `Discord: <code>${this._escapeHtml(c.discord)}</code>` : '', c.email ? `Email: <code>${this._escapeHtml(c.email)}</code>` : '']
+      .filter(Boolean).join('<br>');
+    list.innerHTML = `
+      <div class="tk-info-box">
+        <div class="tk-info-title">${t('credit.authorTitle')}</div>
+        <p>${t('credit.authorBodyHtml')}</p>
+      </div>
+      <div class="tk-info-box">
+        <div class="tk-info-title">${t('credit.assetsTitle')}</div>
+        <p>${t('credit.assetsBodyHtml')}</p>
+      </div>
+      ${contact ? `<div class="tk-info-box">
+        <div class="tk-info-title">${t('credit.contactTitle')}</div>
+        <p>${contact}</p>
+      </div>` : ''}
+      <div class="tk-info-box">
+        <div class="tk-info-title">${t('credit.thanksTitle')}</div>
+        <p>${t('credit.thanksBody')}</p>
+      </div>
+    `;
+  }
+
+  _renderChangelogContent() {
+    const list = this._changelogModalEl?.querySelector('.tk-changelog-list');
+    if (!list) return;
+    const entries = this._menuConfig?.changelog || [];
+    list.innerHTML = entries.map(e => `
+      <div class="tk-info-box">
+        <div class="tk-info-title">${this._escapeHtml(e.version)}${e.date ? ` — ${this._escapeHtml(e.date)}` : ''}</div>
+        <p>${(pick(e.items) || []).map(i => '• ' + this._escapeHtml(i)).join('<br>')}</p>
+      </div>
+    `).join('') || `<div class="tk-info-box"><p>${t('changelog.empty')}</p></div>`;
+  }
+
   _syncLocalizedUI() {
     if (!this._rootEl) return;
     this._runTrusted(() => {
@@ -807,6 +901,14 @@ export class GameEngine {
       setTxt('.tk-update-modal-title', t('update.title', { ver: this._menuConfig?.version || 'P2.4.0' }));
       setTxt('.tk-close-update', t('update.close'));
       this._renderUpdateContent();
+
+      setTxt('.tk-credit-modal-title', t('credit.title'));
+      setTxt('.tk-close-credit', t('credit.close'));
+      this._renderCreditContent();
+
+      setTxt('.tk-changelog-modal-title', t('changelog.title'));
+      setTxt('.tk-close-changelog', t('changelog.close'));
+      this._renderChangelogContent();
 
       this._syncAudioUI?.();
       this._renderMenuText();
@@ -958,6 +1060,22 @@ export class GameEngine {
 
   closeUpdateInfo() {
     this._updateModalEl?.classList.remove('show');
+  }
+
+  openCredit() {
+    this._creditModalEl?.classList.add('show');
+  }
+
+  closeCredit() {
+    this._creditModalEl?.classList.remove('show');
+  }
+
+  openChangelog() {
+    this._changelogModalEl?.classList.add('show');
+  }
+
+  closeChangelog() {
+    this._changelogModalEl?.classList.remove('show');
   }
 
   _clearTamperOverlay() {
@@ -1227,12 +1345,32 @@ export class GameEngine {
     localStorage.setItem(this.storageKey, JSON.stringify([...done]));
   }
 
-  openLevelSelect() {
+  openLevelSelect(page = null) {
+    const PER_PAGE = 12;
     const grid = this._rootEl.querySelector('.tk-level-grid');
     const done = this._getCompletedSet();
     grid.innerHTML = '';
 
-    this._levels.forEach((lvl, idx) => {
+    const pages = Math.max(1, Math.ceil(this._levels.length / PER_PAGE));
+    if (page === null) {
+      page = this._levelSelectModalEl.classList.contains('show')
+        ? (this._levelPage ?? 0)
+        : Math.floor(Math.max(0, this._currentIndex) / PER_PAGE);
+    }
+    page = Math.min(Math.max(0, page), pages - 1);
+    this._levelPage = page;
+
+    const prev = this._rootEl.querySelector('.tk-level-prev');
+    const next = this._rootEl.querySelector('.tk-level-next');
+    prev.disabled = page === 0;
+    next.disabled = page >= pages - 1;
+    prev.onclick = () => { this.sfx.click(); this.openLevelSelect(page - 1); };
+    next.onclick = () => { this.sfx.click(); this.openLevelSelect(page + 1); };
+    this._rootEl.querySelector('.tk-level-page-info').textContent = `${page + 1} / ${pages}`;
+
+    const start = page * PER_PAGE;
+    this._levels.slice(start, start + PER_PAGE).forEach((lvl, i) => {
+      const idx = start + i;
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'tk-level-tile';

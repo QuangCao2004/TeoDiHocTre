@@ -117,6 +117,15 @@ const engine = new GameEngine({
       en: "It's 7:15 and the gate is shut! Help Tèo outsmart the Principal to sneak into class."
     },
     cast: ['teo', 'guard', 'principal'],
+    changelog: [
+      {
+        version: 'P2.4.0',
+        items: {
+          vi: ['Thêm mục Credit và Changelog vào menu chính', 'Bổ sung các màn chơi mới'],
+          en: ['Added Credit and Changelog sections to the main menu', 'Added new levels']
+        }
+      }
+    ],
     contact: {
       discord: 'wayne.0902',
       email: 'quangcao2004.dev@gmail.com'
