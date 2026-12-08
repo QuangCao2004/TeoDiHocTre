@@ -14,6 +14,7 @@ export class TamperGuard {
     this._onTamper = onTamper;
 
     this._paused = 0;
+    this._enabled = true;
     this._active = false;
     this._triggered = false;
 
@@ -32,7 +33,7 @@ export class TamperGuard {
   }
 
   start() {
-    if (this._active || !this._rootEl) return;
+    if (!this._enabled || this._active || !this._rootEl) return;
     this._active = true;
     this._triggered = false;
 
@@ -43,6 +44,17 @@ export class TamperGuard {
 
     this._bindInteractionTrackers();
     this._startObservers();
+  }
+
+  setEnabled(enabled) {
+    const next = Boolean(enabled);
+    if (next === this._enabled) return;
+    this._enabled = next;
+    if (!next) {
+      this.stop();
+    } else {
+      this.start();
+    }
   }
 
   stop() {

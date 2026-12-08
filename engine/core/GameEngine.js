@@ -74,6 +74,7 @@ export class GameEngine {
     this._tamperGuard = null;
     this._tamperOverlayEl = null;
     this._tamperWatchObserver = null;
+    this._levelTamperHandler = null;
     this._stageResizeObserver = null;
     this._onWindowResize = null;
 
@@ -1087,7 +1088,46 @@ export class GameEngine {
     }
   }
 
+  _restoreNativeDate() {
+    if (window.Date === NATIVE_DATE && Date.now === NATIVE_DATE_NOW) {
+      return true;
+    }
+    try {
+      if (window.Date !== NATIVE_DATE) {
+        Object.defineProperty(window, 'Date', {
+          value: NATIVE_DATE,
+          writable: true,
+          configurable: true
+        });
+      }
+      if (Date.now !== NATIVE_DATE_NOW) {
+        Object.defineProperty(Date, 'now', {
+          value: NATIVE_DATE_NOW,
+          writable: true,
+          configurable: true
+        });
+      }
+    } catch {
+      return false;
+    }
+    return window.Date === NATIVE_DATE && Date.now === NATIVE_DATE_NOW;
+  }
+
   _handleTamperCaught({ kind, targetDesc, attr }, retryRage = false) {
+    if (!retryRage && this._levelTamperHandler) {
+      this.#stopHintLoop();
+      this.#hideHintVisuals();
+      this._hintBtnEl?.classList.remove('open');
+      try {
+        if (this._levelTamperHandler({ kind, targetDesc, attr })) {
+          this._updateDebug({ status: 'tampered' });
+          return;
+        }
+      } catch (err) {
+        console.error('[TrollKit LevelTamper Error]', err);
+      }
+    }
+
     const wasInMenu = this._inMenu;
     this._finished = true;
     this.#stopHintLoop();
@@ -1227,30 +1267,9 @@ export class GameEngine {
       this.sfx.click();
       this._clearTamperOverlay();
       // Restore monkey-patched Date / Date.now if tampered in DevTools Console
-      if (window.Date !== NATIVE_DATE || Date.now !== NATIVE_DATE_NOW) {
-        try {
-          if (window.Date !== NATIVE_DATE) {
-            Object.defineProperty(window, 'Date', {
-              value: NATIVE_DATE,
-              writable: true,
-              configurable: true
-            });
-          }
-          if (Date.now !== NATIVE_DATE_NOW) {
-            Object.defineProperty(Date, 'now', {
-              value: NATIVE_DATE_NOW,
-              writable: true,
-              configurable: true
-            });
-          }
-        } catch {
-          window.location.reload();
-          return;
-        }
-        if (window.Date !== NATIVE_DATE || Date.now !== NATIVE_DATE_NOW) {
-          window.location.reload();
-          return;
-        }
+      if (!this._restoreNativeDate()) {
+        window.location.reload();
+        return;
       }
       // If they nuked <head> (stylesheets gone) or <html>, do a clean page reload
       if (!document.head || document.styleSheets.length === 0) {
@@ -1454,6 +1473,8 @@ export class GameEngine {
     this.#hintPointersActive = false;
     this.#activeLevelHints = null;
     this._activeCtx = null;
+    this._levelTamperHandler = null;
+    this._tamperGuard?.setEnabled(true);
     this.#lastPointerSig = '';
     if (this._hintRootEl) this._hintRootEl.style.display = 'none';
     if (this._hintPopoverEl) this._hintPopoverEl.classList.remove('show');
@@ -1699,6 +1720,19 @@ export class GameEngine {
         this.inventory.clearSelection();
       },
       isFinished: () => this._finished || timeline.signal.aborted,
+      setDomTamperEnabled: enabled => {
+        this._tamperGuard?.setEnabled(Boolean(enabled));
+      },
+      onTamper: handler => {
+        this._levelTamperHandler = typeof handler === 'function' ? handler : null;
+      },
+      restart: () => {
+        if (!this._restoreNativeDate()) {
+          window.location.reload();
+          return;
+        }
+        this.loadLevel(this._currentIndex);
+      },
       shakeStage: async (duration = 380) => {
         this._stageEl.classList.remove('tk-shake');
         void this._stageEl.offsetWidth;

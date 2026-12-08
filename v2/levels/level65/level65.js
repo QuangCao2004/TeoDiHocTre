@@ -16,7 +16,8 @@ const ASSET_URLS = {
     blank: new URL('./guard_blank.webp', import.meta.url).href
   },
   fox: {
-    panic: new URL('./author_fox_caught.webp', import.meta.url).href
+    panic: new URL('./author_fox_caught.webp', import.meta.url).href,
+    script: new URL('./author_fox_script.webp', import.meta.url).href
   }
 };
 
@@ -48,6 +49,9 @@ export const level65 = {
       },
       getTargets: ctx => {
         const s = ctx.state.getHintState?.() || {};
+        if (s.mode === 'tamper_apology') {
+          return [{ el: '#m65-apology-btn', label: ctx.L('Xin lỗi Cáo để chơi lại!', 'Apologize to Fox to replay!') }];
+        }
         if (s.mode === 'choices') {
           if (s.dragDist < 55) {
             return [{ el: '#m65-choice-panel', label: ctx.L('Kéo bảng này sang một bên!', 'Drag this panel aside!') }];
@@ -91,6 +95,9 @@ export const level65 = {
     principal.setVisible(false);
     guard.setVisible(false);
     authorFox.setVisible(false);
+
+    // Tắt Global DOM Tamper Guard khi đang ở bản Visual Novel; bật lại khi trả về SVG
+    ctx.setDomTamperEnabled?.(false);
 
     ctx.scene.setState('gateOpen', true);
     hud.setBadge(L('⏰ 07:15 (TRỄ!)', '⏰ 07:15 (LATE!)'), {
@@ -164,8 +171,8 @@ export const level65 = {
           </button>
           <div id="m65-choice-panel">
             <div class="m65-choice-head">
-              <span>${L('✨ 6 Lựa Chọn Định Mệnh ✨', '✨ 6 Choices of Destiny ✨')}</span>
-              <span style="opacity:0.65;">⋮⋮</span>
+              <span id="m65-choice-head-title">${L('✨ 6 Lựa Chọn Định Mệnh ✨', '✨ 6 Choices of Destiny ✨')}</span>
+              <span class="m65-choice-drag-hint" style="opacity:0.65;">⋮⋮</span>
             </div>
             <button type="button" class="m65-choice-btn" data-choice="1">
               ${L('💖 [Lãng mạn] "Thầy ơi, em đi trễ vì mải ngắm nụ cười của thầy..."', '💖 [Romance] "Sir, I\'m late because I got lost in your radiant smile..."')}
@@ -184,6 +191,9 @@ export const level65 = {
             </button>
             <button type="button" class="m65-choice-btn" data-choice="6">
               ${L('🔥 [Shounen] "Vì tình bạn 5v5, em sẽ vượt qua cánh cổng 220V này!!"', '🔥 [Shounen] "By the power of 5v5 friendship, I\'ll break through this 220V gate!!"')}
+            </button>
+            <button type="button" id="m65-apology-btn">
+              ${L('🙏 Xin lỗi Cáo 🤡', '🙏 Sorry, Fox 🤡')}
             </button>
           </div>
         </div>
@@ -232,7 +242,9 @@ export const level65 = {
 
     const choicesWrapEl = vnStageEl.querySelector('#m65-choices-wrap');
     const choicePanelEl = vnStageEl.querySelector('#m65-choice-panel');
+    const choiceHeadTitleEl = vnStageEl.querySelector('#m65-choice-head-title');
     const choice5Btn = vnStageEl.querySelector('#m65-choice5-btn');
+    const apologyBtn = vnStageEl.querySelector('#m65-apology-btn');
 
     const badEndEl = vnStageEl.querySelector('#m65-bad-end');
     const badTagEl = vnStageEl.querySelector('#m65-bad-tag');
@@ -240,12 +252,13 @@ export const level65 = {
     const badDescEl = vnStageEl.querySelector('#m65-bad-desc');
     const retryBtn = vnStageEl.querySelector('#m65-btn-retry');
 
-    let mode = 'vn_dialog'; // 'vn_dialog' | 'choices' | 'bad_end' | 'svg_finale'
+    let mode = 'vn_dialog'; // 'vn_dialog' | 'choices' | 'bad_end' | 'tamper_apology' | 'svg_finale'
     let dragDist = 0;
     let activeBeats = [];
     let beatIdx = 0;
     let onBeatsDone = null;
     let advancingLock = false;
+    let tamperRoasting = false;
 
     const dragCtrl = makeDraggable(ctx, choicePanelEl, {
       bounds: { minX: -360, maxX: 360, minY: -220, maxY: 220 },
@@ -641,7 +654,7 @@ export const level65 = {
           'KHOAN ĐÃ!! CẮT! CẮT HẾT CHO TUI!! Ủa rồi sao tui lại thấy dấu vết của AI khắp nơi vậy 🤣🤡',
           'HOLD IT!! CUT! CUT EVERYTHING!! Wait a second—why am I seeing AI fingerprints all over the place?! 🤣🤡'
         ),
-        fox: { mood: 'panic', shake: true },
+        fox: { mood: 'script', shake: true },
         alarm: true,
         speedlines: 'alert',
         cutin: { text: L('🚨 CẮT!! BÓC PHỐT TIME!! 🦊', '🚨 CUT!! EXPOSE TIME!! 🦊'), alert: true }
@@ -649,12 +662,45 @@ export const level65 = {
       {
         speaker: FOX_NAME,
         text: L(
-          'Nhìn góc phải dưới từng nhân vật kìa, dính nguyên tem ngôi sao lấp lánh chưa thèm xóa! Rồi cái nền toàn cảnh từ xa mà dán đè sprite nửa thân to đùng lên trên nữa... y chang mấy con game VN slop mì ăn liền ngoài kia vậy?! 🦊💥',
-          'Look at the bottom-right corner of every sprite—the sparkly star watermark is still right there! And slapping giant waist-up sprites onto a far-away wide background... this looks just like those mass-produced VN slop games!! 🦊💥'
+          'Nhìn góc phải dưới từng nhân vật kìa, dính nguyên tem ngôi sao lấp lánh chưa thèm xóa! Đã vậy cái đuôi xù của tui cũng bị AI cắt lẹm mất một góc vì thiếu chiều ngang khung hình luôn chứ!! Rồi cái nền toàn cảnh từ xa mà dán đè sprite nửa thân to đùng lên trên nữa... y chang mấy con game VN slop mì ăn liền ngoài kia vậy?! 🦊💥',
+          'Look at the bottom-right corner of every sprite—the sparkly star watermark is still right there! Even my fluffy tail got sliced off at the edge because the AI ran out of canvas width!! And slapping giant waist-up sprites onto a far-away wide background... this looks just like those mass-produced VN slop games!! 🦊💥'
         ),
         fox: { mood: 'panic', shake: true },
         speedlines: 'alert',
         watermarkPing: true
+      }
+    ];
+
+    const TAMPER_FOX_BEATS = [
+      {
+        speaker: FOX_NAME,
+        text: L(
+          'Ủa alo?! Chưa diễn xong kịch bản mà ông thò tay vô Console / DevTools bậy bạ gì vậy?! 🦊📄',
+          'Hello?! The script isn\'t even finished yet and you\'re poking around in Console / DevTools?! 🦊📄'
+        ),
+        fox: { mood: 'script', shake: true },
+        alarm: true,
+        speedlines: 'alert',
+        cutin: { text: L('🚨 CẮT!! BẮT QUẢ TANG DEVTOOLS!! 🦊', '🚨 CUT!! CONSOLE CHEAT CAUGHT!! 🦊'), alert: true }
+      },
+      {
+        speaker: FOX_NAME,
+        text: L(
+          'Nhìn tờ kịch bản trên tay tui nè: Hồi 4 tui còn chưa kịp tới lượt ra sân khấu khịa AI slop mà ông định skip luôn vai diễn của tui hả?! Mất hứng cực kỳ!! 😤🤡',
+          'Look at the script in my hand: I haven\'t even had my Act 4 cue to roast AI slop yet and you tried to skip my entire scene?! Mood ruined!! 😤🤡'
+        ),
+        fox: { mood: 'script', shake: false },
+        speedlines: 'alert'
+      },
+      {
+        speaker: FOX_NAME,
+        text: L(
+          'Không có cửa qua màn bằng đường tắt đâu! Giờ thì bấm xin lỗi đàng hoàng rồi chơi lại từ đầu Hồi 1 cho tui!! 🫵💥',
+          'No shortcut wins in my game! Now apologize properly and replay from Act 1!! 🫵💥'
+        ),
+        fox: { mood: 'panic', shake: true },
+        shakeStage: true,
+        speedlines: 'alert'
       }
     ];
 
@@ -775,10 +821,30 @@ export const level65 = {
       mode = 'choices';
       dialogBoxEl.style.display = 'none';
       badEndEl.classList.remove('show');
+      choicePanelEl.classList.remove('is-tamper');
+      choiceHeadTitleEl.textContent = L('✨ 6 Lựa Chọn Định Mệnh ✨', '✨ 6 Choices of Destiny ✨');
+      choice5Btn.style.display = '';
       choicesWrapEl.classList.add('show');
       setImgSlot(centerImg, null, null);
       setImgSlot(leftImg, ASSET_URLS.teo.starlight, { state: 'lit' });
       setImgSlot(rightImg, ASSET_URLS.principal.sparkle, { state: 'lit' });
+    };
+
+    const showTamperApologyPanel = () => {
+      mode = 'tamper_apology';
+      dialogBoxEl.style.display = 'none';
+      badEndEl.classList.remove('show');
+      dragCtrl.reset();
+      dragDist = 0;
+      choice5Btn.style.display = 'none';
+      choicePanelEl.classList.add('is-tamper');
+      choiceHeadTitleEl.textContent = L('🦊 Phán Quyết Của Cáo Tác Giả 🤡', '🦊 Author Fox\'s Verdict 🤡');
+      choicesWrapEl.classList.add('show');
+      speedlinesEl.classList.add('show', 'is-alert');
+      setImgSlot(leftImg, null, null);
+      setImgSlot(rightImg, null, null);
+      setImgSlot(centerImg, null, null);
+      setImgSlot(foxImg, ASSET_URLS.fox.panic, { state: 'lit' });
     };
 
     const showBadEnd = routeId => {
@@ -795,6 +861,8 @@ export const level65 = {
     // Hồi 4 Beat 3: Đá bay giao diện anime -> Trả về đồ họa SVG gốc + Win!
     const runAct4SvgRestore = () => {
       mode = 'svg_finale';
+      ctx.onTamper?.(null);
+      ctx.setDomTamperEnabled?.(true);
       dialogBoxEl.style.display = 'none';
       ctx.finish();
       sfx.combine();
@@ -891,6 +959,39 @@ export const level65 = {
       startBeatSequence(CHOICE5_BEATS, () => {
         startBeatSequence(ACT4_FOX_BEATS, runAct4SvgRestore);
       });
+    });
+
+    // Nút duy nhất khi bị Author Fox VN bắt quả tang Console / Instant Hint cheat
+    ctx.on(apologyBtn, 'click', e => {
+      e.stopPropagation();
+      if (mode !== 'tamper_apology' || ctx.isFinished()) return;
+      sfx.click();
+      if (ctx.restart) {
+        ctx.restart();
+        return;
+      }
+      tamperRoasting = false;
+      bgmPlaying = true;
+      dragCtrl.reset();
+      dragDist = 0;
+      choicePanelEl.classList.remove('is-tamper');
+      choice5Btn.style.display = '';
+      startBeatSequence(INTRO_BEATS, showChoicesPanel);
+    });
+
+    // Local Tamper Guard (VN mode): bắt hack Instant Hint / Console JS bằng Author Fox bản VN
+    ctx.onTamper?.(info => {
+      if (mode === 'svg_finale' || ctx.isFinished()) return false;
+      if (tamperRoasting) return true;
+      if (info?.kind !== 'hint_cheat') return false;
+      tamperRoasting = true;
+      advancingLock = false;
+      bgmPlaying = false;
+      dragCtrl.reset();
+      dragDist = 0;
+      choice5Btn.style.display = 'none';
+      startBeatSequence(TAMPER_FOX_BEATS, showTamperApologyPanel);
+      return true;
     });
 
     // Bắt đầu Hồi 1!

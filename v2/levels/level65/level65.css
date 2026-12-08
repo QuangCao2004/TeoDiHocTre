@@ -436,6 +436,54 @@
   box-shadow: none;
 }
 
+/* Chế độ bảng 1 nút khi Author Fox VN bắt quả tang ăn gian Console/DevTools */
+#m65-choice-panel.is-tamper {
+  cursor: default;
+  border-color: #dc2626;
+  background: linear-gradient(160deg, #fef2f2, #ffe4e6);
+  box-shadow: 0 14px 32px rgba(127, 29, 29, 0.72), inset 0 0 0 2px #fecaca;
+}
+
+#m65-choice-panel.is-tamper .m65-choice-head {
+  color: #991b1b;
+  border-bottom-color: #f87171;
+}
+
+#m65-choice-panel.is-tamper .m65-choice-drag-hint,
+#m65-choice-panel.is-tamper .m65-choice-btn {
+  display: none;
+}
+
+#m65-apology-btn {
+  display: none;
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 13px;
+  border: 3px solid #7f1d1d;
+  background: linear-gradient(135deg, #fbbf24, #f97316);
+  color: #1e293b;
+  font-size: clamp(13px, 1.35cqw, 16px);
+  font-weight: 900;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #7f1d1d;
+  transition: transform 0.1s ease, filter 0.12s ease;
+}
+
+#m65-choice-panel.is-tamper #m65-apology-btn {
+  display: block;
+}
+
+#m65-apology-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+#m65-apology-btn:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
 /* Màn hình Bad End quay lại chọn tiếp */
 #m65-bad-end {
   position: absolute;
