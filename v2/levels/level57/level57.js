@@ -643,8 +643,8 @@ export const level57 = {
         busy = true;
         ctx.finish();
         sfx.win();
-        hud.setBadge(L('⏰ 07:16 (VÀO LỚP!)', '⏰ 07:16 (IN CLASS!)'), {
-          variant: 'success',
+        hud.setBadge(L('⏰ 07:16 (TRỄ!)', '⏰ 07:16 (LATE!)'), {
+          variant: 'danger',
           date: L('Thứ 2, 27/04/20XX', 'Mon, 27/04/20XX')
         });
         ctx.run(async () => {
@@ -683,7 +683,7 @@ export const level57 = {
         await teo.moveTo({ left: '47%', bottom: '14%', duration: 520 });
 
         sfx.zap();
-        hud.setBadge(L('⏰ 07:15 (ĐÚNG GIỜ VÀNG!)', '⏰ 07:15 (RIGHT ON TIME!)'), {
+        hud.setBadge(L('⏰ 07:15 (TRỄ!)', '⏰ 07:15 (LATE!)'), {
           variant: 'danger',
           date: L('Thứ 2, 27/04/20XX', 'Mon, 27/04/20XX')
         });

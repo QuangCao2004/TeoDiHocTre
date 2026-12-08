@@ -147,7 +147,7 @@ export const level67 = {
 
     ctx.scene.setState('oilSpillVisible', true);
     ctx.scene.setState('airPumpRunning', false);
-    hud.setBadge(L('⏰ 07:05 (SẮP TRỄ!)', '⏰ 07:05 (HURRY!)'), {
+    hud.setBadge(L('⏰ 07:05 (TRỄ!)', '⏰ 07:05 (LATE!)'), {
       variant: 'danger',
       date: L('Thứ 4, 13/05/20XX', 'Wed, 13/05/20XX')
     });
@@ -1310,9 +1310,10 @@ export const level67 = {
       hideArenaUI();
 
       ctx.setScene('school_front');
+      stageEl.classList.add('m67-win-gate');
       ctx.scene.setState('gateOpen', true);
-      hud.setBadge(L('⏰ 07:06 (ĐẶC CÁCH!)', '⏰ 07:06 (VIP ESCORT!)'), {
-        variant: 'success',
+      hud.setBadge(L('⏰ 07:06 (TRỄ!)', '⏰ 07:06 (LATE!)'), {
+        variant: 'danger',
         date: L('Thứ 4, 13/05/20XX', 'Wed, 13/05/20XX')
       });
 

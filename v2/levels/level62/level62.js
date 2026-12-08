@@ -161,7 +161,6 @@ export const level62 = {
     openGateZoneEl.id = 'm62-open-gate-zone';
     openGateZoneEl.setAttribute('role', 'button');
     openGateZoneEl.setAttribute('aria-label', L('Cổng sau đã mở toang', 'Wide open back gate'));
-    openGateZoneEl.title = L('Chui qua Cổng Sau vào trường!', 'Walk through the open Back Gate!');
     ctx.overlay(openGateZoneEl);
 
     const syncOverlays = () => {
@@ -316,6 +315,7 @@ export const level62 = {
       teo.setVisible(true);
       navBtn.el.classList.toggle('is-sewer-nav', currentScene === 'sewer_front');
 
+      stageEl.classList.toggle('m62-back-gate', currentScene === 'school_back');
       if (currentScene === 'school_front') {
         navBtn.setState(L('➡️ Sang Cổng Sau', '➡️ Go to Back Gate'), { right: true });
         principal.setVisible(true);

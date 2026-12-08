@@ -463,6 +463,12 @@ export const level53 = {
         );
         await ctx.wait(500);
         await teo.moveTo({ left: '72%', bottom: '20%', duration: 950 });
+        // Tèo chui vào trường: ẩn sprite (giữ lại bong bóng thoại)
+        const teoVisual = teo.el.querySelector('.tk-actor-visual');
+        if (teoVisual) {
+          teoVisual.style.transition = 'opacity 0.35s ease';
+          teoVisual.style.opacity = '0';
+        }
 
         ctx.win(
           L('🎉 QUA MÀN 53!', '🎉 LEVEL 53 CLEARED!'),

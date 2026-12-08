@@ -104,9 +104,9 @@ export const level63 = {
     // Hiện ly trà đá của Bác Bảo Vệ!
     ctx.scene.setState('gateOpen', false);
     ctx.scene.setState('icedTeaVisible', true);
-    hud.setBadge(L('⏰ 07:30 (TRỄ XE!)', '⏰ 07:30 (MISSED BUS!)'), {
+    hud.setBadge(L('⏰ 07:30 (TRỄ!)', '⏰ 07:30 (LATE!)'), {
       variant: 'danger',
-      date: L('Thứ 6, 08/05/20XX • Ngoại khóa', 'Fri, 08/05/20XX • Field Trip')
+      date: L('Thứ 6, 08/05/20XX', 'Fri, 08/05/20XX')
     });
 
     const authorFox = ctx.spawn('author_fox', {
@@ -233,9 +233,9 @@ Via: 1.1 che-man-hinh-tiep 🤡</div>
       teo.setVisible(true);
       authorFox.setVisible(true);
 
-      hud.setBadge(L('💜 0101 • BACKEND VOID', '💜 0101 • BACKEND VOID'), {
+      hud.setBadge(L('💜 00:30 (TRỄ!)', '💜 00:30 (LATE!)'), {
         variant: 'info',
-        date: L('localhost:3000', 'localhost:3000')
+        date: L('Thứ 6, 08/05/20XX', 'Fri, 08/05/20XX')
       });
 
       httpLayerEl.style.display = 'block';

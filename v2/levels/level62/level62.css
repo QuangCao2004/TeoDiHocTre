@@ -90,3 +90,8 @@
 .m62-key-btn.is-clear {
   background: #fecaca;
 }
+
+/* BUG-20: keep Teo bubble clear of the wall notice at the Back Gate */
+.m62-back-gate .tk-actor-teo .tk-speech {
+  transform: translateX(-92%) scale(var(--tk-speech-scale, 1));
+}

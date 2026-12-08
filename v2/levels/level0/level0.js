@@ -65,7 +65,7 @@ export const level0 = {
     scene.setState('alarmRinging', true);
     scene.setState('doorOpen', false);
 
-    hud.setBadge(L('⏰ 06:55 (NGUY!)', '⏰ 06:55 (DANGER!)'), {
+    hud.setBadge(L('⏰ 06:55 (SỚM!)', '⏰ 06:55 (EARLY!)'), {
       variant: 'danger',
       title: L('Đồng hồ báo thức đang réo inh ỏi!', 'The alarm clock is ringing off the hook!'),
       date: L('Thứ 2, 05/09/20XX', 'Mon, 05/09/20XX')

@@ -371,3 +371,17 @@
   white-space: nowrap;
   pointer-events: none;
 }
+
+/* BUG-17: đồng hồ ban đêm — tông vàng trăng nổi bật trên nền trời tối */
+.tk-badge-night {
+  background: #0f172a;
+  color: #fde68a;
+  border-color: #fbbf24 !important;
+  box-shadow: 3px 3px 0 #fbbf24 !important;
+  text-shadow: 0 0 6px rgba(251, 191, 36, 0.55);
+}
+
+/* BUG-15: bubble của Tèo nâng cao để không đè bubble Thầy khi cùng đứng ở cổng */
+.m56-teo-bubble-high .tk-speech {
+  bottom: calc(100% + 92px);
+}

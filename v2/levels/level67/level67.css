@@ -249,3 +249,11 @@
     box-shadow: inset 0 0 72px rgba(59, 130, 246, 0.55);
   }
 }
+
+/* BUG-25: separate Guard and Principal bubbles in the win scene */
+.m67-win-gate .tk-actor-guard .tk-speech {
+  transform: translateX(-75%) scale(var(--tk-speech-scale, 1));
+}
+.m67-win-gate .tk-actor-principal .tk-speech {
+  transform: translateX(-15%) scale(var(--tk-speech-scale, 1));
+}

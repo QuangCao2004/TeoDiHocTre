@@ -160,9 +160,9 @@ export const level64 = {
     });
 
     ctx.scene.setState('gateOpen', false);
-    hud.setBadge(L('⏰ 07:15 (PHẠT 50K!)', '⏰ 07:15 (50K FINE!)'), {
+    hud.setBadge(L('⏰ 07:15 (TRỄ!)', '⏰ 07:15 (LATE!)'), {
       variant: 'danger',
-      date: L('Thứ 7, 09/05/20XX • Kinh Tế', 'Sat, 09/05/20XX • Econ')
+      date: L('Thứ 7, 09/05/20XX', 'Sat, 09/05/20XX')
     });
 
     // ---------------------------------------------------------------------

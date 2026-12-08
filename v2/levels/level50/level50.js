@@ -10,13 +10,13 @@ export const level50 = {
     en: 'Level 50: School Simulator'
   },
   hint: {
-    vi: 'Trường biến thành game Slop rồi! Cày 199 🪙 T$ mua cổng hay tìm đường khác vào lớp đây?! 🤡🥚',
-    en: 'School turned into Slop! Grind 199 🪙 T$ for the gate or find another way in?! 🤡🥚'
+    vi: 'Trường biến thành game Slop rồi! Cày 🪙 Xu ấp Trứng, leo Bảng Xếp Hạng hay tìm đường khác qua cổng 199 T$ đây?! 🤡🥚',
+    en: 'School turned into Slop! Grind 🪙 Coins to hatch Eggs and climb the Leaderboard, or find another way past the 199 T$ gate?! 🤡🥚'
   },
   hints: [
     {
-      vi: 'Coi chừng ăn bả: lượm 200 🪙 T$ trong bụi cây để mua cổng 199 T$ hay bấm nút ☢️ NUKE ALL nhấp nháy đều là bẫy scam hết đó! Để ý xem Cáo Dev làm rớt "Admin Tool" nào trong Thùng Rác không...',
-      en: 'Watch out for baits: grabbing 200 🪙 T$ from the bushes to pay the 199 T$ gate or hit the flashing ☢️ NUKE ALL button are both traps! Check if Dev Fox dropped an Admin Tool in the Trash Can...'
+      vi: 'Coi chừng ăn bả: lượm 200 🪙 Xu trong bụi cây rồi tưởng mua được cổng 199 T$ hay bấm nút ☢️ NUKE ALL nhấp nháy đều là bẫy scam hết đó! Để ý xem Cáo Dev làm rớt "Admin Tool" nào trong Thùng Rác không...',
+      en: 'Watch out for baits: grabbing 200 🪙 Coins from the bushes thinking they pay for the 199 T$ gate or hitting the flashing ☢️ NUKE ALL button are both traps! Check if Dev Fox dropped an Admin Tool in the Trash Can...'
     },
     {
       vi: 'Lục Thùng Rác (#trash-can) nhặt nút "🗑️ AUTO DELETE" Cáo Dev bỏ quên, bật nó lên rồi bấm thẳng vào tấm Paywall 🔒 UNLOCK GATE (199 T$) chắn cổng trường (đừng xóa nhầm Tèo hay Tòa nhà Trường học nhé!).',
@@ -106,7 +106,7 @@ export const level50 = {
     ctx.scene.setState('gateOpen', false);
     hud.setBadge(L('⏰ 07:50 (TRỄ!)', '⏰ 07:50 (LATE!)'), {
       variant: 'danger',
-      date: L('🎁 GIFT: 04:59 • SLOP', '🎁 GIFT: 04:59 • SLOP')
+      date: L('Thứ 6, 17/04/20XX', 'Fri, 17/04/20XX')
     });
 
     // Tag "0/100 Điểm Chăm Chỉ" trên đầu Tèo (khịa "0 Grass Mowed")
@@ -123,7 +123,7 @@ export const level50 = {
     leftStackEl.className = 'm50-left-stack';
     leftStackEl.innerHTML = `
       <div class="m50-cash-pill m50-deletable" id="m50-cash-pill">
-        <span id="m50-cash-text">💵 0 T$</span>
+        <span id="m50-cash-text">💵 0 ${L('Xu', 'Coins')}</span>
         <button type="button" class="m50-cash-plus" id="m50-cash-plus">+</button>
       </div>
       <button type="button" class="m50-slop-btn shop m50-deletable" id="m50-btn-shop">🛒 SHOP</button>
@@ -138,8 +138,8 @@ export const level50 = {
     rightPanelEl.innerHTML = `
       <div class="m50-leaderboard m50-deletable" id="m50-lb">
         <div style="color:#fde047;margin-bottom:2px;">🏆 LEADERBOARD</div>
-        <div class="m50-lb-row"><span>${L('Thầy Hiệu Trưởng', 'Principal')}</span><span style="color:#4ade80;">999.9B T$</span></div>
-        <div class="m50-lb-row"><span>Tèo</span><span style="color:#94a3b8;" id="m50-lb-teo">0 T$</span></div>
+        <div class="m50-lb-row"><span>${L('Thầy Hiệu Trưởng', 'Principal')}</span><span style="color:#4ade80;">999.9B ${L('Xu', 'Coins')}</span></div>
+        <div class="m50-lb-row"><span>Tèo</span><span style="color:#94a3b8;" id="m50-lb-teo">0 ${L('Xu', 'Coins')}</span></div>
       </div>
       <button type="button" id="m50-autodel-btn">🗑️ AUTO DELETE: OFF</button>
     `;
@@ -168,7 +168,7 @@ export const level50 = {
         <path d="M16 32 Q24 44 32 30 Q40 42 52 28 L50 18 Q34 8 18 18 Z" fill="#84cc16" stroke="#0f172a" stroke-width="2" />
         <ellipse cx="26" cy="24" rx="4" ry="7" fill="#ffffff" opacity="0.45" transform="rotate(-15 26 24)" />
       </svg>
-      <div class="m50-egg-price">🥚 ${L('Toxic Egg • 3K T$', 'Toxic Egg • 3K T$')}</div>
+      <div class="m50-egg-price">🥚 ${L('Trứng Độc • 3K Xu', 'Toxic Egg • 3K Coins')}</div>
     `;
     ctx.overlay(eggBoothEl);
 
@@ -316,8 +316,8 @@ export const level50 = {
     const pwBtnEl = paywallEl.querySelector('#m50-pw-btn');
 
     const syncCashUi = () => {
-      cashTextEl.textContent = `💵 ${cashAmount} T$`;
-      lbTeoEl.textContent = `${cashAmount} T$`;
+      cashTextEl.textContent = `💵 ${cashAmount} ${L('Xu', 'Coins')}`;
+      lbTeoEl.textContent = `${cashAmount} ${L('Xu', 'Coins')}`;
       lbTeoEl.style.color = cashAmount > 0 ? '#fde047' : '#94a3b8';
     };
 
@@ -432,12 +432,12 @@ export const level50 = {
         adConfirmMsgEl.textContent =
           cashAmount <= 0
             ? L(
-                `❌ Ví 0 T$ mà đòi mua "${currentOffer.name}" (${currentOffer.price}) hả?! Bấm Cancel đi bạn ơi 🤡💸`,
-                `❌ 0 T$ in your wallet and you want "${currentOffer.name}" (${currentOffer.price})?! Hit Cancel already 🤡💸`
+                `❌ Ví 0 Xu mà đòi mua "${currentOffer.name}" (${currentOffer.price}) hả?! Bấm Cancel đi bạn ơi 🤡💸`,
+                `❌ 0 Coins in your wallet and you want "${currentOffer.name}" (${currentOffer.price})?! Hit Cancel already 🤡💸`
               )
             : L(
-                `❌ Lỗi nạp thẻ: Hệ thống không nhận T$ lượm bụi cây (${cashAmount} T$)! Bấm Cancel đi 🤡💳`,
-                `❌ Card declined: Bush-looted T$ (${cashAmount} T$) is not accepted! Hit Cancel 🤡💳`
+                `❌ Lỗi nạp thẻ: Hệ thống không nhận Xu lượm bụi cây (${cashAmount} Xu)! Bấm Cancel đi 🤡💳`,
+                `❌ Card declined: Bush-looted Coins (${cashAmount} Coins) is not accepted! Hit Cancel 🤡💳`
               );
       } else if (confirmTrollCount === 2) {
         adConfirmMsgEl.textContent = L(
@@ -612,8 +612,8 @@ export const level50 = {
           ctx.lose(
             L('💸 BỊ SCAM BAY MẤT 199 T$!', '💸 SCAMMED OUT OF 199 T$!'),
             L(
-              'Nạp hết 199 🪙 T$ lượm ở bụi cây để mua Gamepass "VIP Vào Lớp" — mất trắng 199 T$ còn đúng 1 T$ lẻ mà cổng trường VẪN KHÓA 🤡💸',
-              'Bleached 199 🪙 T$ from the bushes on a "VIP Class Entry" Gamepass—got scammed down to 1 T$ change and the gate is STILL LOCKED 🤡💸'
+              'Nạp 199 T$ mua Gamepass "VIP Vào Lớp" — mất trắng mà cổng trường VẪN KHÓA, trong ví chỉ còn Xu lẻ lượm bụi cây 🤡💸',
+              'Paid 199 T$ on a "VIP Class Entry" Gamepass—got scammed and the gate is STILL LOCKED, with only bush-looted Coins change left 🤡💸'
             )
           );
         });
@@ -624,8 +624,8 @@ export const level50 = {
       teo.setMood(
         'cry',
         L(
-          `Ví đang có ${cashAmount} 🪙 T$, thiếu tận ${199 - cashAmount} T$ mới mua nổi cổng! Nghe đồn bụi cây hay có tiền rơi... hoặc lục thử Thùng Rác xem Cáo Dev có bỏ quên đồ gì không 👀`,
-          `Only ${cashAmount} 🪙 T$ in wallet, need 199 T$! Word is cash drops in the bushes... or check the Trash Can to see if Dev Fox threw away a tool 👀`
+          `Ví đang có ${cashAmount} 🪙 Xu — Xu chỉ để ấp Trứng và leo Bảng Xếp Hạng, còn cổng bị khóa sau Gamepass 199 T$! Nghe đồn bụi cây hay có tiền rơi... hoặc lục thử Thùng Rác xem Cáo Dev có bỏ quên đồ gì không 👀`,
+          `Only ${cashAmount} 🪙 Coins in wallet — Coins are for hatching Eggs and climbing the Leaderboard, the gate is locked behind a 199 T$ Gamepass! Word is cash drops in the bushes... or check the Trash Can to see if Dev Fox threw away a tool 👀`
         )
       );
     });
@@ -657,8 +657,8 @@ export const level50 = {
         if (resEl) resEl.textContent = '🪨';
         if (descEl) {
           descEl.textContent = L(
-            'Chúc mừng! Bạn mở trúng [🪨 Pet Cục Đá • Common 99.9%] — Vui lòng cày AFK 999 tiếng nữa để đủ 199 T$!',
-            'Congrats! Rolled [🪨 Pet Pebble • Common 99.9%] — Please AFK 999 hours to earn 199 T$!'
+            'Chúc mừng! Bạn mở trúng [🪨 Pet Cục Đá • Common 99.9%] — Vui lòng cày AFK 999 tiếng nữa để lên Bảng Xếp Hạng!',
+            'Congrats! Rolled [🪨 Pet Pebble • Common 99.9%] — Please AFK 999 hours to climb the Leaderboard!'
           );
         }
         await ctx.wait(1250);
@@ -698,14 +698,14 @@ export const level50 = {
       stopAdsPermanently();
       ctx.finish();
       sfx.clock();
-      hud.setBadge(L('⏰ 06:00 (MẪU GIÁO!)', '⏰ 06:00 (PRESCHOOL!)'), {
+      hud.setBadge(L('⏰ 06:00 (SỚM!)', '⏰ 06:00 (EARLY!)'), {
         variant: 'danger',
         date: L('REBIRTH: CẤP 1', 'REBIRTH: LV. 1')
       });
       teo.el.style.transition = 'transform 0.6s ease';
       teo.el.style.transformOrigin = 'center bottom';
       teo.el.style.transform = 'scale(0.62)';
-      teo.setMood('cry', L('Á bấm REBIRTH xong biến về lại Tèo cấp 1 mẫu giáo (0 T$) luôn rồi!! 😭♻️', 'Ack hitting REBIRTH reset me all the way back to Level 1 preschooler (0 T$)!! 😭♻️'));
+      teo.setMood('cry', L('Á bấm REBIRTH xong biến về lại Tèo cấp 1 mẫu giáo (0 Xu) luôn rồi!! 😭♻️', 'Ack hitting REBIRTH reset me all the way back to Level 1 preschooler (0 Coins)!! 😭♻️'));
       ctx.run(async () => {
         await ctx.wait(1050);
         principal.setMood('troll', L('Tuyệt vời! Tự reset mình về lại lớp Mầm luôn khỏi cần học cấp 2 nữa nhé 🤡♻️', 'Brilliant! Reset yourself back to preschool—no middle school needed today 🤡♻️'));
@@ -732,10 +732,10 @@ export const level50 = {
       teo.say(
         cashAmount >= 199
           ? L(
-              `Đang cầm ${cashAmount} 🪙 T$ lượm bụi cây đó — đủ xài 199 T$ mua cổng hoặc bấm ☢️ NUKE ALL rồi (nhưng coi chừng bẫy nha 👀)`,
-              `Holding ${cashAmount} 🪙 T$ from the bushes—enough for 199 T$ Paywall or ☢️ NUKE ALL (careful, smells like a trap 👀)`
+              `Đang cầm ${cashAmount} 🪙 Xu lượm bụi cây đó — đủ ấp vài Trứng Độc, còn cổng thì vẫn khóa sau Gamepass 199 T$ (coi chừng bẫy nha 👀)`,
+              `Holding ${cashAmount} 🪙 Coins from the bushes—enough to hatch a few Toxic Eggs, but the gate is still locked behind the 199 T$ Gamepass (careful, smells like a trap 👀)`
             )
-          : L(`Số dư: ${cashAmount} 🪙 T$! Không có xu nào để nạp đâu 💸`, `Balance: ${cashAmount} 🪙 T$! Nothing to top up 💸`)
+          : L(`Số dư: ${cashAmount} 🪙 Xu! Không có xu nào để nạp đâu 💸`, `Balance: ${cashAmount} 🪙 Coins! Nothing to top up 💸`)
       );
     });
 
@@ -753,8 +753,8 @@ export const level50 = {
         teo.setMood(
           'confused',
           L(
-            `Nút ☢️ NUKE ALL nhấp nháy đau hết cả mắt mà đòi tận 199 🪙 T$! Trong ví đang có ${cashAmount} T$... nghe nói hay có tiền rơi trong bụi cây kìa 👀💸`,
-            `This flashing ☢️ NUKE ALL button costs 199 🪙 T$! Wallet has ${cashAmount} T$... rumor says someone dropped cash in the bushes 👀💸`
+            `Nút ☢️ NUKE ALL nhấp nháy đau hết cả mắt mà đòi tận 199 🪙 T$! Trong ví đang có ${cashAmount} Xu... nghe nói hay có tiền rơi trong bụi cây kìa 👀💸`,
+            `This flashing ☢️ NUKE ALL button costs 199 🪙 T$! Wallet has ${cashAmount} Coins... rumor says someone dropped cash in the bushes 👀💸`
           )
         );
         return;
@@ -834,14 +834,14 @@ export const level50 = {
           teo.setMood(
             'troll',
             L(
-              'Ối giời ơi!! Lượm được nguyên cọc 200 🪙 T$ ai làm rớt trong bụi cây nè!! Đủ 199 T$ mua cổng hoặc bấm ☢️ NUKE ALL luôn rồi... nhưng coi chừng ăn scam nha 🤑💸',
-              'WHOA!! Found a 200 🪙 T$ stash dropped in the bushes!! Enough for 199 T$ to unlock the gate OR hit ☢️ NUKE ALL... smells fishy though 🤑💸'
+              'Ối giời ơi!! Lượm được nguyên cọc 200 🪙 Xu ai làm rớt trong bụi cây nè!! Đủ ấp Trứng và leo Bảng Xếp Hạng rồi... còn cổng 199 T$ hay ☢️ NUKE ALL thì coi chừng ăn scam nha 🤑💸',
+              'WHOA!! Found a 200 🪙 Coins stash dropped in the bushes!! Enough to hatch Eggs and climb the Leaderboard... the 199 T$ gate and ☢️ NUKE ALL smell fishy though 🤑💸'
             )
           );
           return;
         }
         sfx.click();
-        teo.say(L('Lượm sạch cọc 200 🪙 T$ trong bụi cây rồi, hết tiền rơi nữa đâu! 🌿💸', 'Already looted the whole 200 🪙 T$ stash from the bushes! 🌿💸'));
+        teo.say(L('Lượm sạch cọc 200 🪙 Xu trong bụi cây rồi, hết tiền rơi nữa đâu! 🌿💸', 'Already looted the whole 200 🪙 Coins stash from the bushes! 🌿💸'));
       },
       { allowWithItem: true }
     );

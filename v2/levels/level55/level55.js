@@ -432,7 +432,7 @@ export const level55 = {
     scene.setState('alarmRinging', true);
     scene.setState('doorOpen', false);
 
-    hud.setBadge(L('⏰ 06:45 (DẬY TRỄ!)', '⏰ 06:45 (OVERSLEPT!)'), {
+    hud.setBadge(L('⏰ 06:45 (SỚM!)', '⏰ 06:45 (EARLY!)'), {
       variant: 'danger',
       title: L('07:00 cổng đóng! Tổng thời gian xe buýt phải ≤ 14 phút!', 'Gate shuts at 07:00! Total bus travel must be ≤ 14 min!'),
       date: L('Thứ 6, 24/04/20XX', 'Fri, 24/04/20XX')
@@ -818,7 +818,7 @@ export const level55 = {
         teo.setPos({ left: '18%', bottom: '13%', zIndex: 12 });
 
         if (isOptimal) {
-          hud.setBadge(L(`⏰ ${arrivalClock} (VỪA KỊP!)`, `⏰ ${arrivalClock} (ON TIME!)`), {
+          hud.setBadge(L(`⏰ ${arrivalClock} (SỚM!)`, `⏰ ${arrivalClock} (EARLY!)`), {
             variant: 'success',
             date: L('Thứ 6, 24/04/20XX', 'Fri, 24/04/20XX')
           });
@@ -845,8 +845,25 @@ export const level55 = {
             )
           );
 
+          // Tách bong bóng thoại: Hiệu Trưởng lệch trái & cao hơn, Tèo lệch phải (không chồng nhau ở cả vi/en)
+          const prSpeech = principal.el.querySelector('.tk-speech');
+          if (prSpeech) {
+            prSpeech.style.transform = 'translateX(-85%) scale(var(--tk-speech-scale, 1))';
+            prSpeech.style.bottom = 'calc(100% + 30px)';
+          }
+          const teoSpeech = teo.el.querySelector('.tk-speech');
+          if (teoSpeech) {
+            teoSpeech.style.transform = 'translateX(-10%) scale(var(--tk-speech-scale, 1))';
+          }
+
           await ctx.wait(700);
           await teo.moveTo({ left: '72%', bottom: '20%', duration: 950 });
+          // Tèo chui vào trường: ẩn sprite (giữ lại bong bóng thoại)
+          const teoVisual = teo.el.querySelector('.tk-actor-visual');
+          if (teoVisual) {
+            teoVisual.style.transition = 'opacity 0.35s ease';
+            teoVisual.style.opacity = '0';
+          }
           ctx.win(
             L('🎉 QUA MÀN 55!', '🎉 LEVEL 55 CLEARED!'),
             L(
@@ -855,7 +872,7 @@ export const level55 = {
             )
           );
         } else {
-          hud.setBadge(L(`⏰ ${arrivalClock} (TRỄ RỒI!)`, `⏰ ${arrivalClock} (TOO LATE!)`), {
+          hud.setBadge(L(`⏰ ${arrivalClock} (TRỄ!)`, `⏰ ${arrivalClock} (LATE!)`), {
             variant: 'danger',
             date: L('Thứ 6, 24/04/20XX', 'Fri, 24/04/20XX')
           });
