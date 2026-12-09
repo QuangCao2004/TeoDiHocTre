@@ -1,0 +1,40 @@
+{
+  "name": "teo-di-hoc-tre",
+  "version": "2.5.0",
+  "description": "Tèo Đi Học Trễ (TrollKit v2) — Offline Desktop Build",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build:linux": "electron-builder --linux AppImage",
+    "build:win": "electron-builder --win nsis portable"
+  },
+  "build": {
+    "appId": "com.quangcao.teodihoctre",
+    "productName": "TeoDiHocTre",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "engine/**/*",
+      "v2/**/*",
+      "electron/**/*"
+    ],
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "category": "Game"
+    },
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    }
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.0"
+  }
+}

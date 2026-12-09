@@ -6,6 +6,7 @@ import { Actor } from './Actor.js';
 import { Scene } from './Scene.js';
 import { TamperGuard } from './TamperGuard.js';
 import { i18n, t, pick, L } from './i18n.js';
+import { storage } from './Storage.js';
 
 const HINT_COOLDOWN_MS = 10000;
 const HINT_COOLDOWN_SEC = HINT_COOLDOWN_MS / 1000;
@@ -1351,17 +1352,14 @@ export class GameEngine {
   }
 
   _getCompletedSet() {
-    try {
-      return new Set(JSON.parse(localStorage.getItem(this.storageKey) || '[]'));
-    } catch {
-      return new Set();
-    }
+    const parsed = storage.getJSON(this.storageKey, []);
+    return new Set(Array.isArray(parsed) ? parsed : []);
   }
 
   _markCompleted(levelId) {
     const done = this._getCompletedSet();
     done.add(levelId);
-    localStorage.setItem(this.storageKey, JSON.stringify([...done]));
+    storage.setJSON(this.storageKey, [...done]);
   }
 
   openLevelSelect(page = null) {
