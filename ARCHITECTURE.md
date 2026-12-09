@@ -12,7 +12,7 @@ The codebase is split into two clearly separated layers:
 | Layer | Folder | Responsibility |
 |---|---|---|
 | **Engine** ("TrollKit v2") | `engine/` | Generic, game-agnostic runtime: lifecycle, HUD, menus, scenes, actors, inventory, timeline/cutscenes, sound, i18n, hints, anti-tamper. |
-| **Game content** | `v2/` | The actual game *Tèo Đi Học Trễ*: scene backdrops (SVG), characters, NPCs, 60+ levels, shared level helpers and styles. |
+| **Game content** | `v2/` | The actual game *Tèo Đi Học Trễ*: scene backdrops (SVG), characters, NPCs, 70+ levels, shared level helpers and styles. |
 
 The game layer only talks to the engine through a small public API (`registerScene`, `registerActor`, `registerLevel`, `mount`) and the per-level **`ctx`** object passed to each level's `setup()` function.
 
@@ -63,6 +63,10 @@ TeoDiHocTre_Develop/
     │   ├── roadCrossingScene.js   # 'road_crossing'
     │   ├── roadTrafficJamScene.js # 'road_traffic_jam'
     │   ├── teoBedroomScene.js     # 'teo_bedroom'
+    │   ├── sewerFrontScene.js     # 'sewer_front'
+    │   ├── sewerBackScene.js      # 'sewer_back'
+    │   ├── sewerCrossingScene.js  # 'sewer_crossing'
+    │   ├── cyberVoidScene.js      # 'cyber_void'
     │   ├── roadCrossingGame.js    # Shared canvas top-down road-crossing minigame
     │   ├── actors/                # Core cast: teo, principal, guard, author-fox (+ index.js registerCoreActors)
     │   ├── npcs/                  # 17 NPC templates (students, teachers, police, vendors, AI bots…)
@@ -75,7 +79,7 @@ TeoDiHocTre_Develop/
     │   ├── tokens.css         # Shared CSS variables
     │   └── shared.css         # Shared scene/NPC/UI component styles
     └── levels/
-        ├── level0 … level60/  # One folder per level: levelN.js (+ optional levelN.css)
+        ├── level0 … level70/  # One folder per level: levelN.js (+ optional levelN.css)
         ├── levelBonus/        # Kept but currently disabled in main.js
         └── levelShowcase/     # Kept but currently disabled in main.js
 ```
@@ -90,9 +94,9 @@ TeoDiHocTre_Develop/
    - `title` (localized `{vi, en}`), `storageKey: 'trollkit_teo_completed'`, `debug`, `hintInstant`
    - `antiTamper` (`enabled`, `watchDom`, `actorId: 'author_fox'`, author name)
    - `menu` (version string, kicker/title/subtitle, menu cast, contact info, character gallery entries)
-2. **Register scenes** — 7 scene blueprints under string IDs (`school_front`, `school_back`, `school_street`, `opposite_street`, `road_crossing`, `road_traffic_jam`, `teo_bedroom`).
+2. **Register scenes** — 11 scene blueprints under string IDs (`school_front`, `school_back`, `school_street`, `opposite_street`, `road_crossing`, `road_traffic_jam`, `teo_bedroom`, `sewer_front`, `sewer_back`, `sewer_crossing`, `cyber_void`).
 3. **Register actors** — `registerCoreActors(engine)` (4 core actors) and `registerSchoolNPCs(engine)` (17 NPCs).
-4. **Register levels** — the ordered `ALL_LEVELS` array (`level0` … `level60`). Array order = play order.
+4. **Register levels** — the ordered `ALL_LEVELS` array (`level0` … `level70`). Array order = play order.
 5. **Migrate saved progress** — rewrites legacy IDs (`level1` → `level_1`, `level4` → `level_4`) in `localStorage`.
 6. **Mount** — `engine.mount(document.getElementById('game-root'))` builds the DOM shell and opens the main menu.
 7. Exposes `window.TrollKitDemo = engine` for debugging.
@@ -105,7 +109,7 @@ sequenceDiagram
     participant L as Level
     B->>M: load module
     M->>E: new GameEngine(config)
-    M->>E: registerScene x7, registerActor x21, registerLevel x61
+    M->>E: registerScene x11, registerActor x21, registerLevel x71
     M->>M: migrate localStorage IDs
     M->>E: mount(#game-root)
     E->>B: render stage, HUD, menu, modals
@@ -254,7 +258,7 @@ export const teoBedroomScene = {
 
 Element IDs inside templates act as hotspot selectors (`scene.hotspot('#gate-lock')`). Each scene uses its own ID prefix (`front-*`, `street-*`, `room-*` …) to avoid SVG ID collisions.
 
-Current usage: 59 levels start on `school_front`, 2 on `opposite_street`, 2 on `teo_bedroom`; ~33 levels switch scenes at runtime with `ctx.setScene`.
+Current usage: 66 levels start on `school_front`, 3 on `opposite_street`, 2 on `teo_bedroom`; ~40 levels switch scenes at runtime with `ctx.setScene`.
 
 ### 6.2 Actors
 
@@ -269,7 +273,7 @@ Current usage: 59 levels start on `school_front`, 2 on `opposite_street`, 2 on `
 | `drag.js` | `makeDraggable(ctx, el, {bounds, canDrag, onStart, onMove, onEnd})` | Pointer-based dragging with listeners tied to the level lifecycle. |
 | `ui.js` | `createSceneSwitchBtn`, `createModal`, `createBsodOverlay`, `showDebugInspectBox`, `spawnPoofBadge`, `createPassingBusFg` | Reusable overlays used by many levels (fake BSOD, fake DevTools inspect, bus animation, etc.). |
 
-Import counts across levels: `ui.js` (37), `layout.js` (13), `roadCrossingGame.js` (10), `drag.js` (2).
+Import counts across levels: `ui.js` (44), `layout.js` (19), `roadCrossingGame.js` (12), `drag.js` (3).
 
 ### 6.4 Road crossing minigame (`v2/assets/roadCrossingGame.js`)
 
@@ -278,7 +282,7 @@ A self-contained `<canvas>` top-down traffic minigame (lane constants, vehicle d
 ### 6.5 Levels (`v2/levels/`)
 
 - One folder per level (`levelN/levelN.js` + optional `levelN.css`), exporting a `levelN` definition object (§5.2).
-- 61 active levels (`level0`–`level60`); categories: `craft` (31), `meta` (16), `academic` (15). `levelBonus` and `levelShowcase` exist but are commented out in `main.js`.
+- 71 active levels (`level0`–`level70`); categories: `craft` (33), `meta` (20), `academic` (18). `levelBonus` and `levelShowcase` exist but are commented out in `main.js`.
 - Each level is a self-contained puzzle: a set of **troll traps** (obvious actions → `ctx.lose`) and one or more **solution paths** (hotspots, item use, combining, drag, scene switches, meta tricks on the HUD) ending in `ctx.win`.
 
 ### 6.6 Styling

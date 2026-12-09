@@ -177,14 +177,14 @@ export const level16 = {
     // Màn hình BSOD giả lập khi ánh xạ lên R^3
     const bsod = createBsodOverlay(ctx, {
       title: L(
-        'FATAL ERROR: GAME 2D KHÔNG RENDER NỔI KHÔNG GIAN ℝ³!',
+        'FATAL ERROR: GAME 2D KHONG RENDER NOI KHONG GIAN R³!',
         'FATAL ERROR: 2D GAME CANNOT RENDER ℝ³ SPACE!'
       ),
       codeHtml: `
         Error Code: ERR_DIMENSION_OVERFLOW_R3<br>
         Module: TeoDiHocTre_2D_Engine.js<br>
         ${L(
-          'Reason: Tèo vừa được ánh xạ lên 3D làm sập card đồ họa SVG...',
+          'Reason: Teo vua duoc anh xa len 3D lam sap card do hoa SVG...',
           'Reason: Tèo was mapped to 3D and fried the SVG graphics card...'
         )}
       `

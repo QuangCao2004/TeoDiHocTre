@@ -1,0 +1,556 @@
+/* Màn 65: Nhịp Đập 715 (Visual Novel Slop Parody & Fourth-Wall Meltdown) */
+
+#m65-vn-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 26;
+  overflow: hidden;
+  user-select: none;
+  background: #1e1b4b;
+}
+
+#m65-vn-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+  pointer-events: none;
+}
+
+#m65-vn-bg.vn-bg-zoom {
+  transform: scale(1.07);
+}
+
+/* Mưa hoa anh đào sến súa */
+#m65-sakura-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  overflow: hidden;
+}
+
+@keyframes m65SakuraFall {
+  0% { transform: translateY(-10%) translateX(0) rotate(0deg); opacity: 0; }
+  12% { opacity: 0.92; }
+  88% { opacity: 0.9; }
+  100% { transform: translateY(115%) translateX(48px) rotate(340deg); opacity: 0; }
+}
+
+.m65-petal {
+  position: absolute;
+  top: -8%;
+  font-size: clamp(14px, 1.6cqw, 22px);
+  animation: m65SakuraFall linear infinite;
+  filter: drop-shadow(0 2px 4px rgba(244, 114, 182, 0.45));
+}
+
+/* Sprite nhân vật nửa thân đè lên nền xa (đúng chuẩn VN Slop!) */
+.m65-sprite {
+  position: absolute;
+  bottom: 0;
+  height: 76%;
+  width: auto;
+  max-width: 44%;
+  object-fit: contain;
+  object-position: bottom center;
+  pointer-events: none;
+  z-index: 3;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease, opacity 0.22s ease;
+  display: none;
+}
+
+@keyframes m65EnterLeft {
+  from { opacity: 0; transform: translateX(-34px) scale(0.97); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes m65EnterRight {
+  from { opacity: 0; transform: translateX(34px) scale(0.97); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+@keyframes m65EnterFox {
+  from { opacity: 0; transform: translateX(-50%) scale(1.18); }
+  to { opacity: 1; transform: translateX(-50%) scale(1); }
+}
+
+@keyframes m65MoodPop {
+  0% { transform: scale(0.97); }
+  55% { transform: scale(1.03); }
+  100% { transform: scale(1); }
+}
+
+.m65-sprite.is-enter-left {
+  animation: m65EnterLeft 0.26s ease-out;
+}
+
+.m65-sprite.is-enter-right {
+  animation: m65EnterRight 0.26s ease-out;
+}
+
+.m65-sprite.is-enter-fox {
+  animation: m65EnterFox 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.m65-sprite.is-mood-pop {
+  animation: m65MoodPop 0.18s ease-out;
+}
+
+#m65-sprite-left {
+  left: 3%;
+}
+
+#m65-sprite-right {
+  right: 3%;
+}
+
+#m65-sprite-center {
+  left: 50%;
+  height: 72%;
+  z-index: 4;
+  display: block;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateX(-50%) translateY(105%);
+}
+
+#m65-sprite-center.is-shown {
+  visibility: visible;
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+#m65-sprite-fox {
+  left: 50%;
+  height: 82%;
+  z-index: 6;
+  transform: translateX(-50%);
+}
+
+.m65-sprite.is-lit {
+  filter: brightness(1.04) drop-shadow(0 8px 18px rgba(15, 23, 42, 0.42));
+}
+
+.m65-sprite.is-dim {
+  filter: brightness(0.58) saturate(0.8);
+}
+
+/* Hiệu ứng Anime Speed-lines + Cut-in Plot Twist kiểu Visual Novel */
+@keyframes m65SpeedSpin {
+  0% { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+  50% { transform: translate(-50%, -50%) rotate(6deg) scale(1.04); }
+  100% { transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+}
+
+#m65-speedlines {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 150%;
+  height: 150%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 5;
+  display: none;
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 255, 255, 0) 0deg 6deg,
+    rgba(250, 204, 21, 0.18) 6deg 8deg,
+    rgba(255, 255, 255, 0) 8deg 15deg,
+    rgba(236, 72, 153, 0.16) 15deg 17deg
+  );
+  -webkit-mask-image: radial-gradient(circle, transparent 24%, rgba(0, 0, 0, 0.95) 62%);
+  mask-image: radial-gradient(circle, transparent 24%, rgba(0, 0, 0, 0.95) 62%);
+  animation: m65SpeedSpin 0.45s linear infinite;
+}
+
+#m65-speedlines.is-alert {
+  background: repeating-conic-gradient(
+    from 0deg,
+    rgba(255, 255, 255, 0) 0deg 6deg,
+    rgba(239, 68, 68, 0.28) 6deg 8.5deg,
+    rgba(255, 255, 255, 0) 8.5deg 15deg,
+    rgba(56, 189, 248, 0.24) 15deg 17.5deg
+  );
+}
+
+#m65-speedlines.show {
+  display: block;
+}
+
+@keyframes m65CutinSlam {
+  0% { transform: translate(-50%, -50%) scale(2.2) rotate(-8deg); opacity: 0; }
+  25% { transform: translate(-50%, -50%) scale(1) rotate(-3deg); opacity: 1; }
+  78% { transform: translate(-50%, -50%) scale(1.03) rotate(-3deg); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(0.9) rotate(-3deg); opacity: 0; }
+}
+
+#m65-cutin {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  transform: translate(-50%, -50%);
+  z-index: 22;
+  pointer-events: none;
+  display: none;
+  padding: 10px 28px;
+  border-radius: 16px;
+  border: 4px solid #0f172a;
+  background: linear-gradient(135deg, #facc15, #f97316);
+  color: #0f172a;
+  font-size: clamp(20px, 2.8cqw, 36px);
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-shadow: 0 2px 0 rgba(255, 255, 255, 0.65);
+  box-shadow: 0 8px 0 #0f172a, 0 18px 40px rgba(0, 0, 0, 0.65);
+  white-space: nowrap;
+}
+
+#m65-cutin.is-alert {
+  background: linear-gradient(135deg, #ef4444, #be123c);
+  color: #fef08a;
+  text-shadow: 2px 2px 0 #0f172a;
+}
+
+#m65-cutin.show {
+  display: block;
+  animation: m65CutinSlam 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Vòng tròn soi dấu sao AI Watermark góc phải dưới khi Cáo Dev bóc phốt */
+@keyframes m65WatermarkPulse {
+  0%, 100% { transform: scale(1); box-shadow: 0 0 0 4px rgba(239, 68, 68, 0.4); }
+  50% { transform: scale(1.14); box-shadow: 0 0 0 10px rgba(250, 204, 21, 0.55); }
+}
+
+#m65-watermark-ping {
+  position: absolute;
+  right: 26%;
+  bottom: 22%;
+  z-index: 20;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+}
+
+#m65-watermark-ping.show {
+  display: flex;
+}
+
+.m65-wm-ring {
+  width: clamp(46px, 5cqw, 68px);
+  height: clamp(46px, 5cqw, 68px);
+  border-radius: 999px;
+  border: 4px dashed #ef4444;
+  background: rgba(250, 204, 21, 0.2);
+  animation: m65WatermarkPulse 0.8s ease-in-out infinite;
+}
+
+.m65-wm-tag {
+  background: #dc2626;
+  color: #fef08a;
+  border: 2.5px solid #0f172a;
+  border-radius: 10px;
+  padding: 4px 10px;
+  font-size: clamp(11px, 1.1cqw, 14px);
+  font-weight: 900;
+  box-shadow: 3px 3px 0 #0f172a;
+  white-space: nowrap;
+}
+
+@keyframes m65SpriteShake {
+  0%, 100% { transform: translateX(var(--m65-tx, 0)) translateY(0); }
+  20% { transform: translateX(calc(var(--m65-tx, 0) - 8px)) translateY(3px); }
+  45% { transform: translateX(calc(var(--m65-tx, 0) + 8px)) translateY(-3px); }
+  70% { transform: translateX(calc(var(--m65-tx, 0) - 5px)) translateY(2px); }
+}
+
+.m65-sprite.is-shake {
+  --m65-tx: 0px;
+  animation: m65SpriteShake 0.38s ease-in-out 2;
+}
+
+#m65-sprite-fox.is-shake {
+  --m65-tx: -50%;
+}
+
+/* Hộp thoại Visual Novel màu hồng pastel sến súa */
+#m65-vn-dialog {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  width: min(92%, 920px);
+  z-index: 12;
+  background: linear-gradient(135deg, rgba(255, 241, 242, 0.96), rgba(252, 231, 243, 0.96));
+  border: 3.5px solid #ec4899;
+  border-radius: 20px;
+  padding: 18px 22px 14px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.55), inset 0 0 0 2px #fbcfe8;
+  cursor: pointer;
+  display: none;
+}
+
+#m65-speaker-pill {
+  position: absolute;
+  top: -16px;
+  left: 22px;
+  background: linear-gradient(135deg, #ec4899, #f43f5e);
+  color: #ffffff;
+  border: 2.5px solid #831843;
+  border-radius: 999px;
+  padding: 3px 16px;
+  font-size: clamp(12px, 1.3cqw, 15px);
+  font-weight: 900;
+  box-shadow: 0 3px 0 #831843;
+}
+
+#m65-dialog-text {
+  color: #4c0519;
+  font-size: clamp(13px, 1.45cqw, 17px);
+  font-weight: 800;
+  line-height: 1.48;
+  min-height: 44px;
+}
+
+#m65-dialog-next {
+  text-align: right;
+  font-size: 0.78rem;
+  font-weight: 900;
+  color: #db2777;
+  margin-top: 4px;
+  animation: m65NextBounce 0.9s ease-in-out infinite;
+}
+
+@keyframes m65NextBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+
+/* Khu vực 4 lựa chọn bẫy + Đáp án #5 giấu bên dưới */
+#m65-choices-wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.35);
+}
+
+#m65-choices-wrap.show {
+  display: flex;
+}
+
+.m65-choices-anchor {
+  position: relative;
+  width: min(88%, 560px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Đáp án #5 nằm bên dưới bảng 4 lựa chọn */
+#m65-choice5-btn {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 92%;
+  z-index: 1;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 3px solid #0f172a;
+  background: linear-gradient(135deg, #fde047, #4ade80);
+  color: #0f172a;
+  font-size: clamp(12.5px, 1.3cqw, 15px);
+  font-weight: 900;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #0f172a, 0 0 24px rgba(250, 204, 21, 0.85);
+}
+
+#m65-choice5-btn:hover {
+  filter: brightness(1.06);
+}
+
+/* Bảng 6 lựa chọn đè lên trên và kéo được bằng makeDraggable */
+#m65-choice-panel {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  background: linear-gradient(160deg, #fff1f2, #fce7f3);
+  border: 3.5px solid #db2777;
+  border-radius: 20px;
+  padding: 10px 12px 12px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.65), inset 0 0 0 2px #fbcfe8;
+  cursor: grab;
+  touch-action: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+#m65-choice-panel:active {
+  cursor: grabbing;
+}
+
+.m65-choice-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: clamp(11px, 1.15cqw, 13.5px);
+  font-weight: 900;
+  color: #9d174d;
+  padding: 2px 4px 4px;
+  border-bottom: 2px dashed #f472b6;
+}
+
+.m65-choice-btn {
+  width: 100%;
+  padding: 7px 12px;
+  border-radius: 11px;
+  border: 2.5px solid #be185d;
+  background: #ffffff;
+  color: #4c0519;
+  font-size: clamp(11px, 1.12cqw, 13.5px);
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 2.5px 0 #f472b6;
+  transition: transform 0.1s ease, background 0.12s ease;
+}
+
+.m65-choice-btn:hover {
+  background: #fdf2f8;
+  transform: translateX(3px);
+}
+
+.m65-choice-btn:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+/* Chế độ bảng 1 nút khi Author Fox VN bắt quả tang ăn gian Console/DevTools */
+#m65-choice-panel.is-tamper {
+  cursor: default;
+  border-color: #dc2626;
+  background: linear-gradient(160deg, #fef2f2, #ffe4e6);
+  box-shadow: 0 14px 32px rgba(127, 29, 29, 0.72), inset 0 0 0 2px #fecaca;
+}
+
+#m65-choice-panel.is-tamper .m65-choice-head {
+  color: #991b1b;
+  border-bottom-color: #f87171;
+}
+
+#m65-choice-panel.is-tamper .m65-choice-drag-hint,
+#m65-choice-panel.is-tamper .m65-choice-btn {
+  display: none;
+}
+
+#m65-apology-btn {
+  display: none;
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 13px;
+  border: 3px solid #7f1d1d;
+  background: linear-gradient(135deg, #fbbf24, #f97316);
+  color: #1e293b;
+  font-size: clamp(13px, 1.35cqw, 16px);
+  font-weight: 900;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #7f1d1d;
+  transition: transform 0.1s ease, filter 0.12s ease;
+}
+
+#m65-choice-panel.is-tamper #m65-apology-btn {
+  display: block;
+}
+
+#m65-apology-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+#m65-apology-btn:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+/* Màn hình Bad End quay lại chọn tiếp */
+#m65-bad-end {
+  position: absolute;
+  inset: 0;
+  z-index: 18;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(2px);
+}
+
+#m65-bad-end.show {
+  display: flex;
+}
+
+.m65-bad-card {
+  width: min(88%, 420px);
+  background: #fff1f2;
+  color: #0f172a;
+  border: 4px solid #0f172a;
+  border-radius: 22px;
+  padding: 20px 22px;
+  text-align: center;
+  box-shadow: 0 10px 0 #0f172a, 0 22px 45px rgba(0, 0, 0, 0.7);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.m65-bad-tag {
+  background: #dc2626;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 900;
+  padding: 4px 12px;
+  border-radius: 999px;
+  border: 2px solid #0f172a;
+}
+
+.m65-bad-title {
+  margin: 4px 0 0;
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #9f1239;
+}
+
+.m65-bad-desc {
+  margin: 0 0 6px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #334155;
+  line-height: 1.45;
+}
+
+/* Flash trắng lúc Cáo Dev đá bay đồ họa anime */
+#m65-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  background: #ffffff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+#m65-flash.is-on {
+  opacity: 1;
+}

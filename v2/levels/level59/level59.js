@@ -678,8 +678,8 @@ export const level59 = {
         sfx.win();
         ctx.scene.setState('gateOpen', true);
         wcBadgeEl.style.display = 'none';
-        hud.setBadge(L('⏰ [D] 07:31 (VÀO LỚP!)', '⏰ [D] 07:31 (IN CLASS!)'), {
-          variant: 'success',
+        hud.setBadge(L('⏰ [D] 07:31 (TRỄ!)', '⏰ [D] 07:31 (LATE!)'), {
+          variant: 'danger',
           date: L('Thứ 4, 29/04/20XX', 'Wed, 29/04/20XX')
         });
         teo.setMood(

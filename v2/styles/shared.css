@@ -868,3 +868,138 @@
   0%, 100% { transform: scale(1); }
   50% { transform: scale(1.18); }
 }
+
+/* Sewer scenes & log-jumping minigame */
+@keyframes sewerLogBob {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(4px) rotate(0.8deg); }
+}
+
+#sewer-floating-log {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: sewerLogBob 3.2s ease-in-out infinite;
+}
+
+#sewer-crossing-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 20;
+  pointer-events: none;
+  display: none;
+}
+
+#sewer-crossing-hud {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  z-index: 36;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  background: rgba(15, 23, 42, 0.94);
+  color: #f8fafc;
+  border: 3px solid #0f172a;
+  border-radius: 16px;
+  padding: 8px 12px;
+  box-shadow: 4px 4px 0 #0f172a;
+}
+
+#sewer-crossing-hud.show {
+  display: flex;
+}
+
+.sewer-cross-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.sewer-cross-title {
+  font-size: 0.84rem;
+  font-weight: 900;
+  color: #fde047;
+}
+
+.sewer-cross-sub {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #cbd5e1;
+}
+
+.sewer-dpad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 36px);
+  grid-template-rows: repeat(2, 34px);
+  gap: 4px;
+}
+
+.sewer-pad-btn {
+  width: 36px;
+  height: 34px;
+  border-radius: 10px;
+  border: 2.5px solid #0f172a;
+  background: #38bdf8;
+  color: #0f172a;
+  font-size: 0.95rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 #0f172a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.sewer-pad-btn:hover {
+  background: #7dd3fc;
+}
+
+.sewer-pad-btn:active {
+  transform: translateY(1px);
+  box-shadow: 1px 1px 0 #0f172a;
+}
+
+.sewer-pad-up { grid-column: 2; grid-row: 1; }
+.sewer-pad-left { grid-column: 1; grid-row: 2; }
+.sewer-pad-down { grid-column: 2; grid-row: 2; }
+.sewer-pad-right { grid-column: 3; grid-row: 2; }
+
+.sewer-back-btn {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 2.5px solid #0f172a;
+  background: #fde047;
+  color: #0f172a;
+  font-size: 0.8rem;
+  font-weight: 900;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 #0f172a;
+  white-space: nowrap;
+}
+
+.sewer-back-btn:hover {
+  background: #fef08a;
+}
+
+.sewer-back-btn:active {
+  transform: translateY(1px);
+  box-shadow: 1px 1px 0 #0f172a;
+}
+
+.sewer-back-btn.is-locked {
+  opacity: 0.48;
+  cursor: not-allowed;
+  filter: grayscale(0.45);
+  box-shadow: none;
+}
+
+.sewer-back-btn.is-locked:hover,
+.sewer-back-btn.is-locked:active {
+  background: #fde047;
+  transform: none;
+  box-shadow: none;
+}

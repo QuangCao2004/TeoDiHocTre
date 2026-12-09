@@ -5,6 +5,10 @@ import { oppositeStreetScene } from './assets/oppositeStreetScene.js';
 import { roadCrossingScene } from './assets/roadCrossingScene.js';
 import { roadTrafficJamScene } from './assets/roadTrafficJamScene.js';
 import { teoBedroomScene } from './assets/teoBedroomScene.js';
+import { sewerFrontScene } from './assets/sewerFrontScene.js';
+import { sewerBackScene } from './assets/sewerBackScene.js';
+import { sewerCrossingScene } from './assets/sewerCrossingScene.js';
+import { cyberVoidScene } from './assets/cyberVoidScene.js';
 import { registerCoreActors } from './assets/actors/index.js';
 import { registerSchoolNPCs } from './assets/npcsAdapter.js';
 
@@ -69,6 +73,16 @@ import { level57 } from './levels/level57/level57.js';
 import { level58 } from './levels/level58/level58.js';
 import { level59 } from './levels/level59/level59.js';
 import { level60 } from './levels/level60/level60.js';
+import { level61 } from './levels/level61/level61.js';
+import { level62 } from './levels/level62/level62.js';
+import { level63 } from './levels/level63/level63.js';
+import { level64 } from './levels/level64/level64.js';
+import { level65 } from './levels/level65/level65.js';
+import { level66 } from './levels/level66/level66.js';
+import { level67 } from './levels/level67/level67.js';
+import { level68 } from './levels/level68/level68.js';
+import { level69 } from './levels/level69/level69.js';
+import { level70 } from './levels/level70/level70.js';
 // Giữ lại folder levelBonus & levelShowcase trong v2/levels/ để tái sử dụng cơ chế sau, tạm ẩn khỏi bản public
 // import { levelBonus } from './levels/levelBonus/levelBonus.js';
 // import { levelShowcase } from './levels/levelShowcase/levelShowcase.js';
@@ -92,7 +106,7 @@ const engine = new GameEngine({
   },
   menu: {
     enabled: true,
-    version: 'P2.4.0',
+    version: 'P2.5.0',
     kicker: {
       vi: '🤡 GAME GIẢI ĐỐ TROLL',
       en: '🤡 TROLL PUZZLE GAME'
@@ -106,6 +120,30 @@ const engine = new GameEngine({
       en: "It's 7:15 and the gate is shut! Help Tèo outsmart the Principal to sneak into class."
     },
     cast: ['teo', 'guard', 'principal'],
+    changelog: [
+      {
+        version: 'P2.5.0',
+        items: {
+          vi: [
+            'Mở rộng thêm 10 màn chơi mới (Màn 61–70): cống ngầm, Lõi Backend 0 & 1 và loạt màn meta mới',
+            'Bổ sung 4 bối cảnh mới (Cống Trước/Sau, Vượt Cống, Lõi Backend)',
+            'Cập nhật Cáo Tác Giả với nhiều pha xuất hiện trực tiếp trong màn chơi'
+          ],
+          en: [
+            'Added 10 new levels (Levels 61–70): underground sewers, Backend Void (0 & 1), and new meta puzzles',
+            'Added 4 new scenes (Sewer Front/Back, Sewer Crossing, Cyber Void)',
+            'Expanded Author Fox with direct in-level meta appearances'
+          ]
+        }
+      },
+      {
+        version: 'P2.4.0',
+        items: {
+          vi: ['Thêm mục Credit và Changelog vào menu chính', 'Bổ sung các màn chơi mới'],
+          en: ['Added Credit and Changelog sections to the main menu', 'Added new levels']
+        }
+      }
+    ],
     contact: {
       discord: 'wayne.0902',
       email: 'quangcao2004.dev@gmail.com'
@@ -140,11 +178,11 @@ const engine = new GameEngine({
       },
       {
         actorId: 'author_fox',
-        name: { vi: 'Cáo', en: 'Author Fox' },
+        name: { vi: 'Cáo Tác Giả', en: 'Author Fox' },
         role: '???',
         desc: {
-          vi: 'Chơi đàng hoàng hết game không bao giờ gặp đâu... trừ khi bạn định làm gì đó mờ ám 🤡',
-          en: "Play fair and you'll never meet him... unless you're trying something shady in DevTools 🤡"
+          vi: 'Tác giả kiêm trùm gác DevTools — bình thường chỉ xuất hiện khi bạn định hack, nhưng càng về sau càng hay đích thân nhảy ra tấu hài ở các màn phá tường thứ tư 🦊🤡',
+          en: 'The creator & Anti-DevTools enforcer—normally only shows up if you tamper with the game, though in later levels he increasingly drops in himself for fourth-wall chaos 🦊🤡'
         }
       },
       {
@@ -275,7 +313,11 @@ engine
   .registerScene('opposite_street', oppositeStreetScene)
   .registerScene('road_crossing', roadCrossingScene)
   .registerScene('road_traffic_jam', roadTrafficJamScene)
-  .registerScene('teo_bedroom', teoBedroomScene);
+  .registerScene('teo_bedroom', teoBedroomScene)
+  .registerScene('sewer_front', sewerFrontScene)
+  .registerScene('sewer_back', sewerBackScene)
+  .registerScene('sewer_crossing', sewerCrossingScene)
+  .registerScene('cyber_void', cyberVoidScene);
 
 registerCoreActors(engine);
 
@@ -342,7 +384,17 @@ const ALL_LEVELS = [
   level57,
   level58,
   level59,
-  level60
+  level60,
+  level61,
+  level62,
+  level63,
+  level64,
+  level65,
+  level66,
+  level67,
+  level68,
+  level69,
+  level70
   // levelBonus,
   // levelShowcase
 ];

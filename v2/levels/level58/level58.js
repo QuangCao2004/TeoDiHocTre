@@ -584,8 +584,8 @@ export const level58 = {
         await ctx.wait(850);
         ctx.scene.setState('gateOpen', true);
         sfx.pickup();
-        hud.setBadge(L('⏰ 07:22 (VÀO LỚP!)', '⏰ 07:22 (IN CLASS!)'), {
-          variant: 'success',
+        hud.setBadge(L('⏰ 07:22 (TRỄ!)', '⏰ 07:22 (LATE!)'), {
+          variant: 'danger',
           date: L('Thứ 3, 28/04/20XX', 'Tue, 28/04/20XX')
         });
         teo.setMood(

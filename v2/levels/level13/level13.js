@@ -254,8 +254,8 @@ export const level13 = {
         principal.setMood(
           'dizzy',
           L(
-            'Á ĐÙ!! Mèo đen chạy ngang xui tới mức sét đánh bay ổ khóa cổng luôn hả?! 🤯⚡',
-            'WHAT THE—?! That black cat jinxed me so hard lightning blew the gate lock off?! 🤯⚡'
+            'TRỜI ĐẤT ƠI!! Mèo đen chạy ngang xui tới mức sét đánh bay ổ khóa cổng luôn hả?! 🤯⚡',
+            'GOOD HEAVENS!! That black cat jinxed me so badly that lightning blew the gate lock off?! 🤯⚡'
           )
         );
 
