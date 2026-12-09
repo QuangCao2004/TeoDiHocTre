@@ -1,3 +1,5 @@
+import { storage } from './Storage.js';
+
 const LANG_STORAGE_KEY = 'trollkit_lang';
 const SUPPORTED_LANGS = ['vi', 'en'];
 
@@ -360,7 +362,7 @@ class I18nManager {
     this._lang = 'vi';
     this._listeners = new Set();
     try {
-      const saved = localStorage.getItem(LANG_STORAGE_KEY);
+      const saved = storage.getItem(LANG_STORAGE_KEY);
       if (saved && SUPPORTED_LANGS.includes(saved)) {
         this._lang = saved;
       }
@@ -386,7 +388,7 @@ class I18nManager {
     if (!SUPPORTED_LANGS.includes(lang) || lang === this._lang) return this._lang;
     this._lang = lang;
     try {
-      localStorage.setItem(LANG_STORAGE_KEY, lang);
+      storage.setItem(LANG_STORAGE_KEY, lang);
     } catch {}
     this._syncHtmlLang();
     this._listeners.forEach(fn => {

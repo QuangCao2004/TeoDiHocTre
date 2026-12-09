@@ -1,2 +1,4 @@
 /material-for-agents
 release.sh
+node_modules/
+dist/

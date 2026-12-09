@@ -1,4 +1,4 @@
-import { GameEngine } from '../engine/index.js';
+import { GameEngine, storage } from '../engine/index.js';
 import { schoolFrontScene, schoolBackScene } from './assets/schoolScene.js';
 import { schoolStreetScene } from './assets/schoolStreetScene.js';
 import { oppositeStreetScene } from './assets/oppositeStreetScene.js';
@@ -403,26 +403,23 @@ ALL_LEVELS.forEach(lvl => engine.registerLevel(lvl));
 
 // Migrate legacy level IDs ('level1', 'level4') to unified 'level_<n>' format
 try {
-  const raw = localStorage.getItem(engine.storageKey);
-  if (raw) {
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed)) {
-      const legacyMap = { level1: 'level_1', level4: 'level_4' };
-      let migrated = false;
-      const normalized = [
-        ...new Set(
-          parsed.map(id => {
-            if (legacyMap[id]) {
-              migrated = true;
-              return legacyMap[id];
-            }
-            return id;
-          })
-        )
-      ];
-      if (migrated) {
-        localStorage.setItem(engine.storageKey, JSON.stringify(normalized));
-      }
+  const parsed = storage.getJSON(engine.storageKey, null);
+  if (Array.isArray(parsed)) {
+    const legacyMap = { level1: 'level_1', level4: 'level_4' };
+    let migrated = false;
+    const normalized = [
+      ...new Set(
+        parsed.map(id => {
+          if (legacyMap[id]) {
+            migrated = true;
+            return legacyMap[id];
+          }
+          return id;
+        })
+      )
+    ];
+    if (migrated) {
+      storage.setJSON(engine.storageKey, normalized);
     }
   }
 } catch { }
