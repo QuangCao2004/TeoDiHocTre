@@ -341,8 +341,8 @@ export const level49 = {
           height: 'clamp(158px, 15.8vw, 222px)',
           mood: 'rage',
           speech: L(
-            'Lỗi 402: Hết kinh phí! Muốn tải Engine làm GTA 7 thì vui lòng donate gói AI Ultra + 3 acc clone mỗi tháng đi nha, chứ 1 acc Pro gánh 49 màn tới đây là max ping rồi! 🦊💸',
-            'Error 402: Out of budget! Donate AI Ultra + 3 alt accounts a month if you want Unreal Engine 5 GTA 7—1 Pro account carrying 49 levels is already max ping! 🦊💸'
+            'Lỗi 402: Hết kinh phí! Muốn tải Engine làm GTA 7 thì vui lòng donate gói AI Ultra + 3 acc clone mỗi tháng đi nha, chứ 1 acc Pro gánh 49 màn tới đây là cạn sạch quota rồi! 🦊💸',
+            'Error 402: Out of budget! Donate AI Ultra + 3 alt accounts a month if you want Unreal Engine 5 GTA 7—1 Pro account carrying 49 levels already burned through all its quota! 🦊💸'
           )
         });
         fox.el.style.opacity = '0';

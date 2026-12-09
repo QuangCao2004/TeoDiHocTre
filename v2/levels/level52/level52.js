@@ -122,8 +122,8 @@ export const level52 = {
 
     ctx.scene.setState('oilSpillVisible', true);
     ctx.scene.setState('airPumpRunning', false);
-    hud.setBadge(L('⏰ 06:55 (SẮP TRỄ!)', '⏰ 06:55 (HURRY!)'), {
-      variant: 'danger',
+    hud.setBadge(L('⏰ 06:55 (SỚM!)', '⏰ 06:55 (EARLY!)'), {
+      variant: 'success',
       date: L('Thứ 3, 21/04/20XX', 'Tue, 21/04/20XX')
     });
 
@@ -400,7 +400,7 @@ export const level52 = {
           crossingCtrl.hideUI();
           ctx.setScene('school_front');
           ctx.scene.setState('gateOpen', true);
-          hud.setBadge(L('⏰ 06:59 (VỪA KỊP!)', '⏰ 06:59 (ON TIME!)'), {
+          hud.setBadge(L('⏰ 06:59 (SỚM!)', '⏰ 06:59 (EARLY!)'), {
             variant: 'success',
             date: L('Thứ 3, 21/04/20XX', 'Tue, 21/04/20XX')
           });
@@ -422,6 +422,16 @@ export const level52 = {
 
           teo.setVisible(true);
           teo.setPos({ left: '16%', bottom: '13%', zIndex: 10 });
+          // Tách 2 bong bóng thoại: Hiệu Trưởng lệch trái & cao hơn, Tèo lệch phải (không chồng lên nhau ở cả vi/en)
+          const prSpeech = principal.el.querySelector('.tk-speech');
+          if (prSpeech) {
+            prSpeech.style.transform = 'translateX(-82%) scale(var(--tk-speech-scale, 1))';
+            prSpeech.style.bottom = 'calc(100% + 30px)';
+          }
+          const teoSpeech = teo.el.querySelector('.tk-speech');
+          if (teoSpeech) {
+            teoSpeech.style.transform = 'translateX(-12%) scale(var(--tk-speech-scale, 1))';
+          }
           teo.setMood(
             'troll',
             L(

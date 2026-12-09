@@ -243,7 +243,7 @@ function drawTopDownVehicle(c2d, v) {
   c2d.restore();
 }
 
-function drawTopDownTeo(
+export function drawTopDownTeo(
   c2d,
   x,
   y,
@@ -410,10 +410,19 @@ function drawTopDownTeo(
 
 export function drawTopDownNinjaLead(c2d, v, nowMs = performance.now()) {
   const blinkOn = Math.floor(nowMs / 95) % 2 === 0;
+  const cloakColor = v.cloakColor || '#f9a8d4';
+  const helmetColor = v.helmetColor || '#ec4899';
+  const dotColor = v.dotColor || '#ffffff';
+  const frontColor = v.frontColor || '#9f1239';
+
   c2d.save();
   c2d.translate(v.x, v.y);
 
   c2d.save();
+  if (v.tilt && v.vx) {
+    const tiltAngle = Math.atan2(v.vy || 0, Math.abs(v.vx));
+    c2d.rotate(v.dir < 0 ? -tiltAngle : tiltAngle);
+  }
   if (v.dir < 0) c2d.scale(-1, 1);
 
   if (v.speed !== 0) {
@@ -462,7 +471,7 @@ export function drawTopDownNinjaLead(c2d, v, nowMs = performance.now()) {
   c2d.fill();
   c2d.stroke();
 
-  c2d.fillStyle = '#9f1239';
+  c2d.fillStyle = frontColor;
   c2d.beginPath();
   c2d.roundRect(14, -15, 22, 30, 10);
   c2d.fill();
@@ -493,13 +502,13 @@ export function drawTopDownNinjaLead(c2d, v, nowMs = performance.now()) {
   c2d.fill();
   c2d.stroke();
 
-  c2d.fillStyle = '#f9a8d4';
+  c2d.fillStyle = cloakColor;
   c2d.beginPath();
   c2d.ellipse(-8, 0, 22, 17, 0, 0, Math.PI * 2);
   c2d.fill();
   c2d.stroke();
 
-  c2d.fillStyle = '#ffffff';
+  c2d.fillStyle = dotColor;
   [
     [-18, -7],
     [-12, 8],
@@ -513,7 +522,7 @@ export function drawTopDownNinjaLead(c2d, v, nowMs = performance.now()) {
     c2d.fill();
   });
 
-  c2d.fillStyle = '#ec4899';
+  c2d.fillStyle = helmetColor;
   c2d.beginPath();
   c2d.arc(2, 0, 11.5, 0, Math.PI * 2);
   c2d.fill();
@@ -543,7 +552,177 @@ export function drawTopDownNinjaLead(c2d, v, nowMs = performance.now()) {
   c2d.restore();
 }
 
-function drawTopDownPolice(c2d, p) {
+export function drawTopDownExciter(c2d, v, nowMs = performance.now()) {
+  const flamePulse = 0.75 + 0.45 * Math.abs(Math.sin(nowMs / 45));
+  c2d.save();
+  c2d.translate(v.x, v.y);
+
+  c2d.save();
+  if (v.tilt && v.vx) {
+    const tiltAngle = Math.atan2(v.vy || 0, Math.abs(v.vx));
+    c2d.rotate(v.dir < 0 ? -tiltAngle : tiltAngle);
+  }
+  if (v.dir < 0) c2d.scale(-1, 1);
+
+  // Vệt tốc độ xé gió + luồng đèn LED xanh trắng
+  if (v.speed !== 0) {
+    c2d.strokeStyle = 'rgba(250, 204, 21, 0.85)';
+    c2d.lineWidth = 3.2;
+    c2d.lineCap = 'round';
+    c2d.beginPath();
+    c2d.moveTo(-50, -14);
+    c2d.lineTo(-165, -14);
+    c2d.moveTo(-58, 0);
+    c2d.lineTo(-195, 0);
+    c2d.moveTo(-50, 14);
+    c2d.lineTo(-155, 14);
+    c2d.stroke();
+
+    const beamGrad = c2d.createLinearGradient(38, 0, 165, 0);
+    beamGrad.addColorStop(0, 'rgba(125, 211, 252, 0.78)');
+    beamGrad.addColorStop(1, 'rgba(125, 211, 252, 0)');
+    c2d.fillStyle = beamGrad;
+    c2d.beginPath();
+    c2d.moveTo(38, -6);
+    c2d.lineTo(165, -36);
+    c2d.lineTo(165, 36);
+    c2d.lineTo(38, 6);
+    c2d.closePath();
+    c2d.fill();
+  }
+
+  // Bóng xe dưới mặt đường
+  c2d.fillStyle = 'rgba(15, 23, 42, 0.4)';
+  c2d.beginPath();
+  c2d.roundRect(-44, -14, 90, 34, 12);
+  c2d.fill();
+
+  // Pô độ bên phải + tia lửa nẹt pô
+  c2d.strokeStyle = '#0f172a';
+  c2d.lineWidth = 2.6;
+  c2d.fillStyle = '#94a3b8';
+  c2d.beginPath();
+  c2d.roundRect(-46, 8, 30, 7, 3);
+  c2d.fill();
+  c2d.stroke();
+
+  c2d.fillStyle = '#f97316';
+  c2d.beginPath();
+  c2d.moveTo(-46, 11.5);
+  c2d.lineTo(-46 - 18 * flamePulse, 5);
+  c2d.lineTo(-46 - 26 * flamePulse, 11.5);
+  c2d.lineTo(-46 - 18 * flamePulse, 18);
+  c2d.closePath();
+  c2d.fill();
+  c2d.fillStyle = '#fef08a';
+  c2d.beginPath();
+  c2d.moveTo(-46, 11.5);
+  c2d.lineTo(-46 - 12 * flamePulse, 8);
+  c2d.lineTo(-46 - 15 * flamePulse, 11.5);
+  c2d.lineTo(-46 - 12 * flamePulse, 15);
+  c2d.closePath();
+  c2d.fill();
+
+  // Hai bánh xe đua bản to
+  c2d.fillStyle = '#0f172a';
+  c2d.beginPath();
+  c2d.roundRect(-46, -6, 20, 12, 5);
+  c2d.roundRect(26, -6, 20, 12, 5);
+  c2d.fill();
+
+  // Thân xe Exciter xanh GP thể thao góc cạnh
+  c2d.strokeStyle = '#0f172a';
+  c2d.lineWidth = 3;
+  c2d.fillStyle = '#1e293b';
+  c2d.beginPath();
+  c2d.moveTo(-40, -10);
+  c2d.lineTo(18, -14);
+  c2d.lineTo(40, -6);
+  c2d.lineTo(40, 6);
+  c2d.lineTo(18, 14);
+  c2d.lineTo(-40, 10);
+  c2d.closePath();
+  c2d.fill();
+  c2d.stroke();
+
+  // Dàn áo xanh dương GP + tem vàng neon
+  c2d.fillStyle = '#2563eb';
+  c2d.beginPath();
+  c2d.moveTo(-34, -8);
+  c2d.lineTo(24, -12);
+  c2d.lineTo(36, 0);
+  c2d.lineTo(24, 12);
+  c2d.lineTo(-34, 8);
+  c2d.closePath();
+  c2d.fill();
+  c2d.stroke();
+
+  c2d.strokeStyle = '#fde047';
+  c2d.lineWidth = 2.4;
+  c2d.beginPath();
+  c2d.moveTo(-18, -7);
+  c2d.lineTo(18, -9);
+  c2d.moveTo(-18, 7);
+  c2d.lineTo(18, 9);
+  c2d.stroke();
+
+  // Ghi đông thể thao + đèn LED xanh trắng
+  c2d.strokeStyle = '#0f172a';
+  c2d.lineWidth = 3.2;
+  c2d.beginPath();
+  c2d.moveTo(16, -16);
+  c2d.lineTo(20, 16);
+  c2d.stroke();
+
+  c2d.fillStyle = '#e0f2fe';
+  c2d.beginPath();
+  c2d.arc(38, 0, 5, 0, Math.PI * 2);
+  c2d.fill();
+  c2d.stroke();
+
+  // Báo thủ núp gió nằm rạp trên yên xe (áo hoodie đen đỏ + mũ nửa đầu/nón ngược)
+  c2d.fillStyle = '#18181b';
+  c2d.beginPath();
+  c2d.ellipse(-10, 0, 21, 12, 0, 0, Math.PI * 2);
+  c2d.fill();
+  c2d.stroke();
+
+  c2d.fillStyle = '#dc2626';
+  c2d.beginPath();
+  c2d.roundRect(-24, -7, 14, 14, 4);
+  c2d.fill();
+
+  c2d.fillStyle = '#0f172a';
+  c2d.beginPath();
+  c2d.arc(6, 0, 10, 0, Math.PI * 2);
+  c2d.fill();
+  c2d.stroke();
+
+  c2d.fillStyle = '#ef4444';
+  c2d.beginPath();
+  c2d.arc(8, 0, 6.5, -0.75, 0.75);
+  c2d.fill();
+  c2d.restore();
+
+  if (v.speech) {
+    c2d.font = '900 13px "Segoe UI", sans-serif';
+    const boxW = c2d.measureText(v.speech).width + 22;
+    c2d.fillStyle = '#0f172a';
+    c2d.strokeStyle = '#38bdf8';
+    c2d.lineWidth = 2.6;
+    c2d.beginPath();
+    c2d.roundRect(-boxW / 2, -56, boxW, 28, 9);
+    c2d.fill();
+    c2d.stroke();
+    c2d.fillStyle = '#fde047';
+    c2d.textAlign = 'center';
+    c2d.textBaseline = 'middle';
+    c2d.fillText(v.speech, 0, -41.5);
+  }
+  c2d.restore();
+}
+
+export function drawTopDownPolice(c2d, p) {
   c2d.save();
   c2d.translate(p.x, p.y);
 

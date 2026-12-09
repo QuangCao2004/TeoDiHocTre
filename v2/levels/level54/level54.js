@@ -118,7 +118,7 @@ export const level54 = {
     ctx.scene.setState('gloomyMode', true);
     ctx.scene.setState('oilSpillVisible', true);
     ctx.scene.setState('airPumpRunning', false);
-    hud.setBadge(L('⏰ 07:10 (MƯA TO!)', '⏰ 07:10 (RAINY!)'), {
+    hud.setBadge(L('⏰ 07:10 (TRỄ!)', '⏰ 07:10 (LATE!)'), {
       variant: 'danger',
       date: L('Thứ 5, 23/04/20XX', 'Thu, 23/04/20XX')
     });
@@ -654,8 +654,8 @@ export const level54 = {
           ctx.setScene('school_front');
           ctx.scene.setState('gateOpen', false);
           ctx.scene.setState('gloomyMode', true);
-          hud.setBadge(L('⏰ 07:12 (BAY DÙ!)', '⏰ 07:12 (AIRBORNE!)'), {
-            variant: 'success',
+          hud.setBadge(L('⏰ 07:12 (TRỄ!)', '⏰ 07:12 (LATE!)'), {
+            variant: 'danger',
             date: L('Thứ 5, 23/04/20XX', 'Thu, 23/04/20XX')
           });
 

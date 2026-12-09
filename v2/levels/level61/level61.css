@@ -1,0 +1,132 @@
+/* Màn 61: Mật Mã Đường Cống */
+
+[data-level="level_61"] #scene-switch-btn.is-sewer-nav {
+  top: auto;
+  bottom: 18px;
+  transform: scale(var(--tk-ui-scale, 1));
+  transform-origin: right bottom;
+}
+
+[data-level="level_61"] #scene-switch-btn.is-sewer-nav.is-left {
+  transform-origin: left bottom;
+}
+
+/* Nắp cống đã cạy mở ở Cổng Sau */
+#m61-open-manhole {
+  position: absolute;
+  z-index: 5;
+  display: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+#m61-open-manhole svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+/* Mảnh giấy note dán mật khẩu ở Cống Sau */
+#m61-wall-note {
+  position: absolute;
+  z-index: 6;
+  display: none;
+  cursor: pointer;
+  background: #fef08a;
+  color: #0f172a;
+  border: 2.5px solid #0f172a;
+  border-radius: 6px;
+  padding: 5px 9px;
+  box-shadow: 3px 3px 0 rgba(15, 23, 42, 0.7);
+  transform: rotate(-4deg);
+  transition: transform 0.14s ease, filter 0.14s ease;
+  text-align: center;
+  line-height: 1.15;
+}
+
+#m61-wall-note::before {
+  content: '';
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  transform: translateX(-50%) rotate(2deg);
+  width: 28px;
+  height: 10px;
+  background: rgba(56, 189, 248, 0.72);
+  border: 1.5px solid #0f172a;
+  border-radius: 2px;
+}
+
+#m61-wall-note:hover {
+  transform: rotate(-1deg) scale(1.07);
+  filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.85));
+}
+
+.m61-note-label {
+  display: block;
+  font-size: clamp(8px, 0.85cqw, 10px);
+  font-weight: 900;
+  color: #b91c1c;
+  letter-spacing: 0.4px;
+}
+
+.m61-note-pin {
+  display: block;
+  margin-top: 2px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: clamp(12px, 1.35cqw, 17px);
+  font-weight: 900;
+  color: #0f172a;
+  letter-spacing: 2px;
+}
+
+/* Modal Bàn phím mật khẩu 4 số */
+.m61-pin-screen {
+  background: #0f172a;
+  color: #4ade80;
+  border: 3px solid #334155;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: 8px;
+  text-align: center;
+}
+
+.m61-keypad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.m61-key-btn {
+  border: 2.5px solid #0f172a;
+  border-radius: 10px;
+  background: #f8fafc;
+  color: #0f172a;
+  font-size: 1.05rem;
+  font-weight: 900;
+  padding: 10px 0;
+  cursor: pointer;
+  box-shadow: 2px 2px 0 #0f172a;
+}
+
+.m61-key-btn:hover {
+  background: #fef08a;
+}
+
+.m61-key-btn:active {
+  transform: translateY(1px);
+  box-shadow: 1px 1px 0 #0f172a;
+}
+
+.m61-key-btn.is-ok {
+  background: #4ade80;
+}
+
+.m61-key-btn.is-clear {
+  background: #fecaca;
+}

@@ -85,3 +85,10 @@
 .rules-opt-btn:hover {
   background: #fde047;
 }
+
+/* BUG-04: keep Teo's bubble left of the Rule Board and its "Vào: 07:00" tag */
+.tk-actor-teo .tk-speech {
+  max-width: 160px;
+  transform: translateX(-82%) scale(var(--tk-speech-scale, 1));
+  transform-origin: bottom right;
+}

@@ -119,7 +119,9 @@ export const level7 = {
         await movePromise;
         await ctx.wait(100);
         teo.setPos({ zIndex: 0 });
+        teo.el.style.setProperty('opacity', '0', 'important');
         await teo.fadeOut(800);
+        teo.el.style.display = 'none';
         ctx.win(
           L('🎉 QUA MÀN 7!', '🎉 LEVEL 7 CLEARED!'),
           L(

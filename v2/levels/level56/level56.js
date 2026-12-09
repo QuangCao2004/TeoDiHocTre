@@ -76,7 +76,7 @@ export const level56 = {
           }
           return [{ el: '#m56-mac-airdrop-btn', label: ctx.L('3️⃣ AirDrop thẳng vào iPad của Thầy!', '3️⃣ AirDrop Principal\'s iPad!') }];
         }
-        return [{ el: '#m56-mobile-dodge-btn', label: ctx.L('📱 Không hỗ trợ Mobile — bấm thử xem!', '📱 Unsupported Mobile — tap if you dare!') }];
+        return [{ el: '.tk-btn-menu', label: ctx.L('🏠 Không hỗ trợ Mobile — bấm Menu để thoát!', '🏠 Mobile unsupported — tap Menu to exit!') }];
       }
     }
   ],
@@ -183,6 +183,15 @@ export const level56 = {
       ctx.win(L('🎉 QUA MÀN 56!', '🎉 LEVEL 56 CLEARED!'), winDesc);
     };
 
+    // Teo đi vào cổng rồi biến mất; bubble của Teo nâng cao hơn bubble Thầy để không đè nhau
+    const enterGateAndVanish = async (stackBubble = false) => {
+      if (stackBubble) teo.el.classList.add('m56-teo-bubble-high');
+      await teo.moveTo({ left: '72%', bottom: '20%', duration: 950 });
+      await ctx.wait(450);
+      await teo.fadeOut(350);
+      teo.setVisible(false);
+    };
+
     const walkThroughGate = winDesc => {
       busy = true;
       ctx.finish();
@@ -190,7 +199,7 @@ export const level56 = {
       sfx.pickup();
       ctx.run(async () => {
         await ctx.wait(550);
-        await teo.moveTo({ left: '72%', bottom: '20%', duration: 950 });
+        await enterGateAndVanish(true);
         winLevel56(winDesc);
       });
     };
@@ -409,6 +418,7 @@ export const level56 = {
           sfx.zap();
           appendLog("rm: removing '/school/gate-220v'...");
           [gate, gatePillars, schoolSign, q('#guardhouse')].forEach(hideEl);
+          guard.setState('outsideMode', true);
           guard.setMood('stare', L('... (Ê khoan, bốt bảo vệ của tui cũng bay màu luôn hả?! 🗿💨)', '... (Wait, my guard booth got deleted too?! 🗿💨)'));
 
           await ctx.wait(340);
@@ -504,7 +514,7 @@ export const level56 = {
         if (cloudEl) cloudEl.style.opacity = '0.3';
         nightTintEl.classList.add('show');
         hud.setBadge(L('🌙 23:59 (ĐÊM!)', '🌙 23:59 (NIGHT!)'), {
-          variant: 'warn',
+          variant: 'night',
           date: L('Thứ 7, 25/04/20XX', 'Sat, 25/04/20XX')
         });
         winLogEl.innerHTML = L(
@@ -602,7 +612,7 @@ export const level56 = {
           teo.setMood('troll', L('Đỉnh cao Windows: ép Restart làm cả Thầy lẫn Cổng đứng hình 99% luôn!! Chúc thầy Update vui vẻ 🪟🔄🤡', 'Peak Windows play: forced a Restart so both Principal and Gate froze at 99%!! Have fun updating 🪟🔄🤡'));
 
           await ctx.wait(700);
-          await teo.moveTo({ left: '72%', bottom: '20%', duration: 950 });
+          await enterGateAndVanish(true);
           winLevel56(
             L(
               'Chỉnh đồng hồ qua 23:59 vượt Active Hours rồi ép Windows Update khiến Thầy và Cổng đơ cứng tại 99% 🪟🔄🤡',
@@ -740,7 +750,7 @@ export const level56 = {
 
           teo.setMood('troll', L('Đẳng cấp Apple Ecosystem: AirDrop một phát là Thầy hoảng chạy thẳng vào trong luôn!! 🍎📡🤡', 'Apple Ecosystem supremacy: one AirDrop meme and The Principal bolted straight back inside!! 🍎📡🤡'));
           await ctx.wait(450);
-          await teo.moveTo({ left: '72%', bottom: '20%', duration: 950 });
+          await enterGateAndVanish(false);
           winLevel56(
             L(
               'Moi ảnh dìm từ Thùng Rác, dụ Thầy bật AirDrop "Mọi người" rồi bắn thẳng qua iPad khiến Thầy hoảng chạy vào trong 🍎📡🤡',

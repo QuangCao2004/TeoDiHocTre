@@ -89,7 +89,7 @@
   bottom: 23.5%;
   width: clamp(110px, 20cqw, 280px);
   height: clamp(34px, 6.2cqw, 86px);
-  z-index: 9;
+  z-index: 4; /* below actors layer (5) so Science Teacher renders in front */
   cursor: pointer;
   display: none;
 }

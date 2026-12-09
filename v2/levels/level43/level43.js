@@ -875,7 +875,7 @@ export const level43 = {
 
           principal.setMood(
             'dizzy',
-            L('Á!! ĐƠN HÀNG BẬT LÒ XO MẶT HỀ À?! THÈNG TÈO ĐÂU RỒI?! 😱🤡', 'ACK!! A JACK-IN-THE-BOX PRANK?! WHERE DID TÈO GO?! 😱🤡')
+            L('Á!! ĐƠN HÀNG BẬT LÒ XO TRÒ HỀ À?! THÈNG TÈO ĐÂU RỒI?! 😱🤡', 'ACK!! A JACK-IN-THE-BOX PRANK?! WHERE DID TÈO GO?! 😱🤡')
           );
           teo.say(L('Cảm ơn thầy đã ký nhận đơn hàng mở cổng nha!! Em vô lớp đây 🤡💨', 'Thanks for signing the gate-opening delivery, sir!! Heading to class 🤡💨'));
           await teo.moveTo({ left: '76%', duration: 1350 });
