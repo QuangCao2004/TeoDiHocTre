@@ -35,6 +35,30 @@ Thực hiện **Hard Reload** (tải lại hoàn toàn không dùng cache cũ):
 - **Ghép đồ:** Đang cầm 1 món mà thấy món khác phát sáng **viền xanh**, bấm vào món đó để ghép thành đồ mới!
 - Bí quá thì bấm nút **💡 Gợi ý** ở góc trên bên phải màn hình nhé 🎯
 
+### 🖥️ Chơi Offline trên máy (Windows `.exe` & Linux `.AppImage`)
+Tiến độ chơi và cài đặt được lưu tự động thành file `save.json` ngay trên máy bạn:
+- **Windows:** `%APPDATA%\TeoDiHocTre\save.json`
+- **Linux:** `~/.config/TeoDiHocTre/save.json`
+
+#### ⚠️ Lưu ý cho người chơi trên Windows 11 (Bị chặn mở file `.exe`)
+Vì đây là game indie solo dev (chưa mua chứng chỉ ký số Code Signing của Microsoft), nên khi mở `TeoDiHocTre 2.5.0.exe` (hoặc bản Setup) lần đầu trên Windows, bạn có thể gặp 1 trong 2 thông báo sau:
+- **Windows Defender SmartScreen (*"Windows protected your PC"*):** Bấm **More info** → **Run anyway**.
+- **Smart App Control (*"Smart App Control blocked an app that may be unsafe"*):**
+  1. Nhấn phím **Windows**, gõ `Smart App Control` và mở **Smart App Control settings**.
+  2. Chuyển sang **Off** (xác nhận **Yes** nếu có bảng hỏi quyền).
+  3. Quay lại mở file game và chiến bình thường!
+
+  *(Lưu ý nhỏ: Một khi đã chuyển Smart App Control sang **Off**, Windows 11 sẽ khóa tùy chọn bật lại tính năng này trừ khi bạn cài lại Win. Nếu ngại tắt trên máy chính, bạn có thể chơi bản Web hoặc chạy bản Linux `.AppImage` nhé 🐧).*
+
+#### 🐧 Chạy trực tiếp trên Linux (`.AppImage`)
+1. Tải file `TeoDiHocTre-2.5.0.AppImage` từ mục **Releases**.
+2. Cấp quyền chạy cho file: chuột phải → **Properties** → bật **Executable as Program** *(hoặc chạy lệnh trong terminal)*:
+   ```bash
+   chmod +x TeoDiHocTre-2.5.0.AppImage
+   ./TeoDiHocTre-2.5.0.AppImage
+   ```
+   *(Nếu dùng Ubuntu/Debian đời mới mà bấm không lên, có thể cần cài `libfuse2`: `sudo apt install libfuse2`, hoặc chạy `./TeoDiHocTre-2.5.0.AppImage --appimage-extract-and-run`).*
+
 ### 🐛 Báo lỗi / Liên hệ
 - **Discord:** `wayne.0902`
 - **Email:** `quangcao2004.dev@gmail.com`
@@ -71,6 +95,30 @@ Perform a **Hard Reload** to bypass browser cache:
 - **Using items:** Click an item in your inventory → click a character or object on the scene *(click empty ground, right-click, or press `ESC` to deselect)*.
 - **Combining items:** While holding 1 item, if another item glows with a **green border**, click it to craft a new item!
 - Stuck on a puzzle? Click the **💡 Hint** button in the top-right corner 🎯
+
+### 🖥️ Playing Offline on Desktop (Windows `.exe` & Linux `.AppImage`)
+Your progress and settings are automatically saved locally to `save.json`:
+- **Windows:** `%APPDATA%\TeoDiHocTre\save.json`
+- **Linux:** `~/.config/TeoDiHocTre/save.json`
+
+#### ⚠️ Note for Windows 11 Players (Blocked `.exe` Warning)
+Because this is a solo-dev indie game without a paid Microsoft Code Signing certificate, launching `TeoDiHocTre 2.5.0.exe` (or the Setup installer) for the first time may trigger one of these Windows warnings:
+- **Windows Defender SmartScreen (*"Windows protected your PC"*):** Click **More info** → **Run anyway**.
+- **Smart App Control (*"Smart App Control blocked an app that may be unsafe"*):**
+  1. Press the **Windows** key, type `Smart App Control`, and open **Smart App Control settings**.
+  2. Switch it to **Off** (confirm **Yes** if prompted).
+  3. Re-open the game `.exe` and play normally!
+
+  *(Note: Once Smart App Control is switched **Off**, Windows 11 locks it from being turned back on unless you reinstall Windows. If you prefer not to disable it on your main PC, you can play the Web version or use the Linux `.AppImage` instead 🐧).*
+
+#### 🐧 Running Natively on Linux (`.AppImage`)
+1. Download `TeoDiHocTre-2.5.0.AppImage` from **Releases**.
+2. Make it executable: right-click → **Properties** → enable **Executable as Program** *(or run in terminal)*:
+   ```bash
+   chmod +x TeoDiHocTre-2.5.0.AppImage
+   ./TeoDiHocTre-2.5.0.AppImage
+   ```
+   *(On newer Ubuntu/Debian systems, if it doesn't launch directly, install `libfuse2` via `sudo apt install libfuse2` or run `./TeoDiHocTre-2.5.0.AppImage --appimage-extract-and-run`).*
 
 ### 🐛 Bug Report / Contact
 - **Discord:** `wayne.0902`
