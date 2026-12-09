@@ -118,7 +118,7 @@ export const level70 = {
 
     scene.setState('nightMode', true);
     scene.setState('gateOpen', true);
-    hud.setBadge(L('⏰ 00:00 (NỬA ĐÊM?)', '⏰ 00:00 (MIDNIGHT?)'), {
+    hud.setBadge(L('⏰ 00:00 (LATE?)', '⏰ 00:00 (LATE?)'), {
       variant: 'danger',
       date: L('Thứ 6, 13/06/20XX', 'Fri, 13/06/20XX')
     });
