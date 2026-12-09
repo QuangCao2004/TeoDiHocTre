@@ -1,0 +1,42 @@
+/* Scoped styles for Level 69: Cổng Mở Sẵn?! */
+
+[data-level="level_69"] .m69-six {
+  display: inline-block;
+  min-width: 48px;
+  text-align: center;
+  margin: 0 2px;
+}
+
+[data-level="level_69"] .tk-actor-author_fox {
+  z-index: 33;
+  transform-origin: center top;
+  cursor: pointer;
+}
+
+[data-level="level_69"] .tk-actor-author_fox .tk-speech {
+  bottom: auto;
+  top: calc(100% + 6px);
+  transform-origin: top center;
+  max-width: 240px;
+}
+
+[data-level="level_69"] .tk-actor-principal .tk-speech {
+  left: 35%;
+}
+
+[data-level="level_69"] #m69-gate-hitbox {
+  position: absolute;
+  z-index: 4;
+  cursor: pointer;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  padding: 0;
+  transition: background 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+[data-level="level_69"] #m69-gate-hitbox:not(.is-done):hover {
+  background: rgba(74, 222, 128, 0.14);
+  border-color: rgba(74, 222, 128, 0.55);
+  box-shadow: 0 0 18px rgba(74, 222, 128, 0.35), inset 0 0 18px rgba(74, 222, 128, 0.22);
+}

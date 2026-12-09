@@ -578,10 +578,10 @@ Via: 1.1 che-man-hinh-tiep 🤡</div>
                         });
                         await teo.fadeOut(380);
                         ctx.win(
-                          L('🚀 200 OK: POST /api/tinh THÀNH CÔNG!', '🚀 200 OK: POST /api/tinh SUCCEEDED!'),
+                          L('🎉 QUA MÀN 63!', '🎉 LEVEL 63 CLEARED!'),
                           L(
-                            'Chống chọi giữa cơn bão Drift, né sạch PUT/PATCH/DELETE/CONNECT và hàng tá GET/HEAD/TRACE che màn hình để bắt trúng POST /api/tinh — Tèo đáp thẳng tới khu ngoại khóa kịp giờ luôn! 🦊💜🤡',
-                            'Fought the shifting drift, dodged PUT/PATCH/DELETE/CONNECT and screen-blocking GET/HEAD/TRACE spam to catch POST /api/tinh—Tèo warped straight to the field trip! 🦊💜🤡'
+                            'Né sạch bão HTTP bẫy giữa ma trận Drift để bắt trúng POST /api/tinh — Tèo đáp thẳng tới khu ngoại khóa! 🦊💜🤡',
+                            'Dodged the HTTP trap storm in the Drift void to catch POST /api/tinh—Tèo warped straight to the field trip! 🦊💜🤡'
                           )
                         );
                       });

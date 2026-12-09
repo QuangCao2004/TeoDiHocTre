@@ -644,10 +644,10 @@ export const level64 = {
           await teo.moveTo({ left: '54%', bottom: '18%', duration: 850 });
           await teo.fadeOut(420);
           ctx.win(
-            L('📉 SIÊU LẠM PHÁT — BÃI BỎ PHIẾU KHẨN CẤP!', '📉 HYPERINFLATION — EMERGENCY VOUCHER BAN!'),
+            L('🎉 QUA MÀN 64!', '🎉 LEVEL 64 CLEARED!'),
             L(
-              'Không thèm in tiền giả phạm pháp! Tèo photo vô tội vạ Phiếu Căn Tin gây siêu lạm phát +999.900%, biến 5 Phiếu từ 50.000đ thành 5 đồng giấy vụn khiến Thầy Hiệu Trưởng phải ký lệnh bãi bỏ Phiếu Căn Tin khẩn cấp! 💸🤡',
-              'Zero illegal counterfeiting! Tèo mass-printed Canteen Vouchers to spark +999,900% hyperinflation, crashing 5 Vouchers from 50,000đ to 5đ and forcing an emergency voucher ban! 💸🤡'
+              'Không in tiền giả, chỉ photo Phiếu Căn Tin gây siêu lạm phát +999.900% khiến Hiệu Trưởng phải ký lệnh bãi bỏ khẩn cấp! 💸🤡',
+              'No counterfeiting—just mass-printed Canteen Vouchers into +999,900% hyperinflation, forcing an emergency ban! 💸🤡'
             )
           );
         });

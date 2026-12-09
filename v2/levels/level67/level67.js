@@ -46,12 +46,12 @@ export const level67 = {
   styles: [new URL('./level67.css', import.meta.url).href],
   category: 'craft',
   title: {
-    vi: 'Màn 67: Đại Hội Ninja Lead 60 Giây',
-    en: 'Level 67: 60s Ninja Lead Bullet Hell'
+    vi: 'Màn 67: Xi-Nhan Trái, Rẽ Phải',
+    en: 'Level 67: Signal Left, Turn Right'
   },
   hint: {
-    vi: 'Đang kẹt Bên Kia Đường, Chú Công An thì 60 giây nữa mới tới! Bước xuống đường coi chừng rớt thanh chắn chặn lối về và công trường chặn lối lên đó... 🛵🔥',
-    en: 'Stuck across the street while the Police are 60 seconds out! Watch out—step onto the road and a fallen barrier traps you behind while roadwork blocks ahead... 🛵🔥'
+    vi: 'Kẹt bên kia đường, 60 giây nữa Công An mới tới — bước xuống là hết đường lui đó! 🛵🔥',
+    en: 'Stuck across the street with Police 60s away—step onto the road and there’s no turning back! 🛵🔥'
   },
   hints: [
     {
@@ -1363,10 +1363,10 @@ export const level67 = {
         await teo.fadeOut(380);
         sfx.win();
         ctx.win(
-          L('🛵⚡ CHIẾN THẦN NÉ NINJA LEAD 60 GIÂY!!', '🛵⚡ 60s NINJA LEAD BULLET-HELL SURVIVOR!!'),
+          L('🎉 QUA MÀN 67!', '🎉 LEVEL 67 CLEARED!'),
           L(
-            `Rớt thanh chắn sau lưng, công trường chặn phía trước — Tèo vẫn bật Ultra Instinct né đàn Ninja Lead suốt 60 giây (sượt ${grazeCount} pha) tới khi Chú Công An ập tới giải cứu thẳng vào trường!! 🤡👮🏆`,
-            `Trapped between a fallen barrier and roadwork—Tèo dodged the Ninja Lead bullet hell for 60 full seconds (${grazeCount} grazes) until the Police arrived to escort him straight into class!! 🤡👮🏆`
+            `Kẹt giữa thanh chắn và công trường vẫn né đàn Ninja Lead đủ 60 giây (sượt ${grazeCount} pha) tới khi Công An tới giải cứu! 🤡👮🏆`,
+            `Boxed in by barriers and roadwork, Tèo still dodged Ninja Leads for 60s (${grazeCount} grazes) until Police escorted him in! 🤡👮🏆`
           )
         );
       });

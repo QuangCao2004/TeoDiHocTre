@@ -94,6 +94,25 @@
   gap: 10px;
 }
 
+.m50-rebirth-pill {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  background: linear-gradient(180deg, #38bdf8, #0284c7);
+  color: #ffffff;
+  border: 2.5px solid #0f172a;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.72rem;
+  font-weight: 900;
+  text-shadow: 1px 1px 0 #0f172a;
+  box-shadow: 3px 3px 0 #0f172a;
+}
+
+.m50-rebirth-pill.show {
+  display: inline-flex;
+}
+
 #m50-autodel-btn {
   display: none;
   align-items: center;

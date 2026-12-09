@@ -1,0 +1,186 @@
+/* Scoped styles for Level 68: Cô Bé Lọ Tèo (Parody) */
+
+[data-level="level_68"] .tk-actor-teo .tk-actor-visual,
+[data-level="level_68"] .tk-actor-male_student .tk-actor-visual,
+[data-level="level_68"] .tk-actor-female_student .tk-actor-visual,
+[data-level="level_68"] .tk-actor-principal .tk-actor-visual {
+  position: relative;
+}
+
+[data-level="level_68"] .m68-actor-accessory {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* Nút leo lên từ cống nằm góc dưới trái */
+[data-level="level_68"] .tk-scene-nav-btn.is-sewer-nav {
+  top: auto;
+  bottom: 18px;
+  transform: scale(var(--tk-ui-scale, 1));
+  transform-origin: left bottom;
+}
+
+/* Nắp cống mở ở Cổng Sau */
+[data-level="level_68"] #m68-open-manhole {
+  position: absolute;
+  z-index: 5;
+  display: none;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+
+[data-level="level_68"] #m68-open-manhole:hover {
+  filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.85));
+  transform: scale(1.04);
+}
+
+[data-level="level_68"] #m68-open-manhole svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+/* Quả bí đỏ ở Phố Cổng Trường */
+[data-level="level_68"] #m68-pumpkin {
+  position: absolute;
+  z-index: 8;
+  display: none;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.15s ease, filter 0.15s ease;
+  transform-origin: center bottom;
+}
+
+[data-level="level_68"] #m68-pumpkin:hover {
+  transform: scale(1.06);
+  filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.9));
+}
+
+[data-level="level_68"] #m68-pumpkin svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+/* Vầng hào quang phép màu khi phù phép */
+[data-level="level_68"] #m68-magic-fx {
+  position: absolute;
+  z-index: 25;
+  pointer-events: none;
+  display: none;
+  transform: translate(-50%, -50%);
+}
+
+[data-level="level_68"] #m68-magic-fx.active {
+  display: block;
+  animation: m68-sparkle-pop 0.72s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+[data-level="level_68"] .m68-magic-burst {
+  font-size: clamp(28px, 4cqw, 52px);
+  filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.95));
+  white-space: nowrap;
+}
+
+@keyframes m68-sparkle-pop {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -40%) scale(0.4) rotate(-18deg);
+  }
+  35% {
+    opacity: 1;
+    transform: translate(-50%, -55%) scale(1.22) rotate(8deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -78%) scale(1.45) rotate(20deg);
+  }
+}
+
+/* Lấp lánh giày pha lê trên chân Tèo */
+@keyframes m68-slipper-twinkle {
+  0%, 100% {
+    opacity: 0.75;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+}
+
+[data-level="level_68"] .m68-slipper-glint {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: m68-slipper-twinkle 1.15s ease-in-out infinite;
+}
+
+/* Cỗ xe Bí Đỏ + Tuấn Mã + Nam Sinh Xà Ích lao tới Cổng Trường */
+[data-level="level_68"] #m68-parade-overlay {
+  position: absolute;
+  left: -58%;
+  bottom: 12%;
+  width: clamp(320px, 40cqw, 540px);
+  height: clamp(160px, 20cqw, 270px);
+  z-index: 9;
+  pointer-events: none;
+  display: none;
+  transition: left 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-level="level_68"] #m68-parade-overlay.show {
+  display: block;
+}
+
+[data-level="level_68"] #m68-parade-overlay.arrived {
+  left: 2%;
+}
+
+[data-level="level_68"] #m68-parade-overlay svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+[data-level="level_68"] .m68-coachman-bubble {
+  position: absolute;
+  top: -12%;
+  right: 18%;
+  transform: scale(var(--tk-speech-scale, 1));
+  transform-origin: bottom center;
+  background: #ffffff;
+  color: #0f172a;
+  border: 2.5px solid #0f172a;
+  border-radius: 12px;
+  padding: 5px 10px;
+  font-size: 11.5px;
+  font-weight: 800;
+  max-width: 210px;
+  text-align: center;
+  box-shadow: 2px 2px 0 #0f172a;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+[data-level="level_68"] #m68-parade-overlay.arrived .m68-coachman-bubble {
+  opacity: 1;
+}
+
+/* Tèo bị giật điện 220V đen thui */
+[data-level="level_68"] .tk-actor-teo.m68-charred svg {
+  filter: brightness(0.24) contrast(1.4) drop-shadow(0 0 10px rgba(250, 204, 21, 0.75));
+}
+
+/* Tách nhẹ bong bóng thoại Cổng Trước để không chồng nhau */
+[data-level="level_68"] .tk-actor-principal.m68-finale-speech .tk-speech {
+  bottom: calc(100% + 14px);
+  transform: translateX(-68%) scale(var(--tk-speech-scale, 1));
+}

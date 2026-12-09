@@ -256,10 +256,10 @@ export const level61 = {
         await teo.moveTo({ left: '76%', bottom: '28.5%', duration: 950 });
         await teo.fadeOut(450);
         ctx.win(
-          L('🎉 LÉN VÀO NHÀ KHO TRƯỜNG!', '🎉 SNUCK INTO SCHOOL WAREHOUSE!'),
+          L('🎉 QUA MÀN 61!', '🎉 LEVEL 61 CLEARED!'),
           L(
-            `Mượn xà beng Bác Bảo Vệ cạy nắp cống, nhảy khúc gỗ qua Cống Sau lấy mật mã ${sewerPin} rồi mở cửa ngầm chui thẳng vào Nhà Kho Trường! 🕳️🛠️🤡`,
-            `Borrowed the Guard’s crowbar to pry open the manhole, hopped logs to Sewer Back for PIN ${sewerPin}, and snuck straight into the School Warehouse! 🕳️🛠️🤡`
+            `Lấy xà beng cạy cống, chui thẳng qua hầm với mã ${sewerPin} để lọt vào Nhà Kho Trường êm ru! 🕳️🛠️🤡`,
+            `Pried open the manhole, grabbed PIN ${sewerPin}, and snuck straight into the School Warehouse! 🕳️🛠️🤡`
           )
         );
       });

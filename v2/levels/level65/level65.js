@@ -895,10 +895,10 @@ export const level65 = {
         await teo.moveTo({ left: '55%', bottom: '18%', duration: 780 });
         await teo.fadeOut(380);
         ctx.win(
-          L('Nhịp Đập 715: Thoát Khỏi Ma Trận VN Slop! 🤡', 'Heartbeat 715: Escaped the VN Slop Matrix! 🤡'),
+          L('🎉 QUA MÀN 65!', '🎉 LEVEL 65 CLEARED!'),
           L(
-            'Bạn đã bóc phốt thành công đồ họa anime "mì ăn liền", làm Hiệu Trưởng sập nguồn và khiến chính Cáo Tác Giả phải nhảy ra thu hồi asset!',
-            'You successfully exposed the instant-noodle anime graphics, crashed the Principal\'s logic, and forced Author Fox himself to recall the assets!'
+            'Bóc phốt đồ họa anime "mì ăn liền" khiến Hiệu Trưởng sập nguồn, buộc Cáo Tác Giả tự ra thu hồi asset! 🤡🎨',
+            'Exposed the instant-noodle anime graphics, crashing the Principal and forcing Author Fox to recall the assets! 🤡🎨'
           )
         );
       });

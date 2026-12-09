@@ -80,6 +80,9 @@ import { level64 } from './levels/level64/level64.js';
 import { level65 } from './levels/level65/level65.js';
 import { level66 } from './levels/level66/level66.js';
 import { level67 } from './levels/level67/level67.js';
+import { level68 } from './levels/level68/level68.js';
+import { level69 } from './levels/level69/level69.js';
+import { level70 } from './levels/level70/level70.js';
 // Giữ lại folder levelBonus & levelShowcase trong v2/levels/ để tái sử dụng cơ chế sau, tạm ẩn khỏi bản public
 // import { levelBonus } from './levels/levelBonus/levelBonus.js';
 // import { levelShowcase } from './levels/levelShowcase/levelShowcase.js';
@@ -373,7 +376,10 @@ const ALL_LEVELS = [
   level64,
   level65,
   level66,
-  level67
+  level67,
+  level68,
+  level69,
+  level70
   // levelBonus,
   // levelShowcase
 ];

@@ -396,7 +396,7 @@ export const level62 = {
         await teo.moveTo({ left: '64%', bottom: '24%', duration: 850 });
         await teo.fadeOut(420);
         ctx.win(
-          L('🐀 CHUỘT CẮN DÂY ĐIỆN!', '🐀 RAT CHEWED THE CABLE!'),
+          L('🎉 QUA MÀN 62!', '🎉 LEVEL 62 CLEARED!'),
           L(
             'Không thèm overthink nhảy qua cống làm gì — chỉ cần bấm con chuột dưới cống cắn đứt dây điện là Cổng Sau tự mở toang luôn! 🤡⚡',
             'Skipped overthinking the sewer crossing—one tap on the sewer rat chewed the power cable and popped the Back Gate wide open! 🤡⚡'

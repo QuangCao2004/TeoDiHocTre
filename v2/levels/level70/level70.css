@@ -1,0 +1,110 @@
+/* Scoped styles for Level 70: Kinh Dị Nửa Mùa (8 Hiệu Trưởng Trong Đêm) */
+
+[data-level="level_70"] .tk-stage {
+  background: #01030a;
+}
+
+/* Màn tối đặc phủ kín toàn màn hình + HUD (chỉ sáng chỗ Tèo và con chuột) */
+[data-level="level_70"] #m70-darkness {
+  position: absolute;
+  inset: 0;
+  z-index: 49;
+  pointer-events: none;
+  transition: opacity 0.45s ease;
+}
+
+[data-level="level_70"] #m70-darkness.lights-on {
+  opacity: 0;
+}
+
+[data-level="level_70"] #m70-darkness svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Flash chớp sáng khi bấm nút Hint bật đèn */
+[data-level="level_70"] #m70-light-flash {
+  position: absolute;
+  inset: 0;
+  z-index: 49;
+  pointer-events: none;
+  background: radial-gradient(circle at 95% 16%, #fef9c3 0%, #ffffff 45%, rgba(255, 255, 255, 0.85) 100%);
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+[data-level="level_70"] #m70-light-flash.active {
+  opacity: 0.92;
+  transition: opacity 0.08s ease;
+}
+
+/* Nâng dòng prompt tiếp tục lên trên lớp bóng tối để luôn đọc được */
+[data-level="level_70"] .tk-continue-prompt {
+  z-index: 50;
+}
+
+/* Ẩn badge 1/1 khi chưa bật đèn để giữ bất ngờ */
+[data-level="level_70"] .tk-hint-badge {
+  display: none;
+}
+
+/* Hitbox cổng trường sau khi bật đèn */
+[data-level="level_70"] #m70-gate-hitbox {
+  position: absolute;
+  z-index: 4;
+  cursor: pointer;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  padding: 0;
+  pointer-events: none;
+  transition: background 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+[data-level="level_70"] #m70-gate-hitbox.is-ready {
+  z-index: 15;
+  pointer-events: auto;
+}
+
+[data-level="level_70"] #m70-gate-hitbox.is-ready:hover {
+  background: rgba(74, 222, 128, 0.14);
+  border-color: rgba(74, 222, 128, 0.55);
+  box-shadow: 0 0 18px rgba(74, 222, 128, 0.35), inset 0 0 18px rgba(74, 222, 128, 0.22);
+}
+
+/* 8 Thầy Hiệu Trưởng lấp ló trong bóng tối */
+[data-level="level_70"] .m70-principal-unit .tk-actor-visual {
+  animation: m70Lurk 3.2s infinite ease-in-out;
+  transform-origin: center bottom;
+}
+
+[data-level="level_70"] .m70-principal-unit:nth-child(even) .tk-actor-visual {
+  animation-delay: -1.4s;
+}
+
+[data-level="level_70"] .m70-principal-unit.is-lights-on .tk-actor-visual {
+  animation: none;
+}
+
+[data-level="level_70"] .m70-principal-unit.is-caught {
+  z-index: 49 !important;
+  filter: drop-shadow(0 0 22px rgba(239, 68, 68, 0.95));
+}
+
+[data-level="level_70"] .m70-principal-unit.is-caught .tk-speech {
+  z-index: 50;
+}
+
+[data-level="level_70"] .tk-actor-teo.is-caught-panic {
+  z-index: 49 !important;
+}
+
+@keyframes m70Lurk {
+  0%, 100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-3px) rotate(1deg);
+  }
+}

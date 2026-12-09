@@ -1112,7 +1112,8 @@ export const level57 = {
     vlogger.onWrongItem(item => {
       if (currentScene !== 'street' || busy || recruitedVlogger || jamActive || ctx.isFinished()) return;
       sfx.click();
-      vlogger.setMood('shock', `这是${item.name}吗？！没流量啊兄弟，我要能让人大堵车的传单！！📄😱`);
+      const cnItemName = item?.id === 'giay_a4' ? '📄 A4白纸' : '这玩意儿';
+      vlogger.setMood('shock', `这是${cnItemName}吗？！没流量啊兄弟，我要能让人大堵车的传单！！📄😱`);
     });
 
     vlogger.onUse('to_roi', () => {

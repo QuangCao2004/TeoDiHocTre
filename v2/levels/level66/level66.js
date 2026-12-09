@@ -1298,7 +1298,7 @@ export const level66 = {
         sfx.win();
         await ctx.wait(300);
         ctx.win(
-          L('💨 BOM KHÓI PCCC — VÀO CỔNG SAU GỌN Ơ!', '💨 SMOKE BOMB ALARM — BACK GATE VICTORY!'),
+          L('🎉 QUA MÀN 66!', '🎉 LEVEL 66 CLEARED!'),
           L(
             'Chế bom khói lừa Chú Cứu Hỏa từ dưới cống lên hú còi mở toang 2 cổng — rồi lách êm qua Cổng Sau vắng tanh!! 🧪🚒🏆',
             'Used a smoke bomb to pull the Firefighter from the sewer, panicked both gates open, and strolled through Back Gate!! 🧪🚒🏆'
