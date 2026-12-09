@@ -106,7 +106,7 @@ const engine = new GameEngine({
   },
   menu: {
     enabled: true,
-    version: 'P2.4.0',
+    version: 'P2.5.0',
     kicker: {
       vi: '🤡 GAME GIẢI ĐỐ TROLL',
       en: '🤡 TROLL PUZZLE GAME'
@@ -121,6 +121,21 @@ const engine = new GameEngine({
     },
     cast: ['teo', 'guard', 'principal'],
     changelog: [
+      {
+        version: 'P2.5.0',
+        items: {
+          vi: [
+            'Mở rộng thêm 10 màn chơi mới (Màn 61–70): cống ngầm, Lõi Backend 0 & 1 và loạt màn meta mới',
+            'Bổ sung 4 bối cảnh mới (Cống Trước/Sau, Vượt Cống, Lõi Backend)',
+            'Cập nhật Cáo Tác Giả với nhiều pha xuất hiện trực tiếp trong màn chơi'
+          ],
+          en: [
+            'Added 10 new levels (Levels 61–70): underground sewers, Backend Void (0 & 1), and new meta puzzles',
+            'Added 4 new scenes (Sewer Front/Back, Sewer Crossing, Cyber Void)',
+            'Expanded Author Fox with direct in-level meta appearances'
+          ]
+        }
+      },
       {
         version: 'P2.4.0',
         items: {
@@ -163,11 +178,11 @@ const engine = new GameEngine({
       },
       {
         actorId: 'author_fox',
-        name: { vi: 'Cáo', en: 'Author Fox' },
+        name: { vi: 'Cáo Tác Giả', en: 'Author Fox' },
         role: '???',
         desc: {
-          vi: 'Chơi đàng hoàng hết game không bao giờ gặp đâu... trừ khi bạn định làm gì đó mờ ám 🤡',
-          en: "Play fair and you'll never meet him... unless you're trying something shady in DevTools 🤡"
+          vi: 'Tác giả kiêm trùm gác DevTools — bình thường chỉ xuất hiện khi bạn định hack, nhưng càng về sau càng hay đích thân nhảy ra tấu hài ở các màn phá tường thứ tư 🦊🤡',
+          en: 'The creator & Anti-DevTools enforcer—normally only shows up if you tamper with the game, though in later levels he increasingly drops in himself for fourth-wall chaos 🦊🤡'
         }
       },
       {

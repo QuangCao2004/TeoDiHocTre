@@ -12,11 +12,12 @@ It is **07:15 AM** (or **07:05** / **07:20**, depending on the morning disaster)
 
 **Tèo**, a chronic latecomer who usually stayed up until **3:00 AM** playing **MOBA 5v5** (*Level 0*), wakes up late and must sneak past the gate using absurd schemes, slapstick traps, fourth-wall/HUD meta-tricks, and academic concepts weaponized against the Principal.
 
-### Narrative Structure (3 Parts + Prequel)
+### Narrative Structure (Parts 1–4 + Prequel)
 - **Prequel (`Level 0` — Tiền Truyện):** Tèo's bedroom on **Monday, Sept 05** (*Tháng 9, ngày 05, Thứ Hai*). He carried his MOBA team till 3 AM, ignores his alarm, grabs his backpack, and sprints out the door at 06:55.
 - **Part 1 (`Levels 1–20` — Finale: *Ngày Thi Cuối Kỳ*):** Early-game chaos around the **Front Gate**, **Back Gate**, and **School Street**. Ends with Tèo arriving early at 06:30 on Math Final day — only to realize he forgot his **Casio calculator**.
 - **Part 2 (`Levels 21–40` — Finale: *Ngày Thi Học Kỳ 2*):** Expands into **School Street**, **NPCs**, **Mr. John**, **A Kiệt**, and heavier **academic** puzzles (complex numbers, spatial mapping, O-notation, Mendel genetics, IP68 cameras). By Part 2, the Principal is **traumatized by Part 1's street food/iced tea traps** and refuses street snacks (`Level 23`), forcing Tèo to trick *other* people (like Mr. John) into delivering them. Ends with Tèo getting a 2B pencil for Semester 2 Finals.
 - **Part 3 (`Levels 41–60` — Finale: *Tiệc Kem Căn Tin*):** Crosses the street into **Road Crossing**, **Road Traffic Jam**, **Opposite Street**, **Uncle Tư's Repair Shop**, **Time Paradoxes** (`Level 59`), and the **AI Robot Council** (`Level 58`). Ends on Graduation / Part 3 Finale day (`Level 60`) with Canteen Auntie's **free ice cream stand** — where Tèo blends a pungent **Noni Fruit (Trái Nhàu)** into "free ice cream" to drive the Principal away.
+- **Part 4 (`Levels 61–70+` — Ongoing: *Cống Ngầm & Đa Vũ Trụ Meta*):** Dives underground into the **Sewer Network** (`Levels 61–62`, `66`) and pushes fourth-wall/meta humor further — pulling Tèo into **Author Fox's `0 & 1` Backend Void** (`Level 63`), weaponizing **canteen voucher hyperinflation** (`Level 64`), roasting AI-generated **"VN Slop" anime graphics** (`Level 65`), surviving a **60s Ninja Lead bullet hell** (`Level 67`), fairy-tale **Tèo-derella** chaos (`Level 68`), title-bar UI gags (`Level 69`), and a **Five Nights at School Gate** blackout (`Level 70`).
 
 ### Setting & Landmarks (Canon Map)
 1. **Tèo's Bedroom (`teo_bedroom`):** Yellow walls, calendar stuck on *Sept 05, Monday*, **MOBA 5v5** poster ("ĐÊM NAY PHẢI LÊN RANK"), ringing alarm clock.
@@ -37,6 +38,8 @@ It is **07:15 AM** (or **07:05** / **07:20**, depending on the morning disaster)
      - **Route 77:** *H. Kẹt Xe ↔ H. Vô Định*
      - **Route 99:** *P. Lên Rank ↔ H. Gãy Cánh*
    - Wet paint bench (`SƠN CHƯA KHÔ! 🖌️`) and utility-pole flyers (`KHOAN CẮT BÊ TÔNG`, `HÚT HẦM CẦU`).
+7. **The Underground Sewers (`sewer_front`, `sewer_crossing`, `sewer_back`):** Dank drainage tunnels beneath the schoolyard with manhole entrances, floating wooden planks, sewer rats, power cables, and a secret bunker entrance leading to the School Warehouse (`Levels 61–62`, `66`).
+8. **The Backend Void (`cyber_void`):** Author Fox's purple `0 & 1` digital realm (`Level 63`) filled with shifting drift physics and flying HTTP method portals (`POST /api/tinh :3000` vs. fatal `PUT`/`PATCH`/`DELETE`/`CONNECT` and screen-blocking `GET`/`HEAD`/`TRACE`).
 
 ### Tone Guidelines for Writing Dialogue
 - **Vietnamese school-kid humor ("cà khịa", slapstick, meme-savvy):** Short, punchy lines; exclamation marks; playful emojis (`🤡`, `📏`, `⚡`, `🗿`, `🔥`, `😱`).
@@ -84,15 +87,16 @@ It is **07:15 AM** (or **07:05** / **07:20**, depending on the morning disaster)
   - ✅ **DO** keep him terse, deadpan, unbothered by chaos, and slightly unhelpful/cryptic.
   - ❌ **DON'T** make him energetic, angry like the Principal, or long-winded.
 
-### 4. Cáo Tác Giả (`author_fox`) — The Fourth-Wall Anti-Cheat Guardian
+### 4. Cáo Tác Giả (`author_fox`) — The Fourth-Wall Enforcer & Meta Trickster
 - **Visual:** White anthropomorphic fox with **ice-blue eyes**, **black-rimmed rectangular glasses**, **cyan-and-black plaid scarf**, **blue denim jacket** over a white tee, dark jeans, burgundy sneakers, and a white-and-cyan fox tail; pointing an accusing finger.
 - **Moods:** `smug` (default), `caught`, `rage`.
 - **Personality:**
-  - The game's creator avatar and **Anti-DevTools / Anti-Cheat enforcer**. Players who play fairly **never meet him** — except as a warning in the Character Roster & Guide, or in extreme meta-events like the **Double-Tèo Time Paradox** (`Level 59`).
-  - Smug, meta-aware, breaks the fourth wall instantly when someone edits HTML/CSS, deletes the gate/Principal, injects stylesheets, tampers with `Date.now()`, or tries to bypass the 10-second Hint cooldown (`"Á à! Bắt quả tang mở DevTools rồi nha bạn ơi 🦊🤡"`).
-  - Escalates to full `rage` if the player deletes `<head>`/`<body>` or tries to delete his own warning modal.
+  - The game's creator avatar, **Anti-DevTools / Anti-Cheat enforcer**, and — from late Part 3 into Part 4 — an increasingly active **fourth-wall / meta cameo character** (`"Cáo Dev"`).
+  - **Anti-Cheat role:** Smug, meta-aware, breaks the fourth wall instantly when someone edits HTML/CSS, deletes the gate/Principal, injects stylesheets, tampers with `Date.now()`, or tries to bypass the 10-second Hint cooldown (`"Á à! Bắt quả tang mở DevTools rồi nha bạn ơi 🦊🤡"`). Escalates to full `rage` if the player deletes `<head>`/`<body>` or tries to delete his own warning modal.
+  - **In-game Meta appearances:** Originally unseen in normal play until the **Double-Tèo Time Paradox** (`Level 59`), he now steps into gameplay whenever a puzzle itself breaks the game's fabric — pulling Tèo into his `0 & 1` Backend Void when Tèo abuses an in-game `F12` key (`Level 63`), storming in to recall bootleg AI-anime "VN Slop" assets (`Level 65`), or casually perching on the HUD title bar to cover the `6` in `Level 69` (`"Qua Màn 9"`).
 - **Guardrails:**
-  - ✅ **DO** reserve him strictly for **anti-cheat / meta-paradox / fourth-wall enforcement**.
+  - ✅ **DO** reserve him for **anti-cheat, time paradoxes, engine/UI glitches, or fourth-wall meta puzzles**.
+  - ✅ **DO** keep his voice self-aware, developer-brained (HTTP errors, assets, DevTools, UI bugs), and playfully smug.
   - ❌ **DON'T** put him in ordinary schoolyard puzzles as a regular student/teacher.
 
 ---
@@ -164,5 +168,5 @@ Before adding or editing dialogue/levels:
 1. **Check voice:** Is Tèo cheeky/lazy? Is the Principal strict/irascible? Is the Guard terse/deadpan (`🗿`)?
 2. **Respect language locks:** `mr_john` speaks **only English**; `cn_vlogger` speaks **only Mandarin Chinese** (`zh`). Everyone else uses `{ vi, en }`.
 3. **Respect timeline continuity:** After Part 1 (`Level 20`), the Principal refuses direct street-food bribes from Tèo (`Level 23+`); use intermediaries (like Mr. John) or non-food tricks.
-4. **Keep Author Fox special:** Only summon `author_fox` for Anti-Tamper / Anti-Cheat or meta time-paradoxes (`Level 59`), never as a casual bystander.
+4. **Keep Author Fox special:** Only summon `author_fox` for Anti-Tamper / Anti-Cheat, meta-paradoxes (`Level 59`), or fourth-wall/dev-themed levels (`Levels 63, 65, 69`), never as a casual schoolyard bystander.
 5. **Respect AI Robot personalities:** ChátJPT = 12-point policy refusal; Claudy = 3,000-word essay + extra locks; Geminy = 1M-token snitch audit + safety filter; GrôkX = sarcastic roaster who actually falls for prompt injection.

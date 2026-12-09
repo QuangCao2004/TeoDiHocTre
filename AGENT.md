@@ -3,7 +3,7 @@
 ## 1. Project Context
 **Tèo Đi Học Trễ** (*Tèo's Late for School*) is a browser-based Vietnamese schoolyard troll / point-and-click puzzle game built on **TrollKit v2**, a custom **zero-dependency Vanilla JavaScript (ES Modules)** engine.
 - **No bundler or build step:** `index.html` loads `v2/main.js` directly as an ES module.
-- **Scale:** 7 scenes, 21 registered actors (4 core + 17 NPCs), and 61 active levels (`level0`–`level60`, with `levelBonus` and `levelShowcase` kept in `v2/levels/` but disabled in `v2/main.js`).
+- **Scale:** 11 scenes, 21 registered actors (4 core + 17 NPCs), and 71 active levels (`level0`–`level70`, with `levelBonus` and `levelShowcase` kept in `v2/levels/` but disabled in `v2/main.js`).
 
 ---
 
@@ -11,7 +11,7 @@
 Before reading code blindly, modifying levels, or writing character dialogue, read these two completed docs at the repo root:
 
 1. **[`ARCHITECTURE.md`](ARCHITECTURE.md)** — Technical architecture: `engine/` vs `v2/` layers, boot sequence, `GameEngine` / `Scene` / `Actor` / `Inventory` / `Timeline` / `TamperGuard` / `i18n`, level lifecycle & the `ctx` API, `v2/shared/` helpers, CSS load order, and how to extend the game.
-2. **[`LORE_AND_CHARACTERS.md`](LORE_AND_CHARACTERS.md)** — World & character bible: setting/landmarks, 3-part narrative arc, humor tone, running gags, and strict personality + language-lock rules for every actor and NPC (so agents never drift character voices).
+2. **[`LORE_AND_CHARACTERS.md`](LORE_AND_CHARACTERS.md)** — World & character bible: setting/landmarks, multi-part narrative arc (Prequel + Parts 1–4), humor tone, running gags, and strict personality + language-lock rules for every actor and NPC (so agents never drift character voices).
 
 ---
 
