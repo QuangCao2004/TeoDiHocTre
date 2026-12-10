@@ -1362,6 +1362,9 @@ export const level67 = {
         await teo.moveTo({ left: '72%', bottom: '20%', duration: 950 });
         await teo.fadeOut(380);
         sfx.win();
+        if (grazeCount >= 20) {
+          ctx.unlockAchievement('ninja_lead_grazer');
+        }
         ctx.win(
           L('🎉 QUA MÀN 67!', '🎉 LEVEL 67 CLEARED!'),
           L(

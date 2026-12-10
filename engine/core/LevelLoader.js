@@ -345,7 +345,8 @@ export class LevelLoader {
       lose: (title, desc) => {
         endLevel();
         engine._showResult(false, title, desc);
-      }
+      },
+      unlockAchievement: id => engine.unlockAchievement(id)
     };
     engine._activeCtx = ctx;
 

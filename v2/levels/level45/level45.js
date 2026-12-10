@@ -425,6 +425,7 @@ export const level45 = {
         );
         await ctx.shakeStage(320);
         await ctx.wait(1100);
+        ctx.unlockAchievement('sunday_trespasser');
         ctx.lose(
           L('🚨 TRÈO TƯỜNG VÀO TRƯỜNG NGÀY CHỦ NHẬT!', '🚨 SUNDAY SCHOOL TRESPASSING!'),
           L(

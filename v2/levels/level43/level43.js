@@ -946,6 +946,7 @@ export const level43 = {
           principal.setMood('rage', L('Đẩy cái khung xe trống trơn tới cổng trường phá rối hả?! Cút ngay!! 📏', 'Pushing an empty metal frame to the school gate?! Get out!! 📏'));
           teo.setMood('cry', L('Chưa cherry-pick commit nào đã bấm Push rồi 😭', 'Hit Push before picking anything 😭'));
           await ctx.wait(1000);
+          ctx.unlockAchievement('empty_repo_push');
           ctx.lose(
             L('⚠️ TREE TRỐNG RỖNG!', '⚠️ EMPTY GIT MAIN!'),
             L('Chưa cherry-pick commit nào hết mà đã gọi xe — triệu hồi ra đúng cái khung sắt trống trơn 🤡', 'Pushed without picking any commits—summoned a bare metal frame 🤡')

@@ -90,6 +90,10 @@ export class MenuController {
       engine.sfx.click();
       engine.openChangelog();
     });
+    rootEl.querySelector('.tk-menu-achievements')?.addEventListener('click', () => {
+      engine.sfx.click();
+      engine.openAchievements();
+    });
 
     const bindModalClose = (closeSel, modalEl, closeFn) => {
       rootEl.querySelector(closeSel)?.addEventListener('click', () => {
@@ -108,6 +112,7 @@ export class MenuController {
     bindModalClose('.tk-close-update', engine._updateModalEl, () => engine.closeUpdateInfo());
     bindModalClose('.tk-close-characters', engine._charactersModalEl, () => engine.closeCharacters());
     bindModalClose('.tk-close-settings', engine._settingsModalEl, () => engine.closeSettings());
+    bindModalClose('.tk-close-achievements', engine._achievementsModalEl, () => engine.closeAchievements());
 
     rootEl.querySelector('.tk-setting-mute-toggle')?.addEventListener('click', () => {
       engine.sfx.toggleMute();
@@ -180,6 +185,8 @@ export class MenuController {
       const payload = buildSavePayload({
         storageKey: engine.storageKey,
         completedIds: engine._getCompletedSet(),
+        achievementStorageKey: engine.achievements.storageKey,
+        achievementIds: engine.achievements.getUnlockedSet(),
         lang: i18n.lang,
         sfx: engine.sfx
       });
@@ -203,7 +210,9 @@ export class MenuController {
         const validLevelIds = new Set(engine._levels.map(l => l.id));
         const res = parseAndValidateSave(text, {
           storageKey: engine.storageKey,
-          validLevelIds
+          validLevelIds,
+          achievementStorageKey: engine.achievements.storageKey,
+          validAchievementIds: engine.achievements.getValidIds()
         });
         if (!res.ok) {
           engine.sfx.lose();
@@ -214,6 +223,9 @@ export class MenuController {
         const { data } = res;
         if (data.hasCompleted) {
           storage.setJSON(engine.storageKey, data.completedIds);
+        }
+        if (data.hasAchievements) {
+          engine.achievements.setUnlockedIds(data.achievementIds);
         }
         if (data.hasMuted) {
           engine.sfx.setMuted(data.muted);
@@ -280,6 +292,7 @@ export class MenuController {
     setTxt('.tk-menu-update', t('menu.update'));
     setTxt('.tk-menu-credit', t('menu.credit'));
     setTxt('.tk-menu-changelog', t('menu.changelog'));
+    setTxt('.tk-menu-achievements', t('menu.achievements'));
 
     const verBtn = mainMenuEl.querySelector('.tk-menu-version');
     if (verBtn) {

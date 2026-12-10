@@ -542,6 +542,7 @@ export const level31 = {
         await ctx.wait(500);
         await teo.moveTo({ left: '78%', duration: 1100 });
         await teo.fadeOut(450);
+        ctx.unlockAchievement('mukbang_director');
         ctx.win(
           L('🎉 QUA MÀN 31!', '🎉 LEVEL 31 CLEARED!'),
           L(

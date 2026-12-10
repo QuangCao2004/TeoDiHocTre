@@ -11,6 +11,8 @@ import { sewerCrossingScene } from './assets/sewerCrossingScene.js';
 import { cyberVoidScene } from './assets/cyberVoidScene.js';
 import { registerCoreActors } from './assets/actors/index.js';
 import { registerSchoolNPCs } from './assets/npcsAdapter.js';
+import { ACHIEVEMENTS } from './assets/achievements.js';
+import { AFTER_CREDITS } from './assets/afterCredit.js';
 
 import { level0 } from './levels/level0/level0.js';
 import { level1 } from './levels/level1/level1.js';
@@ -83,9 +85,6 @@ import { level67 } from './levels/level67/level67.js';
 import { level68 } from './levels/level68/level68.js';
 import { level69 } from './levels/level69/level69.js';
 import { level70 } from './levels/level70/level70.js';
-// Giữ lại folder levelBonus & levelShowcase trong v2/levels/ để tái sử dụng cơ chế sau, tạm ẩn khỏi bản public
-// import { levelBonus } from './levels/levelBonus/levelBonus.js';
-// import { levelShowcase } from './levels/levelShowcase/levelShowcase.js';
 
 const engine = new GameEngine({
   title: {
@@ -106,7 +105,7 @@ const engine = new GameEngine({
   },
   menu: {
     enabled: true,
-    version: 'P2.5.1',
+    version: 'P2.5.2',
     kicker: {
       vi: '🤡 GAME GIẢI ĐỐ TROLL',
       en: '🤡 TROLL PUZZLE GAME'
@@ -121,6 +120,21 @@ const engine = new GameEngine({
     },
     cast: ['teo', 'guard', 'principal'],
     changelog: [
+      {
+        version: 'P2.5.2',
+        items: {
+          vi: [
+            'Ra mắt hệ thống 🏅 Thành Tựu (Achievements) với 6 danh hiệu ẩn & troll cực mạnh, đồng bộ qua file save.json',
+            'Thêm màn hình 🎬 End Credits (After-Credit) 4 hồi có nút tua nhanh 3x — mở từ màn cuối hoặc mục 🏆 Credit',
+            'Tinh gọn lại dữ liệu game và cải thiện trải nghiệm hoàn thành trò chơi'
+          ],
+          en: [
+            'Added the 🏅 Achievements system with 6 unlockable & secret troll trophies, synced via save.json',
+            'Added a 4-act 🎬 End Credits (After-Credit) roll with 3x fast-forward — accessible from the final level or 🏆 Credit',
+            'Streamlined game data and polished the end-game experience'
+          ]
+        }
+      },
       {
         version: 'P2.5.1',
         items: {
@@ -410,11 +424,11 @@ const ALL_LEVELS = [
   level68,
   level69,
   level70
-  // levelBonus,
-  // levelShowcase
 ];
 
 ALL_LEVELS.forEach(lvl => engine.registerLevel(lvl));
+engine.registerAchievements(ACHIEVEMENTS);
+engine.registerEndCredits(AFTER_CREDITS);
 
 // Migrate legacy level IDs ('level1', 'level4') to unified 'level_<n>' format
 try {

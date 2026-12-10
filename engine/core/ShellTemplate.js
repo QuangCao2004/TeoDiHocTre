@@ -80,6 +80,7 @@ export function buildStageShellHtml({ menuConfig, title, muted, debugEnabled }) 
               <button type="button" class="tk-btn tk-btn-primary tk-menu-btn-main tk-menu-play">${t('menu.play')}</button>
               <button type="button" class="tk-btn tk-menu-levels" style="justify-content:center;">${t('menu.levels')}</button>
               <div class="tk-menu-sub-actions">
+                <button type="button" class="tk-btn tk-menu-achievements">${t('menu.achievements')}</button>
                 <button type="button" class="tk-btn tk-menu-characters">${t('menu.characters')}</button>
                 <button type="button" class="tk-btn tk-menu-settings">${t('menu.settings')}</button>
                 <button type="button" class="tk-btn tk-menu-guide">${t('menu.guide')}</button>
@@ -122,6 +123,7 @@ export function buildStageShellHtml({ menuConfig, title, muted, debugEnabled }) 
             <div class="tk-modal-actions">
               <button type="button" class="tk-btn tk-modal-levels">${t('result.levels')}</button>
               <button type="button" class="tk-btn tk-btn-primary tk-modal-retry">${t('result.retry')}</button>
+              <button type="button" class="tk-btn tk-btn-primary tk-modal-credits" style="display:none;">${t('result.watchCredits')}</button>
               <button type="button" class="tk-btn tk-btn-success tk-modal-next" style="display:none;">${t('result.next')}</button>
             </div>
           </div>
@@ -243,6 +245,19 @@ export function buildStageShellHtml({ menuConfig, title, muted, debugEnabled }) 
             <div class="tk-info-list tk-changelog-list"></div>
           </div>
         </div>
+
+        <div class="tk-modal tk-achievements-modal">
+          <div class="tk-modal-card tk-achievements-card">
+            <div class="tk-level-select-header">
+              <h2 class="tk-achievements-modal-title">${t('ach.title')}</h2>
+              <button type="button" class="tk-btn tk-close-achievements">${t('ach.close')}</button>
+            </div>
+            <div class="tk-ach-summary"></div>
+            <div class="tk-ach-grid"></div>
+          </div>
+        </div>
+
+        <div class="tk-achievement-toast-wrap" aria-live="polite"></div>
       </div>
 
       <div class="tk-desktop-blocker" role="dialog" aria-modal="true" aria-labelledby="tk-desktop-blocker-title">
@@ -271,6 +286,7 @@ export function syncShellLocalization(rootEl, { title, version, lang }) {
     ['.tk-btn-restart', t('nav.restartBtn')],
     ['.tk-continue-prompt', t('continue.prompt')],
     ['.tk-modal-levels', t('result.levels')],
+    ['.tk-modal-credits', t('result.watchCredits')],
     ['.tk-modal-next', t('result.next')],
     ['.tk-levels-modal-title', `🗺️ ${title}`],
     ['.tk-close-levels', t('levels.close')],
@@ -298,6 +314,8 @@ export function syncShellLocalization(rootEl, { title, version, lang }) {
     ['.tk-close-credit', t('credit.close')],
     ['.tk-changelog-modal-title', t('changelog.title')],
     ['.tk-close-changelog', t('changelog.close')],
+    ['.tk-achievements-modal-title', t('ach.title')],
+    ['.tk-close-achievements', t('ach.close')],
     ['.tk-desktop-blocker-title', t('blocker.title')],
     ['.tk-desktop-blocker-desc', t('blocker.desc')],
     ['.tk-desktop-blocker-dismiss', t('blocker.dismiss')]

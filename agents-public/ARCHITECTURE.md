@@ -79,9 +79,7 @@ TeoDiHocTre_Develop/
     │   ├── tokens.css         # Shared CSS variables
     │   └── shared.css         # Shared scene/NPC/UI component styles
     └── levels/
-        ├── level0 … level70/  # One folder per level: levelN.js (+ optional levelN.css)
-        ├── levelBonus/        # Kept but currently disabled in main.js
-        └── levelShowcase/     # Kept but currently disabled in main.js
+        └── level0 … level70/  # One folder per level: levelN.js (+ optional levelN.css)
 ```
 
 ---
@@ -282,7 +280,7 @@ A self-contained `<canvas>` top-down traffic minigame (lane constants, vehicle d
 ### 6.5 Levels (`v2/levels/`)
 
 - One folder per level (`levelN/levelN.js` + optional `levelN.css`), exporting a `levelN` definition object (§5.2).
-- 71 active levels (`level0`–`level70`); categories: `craft` (33), `meta` (20), `academic` (18). `levelBonus` and `levelShowcase` exist but are commented out in `main.js`.
+- 71 active levels (`level0`–`level70`); categories: `craft` (33), `meta` (20), `academic` (18).
 - Each level is a self-contained puzzle: a set of **troll traps** (obvious actions → `ctx.lose`) and one or more **solution paths** (hotspots, item use, combining, drag, scene switches, meta tricks on the HUD) ending in `ctx.win`.
 
 ### 6.6 Styling
