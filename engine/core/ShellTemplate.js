@@ -257,3 +257,75 @@ export function buildStageShellHtml({ menuConfig, title, muted, debugEnabled }) 
       </div>
     `;
 }
+
+/**
+ * Updates localized text labels, attributes, and active language buttons in the shell DOM.
+ */
+export function syncShellLocalization(rootEl, { title, version, lang }) {
+  const navGroup = rootEl.querySelector('.tk-nav-group');
+  const collapsed = navGroup?.classList.contains('collapsed');
+
+  const textEntries = [
+    ['.tk-btn-menu', t('nav.menuBtn')],
+    ['.tk-btn-levels', t('nav.levelsBtn')],
+    ['.tk-btn-restart', t('nav.restartBtn')],
+    ['.tk-continue-prompt', t('continue.prompt')],
+    ['.tk-modal-levels', t('result.levels')],
+    ['.tk-modal-next', t('result.next')],
+    ['.tk-levels-modal-title', `🗺️ ${title}`],
+    ['.tk-close-levels', t('levels.close')],
+    ['.tk-chars-modal-title', t('chars.title')],
+    ['.tk-close-characters', t('chars.close')],
+    ['.tk-settings-modal-title', t('settings.title')],
+    ['.tk-close-settings', t('settings.close')],
+    ['.tk-setting-lang-label', t('settings.langLabel')],
+    ['.tk-setting-lang-sub', t('settings.langSub')],
+    ['.tk-setting-sfx-label', t('settings.sfxLabel')],
+    ['.tk-setting-sfx-sub', t('settings.sfxSub')],
+    ['.tk-setting-vol-label', t('settings.volLabel')],
+    ['.tk-setting-vol-sub', t('settings.volSub')],
+    ['.tk-setting-save-label', t('settings.saveLabel')],
+    ['.tk-setting-save-sub', t('settings.saveSub')],
+    ['.tk-setting-export-save', t('settings.exportSave')],
+    ['.tk-setting-import-save', t('settings.importSave')],
+    ['.tk-setting-test-sfx', t('settings.testSfx')],
+    ['.tk-setting-note', t('settings.note')],
+    ['.tk-guide-modal-title', t('guide.title')],
+    ['.tk-close-guide', t('guide.close')],
+    ['.tk-update-modal-title', t('update.title', { ver: version })],
+    ['.tk-close-update', t('update.close')],
+    ['.tk-credit-modal-title', t('credit.title')],
+    ['.tk-close-credit', t('credit.close')],
+    ['.tk-changelog-modal-title', t('changelog.title')],
+    ['.tk-close-changelog', t('changelog.close')],
+    ['.tk-desktop-blocker-title', t('blocker.title')],
+    ['.tk-desktop-blocker-desc', t('blocker.desc')],
+    ['.tk-desktop-blocker-dismiss', t('blocker.dismiss')]
+  ];
+  textEntries.forEach(([sel, val]) => {
+    const el = rootEl.querySelector(sel);
+    if (el) el.textContent = val;
+  });
+
+  const attrEntries = [
+    ['.tk-nav-toggle', 'title', collapsed ? t('nav.expand') : t('nav.collapse')],
+    ['.tk-btn-menu', 'title', t('nav.menuTitle')],
+    ['.tk-btn-levels', 'title', t('nav.levelsTitle')],
+    ['.tk-btn-restart', 'title', t('nav.restartTitle')],
+    ['.tk-btn-mute', 'title', t('banner.muteTitle')],
+    ['.tk-btn-debug', 'title', t('banner.debugTitle')],
+    ['.tk-hint-btn', 'aria-label', t('hint.btnAria')],
+    ['.tk-hint-popover', 'aria-label', t('hint.popoverAria')],
+    ['.tk-hint-close', 'aria-label', t('hint.closeAria')]
+  ];
+  attrEntries.forEach(([sel, attr, val]) => {
+    const el = rootEl.querySelector(sel);
+    if (el) el.setAttribute(attr, val);
+  });
+
+  rootEl.querySelectorAll('.tk-lang-btn').forEach(btn => {
+    const active = btn.dataset.lang === lang;
+    btn.classList.toggle('active', active);
+    btn.setAttribute('aria-pressed', String(active));
+  });
+}
