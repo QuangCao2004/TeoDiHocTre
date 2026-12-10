@@ -1192,7 +1192,9 @@ html, body {
 
 /* ==================== Settings Modal ==================== */
 .tk-settings-card {
-  width: min(440px, 92vw);
+  width: min(480px, 92vw);
+  max-height: 86vh;
+  overflow-y: auto;
   text-align: left;
 }
 
@@ -1242,12 +1244,48 @@ html, body {
 }
 
 .tk-setting-note {
-  margin: 4px 0 0;
+  margin: 10px 0 0;
   font-size: 0.8rem;
   color: #64748b;
   font-weight: 600;
   text-align: center;
   font-style: italic;
+}
+
+.tk-save-actions {
+  display: inline-flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.tk-setting-export-save,
+.tk-setting-import-save {
+  padding: 5px 10px;
+  font-size: 0.8rem;
+}
+
+.tk-save-status {
+  display: none;
+  margin: -4px 0 10px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.tk-save-status.is-ok {
+  display: block;
+  background: #dcfce7;
+  color: #166534;
+  border: 2px solid #22c55e;
+}
+
+.tk-save-status.is-err {
+  display: block;
+  background: #fee2e2;
+  color: #991b1b;
+  border: 2px solid #ef4444;
 }
 
 .tk-lang-switch {

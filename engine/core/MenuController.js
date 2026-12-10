@@ -1,5 +1,11 @@
 import { i18n, t, pick } from './i18n.js';
 import { escapeHtml } from './ShellTemplate.js';
+import { storage } from './Storage.js';
+import {
+  buildSavePayload,
+  downloadSaveFile,
+  parseAndValidateSave
+} from './SaveTransfer.js';
 
 const LEVELS_PER_PAGE = 12;
 
@@ -158,6 +164,78 @@ export class MenuController {
         syncAudioUI();
       }
       engine.sfx.win();
+    });
+
+    const saveStatusEl = rootEl.querySelector('.tk-save-status');
+    const setSaveStatus = (ok, msg) => {
+      if (!saveStatusEl) return;
+      engine._runTrusted(() => {
+        saveStatusEl.className = `tk-save-status ${ok ? 'is-ok' : 'is-err'}`;
+        saveStatusEl.textContent = msg;
+      });
+    };
+
+    rootEl.querySelector('.tk-setting-export-save')?.addEventListener('click', () => {
+      engine.sfx.click();
+      const payload = buildSavePayload({
+        storageKey: engine.storageKey,
+        completedIds: engine._getCompletedSet(),
+        lang: i18n.lang,
+        sfx: engine.sfx
+      });
+      downloadSaveFile(payload);
+      setSaveStatus(true, t('settings.saveExported'));
+    });
+
+    const fileInput = rootEl.querySelector('.tk-save-file-input');
+    rootEl.querySelector('.tk-setting-import-save')?.addEventListener('click', () => {
+      engine.sfx.click();
+      if (!fileInput) return;
+      fileInput.value = '';
+      fileInput.click();
+    });
+
+    fileInput?.addEventListener('change', async () => {
+      const file = fileInput.files?.[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const validLevelIds = new Set(engine._levels.map(l => l.id));
+        const res = parseAndValidateSave(text, {
+          storageKey: engine.storageKey,
+          validLevelIds
+        });
+        if (!res.ok) {
+          engine.sfx.lose();
+          setSaveStatus(false, t('settings.saveImportError'));
+          return;
+        }
+
+        const { data } = res;
+        if (data.hasCompleted) {
+          storage.setJSON(engine.storageKey, data.completedIds);
+        }
+        if (data.hasMuted) {
+          engine.sfx.setMuted(data.muted);
+        }
+        if (data.hasVolume) {
+          engine.sfx.setVolume(data.volume);
+        }
+        if (data.hasLang && data.lang !== i18n.lang) {
+          i18n.setLang(data.lang);
+        }
+        engine._syncLocalizedUI();
+        engine.sfx.win();
+        setSaveStatus(
+          true,
+          data.hasCompleted
+            ? t('settings.saveImported', { count: data.completedIds.length })
+            : t('settings.saveImportedSettingsOnly')
+        );
+      } catch {
+        engine.sfx.lose();
+        setSaveStatus(false, t('settings.saveImportError'));
+      }
     });
   }
 

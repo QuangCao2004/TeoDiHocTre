@@ -29,6 +29,8 @@ const NATIVE_DATE_NOW = Date.now;
 export class GameEngine {
   #menuController;
   #hintManager;
+  #prefetchedStyleUrls = new Set();
+  #prefetchTimer = null;
 
   constructor({
     title = 'TrollKit Game',
@@ -384,6 +386,10 @@ export class GameEngine {
       setTxt('.tk-setting-sfx-sub', t('settings.sfxSub'));
       setTxt('.tk-setting-vol-label', t('settings.volLabel'));
       setTxt('.tk-setting-vol-sub', t('settings.volSub'));
+      setTxt('.tk-setting-save-label', t('settings.saveLabel'));
+      setTxt('.tk-setting-save-sub', t('settings.saveSub'));
+      setTxt('.tk-setting-export-save', t('settings.exportSave'));
+      setTxt('.tk-setting-import-save', t('settings.importSave'));
       setTxt('.tk-setting-test-sfx', t('settings.testSfx'));
       setTxt('.tk-setting-note', t('settings.note'));
 
@@ -470,6 +476,11 @@ export class GameEngine {
 
   openSettings() {
     this._syncAudioUI?.();
+    const statusEl = this._settingsModalEl?.querySelector('.tk-save-status');
+    if (statusEl) {
+      statusEl.className = 'tk-save-status';
+      statusEl.textContent = '';
+    }
     this._settingsModalEl?.classList.add('show');
   }
 
@@ -845,6 +856,7 @@ export class GameEngine {
   }
 
   _cleanupActiveLevel() {
+    this.#cancelPrefetch();
     this._hideResult();
     this.#hintManager.cleanup();
     this._activeCtx = null;
@@ -893,6 +905,7 @@ export class GameEngine {
     const waitPromises = [];
     styles.forEach(href => {
       if (!href) return;
+      this.#prefetchedStyleUrls.add(href);
       const link = document.createElement('link');
       link.rel = 'stylesheet';
       link.dataset.tkLevelStyle = 'true';
@@ -1141,6 +1154,37 @@ export class GameEngine {
 
     levelDef.setup?.(ctx);
     this.#hintManager.initLevel(levelDef);
+    this._prefetchNextLevelStyles(idx);
+  }
+
+  #cancelPrefetch() {
+    if (this.#prefetchTimer) {
+      clearTimeout(this.#prefetchTimer);
+      this.#prefetchTimer = null;
+    }
+  }
+
+  _prefetchNextLevelStyles(idx) {
+    this.#cancelPrefetch();
+    const nextLevel = this._levels[idx + 1];
+    const styles = Array.isArray(nextLevel?.styles) ? nextLevel.styles.filter(Boolean) : [];
+    const pending = styles.filter(href => !this.#prefetchedStyleUrls.has(href));
+    if (pending.length === 0) return;
+
+    this.#prefetchTimer = setTimeout(() => {
+      this.#prefetchTimer = null;
+      if (this._inMenu || this._currentIndex !== idx) return;
+      pending.forEach(href => {
+        if (this.#prefetchedStyleUrls.has(href)) return;
+        this.#prefetchedStyleUrls.add(href);
+        const link = document.createElement('link');
+        link.rel = 'prefetch';
+        link.as = 'style';
+        link.dataset.tkPrefetchStyle = 'true';
+        link.href = href;
+        document.head.appendChild(link);
+      });
+    }, 350);
   }
 
   _escapeHtml(str) {

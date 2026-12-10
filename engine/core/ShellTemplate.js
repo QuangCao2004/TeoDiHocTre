@@ -185,6 +185,18 @@ export function buildStageShellHtml({ menuConfig, title, muted, debugEnabled }) 
                 <span class="tk-volume-val">100%</span>
               </div>
             </div>
+            <div class="tk-setting-row">
+              <div>
+                <div class="tk-setting-label tk-setting-save-label">${t('settings.saveLabel')}</div>
+                <div class="tk-setting-sub tk-setting-save-sub">${t('settings.saveSub')}</div>
+              </div>
+              <div class="tk-save-actions">
+                <button type="button" class="tk-btn tk-setting-export-save">${t('settings.exportSave')}</button>
+                <button type="button" class="tk-btn tk-setting-import-save">${t('settings.importSave')}</button>
+                <input type="file" class="tk-save-file-input" accept=".json,application/json" hidden />
+              </div>
+            </div>
+            <div class="tk-save-status" role="status" aria-live="polite"></div>
             <div style="display:flex; justify-content:center; margin-top:10px;">
               <button type="button" class="tk-btn tk-btn-primary tk-setting-test-sfx">${t('settings.testSfx')}</button>
             </div>
