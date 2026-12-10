@@ -1,7 +1,7 @@
 import { makeDraggable } from '../../shared/drag.js';
 
 const ASSET_URLS = {
-  bg: new URL('./bg_school_front.png', import.meta.url).href,
+  bg: new URL('./bg_school_front.webp', import.meta.url).href,
   teo: {
     starlight: new URL('./teo_confused.webp', import.meta.url).href,
     crying: new URL('./teo_cry.webp', import.meta.url).href,
@@ -20,6 +20,8 @@ const ASSET_URLS = {
     script: new URL('./author_fox_script.webp', import.meta.url).href
   }
 };
+
+const visitedChoices = new Set();
 
 export const level65 = {
   id: 'level_65',
@@ -939,6 +941,10 @@ export const level65 = {
         if (mode !== 'choices' || ctx.isFinished()) return;
         sfx.click();
         const routeId = Number(btn.dataset.choice);
+        visitedChoices.add(routeId);
+        if (visitedChoices.size >= 6) {
+          ctx.unlockAchievement('visual_novel_simper');
+        }
         startBeatSequence(BAD_ROUTES[routeId].beats, () => showBadEnd(routeId));
       });
     });
