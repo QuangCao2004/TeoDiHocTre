@@ -1,4 +1,4 @@
-# 🤡 Tèo Đi Học Trễ / Tèo's Late for School (Version P2.5.0)
+# 🤡 Tèo Đi Học Trễ / Tèo's Late for School (Version P2.5.1)
 
 [🇻🇳 Tiếng Việt](#-tiếng-việt) • [🇬🇧 English](#-english)
 
@@ -14,7 +14,7 @@
 - Bạn có thể chuyển đổi qua lại giữa **Tiếng Việt** và **English** trong **⚙️ Cài đặt** ở màn hình Menu chính *(thoại gốc của Mr. John và A Kiệt vẫn được giữ nguyên)*.
 
 ### 🔄 Vào game mà vẫn thấy bản cũ / thiếu màn mới?
-Đôi khi trình duyệt hoặc máy tính vẫn giữ lại bản cũ trong bộ nhớ tạm (cache). Bạn kiểm tra góc dưới bên phải màn hình Menu — nếu chưa thấy **`Version P2.5.0`** (hoặc chưa thấy giao diện mới), hãy làm theo cách bên dưới:
+Đôi khi trình duyệt hoặc máy tính vẫn giữ lại bản cũ trong bộ nhớ tạm (cache). Bạn kiểm tra góc dưới bên phải màn hình Menu — nếu chưa thấy **`Version P2.5.1`** (hoặc chưa thấy giao diện mới), hãy làm theo cách bên dưới:
 
 #### 🌐 1. Nếu bạn chơi trực tiếp trên Web
 Thực hiện **Hard Reload** (tải lại hoàn toàn không dùng cache cũ):
@@ -41,7 +41,7 @@ Tiến độ chơi và cài đặt được lưu tự động thành file `save.
 - **Linux:** `~/.config/TeoDiHocTre/save.json`
 
 #### ⚠️ Lưu ý cho người chơi trên Windows 11 (Bị chặn mở file `.exe`)
-Vì đây là game indie solo dev (chưa mua chứng chỉ ký số Code Signing của Microsoft), nên khi mở `TeoDiHocTre 2.5.0.exe` (hoặc bản Setup) lần đầu trên Windows, bạn có thể gặp 1 trong 2 thông báo sau:
+Vì đây là game indie solo dev (chưa mua chứng chỉ ký số Code Signing của Microsoft), nên khi mở `TeoDiHocTre 2.5.1.exe` (hoặc bản Setup) lần đầu trên Windows, bạn có thể gặp 1 trong 2 thông báo sau:
 - **Windows Defender SmartScreen (*"Windows protected your PC"*):** Bấm **More info** → **Run anyway**.
 - **Smart App Control (*"Smart App Control blocked an app that may be unsafe"*):**
   1. Nhấn phím **Windows**, gõ `Smart App Control` và mở **Smart App Control settings**.
@@ -51,13 +51,13 @@ Vì đây là game indie solo dev (chưa mua chứng chỉ ký số Code Signing
   *(Lưu ý nhỏ: Từ bản cập nhật Windows 11 khoảng **tháng 4/2026**, Microsoft đã cho phép bật/tắt lại **Smart App Control** trực tiếp mà không cần cài lại Win — xem thêm tại [Microsoft Support](https://support.microsoft.com/search?query=Smart+App+Control). Tuy nhiên trên các bản Windows 11 cũ hơn, tắt tính năng này có thể khóa nút bật lại trừ khi reset/cài lại Win; nếu ngại đổi cài đặt trên máy chính, bạn có thể chơi bản Web hoặc chạy bản Linux `.AppImage` nhé 🐧).*
 
 #### 🐧 Chạy trực tiếp trên Linux (`.AppImage`)
-1. Tải file `TeoDiHocTre-2.5.0.AppImage` từ mục **Releases**.
+1. Tải file `TeoDiHocTre-2.5.1.AppImage` từ mục **Releases**.
 2. Cấp quyền chạy cho file: chuột phải → **Properties** → bật **Executable as Program** *(hoặc chạy lệnh trong terminal)*:
    ```bash
-   chmod +x TeoDiHocTre-2.5.0.AppImage
-   ./TeoDiHocTre-2.5.0.AppImage
+   chmod +x TeoDiHocTre-2.5.1.AppImage
+   ./TeoDiHocTre-2.5.1.AppImage
    ```
-   *(Nếu dùng Ubuntu/Debian đời mới mà bấm không lên, có thể cần cài `libfuse2`: `sudo apt install libfuse2`, hoặc chạy `./TeoDiHocTre-2.5.0.AppImage --appimage-extract-and-run`).*
+   *(Nếu dùng Ubuntu/Debian đời mới mà bấm không lên, có thể cần cài `libfuse2`: `sudo apt install libfuse2`, hoặc chạy `./TeoDiHocTre-2.5.1.AppImage --appimage-extract-and-run`).*
 
 ### 🐛 Báo lỗi / Liên hệ
 - **Discord:** `wayne.0902`
@@ -75,7 +75,7 @@ Vì đây là game indie solo dev (chưa mua chứng chỉ ký số Code Signing
 - You can switch between **Tiếng Việt** and **English** anytime in **⚙️ Settings** on the Main Menu *(Mr. John's and A Jie's original lines are kept in their native languages)*.
 
 ### 🔄 Stuck on an old version / missing new levels?
-Sometimes your browser or computer keeps an older cached version. Check the bottom-right corner of the Main Menu — if you don't see **`Version P2.5.0`** (or the latest UI), try one of these steps:
+Sometimes your browser or computer keeps an older cached version. Check the bottom-right corner of the Main Menu — if you don't see **`Version P2.5.1`** (or the latest UI), try one of these steps:
 
 #### 🌐 1. Playing on the Web
 Perform a **Hard Reload** to bypass browser cache:
@@ -102,7 +102,7 @@ Your progress and settings are automatically saved locally to `save.json`:
 - **Linux:** `~/.config/TeoDiHocTre/save.json`
 
 #### ⚠️ Note for Windows 11 Players (Blocked `.exe` Warning)
-Because this is a solo-dev indie game without a paid Microsoft Code Signing certificate, launching `TeoDiHocTre 2.5.0.exe` (or the Setup installer) for the first time may trigger one of these Windows warnings:
+Because this is a solo-dev indie game without a paid Microsoft Code Signing certificate, launching `TeoDiHocTre 2.5.1.exe` (or the Setup installer) for the first time may trigger one of these Windows warnings:
 - **Windows Defender SmartScreen (*"Windows protected your PC"*):** Click **More info** → **Run anyway**.
 - **Smart App Control (*"Smart App Control blocked an app that may be unsafe"*):**
   1. Press the **Windows** key, type `Smart App Control`, and open **Smart App Control settings**.
@@ -112,13 +112,13 @@ Because this is a solo-dev indie game without a paid Microsoft Code Signing cert
   *(Note: Starting with Windows 11 cumulative updates around **April 2026**, Microsoft allows toggling **Smart App Control** back **On** directly without reinstalling Windows — see [Microsoft Support](https://support.microsoft.com/search?query=Smart+App+Control). On older Windows 11 builds, turning it **Off** may still lock the toggle until you reset/reinstall Windows; if you'd rather not change it on your main PC, you can play the Web version or use the Linux `.AppImage` instead 🐧).*
 
 #### 🐧 Running Natively on Linux (`.AppImage`)
-1. Download `TeoDiHocTre-2.5.0.AppImage` from **Releases**.
+1. Download `TeoDiHocTre-2.5.1.AppImage` from **Releases**.
 2. Make it executable: right-click → **Properties** → enable **Executable as Program** *(or run in terminal)*:
    ```bash
-   chmod +x TeoDiHocTre-2.5.0.AppImage
-   ./TeoDiHocTre-2.5.0.AppImage
+   chmod +x TeoDiHocTre-2.5.1.AppImage
+   ./TeoDiHocTre-2.5.1.AppImage
    ```
-   *(On newer Ubuntu/Debian systems, if it doesn't launch directly, install `libfuse2` via `sudo apt install libfuse2` or run `./TeoDiHocTre-2.5.0.AppImage --appimage-extract-and-run`).*
+   *(On newer Ubuntu/Debian systems, if it doesn't launch directly, install `libfuse2` via `sudo apt install libfuse2` or run `./TeoDiHocTre-2.5.1.AppImage --appimage-extract-and-run`).*
 
 ### 🐛 Bug Report / Contact
 - **Discord:** `wayne.0902`

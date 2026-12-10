@@ -1,7 +1,7 @@
 # 📋 Project Audit & Product Backlog — Tèo Đi Học Trễ (TrollKit v2)
 
 > **Tài liệu nội bộ:** Unified Technical Audit, Product Backlog & Resolved Archive  
-> **Phiên bản hiện tại:** `P2.5.0` (`v2.5.0-rc1` • Branch `refactor/tech-debt-and-ui-ux`)  
+> **Phiên bản hiện tại:** `P2.5.1` (`v2.5.1` • Branch `develop`)  
 > **Quy mô hiện tại:** 71 màn chơi (`level0`–`level70`) + 2 màn lưu trữ (`levelBonus`, `levelShowcase`) • 11 bối cảnh • 21 nhân vật • Web + Desktop (Electron 35)  
 > **Mô hình vận hành:** Solo Dev (`Wayne`) + AI Co-pilots (`Google Gemini`, `Anthropic Claude`)
 

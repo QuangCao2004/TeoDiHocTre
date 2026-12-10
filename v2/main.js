@@ -106,7 +106,7 @@ const engine = new GameEngine({
   },
   menu: {
     enabled: true,
-    version: 'P2.5.0',
+    version: 'P2.5.1',
     kicker: {
       vi: '🤡 GAME GIẢI ĐỐ TROLL',
       en: '🤡 TROLL PUZZLE GAME'
@@ -121,6 +121,21 @@ const engine = new GameEngine({
     },
     cast: ['teo', 'guard', 'principal'],
     changelog: [
+      {
+        version: 'P2.5.1',
+        items: {
+          vi: [
+            'Tối ưu kiến trúc Engine (tách LevelLoader, TamperUI, ResultRenderer) & preload CSS màn kế tiếp mượt hơn',
+            'Thêm tính năng Xuất / Nhập file save.json trong ⚙️ Cài đặt (đồng bộ giữa Web và Desktop)',
+            'Nén tối ưu asset Màn 65, sửa lỗi hiển thị nút điều hướng trên màn BSOD / Màn 70 và vá các lỗi nhỏ'
+          ],
+          en: [
+            'Refactored Engine architecture (LevelLoader, TamperUI, ResultRenderer) & added next-level CSS prefetching',
+            'Added save.json Export / Import in ⚙️ Settings (compatible between Web and Desktop)',
+            'Optimized Level 65 assets, fixed nav visibility on BSOD / Level 70, and polished minor issues'
+          ]
+        }
+      },
       {
         version: 'P2.5.0',
         items: {
