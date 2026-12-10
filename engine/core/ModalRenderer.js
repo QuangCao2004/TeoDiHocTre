@@ -56,7 +56,7 @@ export function renderUpdateContent(updateModalEl) {
 /**
  * Renders the Credits modal body.
  */
-export function renderCreditContent(creditModalEl, menuConfig) {
+export function renderCreditContent(creditModalEl, menuConfig, { onWatchCredits } = {}) {
   const list = creditModalEl?.querySelector('.tk-credit-list');
   if (!list) return;
   const c = menuConfig?.contact || {};
@@ -84,7 +84,16 @@ export function renderCreditContent(creditModalEl, menuConfig) {
         <div class="tk-info-title">${t('credit.thanksTitle')}</div>
         <p>${t('credit.thanksBody')}</p>
       </div>
+      ${onWatchCredits ? `<div class="tk-credit-watch-wrap">
+        <button type="button" class="tk-btn tk-btn-primary tk-credit-watch-btn">${t('credit.watchEndCredits')}</button>
+      </div>` : ''}
     `;
+
+  if (onWatchCredits) {
+    list.querySelector('.tk-credit-watch-btn')?.addEventListener('click', () => {
+      onWatchCredits();
+    });
+  }
 }
 
 /**

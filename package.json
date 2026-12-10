@@ -1,6 +1,6 @@
 {
   "name": "teo-di-hoc-tre",
-  "version": "2.5.1",
+  "version": "2.5.2",
   "description": "Tèo Đi Học Trễ (TrollKit v2) — Offline Desktop Build",
   "main": "electron/main.js",
   "scripts": {

@@ -21,6 +21,8 @@ const ASSET_URLS = {
   }
 };
 
+const visitedChoices = new Set();
+
 export const level65 = {
   id: 'level_65',
   styles: [new URL('./level65.css', import.meta.url).href],
@@ -939,6 +941,10 @@ export const level65 = {
         if (mode !== 'choices' || ctx.isFinished()) return;
         sfx.click();
         const routeId = Number(btn.dataset.choice);
+        visitedChoices.add(routeId);
+        if (visitedChoices.size >= 6) {
+          ctx.unlockAchievement('visual_novel_simper');
+        }
         startBeatSequence(BAD_ROUTES[routeId].beats, () => showBadEnd(routeId));
       });
     });

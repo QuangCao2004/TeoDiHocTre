@@ -17,6 +17,8 @@ import { HintManager } from './HintManager.js';
 import { ResultRenderer } from './ResultRenderer.js';
 import { TamperUI } from './TamperUI.js';
 import { LevelLoader } from './LevelLoader.js';
+import { AchievementManager } from './AchievementManager.js';
+import { EndCreditsPlayer } from './EndCreditsPlayer.js';
 
 /**
  * TrollKit - Lightweight Point-and-Click / Puzzle Game Engine.
@@ -67,6 +69,7 @@ export class GameEngine {
     this._updateModalEl = null;
     this._creditModalEl = null;
     this._changelogModalEl = null;
+    this._achievementsModalEl = null;
     this._desktopBlockerEl = null;
 
     this._currentIndex = 0;
@@ -80,6 +83,7 @@ export class GameEngine {
     this._onWindowKeydown = null;
     this._desktopWarningDismissed = false;
     this._activeCtx = null;
+    this._hasEndCredits = false;
 
     this._debugState = {
       level: '-',
@@ -90,6 +94,15 @@ export class GameEngine {
       moods: {}
     };
 
+    this.achievements = new AchievementManager({
+      storageKey: `${this.storageKey}_achievements`,
+      sfx: this.sfx,
+      runTrusted: fn => this._runTrusted(fn)
+    });
+    this.endCredits = new EndCreditsPlayer({
+      sfx: this.sfx,
+      runTrusted: fn => this._runTrusted(fn)
+    });
     this.#menuController = new MenuController(this);
     this.#resultRenderer = new ResultRenderer();
     this.#hintManager = new HintManager({
@@ -192,6 +205,30 @@ export class GameEngine {
     return this;
   }
 
+  registerAchievement(def) {
+    this.achievements.register(def);
+    return this;
+  }
+
+  registerAchievements(defs) {
+    this.achievements.registerAll(defs);
+    return this;
+  }
+
+  unlockAchievement(id) {
+    return this.achievements.unlock(id);
+  }
+
+  registerEndCredits(data) {
+    this._hasEndCredits = Boolean(data);
+    this.endCredits.setCreditsData(data);
+    return this;
+  }
+
+  openEndCredits(options) {
+    this.endCredits.open(options);
+  }
+
   mount(rootEl) {
     this._rootEl = rootEl;
     this._rootEl.innerHTML = buildStageShellHtml({
@@ -215,7 +252,10 @@ export class GameEngine {
     this._updateModalEl = q('.tk-update-modal');
     this._creditModalEl = q('.tk-credit-modal');
     this._changelogModalEl = q('.tk-changelog-modal');
+    this._achievementsModalEl = q('.tk-achievements-modal');
     this._desktopBlockerEl = q('.tk-desktop-blocker');
+    this.achievements.bindToastRoot(this._stageEl);
+    this.endCredits.bindStage(this._stageEl);
 
     this.#resultRenderer.bindElements({
       rootEl,
@@ -279,6 +319,13 @@ export class GameEngine {
       this.sfx.click();
       this.#resultRenderer.hide();
       this.openLevelSelect();
+    });
+    q('.tk-modal-credits')?.addEventListener('click', () => {
+      this.sfx.click();
+      this.#resultRenderer.hide();
+      this.openEndCredits({
+        onClose: () => this._rootEl?.querySelector('.tk-result-modal')?.classList.add('show')
+      });
     });
 
     this.#menuController.mount(rootEl);
@@ -363,7 +410,15 @@ export class GameEngine {
       });
       renderGuideContent(this._guideModalEl);
       renderUpdateContent(this._updateModalEl);
-      renderCreditContent(this._creditModalEl, this._menuConfig);
+      renderCreditContent(this._creditModalEl, this._menuConfig, {
+        onWatchCredits: this._hasEndCredits
+          ? () => {
+              this.sfx.click();
+              this.closeCredit();
+              this.openEndCredits();
+            }
+          : null
+      });
       renderChangelogContent(this._changelogModalEl, this._menuConfig);
 
       this._syncAudioUI?.();
@@ -372,6 +427,7 @@ export class GameEngine {
 
       if (this._levelSelectModalEl?.classList.contains('show')) this.openLevelSelect();
       if (this._charactersModalEl?.classList.contains('show')) this.openCharacters();
+      if (this._achievementsModalEl?.classList.contains('show')) this.openAchievements();
 
       if (this._inMenu) {
         document.title = this.getTitle();
@@ -395,6 +451,8 @@ export class GameEngine {
       this.closeSettings();
       this.closeGuide();
       this.closeUpdateInfo();
+      this.closeAchievements();
+      this.endCredits.close();
       document.title = this.getTitle();
 
       this.#menuController.renderMenuCast();
@@ -440,6 +498,18 @@ export class GameEngine {
   openChangelog() { this._changelogModalEl?.classList.add('show'); }
   closeChangelog() { this._changelogModalEl?.classList.remove('show'); }
 
+  openAchievements() {
+    this.achievements.renderModal(this._achievementsModalEl, {
+      getLevelLabel: levelId => {
+        const idx = this._levels.findIndex(l => l.id === levelId);
+        if (idx < 0) return levelId;
+        return t('ach.levelTag', { num: this._getLevelNum(idx) });
+      }
+    });
+  }
+
+  closeAchievements() { this._achievementsModalEl?.classList.remove('show'); }
+
   openLevelSelect(page = null) { this.#menuController.openLevelSelect(page); }
   closeLevelSelect() { this.#menuController.closeLevelSelect(); }
 
@@ -474,11 +544,15 @@ export class GameEngine {
       this.sfx.lose();
     }
     this._updateDebug({ status: isWin ? 'won' : 'lost' });
+    const hasNextLevel = isWin && this._currentIndex + 1 < this._levels.length;
+    const isFinalClear = isWin && !hasNextLevel && this._hasEndCredits;
+
     this.#resultRenderer.show({
       isWin,
       title,
       desc,
-      hasNextLevel: isWin && this._currentIndex + 1 < this._levels.length
+      hasNextLevel,
+      showCreditsBtn: isFinalClear
     });
   }
 

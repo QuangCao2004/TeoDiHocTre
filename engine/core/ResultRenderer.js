@@ -31,7 +31,7 @@ export class ResultRenderer {
     this.#resultModalEl?.classList.remove('show');
   }
 
-  show({ isWin, title, desc, hasNextLevel }) {
+  show({ isWin, title, desc, hasNextLevel, showCreditsBtn = false }) {
     this.clearPendingContinue();
     if (!this.#rootEl || !this.#stageEl || !this.#continueEl || !this.#resultModalEl) return;
 
@@ -43,6 +43,11 @@ export class ResultRenderer {
 
     const nextBtn = this.#rootEl.querySelector('.tk-modal-next');
     nextBtn.style.display = isWin && hasNextLevel ? 'inline-flex' : 'none';
+
+    const creditsBtn = this.#rootEl.querySelector('.tk-modal-credits');
+    if (creditsBtn) {
+      creditsBtn.style.display = isWin && showCreditsBtn ? 'inline-flex' : 'none';
+    }
 
     this.#continueEl.classList.add('show');
     const timer = setTimeout(() => {

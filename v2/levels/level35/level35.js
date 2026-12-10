@@ -359,6 +359,7 @@ export const level35 = {
         await ctx.wait(250);
         await teo.moveTo({ left: '76%', duration: 1100 });
         await teo.fadeOut(450);
+        ctx.unlockAchievement('hair_transplant_surgeon');
         ctx.win(
           L('🎉 QUA MÀN 35!', '🎉 LEVEL 35 CLEARED!'),
           L(

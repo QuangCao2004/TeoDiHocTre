@@ -1,8 +1,8 @@
 # 📋 Project Audit & Product Backlog — Tèo Đi Học Trễ (TrollKit v2)
 
 > **Tài liệu nội bộ:** Unified Technical Audit, Product Backlog & Resolved Archive  
-> **Phiên bản hiện tại:** `P2.5.1` (`v2.5.1` • Branch `develop`)  
-> **Quy mô hiện tại:** 71 màn chơi (`level0`–`level70`) + 2 màn lưu trữ (`levelBonus`, `levelShowcase`) • 11 bối cảnh • 21 nhân vật • Web + Desktop (Electron 35)  
+> **Phiên bản hiện tại:** `P2.5.2` (`v2.5.2` • Branch `develop`)  
+> **Quy mô hiện tại:** 71 màn chơi (`level0`–`level70`) • 11 bối cảnh • 21 nhân vật • Web + Desktop (Electron 35)  
 > **Mô hình vận hành:** Solo Dev (`Wayne`) + AI Co-pilots (`Google Gemini`, `Anthropic Claude`)
 
 ---
@@ -13,7 +13,7 @@
 * **Engine Layer (`engine/`, Zero-dependency Vanilla JS ES Modules):** Đã tách các module lõi (`GameEngine`, `ShellTemplate`, `ModalRenderer`, `MenuController`, `HintManager`, `SaveTransfer`, `ResultRenderer`, `TamperUI`, `LevelLoader`, `Scene`, `Actor`, `Inventory`, `Timeline`, `TamperGuard`, `SoundSynth`, `Storage`, `EventBus`, `i18n`). `GameEngine.js` đã giảm từ **2,186 LOC** xuống **503 LOC**.
 * **Content Layer (`v2/`, ~4.5 MB):** Giảm > 50% dung lượng (từ ~9.7 MB) sau khi tối ưu asset Màn 65. Gồm 71 màn chơi hoạt động, 11 scene SVG/Canvas, 21 nhân vật song ngữ `vi`/`en` (trừ character-lock `mr_john` và `cn_vlogger`).
 * **Desktop & CI/CD (`electron/` + GitHub Actions):** Đóng gói offline cho Windows (`.exe` NSIS/Portable) và Linux (`.AppImage`), lưu `save.json` an toàn (`atomic write` qua `.tmp`), tích hợp cổng kiểm tra tự động `npm run check` trước khi build.
-* **Tổng kết tiến độ:** Đã đóng **27 / 27** lỗi (Cycle 1 + Cycle 2) và hoàn thành **7 / 8** hạng mục Tech Debt & UX cốt lõi.
+* **Tổng kết tiến độ:** Đã đóng **27 / 27** lỗi (Cycle 1 + Cycle 2) và hoàn thành **8 / 8** hạng mục Tech Debt & UX cốt lõi.
 
 ### 1.2. Contributors & Authorship Matrix
 
@@ -34,7 +34,6 @@
 | ID | Priority | Hạng mục | Hiện trạng & Rủi ro | Đề xuất xử lý | Owner | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **AUD-04** | `P2` | **Level Script kích thước lớn** | Các màn mới như `level66.js` (`2,064 LOC` + `967 CSS`), `level68.js` (`1,773 LOC`), `level67.js` (`1,376 LOC`) dồn toàn bộ minigame, dialogue và state machine vào 1 file duy nhất. | Áp dụng quy tắc `< 600 LOC/file` cho các màn từ Level 71+ (tách minigame/cutscene sang sub-module cùng thư mục). | `Wayne` | `PLANNED` |
-| **AUD-05** | `P3` | **Chốt hướng Legacy Levels** | `levelBonus` và `levelShowcase` vẫn nằm trong `v2/levels/` nhưng đang comment out *(đã dọn reference chết trong `AGENT.md` và ẩn `window.TrollKitDemo`)*. | Chuyển thành màn Secret mở khóa qua hệ thống Achievement (`FEAT-01`) hoặc xóa hẳn khỏi repo. | `Wayne` | `PLANNED` |
 
 ---
 
@@ -44,8 +43,6 @@
 
 | ID | Priority | Hạng mục | Mô tả & Acceptance Criteria | Owner | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **FEAT-01** | `P1` | **Hệ thống Thành Tựu (Achievements)** | Hiện thực hóa concept từ `agents-private/Achievement Concept.txt` (`mukbang_director`, `empty_repo_push`, `sunday_trespasser`, `ninja_lead_grazer`, `visual_novel_simper`, `hair_transplant_surgeon`...).<br>• Lưu danh sách mở khóa vào `Storage` (`localStorage` / `save.json` qua `SaveTransfer.js`).<br>• Hiển thị toast popup góc màn hình khi đạt thành tựu.<br>• Thêm nút **🏆 Thành Tựu** ở Menu chính (hỗ trợ `Hidden: true`).<br>• Sửa typo `D: visual_novel_simper` → `ID:` trong file concept. | `Wayne` | `READY` |
-| **FEAT-02** | `P1` | **Màn hình End Credits (After-Credit)** | Hiện thực hóa kịch bản 4 Hồi từ `agents-private/AfterCredit.md`.<br>• Tự động chạy sau khi phá đảo Màn 70 lần đầu và cho xem lại qua nút **🎬 Credit** ở Menu.<br>• Hỗ trợ nút Skip, tốc độ cuộn mượt và song ngữ `vi`/`en`. | `Wayne` | `READY` |
 | **FEAT-05** | `P2` | **Audio Mixer (SFX / BGM Riêng biệt)** | Tách nút Mute/Unmute thành 2 thanh trượt âm lượng độc lập cho **SFX** và **BGM** trong `SoundSynth.js` + Settings Modal, lưu cấu hình vào `Storage.js`. | `Google Gemini` | `PLANNED` |
 | **FEAT-07** | `P3` | **Level Search / Jump Filter** | Thêm bộ lọc nhanh ở Menu chọn màn theo **Phần (Part 1–4)** hoặc trạng thái (**Chưa qua / Đã qua**) cho danh sách 71+ màn. | `Google Gemini` | `ICEBOX` |
 
@@ -61,7 +58,7 @@
 
 | Sprint | Trọng tâm | Items | Mục tiêu đầu ra |
 | :--- | :--- | :--- | :--- |
-| **Sprint 1 — Core Gameplay Update (`P2.6.0`)** | Thành tựu + End Credits | `FEAT-01`, `FEAT-02`, `AUD-05` | Hoàn thiện trải nghiệm phá đảo Màn 70 với After-Credit + hệ thống săn Trophy/Secret Level. |
+| **Sprint 1 — Core Gameplay Update (`P2.6.0`)** | Thành tựu + End Credits | `FEAT-01`, `FEAT-02` | Hoàn thiện trải nghiệm phá đảo Màn 70 với After-Credit + hệ thống săn Trophy/Achievement. |
 | **Sprint 2 — Engine Hygiene & Audio** | Audio Mixer | `FEAT-05` | Người chơi tùy chỉnh âm lượng BGM/SFX riêng biệt *(đã hoàn tất tách `GameEngine.js` tại `AUD-01`)*. |
 | **Sprint 3 — Content Expansion (`P2.7.0`)** | Mở rộng Level 71–80 | `AUD-04`, `FEAT-07` | Ra mắt cụm màn chơi mới tuân thủ cấu trúc module gọn nhẹ `< 600 LOC`. |
 
@@ -73,6 +70,9 @@
 
 | ID | Priority | Hạng mục | Tóm tắt xử lý | Executed By | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| **AUD-05** | `P3` | **Xóa Legacy Levels (`levelBonus`, `levelShowcase`)** | Xóa hẳn thư mục `v2/levels/levelBonus/` và `v2/levels/levelShowcase/`, dọn import comment out trong `v2/main.js` và cập nhật `ARCHITECTURE.md`. | `Google Gemini` | `DONE` |
+| **FEAT-02** | `P1` | **Màn hình End Credits (After-Credit)** | Tạo `EndCreditsPlayer.js` + `v2/assets/afterCredit.js` (4 Hồi song ngữ `vi`/`en`, hỗ trợ Tua nhanh 3x / Bỏ qua), mở khi người chơi bấm nút **🎬 End Credits** trên Result Modal màn cuối hoặc nút **🎬 Xem End Credits** trong **🏆 Credit**. | `Google Gemini` | `DONE` |
+| **FEAT-01** | `P1` | **Hệ thống Thành Tựu (Achievements)** | Tạo `AchievementManager.js` + `v2/assets/achievements.js` (6 thành tựu đầu tiên với SVG placeholder), tích hợp Toast popup, nút **🏅 Thành Tựu** ở Menu, `ctx.unlockAchievement(id)`, đồng bộ `SaveTransfer.js` (`save.json`), và sửa typo trong `Achievement Concept.txt`. | `Google Gemini` | `DONE` |
 | **AUD-01** | `P1` | **Hoàn tất tách `GameEngine.js`** | Tách `ResultRenderer.js`, `TamperUI.js`, `LevelLoader.js` và `syncShellLocalization` trong `ShellTemplate.js`; đồng thời sửa lỗi thiếu import `HINT_COOLDOWN_SEC` khi bắt `hint_cheat`. Đưa `GameEngine.js` từ `2,186` → `1,245` → **`503 LOC`** (`< 600 LOC`). | `Google Gemini` | `DONE` |
 | **TECH-01** | `P1` | **Automated Smoke Test & CI Gate** *(gộp `AUD-02`)* | Tạo `scripts/check.mjs` (`npm run check`) kiểm tra cú pháp toàn bộ `.js`/`.mjs`, khớp version `package.json` ↔ `v2/main.js`, check trùng `id` trong `ALL_LEVELS`, check tồn tại asset URL; tích hợp vào `.github/workflows/build-desktop.yml`. | `Google Gemini` | `DONE` |
 | **AUD-03** | `P2` | **Tối ưu Asset nặng Màn 65** | Nén `author_fox_script.webp` (`3.2 MB` → `139.7 KB`, giữ RGBA trong suốt) và chuyển `bg_school_front.png` (`2.5 MB`) sang `.webp` (`274.6 KB`), giảm tổng dung lượng `v2/` xuống **4.5 MB**. | `Google Gemini` | `DONE` |

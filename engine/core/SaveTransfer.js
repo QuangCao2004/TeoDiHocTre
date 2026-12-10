@@ -6,13 +6,17 @@ const LEGACY_ID_MAP = {
 /**
  * Builds a Desktop-compatible `save.json` payload from current engine/storage state.
  */
-export function buildSavePayload({ storageKey, completedIds, lang, sfx }) {
-  return {
+export function buildSavePayload({ storageKey, completedIds, achievementStorageKey, achievementIds, lang, sfx }) {
+  const payload = {
     [storageKey]: [...completedIds],
     trollkit_lang: lang,
     trollkit_sfx_muted: String(Boolean(sfx.muted)),
     trollkit_sfx_volume: String(sfx.volume)
   };
+  if (achievementStorageKey && achievementIds) {
+    payload[achievementStorageKey] = [...achievementIds];
+  }
+  return payload;
 }
 
 /**
@@ -32,7 +36,10 @@ export function downloadSaveFile(payload, filename = 'save.json') {
 /**
  * Parses and validates an imported `save.json` text against known keys and registered level IDs.
  */
-export function parseAndValidateSave(rawText, { storageKey, validLevelIds }) {
+export function parseAndValidateSave(
+  rawText,
+  { storageKey, validLevelIds, achievementStorageKey, validAchievementIds }
+) {
   let parsed;
   try {
     parsed = JSON.parse(rawText);
@@ -45,11 +52,14 @@ export function parseAndValidateSave(rawText, { storageKey, validLevelIds }) {
   }
 
   const hasCompleted = Object.prototype.hasOwnProperty.call(parsed, storageKey);
+  const hasAchievements =
+    Boolean(achievementStorageKey) &&
+    Object.prototype.hasOwnProperty.call(parsed, achievementStorageKey);
   const hasLang = Object.prototype.hasOwnProperty.call(parsed, 'trollkit_lang');
   const hasMuted = Object.prototype.hasOwnProperty.call(parsed, 'trollkit_sfx_muted');
   const hasVolume = Object.prototype.hasOwnProperty.call(parsed, 'trollkit_sfx_volume');
 
-  if (!hasCompleted && !hasLang && !hasMuted && !hasVolume) {
+  if (!hasCompleted && !hasAchievements && !hasLang && !hasMuted && !hasVolume) {
     return { ok: false, reason: 'no_recognized_keys' };
   }
 
@@ -74,6 +84,28 @@ export function parseAndValidateSave(rawText, { storageKey, validLevelIds }) {
       }
     }
     completedIds = [...deduped];
+  }
+
+  let achievementIds = null;
+  if (hasAchievements) {
+    let rawAch = parsed[achievementStorageKey];
+    if (typeof rawAch === 'string') {
+      try {
+        rawAch = JSON.parse(rawAch);
+      } catch {
+        return { ok: false, reason: 'invalid_achievements' };
+      }
+    }
+    if (!Array.isArray(rawAch) || rawAch.some(id => typeof id !== 'string')) {
+      return { ok: false, reason: 'invalid_achievements' };
+    }
+    const dedupedAch = new Set();
+    for (const rawId of rawAch) {
+      if (!validAchievementIds || validAchievementIds.size === 0 || validAchievementIds.has(rawId)) {
+        dedupedAch.add(rawId);
+      }
+    }
+    achievementIds = [...dedupedAch];
   }
 
   let lang = null;
@@ -110,6 +142,8 @@ export function parseAndValidateSave(rawText, { storageKey, validLevelIds }) {
     data: {
       hasCompleted,
       completedIds,
+      hasAchievements,
+      achievementIds,
       hasLang,
       lang,
       hasMuted,
