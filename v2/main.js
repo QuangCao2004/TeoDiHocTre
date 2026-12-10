@@ -426,4 +426,6 @@ try {
 
 engine.mount(document.getElementById('game-root'));
 
-window.TrollKitDemo = engine;
+if (engine.debugEnabled) {
+  window.TrollKitDemo = engine;
+}

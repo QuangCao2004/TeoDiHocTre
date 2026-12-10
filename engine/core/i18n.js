@@ -113,6 +113,10 @@ const ENGINE_DICT = {
     'settings.saveImportError': '❌ File save.json không hợp lệ hoặc bị hỏng.',
     'settings.note': 'Chọn ngôn ngữ để đổi giao diện & thoại game (riêng thoại gốc của Mr. John & A Kiệt vẫn giữ nguyên) 🤡',
 
+    'blocker.title': '🖥️ Chỉ hỗ trợ trên Máy tính (PC / Laptop)',
+    'blocker.desc': 'Tèo Đi Học Trễ có nhiều màn chơi bắt buộc dùng chuột, bàn phím và màn hình ngang đủ rộng (tối thiểu 820×460). Vui lòng mở game trên máy tính hoặc phóng to cửa sổ trình duyệt để chơi nhé!',
+    'blocker.dismiss': 'Đã đọc và vẫn cố chấp 🤡',
+
     'guide.title': '📖 Hướng dẫn chơi',
     'guide.close': '✖ Đóng',
     'guide.goalTitle': '🎯 Mục tiêu',
@@ -296,6 +300,10 @@ const ENGINE_DICT = {
     'settings.saveImportedSettingsOnly': '✅ Imported settings from save.json!',
     'settings.saveImportError': '❌ Invalid or corrupted save.json file.',
     'settings.note': 'Switches UI and localized dialogs right away (Mr. John & A Jie keep their original lines) 🤡',
+
+    'blocker.title': '🖥️ Desktop PC Required',
+    'blocker.desc': "Tèo's Late for School includes levels that require a mouse, keyboard, and a wide landscape screen (at least 820×460). Please open the game on a PC/Laptop or maximize your browser window!",
+    'blocker.dismiss': "Read it, I'm still stubborn 🤡",
 
     'guide.title': '📖 How to Play',
     'guide.close': '✖ Close',

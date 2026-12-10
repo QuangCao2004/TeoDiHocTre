@@ -244,5 +244,16 @@ export function buildStageShellHtml({ menuConfig, title, muted, debugEnabled }) 
           </div>
         </div>
       </div>
+
+      <div class="tk-desktop-blocker" role="dialog" aria-modal="true" aria-labelledby="tk-desktop-blocker-title">
+        <div class="tk-desktop-blocker-card">
+          <div class="tk-desktop-blocker-icon" aria-hidden="true">🖥️🖱️⌨️</div>
+          <h2 id="tk-desktop-blocker-title" class="tk-desktop-blocker-title">${t('blocker.title')}</h2>
+          <p class="tk-desktop-blocker-desc">${t('blocker.desc')}</p>
+          <div class="tk-desktop-blocker-actions">
+            <button type="button" class="tk-btn tk-btn-primary tk-desktop-blocker-dismiss">${t('blocker.dismiss')}</button>
+          </div>
+        </div>
+      </div>
     `;
 }

@@ -82,6 +82,7 @@ export class GameEngine {
     this._levelTamperHandler = null;
     this._stageResizeObserver = null;
     this._onWindowResize = null;
+    this._desktopWarningDismissed = false;
 
     this._activeCtx = null;
 
@@ -129,6 +130,26 @@ export class GameEngine {
     this._runTrusted(() => {
       this._stageEl.style.setProperty('--tk-ui-scale', uiScale.toFixed(4));
       this._stageEl.style.setProperty('--tk-speech-scale', speechScale.toFixed(4));
+    });
+  }
+
+  _syncDesktopBlocker() {
+    if (!this._desktopBlockerEl) return;
+    if (this._desktopWarningDismissed) {
+      this._runTrusted(() => {
+        this._desktopBlockerEl.classList.remove('show');
+      });
+      return;
+    }
+    const isPortrait = window.innerHeight > window.innerWidth;
+    const isTooSmall = window.innerWidth < 820 || window.innerHeight < 460;
+    const isCoarseMobile =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(pointer: coarse)').matches &&
+      window.innerWidth < 1024;
+    const shouldBlock = isPortrait || isTooSmall || isCoarseMobile;
+    this._runTrusted(() => {
+      this._desktopBlockerEl.classList.toggle('show', shouldBlock);
     });
   }
 
@@ -197,6 +218,7 @@ export class GameEngine {
     this._updateModalEl = rootEl.querySelector('.tk-update-modal');
     this._creditModalEl = rootEl.querySelector('.tk-credit-modal');
     this._changelogModalEl = rootEl.querySelector('.tk-changelog-modal');
+    this._desktopBlockerEl = rootEl.querySelector('.tk-desktop-blocker');
 
     this.#hintManager.bindElements({
       stageEl: this._stageEl,
@@ -269,11 +291,18 @@ export class GameEngine {
     }
     this._onWindowResize = () => {
       this._syncStageScale();
+      this._syncDesktopBlocker();
       if (this.#hintManager.isPointersActive && !this._finished) {
         this.#hintManager.renderPointers(true);
       }
     };
     window.addEventListener('resize', this._onWindowResize);
+    rootEl.querySelector('.tk-desktop-blocker-dismiss')?.addEventListener('click', () => {
+      this.sfx.click();
+      this._desktopWarningDismissed = true;
+      this._syncDesktopBlocker();
+    });
+    this._syncDesktopBlocker();
 
     // Click empty stage, right-click, or press Escape to deselect held inventory item
     const clearHeldItem = () => {
@@ -414,6 +443,10 @@ export class GameEngine {
       setTxt('.tk-changelog-modal-title', t('changelog.title'));
       setTxt('.tk-close-changelog', t('changelog.close'));
       this._renderChangelogContent();
+
+      setTxt('.tk-desktop-blocker-title', t('blocker.title'));
+      setTxt('.tk-desktop-blocker-desc', t('blocker.desc'));
+      setTxt('.tk-desktop-blocker-dismiss', t('blocker.dismiss'));
 
       this._syncAudioUI?.();
       this._renderMenuText();
