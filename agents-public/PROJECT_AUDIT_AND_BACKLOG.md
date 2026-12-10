@@ -33,12 +33,9 @@ Dựa trên kết quả rà soát mã nguồn và lịch sử `git log` (59 comm
 
 | ID | Mức độ | Hạng mục | Hiện trạng & Rủi ro | Đề xuất xử lý | Reported By |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **AUD-01** | 🔴 High | **Monolithic `GameEngine.js`** | [`engine/core/GameEngine.js`](file:///home/quang/Documents/TeoDiHocTre_Develop/engine/core/GameEngine.js) dài **2,186 LOC** (~54% tổng số dòng của toàn bộ `engine/core/`), gộp chung DOM shell, menu, pagination, changelog, level lifecycle, hint và tamper UI. Thêm tính năng mới (như Achievement) dễ gây regression. | Tách thành `MenuController.js`, `HintManager.js`, và `ModalRenderer.js`. | `Google Gemini` |
-| **AUD-02** | 🔴 High | **Thiếu Automated Check / CI Gate** | [`package.json`](file:///home/quang/Documents/TeoDiHocTre_Develop/package.json) chưa có script `test` hay `check`. Workflow [`.github/workflows/build-desktop.yml`](file:///home/quang/Documents/TeoDiHocTre_Develop/.github/workflows/build-desktop.yml) build thẳng Electron mà không chạy `node --check` hay kiểm tra cấu trúc 71 màn. | Thêm `npm run check` (syntax check toàn bộ `.js`, kiểm tra trùng `level.id` và thiếu key `vi`/`en`) vào CI trước bước build. | `Google Gemini` |
-| **AUD-03** | 🟡 Medium | **Asset nặng ở Level 65** | Hai file [`author_fox_script.webp`](file:///home/quang/Documents/TeoDiHocTre_Develop/v2/levels/level65/author_fox_script.webp) (**3.2 MB**) và [`bg_school_front.png`](file:///home/quang/Documents/TeoDiHocTre_Develop/v2/levels/level65/bg_school_front.png) (**2.5 MB**) chiếm **~5.7 MB / 9.7 MB** (~59% dung lượng toàn bộ `v2/`), làm chậm tải trang trên GitHub Pages và tăng kích thước gói Electron. | Nén lại `bg_school_front.png` sang `.webp` (< 300 KB) và tối ưu `author_fox_script.webp` (< 500 KB). | `Google Gemini` |
+| **AUD-01** | 🔴 High | **Monolithic `GameEngine.js`** | [`engine/core/GameEngine.js`](file:///home/quang/Documents/TeoDiHocTre_Develop/engine/core/GameEngine.js) từng dài **2,186 LOC** (~54% tổng số dòng của toàn bộ `engine/core/`). Đang tách dở (`1,245 LOC` còn lại sau khi tách `ShellTemplate.js`, `ModalRenderer.js`, `MenuController.js`, `HintManager.js`, `SaveTransfer.js`). | Tiếp tục tách phần Tamper UI / Result / Level Loader nếu cần để giữ `< 600 LOC`. | `Google Gemini` |
 | **AUD-04** | 🟡 Medium | **Level Script phình to** | Một số màn mới như `level66.js` (2,064 LOC + 967 CSS), `level68.js` (1,773 LOC), `level67.js` (1,376 LOC) dồn toàn bộ minigame, dialogue và state machine vào 1 file duy nhất, khó đọc và khó debug. | Tách logic minigame/cutscene dài sang sub-module trong cùng thư mục `v2/levels/level<N>/` khi vượt > 600 LOC. | `Google Gemini` |
-| **AUD-05** | 🟢 Low | **Sai lệch tài liệu & Debug Hook** | 1) [`AGENT.md`](file:///home/quang/Documents/TeoDiHocTre_Develop/AGENT.md#L23) trỏ tới `material-for-agents/CSS_PRELOAD_NOTE.md` nhưng file này không tồn tại.<br>2) [`v2/main.js`](file:///home/quang/Documents/TeoDiHocTre_Develop/v2/main.js#L429) vẫn gắn `window.TrollKitDemo = engine` kể cả khi `debug: false`.<br>3) `levelBonus` và `levelShowcase` vẫn nằm trong `v2/levels/` nhưng bị comment out. | Dọn reference chết trong `AGENT.md`; ẩn `window.TrollKitDemo` khi `debug === false` (trừ màn meta cần tới). | `Google Gemini` |
-| **AUD-06** | 🟢 Low | **Trải nghiệm Mobile / Viewport nhỏ** | Hiện mới cảnh báo người chơi trong [`README.md`](file:///home/quang/Documents/TeoDiHocTre_Develop/README.md#L11), chưa có cơ chế phát hiện viewport nhỏ ngay trong game. | Thêm banner/modal nhắc nhở nhẹ khi `innerWidth < 900` hoặc màn hình dọc. | `Google Gemini` |
+| **AUD-05** | 🟢 Low | **Legacy Levels chưa chốt** | `levelBonus` và `levelShowcase` vẫn nằm trong `v2/levels/` nhưng bị comment out.<br>*(Đã dọn reference chết `CSS_PRELOAD_NOTE.md` trong [`AGENT.md`](file:///home/quang/Documents/TeoDiHocTre_Develop/AGENT.md#L23) và ẩn `window.TrollKitDemo` khi `debug === false` trong [`v2/main.js`](file:///home/quang/Documents/TeoDiHocTre_Develop/v2/main.js#L429)).* | Chốt số phận 2 legacy levels (Secret Achievement hay xóa). | `Google Gemini` |
 
 ---
 
@@ -50,36 +47,43 @@ Quy ước trạng thái: `Ready` (đã có spec/concept) • `Planned` (đã ch
 
 | ID | Feature / Task | Priority | Status | Mô tả & Acceptance Criteria (Tiêu chí hoàn thành) | Spec Author |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **FEAT-01** | **Hệ thống Thành Tựu (Achievements)** | **P1** | `Ready` | Hiện thực hóa concept từ [`Achievement Concept.txt`](file:///home/quang/Documents/TeoDiHocTre_Develop/material-for-agents/Achievement%20Concept.txt) (`mukbang_director`, `empty_repo_push`, `sunday_trespasser`, `ninja_lead_grazer`, `visual_novel_simper`, `hair_transplant_surgeon`...).<br>- Lưu danh sách đã mở khóa vào `Storage` (`localStorage` / `save.json`).<br>- Hiển thị toast popup góc màn hình khi đạt thành tựu.<br>- Thêm nút **🏆 Thành Tựu** ở Menu chính (hỗ trợ `Hidden: true` cho thành tựu ẩn).<br>*(Lưu ý: sửa lỗi typo `D: visual_novel_simper` → `ID:` trong file concept).* | `Wayne` |
-| **FEAT-02** | **Màn hình End Credits (After-Credit)** | **P1** | `Ready` | Hiện thực hóa kịch bản từ [`AfterCredit.md`](file:///home/quang/Documents/TeoDiHocTre_Develop/material-for-agents/AfterCredit.md) (4 Hồi: Production, Diễn viên, Khách mời AI, Hậu trường).<br>- Tự động chạy sau khi phá đảo Màn 70 lần đầu và cho phép xem lại từ nút **🎬 Credit** ở Menu.<br>- Có nút Skip / tốc độ cuộn mượt, hỗ trợ song ngữ `vi`/`en`. | `Wayne` & `Google Gemini` |
-| **FEAT-03** | **Export / Import File Save** | **P1** | `Planned` | Cho phép người chơi tải xuống file `save.json` từ bản Web (GitHub Pages) và nhập vào bản Desktop (hoặc ngược lại) ngay trong mục **⚙️ Cài đặt**, kèm validate schema tránh crash khi nhập file lỗi. | `Google Gemini` |
+| **FEAT-01** | **Hệ thống Thành Tựu (Achievements)** | **P1** | `Ready` | Hiện thực hóa concept từ [`Achievement Concept.txt`](file:///home/quang/Documents/TeoDiHocTre_Develop/agents-private/Achievement%20Concept.txt) (`mukbang_director`, `empty_repo_push`, `sunday_trespasser`, `ninja_lead_grazer`, `visual_novel_simper`, `hair_transplant_surgeon`...).<br>- Lưu danh sách đã mở khóa vào `Storage` (`localStorage` / `save.json`).<br>- Hiển thị toast popup góc màn hình khi đạt thành tựu.<br>- Thêm nút **🏆 Thành Tựu** ở Menu chính (hỗ trợ `Hidden: true` cho thành tựu ẩn).<br>*(Lưu ý: sửa lỗi typo `D: visual_novel_simper` → `ID:` trong file concept).* | `Wayne` |
+| **FEAT-02** | **Màn hình End Credits (After-Credit)** | **P1** | `Ready` | Hiện thực hóa kịch bản từ [`AfterCredit.md`](file:///home/quang/Documents/TeoDiHocTre_Develop/agents-private/AfterCredit.md) (4 Hồi: Production, Diễn viên, Khách mời AI, Hậu trường).<br>- Tự động chạy sau khi phá đảo Màn 70 lần đầu và cho phép xem lại từ nút **🎬 Credit** ở Menu.<br>- Có nút Skip / tốc độ cuộn mượt, hỗ trợ song ngữ `vi`/`en`. | `Wayne` & `Google Gemini` |
 
 ### Epic 2 — UX Polish & Performance (P2: Mượt mà & Chuyên nghiệp)
 
 | ID | Feature / Task | Priority | Status | Mô tả & Acceptance Criteria | Spec Author |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **FEAT-04** | **Tối ưu Asset & Preload CSS** | **P2** | `Planned` | - Nén 2 asset > 2 MB của Màn 65 (`AUD-03`) để giảm tổng dung lượng `v2/` xuống < 5 MB.<br>- Prefetch file `level<N+1>.css` ở chế độ nền khi người chơi đang ở màn `<N>` để triệt tiêu FOUC (chớp vỡ layout) khi chuyển màn. | `Wayne` / `Google Gemini` |
 | **FEAT-05** | **Audio Mixer (SFX / BGM Riêng biệt)** | **P2** | `Planned` | Tách nút Mute/Unmute đơn giản thành thanh trượt âm lượng riêng cho **SFX** và **BGM** trong `SoundSynth.js` + Settings Modal, lưu cấu hình qua `Storage.js`. | `Google Gemini` |
-| **FEAT-06** | **Cảnh báo Màn hình dọc / Mobile Guard** | **P2** | `Planned` | Khi phát hiện `window.innerWidth < 900` hoặc tỷ lệ dọc, hiển thị overlay gợi ý xoay ngang màn hình hoặc chuyển sang PC (có nút "Vẫn chơi thử" để không chặn cứng). | `Google Gemini` |
 | **FEAT-07** | **Level Search / Jump Filter** | **P3** | `Icebox` | Hiện đã có 71 màn (pagination). Thêm bộ lọc nhanh theo **Phần (Part 1–4)** hoặc trạng thái (**Chưa qua / Đã qua**) giúp người chơi tìm lại màn yêu thích nhanh hơn. | `Google Gemini` |
 
 ### Epic 3 — Engineering Excellence & DevOps (P2–P3: Bảo trì đường dài)
 
 | ID | Task | Priority | Status | Mô tả & Acceptance Criteria | Spec Author |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **TECH-01** | **Automated Smoke Test & CI Gate** | **P2** | `Planned` | Thêm script `scripts/check.mjs` chạy `node --check` trên mọi file `.js` + kiểm tra tính duy nhất của `id` trong `ALL_LEVELS` + kiểm tra `package.json` version khớp `v2/main.js`. Chạy tự động trên GitHub Actions cho mọi PR/push vào `develop` và `main`. | `Google Gemini` |
-| **TECH-02** | **Refactor `GameEngine.js`** | **P2** | `Planned` | Tách `GameEngine.js` (2,186 LOC) thành các module nhỏ (< 500 LOC/file) trước khi nhồi thêm code của `FEAT-01` (Achievements) và `FEAT-02` (After-Credit). | `Google Gemini` |
-| **TECH-03** | **Dọn dẹp Repo & Legacy Levels** | **P3** | `Planned` | - Xóa/cập nhật reference `CSS_PRELOAD_NOTE.md` bị thiếu trong `AGENT.md`.<br>- Chốt số phận `levelBonus` và `levelShowcase` (chuyển thành màn Secret mở khóa qua Achievement hoặc xóa khỏi `v2/levels/`). | `Google Gemini` |
+| **TECH-02** | **Refactor `GameEngine.js`** | **P2** | `In Progress` | Tách [`GameEngine.js`](file:///home/quang/Documents/TeoDiHocTre_Develop/engine/core/GameEngine.js) (`2,186` → `1,245 LOC`): đã tách [`ShellTemplate.js`](file:///home/quang/Documents/TeoDiHocTre_Develop/engine/core/ShellTemplate.js), [`ModalRenderer.js`](file:///home/quang/Documents/TeoDiHocTre_Develop/engine/core/ModalRenderer.js), [`MenuController.js`](file:///home/quang/Documents/TeoDiHocTre_Develop/engine/core/MenuController.js), [`HintManager.js`](file:///home/quang/Documents/TeoDiHocTre_Develop/engine/core/HintManager.js). Còn phần Tamper UI / Result / Level Loader nếu muốn tách thêm. | `Google Gemini` |
+| **TECH-03** | **Dọn dẹp Repo & Legacy Levels** | **P3** | `In Progress` | - ~~Xóa/cập nhật reference `CSS_PRELOAD_NOTE.md` bị thiếu trong `AGENT.md`~~ *(Done bởi `Google Gemini`)*.<br>- Chốt số phận `levelBonus` và `levelShowcase` (chuyển thành màn Secret mở khóa qua Achievement hoặc xóa khỏi `v2/levels/`). | `Google Gemini` |
 | **TECH-04** | **Desktop Polish (Icon & Auto-Update)** | **P3** | `Icebox` | Bổ sung bộ icon `.ico` / `.png` chuẩn cho Electron build (Windows/Linux) và cân nhắc `electron-updater` hoặc thông báo phiên bản mới khi chơi bản offline. | `Google Gemini` |
 
 ---
 
-## 4. Resolved Bug Audit Archive — Cycle 1 (26 / 26 Closed)
+## 4. Resolved Audit, Tech Debt & Bug Archive
 
-> **Migrated from:** [`bug_audit_fix_specification(1).md`](file:///home/quang/Documents/TeoDiHocTre_Develop/material-for-agents/bug_audit_fix_specification%281%29.md)  
+### 4.1. Resolved Technical Audit & Backlog Items (`refactor/tech-debt-and-ui-ux`)
+
+| ID | Mức độ gốc | Hạng mục | Tóm tắt xử lý | Executed By | Status |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **AUD-02 / TECH-01** | 🔴 High / `P2` | **Automated Smoke Test & CI Gate** | Bổ sung [`scripts/check.mjs`](file:///home/quang/Documents/TeoDiHocTre_Develop/scripts/check.mjs) (`npm run check`) kiểm tra cú pháp toàn bộ `.js`/`.mjs`, khớp version `package.json` ↔ `v2/main.js`, kiểm tra trùng `id` trong `ALL_LEVELS`, kiểm tra `new URL(..., import.meta.url)` tồn tại trên đĩa; tích hợp job `check` vào [`.github/workflows/build-desktop.yml`](file:///home/quang/Documents/TeoDiHocTre_Develop/.github/workflows/build-desktop.yml) cho `develop` và `main`. | `Google Gemini` | `DONE` |
+| **AUD-03** | 🟡 Medium | **Asset nặng ở Level 65** | Tối ưu [`author_fox_script.webp`](file:///home/quang/Documents/TeoDiHocTre_Develop/v2/levels/level65/author_fox_script.webp) (`3.2 MB` → `139.7 KB`, `900×1200`, giữ `RGBA` nền trong suốt) và chuyển `bg_school_front.png` (`2.5 MB`) sang [`bg_school_front.webp`](file:///home/quang/Documents/TeoDiHocTre_Develop/v2/levels/level65/bg_school_front.webp) (`274.6 KB`, `1672×941`), giảm tổng dung lượng `v2/` xuống **4.5 MB**. | `Google Gemini` | `DONE` |
+| **FEAT-03** | `P1` | **Export / Import File Save** | Thêm [`SaveTransfer.js`](file:///home/quang/Documents/TeoDiHocTre_Develop/engine/core/SaveTransfer.js) + UI Xuất/Nhập `save.json` trong mục **⚙️ Cài đặt** ([`MenuController.js`](file:///home/quang/Documents/TeoDiHocTre_Develop/engine/core/MenuController.js), [`ShellTemplate.js`](file:///home/quang/Documents/TeoDiHocTre_Develop/engine/core/ShellTemplate.js)), tương thích trực tiếp schema `save.json` của Electron Desktop và có validate JSON/level IDs/volume/ngôn ngữ. | `Google Gemini` | `DONE` |
+| **FEAT-04** | `P2` | **Preload CSS màn kế tiếp** | Bổ sung `_prefetchNextLevelStyles()` trong [`GameEngine.js`](file:///home/quang/Documents/TeoDiHocTre_Develop/engine/core/GameEngine.js) inject `<link rel="prefetch" as="style">` ở chế độ nền sau `350ms` cho `level<N+1>.css` (tránh FOUC và không kích hoạt `TamperGuard`). | `Google Gemini` | `DONE` |
+| **AUD-06 / FEAT-06** | 🟢 Low / `P2` | **Desktop-Only Guard (Mobile/Portrait)** | Xác nhận thiết kế **By Design (chỉ hỗ trợ PC / chuột + bàn phím + màn hình ngang)**; thêm overlay cảnh báo 1 lần `.tk-desktop-blocker` trong [`ShellTemplate.js`](file:///home/quang/Documents/TeoDiHocTre_Develop/engine/core/ShellTemplate.js) & `_syncDesktopBlocker()` ở [`GameEngine.js`](file:///home/quang/Documents/TeoDiHocTre_Develop/engine/core/GameEngine.js) khi màn hình dọc, `< 820×460`, hoặc thiết bị cảm ứng màn nhỏ, kèm nút **"Đã đọc và vẫn cố chấp 🤡"** để cho qua một lần trong phiên. | `Google Gemini` | `BY DESIGN` |
+| **BUG-27** | 🟠 Medium / `P1` | **BSOD & Màn 70 che mất thanh điều hướng (`.tk-nav-group`)** | Nâng thứ tự lớp trong [`engine.css`](file:///home/quang/Documents/TeoDiHocTre_Develop/engine/styles/engine.css): `.tk-nav-group` (`32` → `52`), `.tk-hint-pointers` (`46` → `53`), `.tk-main-menu` (`42` → `55`), `.tk-modal` (`50` → `60`) để nút thu phóng, Menu, Chọn màn và Chơi lại luôn nổi và bấm được trên mọi BSOD (`44`/`48`) và màn tối Màn 70 (`49`), mà vẫn giữ nguyên `.tk-hint-root` (`47`) ẩn trong bóng tối Màn 70. | `Google Gemini` | `DONE` |
+
+### 4.2. Bug Audit Cycle 1 — Severe & Medium Issues (6 / 6 Closed)
+
+> **Migrated from:** [`bug_audit_fix_specification(1).md`](file:///home/quang/Documents/TeoDiHocTre_Develop/agents-private/bug_audit_fix_specification%281%29.md)  
 > **Trạng thái:** **ALL RESOLVED (26 / 26)** • **`Anthropic Claude`:** 22 issues (commit `801b8a3`) • **`Google Gemini`:** 4 issues (commit `243ac73`)
-
-### 4.1. Severe & Medium Issues (6 / 6 Closed)
 
 | ID | Severity | Scope | Tóm tắt bản vá | Executed By | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -90,7 +94,7 @@ Quy ước trạng thái: `Ready` (đã có spec/concept) • `Planned` (đã ch
 | **[BUG-15]** | 🟠 Medium | `v2/levels/level56/` | Ẩn sprite Tèo khi qua cổng ở cả 3 nhánh thắng (macOS, Linux, Windows) và tách bóng thoại đè nhau ở Linux/Windows. | `Claude` | `DONE` |
 | **[BUG-16]** | 🟠 Medium | `v2/levels/level56/` | Đổi mũi tên gợi ý cuối ở nhánh Mobile (`Chỉ chỗ`) từ nút bẫy thua sang nút `🏠 Menu` góc trên-trái. | `Claude` | `DONE` |
 
-### 4.2. Minor Issues (20 / 20 Closed)
+### 4.3. Bug Audit Cycle 1 — Minor Issues (20 / 20 Closed)
 
 | ID | Scope | Tóm tắt bản vá | Executed By | Status |
 | :--- | :--- | :--- | :--- | :--- |

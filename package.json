@@ -4,6 +4,7 @@
   "description": "Tèo Đi Học Trễ (TrollKit v2) — Offline Desktop Build",
   "main": "electron/main.js",
   "scripts": {
+    "check": "node scripts/check.mjs",
     "start": "electron .",
     "build:linux": "electron-builder --linux AppImage --publish never",
     "build:win": "electron-builder --win nsis portable --publish never"
