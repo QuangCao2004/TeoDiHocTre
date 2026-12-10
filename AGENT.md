@@ -3,7 +3,7 @@
 ## 1. Project Context
 **Tèo Đi Học Trễ** (*Tèo's Late for School*) is a browser-based Vietnamese schoolyard troll / point-and-click puzzle game built on **TrollKit v2**, a custom **zero-dependency Vanilla JavaScript (ES Modules)** engine.
 - **No bundler or build step:** `index.html` loads `v2/main.js` directly as an ES module.
-- **Scale:** 11 scenes, 21 registered actors (4 core + 17 NPCs), and 71 active levels (`level0`–`level70`, with `levelBonus` and `levelShowcase` kept in `v2/levels/` but disabled in `v2/main.js`).
+- **Scale:** 11 scenes, 21 registered actors (4 core + 17 NPCs), and 71 active levels (`level0`–`level70`).
 
 ---
 
@@ -20,7 +20,7 @@ Before reading code blindly, modifying levels, or writing character dialogue, re
 ### Check `material-for-agents/` First
 - Always check `material-for-agents/` first when asked to create a new level, scene, or character integration — drafts, HTML previews, and character prompt specs often live there.
 - Note: both `material-for-agents/` and `AGENT.md` are in `.gitignore` (local internal workspace). Runtime assets must live under `v2/assets/` or `v2/levels/` and be registered in `v2/main.js` (or `v2/assets/npcsAdapter.js`).
-- Planned CSS prefetch optimization (`FEAT-04`) is tracked in `agents-public/PROJECT_AUDIT_AND_BACKLOG.md`.
+- CSS prefetch (`FEAT-04`) is already implemented in `engine/core/GameEngine.js` (`_prefetchNextLevelStyles`); keep tracking remaining backlog items in `agents-public/PROJECT_AUDIT_AND_BACKLOG.md`.
 
 ### Level & Code Conventions (`v2/levels/`)
 1. **Folder & ID format:** Place each level in `v2/levels/level<N>/level<N>.js` (exporting `level<N>`) and append it to `ALL_LEVELS` in `v2/main.js`. Keep `id: 'level_<N>'` consistent (it is the `localStorage` key `trollkit_teo_completed` — never rename old IDs without migrating in `v2/main.js`).

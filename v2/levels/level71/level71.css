@@ -1,0 +1,241 @@
+/* Màn 71: Động Cơ Vĩnh Cửu (Troll Physics Express) */
+
+[data-level="level_71"] #scene-switch-btn.is-sewer-nav {
+  top: auto;
+  bottom: 18px;
+  transform: scale(var(--tk-ui-scale, 1));
+  transform-origin: right bottom;
+}
+
+[data-level="level_71"] #scene-switch-btn.is-sewer-nav.is-left {
+  transform-origin: left bottom;
+}
+
+/* Chiếc xe rỗng đậu trên đường trước cổng trường */
+[data-level="level_71"] #m71-car-layer {
+  position: absolute;
+  z-index: 12;
+  pointer-events: none;
+  display: none;
+  overflow: visible;
+}
+
+[data-level="level_71"] #m71-car-group {
+  pointer-events: auto;
+  cursor: pointer;
+  transition: transform 0.9s cubic-bezier(0.32, 0, 0.75, 0.25), filter 0.16s ease;
+}
+
+[data-level="level_71"] #m71-car-group:hover {
+  filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.9));
+}
+
+[data-level="level_71"] #m71-car-group.is-ready {
+  filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.85));
+}
+
+[data-level="level_71"] #m71-car-group.launch-win {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: m71DriveIntoGate 1.15s cubic-bezier(0.32, 0, 0.72, 0.3) forwards;
+}
+
+@keyframes m71DriveIntoGate {
+  0% {
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  38% {
+    transform: translate(230px, -28px) rotate(-3deg) scale(0.94);
+    opacity: 1;
+  }
+  78% {
+    transform: translate(430px, -118px) rotate(-2deg) scale(0.74);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(470px, -148px) scale(0.58);
+    opacity: 0;
+  }
+}
+
+[data-level="level_71"] #m71-car-group.launch-reverse {
+  transform: translateX(-520px) rotate(-8deg);
+}
+
+/* Nắp cống đã mở ở Cổng Sau */
+[data-level="level_71"] #m71-open-manhole {
+  position: absolute;
+  z-index: 5;
+  display: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+[data-level="level_71"] #m71-open-manhole svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+/* Cục Nam Châm 1 dính trên ống cống ở Cống Sau */
+[data-level="level_71"] #m71-sewer-magnet {
+  position: absolute;
+  z-index: 7;
+  display: none;
+  cursor: pointer;
+  pointer-events: auto;
+  filter: drop-shadow(0 4px 8px rgba(15, 23, 42, 0.65));
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+[data-level="level_71"] #m71-sewer-magnet:hover {
+  transform: scale(1.1) rotate(-4deg);
+  filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.95));
+}
+
+[data-level="level_71"] #m71-sewer-magnet svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* Modal Lắp Động Cơ Vĩnh Cửu */
+[data-level="level_71"] .m71-phys-sub {
+  font-size: 0.84rem;
+  color: #334155;
+  line-height: 1.45;
+  margin-bottom: 12px;
+}
+
+[data-level="level_71"] .m71-diagram {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  align-items: center;
+  background: #f8fafc;
+  border: 3px solid #0f172a;
+  border-radius: 16px;
+  padding: 14px;
+}
+
+[data-level="level_71"] .m71-pole-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  background: #ffffff;
+  border: 2.5px solid #cbd5e1;
+  border-radius: 12px;
+  padding: 10px;
+}
+
+[data-level="level_71"] .m71-pole-title {
+  font-size: 0.8rem;
+  font-weight: 900;
+  color: #0f172a;
+  text-align: center;
+}
+
+[data-level="level_71"] .m71-magnet-chip {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 1.4rem;
+}
+
+[data-level="level_71"] .m71-pole-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 2.5px solid #0f172a;
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+[data-level="level_71"] .m71-pole-badge.is-n {
+  background: #dc2626;
+}
+
+[data-level="level_71"] .m71-pole-badge.is-s {
+  background: #2563eb;
+}
+
+[data-level="level_71"] .m71-flip-btn {
+  width: 100%;
+  font-size: 0.78rem;
+  padding: 6px 8px;
+  background: #fef08a;
+  color: #0f172a;
+}
+
+[data-level="level_71"] .m71-force-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  min-width: 132px;
+  text-align: center;
+}
+
+[data-level="level_71"] .m71-force-arrows {
+  font-size: 1.25rem;
+  font-weight: 900;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 2.5px solid #0f172a;
+}
+
+[data-level="level_71"] .m71-force-arrows.is-attract {
+  background: #bae6fd;
+  color: #0369a1;
+}
+
+[data-level="level_71"] .m71-force-arrows.is-repel {
+  background: #fecaca;
+  color: #b91c1c;
+}
+
+[data-level="level_71"] .m71-force-label {
+  font-size: 0.74rem;
+  font-weight: 900;
+}
+
+[data-level="level_71"] .m71-force-label.is-attract {
+  color: #0369a1;
+}
+
+[data-level="level_71"] .m71-force-label.is-repel {
+  color: #dc2626;
+}
+
+[data-level="level_71"] .m71-phys-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+[data-level="level_71"] .m71-phys-note {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+[data-level="level_71"] .m71-launch-btn {
+  background: #facc15;
+  color: #0f172a;
+  font-weight: 900;
+  padding: 9px 14px;
+}
+
+[data-level="level_71"] .m71-launch-btn.is-attract {
+  background: #4ade80;
+}

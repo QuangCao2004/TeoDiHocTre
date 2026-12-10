@@ -85,6 +85,7 @@ import { level67 } from './levels/level67/level67.js';
 import { level68 } from './levels/level68/level68.js';
 import { level69 } from './levels/level69/level69.js';
 import { level70 } from './levels/level70/level70.js';
+import { level71 } from './levels/level71/level71.js';
 
 const engine = new GameEngine({
   title: {
@@ -423,7 +424,8 @@ const ALL_LEVELS = [
   level67,
   level68,
   level69,
-  level70
+  level70,
+  level71
 ];
 
 ALL_LEVELS.forEach(lvl => engine.registerLevel(lvl));
