@@ -48,7 +48,7 @@ Vì đây là game indie solo dev (chưa mua chứng chỉ ký số Code Signing
   2. Chuyển sang **Off** (xác nhận **Yes** nếu có bảng hỏi quyền).
   3. Quay lại mở file game và chiến bình thường!
 
-  *(Lưu ý nhỏ: Một khi đã chuyển Smart App Control sang **Off**, Windows 11 sẽ khóa tùy chọn bật lại tính năng này trừ khi bạn cài lại Win. Nếu ngại tắt trên máy chính, bạn có thể chơi bản Web hoặc chạy bản Linux `.AppImage` nhé 🐧).*
+  *(Lưu ý nhỏ: Từ bản cập nhật Windows 11 khoảng **tháng 4/2026**, Microsoft đã cho phép bật/tắt lại **Smart App Control** trực tiếp mà không cần cài lại Win — xem thêm tại [Microsoft Support](https://support.microsoft.com/search?query=Smart+App+Control). Tuy nhiên trên các bản Windows 11 cũ hơn, tắt tính năng này có thể khóa nút bật lại trừ khi reset/cài lại Win; nếu ngại đổi cài đặt trên máy chính, bạn có thể chơi bản Web hoặc chạy bản Linux `.AppImage` nhé 🐧).*
 
 #### 🐧 Chạy trực tiếp trên Linux (`.AppImage`)
 1. Tải file `TeoDiHocTre-2.5.0.AppImage` từ mục **Releases**.
@@ -109,7 +109,7 @@ Because this is a solo-dev indie game without a paid Microsoft Code Signing cert
   2. Switch it to **Off** (confirm **Yes** if prompted).
   3. Re-open the game `.exe` and play normally!
 
-  *(Note: Once Smart App Control is switched **Off**, Windows 11 locks it from being turned back on unless you reinstall Windows. If you prefer not to disable it on your main PC, you can play the Web version or use the Linux `.AppImage` instead 🐧).*
+  *(Note: Starting with Windows 11 cumulative updates around **April 2026**, Microsoft allows toggling **Smart App Control** back **On** directly without reinstalling Windows — see [Microsoft Support](https://support.microsoft.com/search?query=Smart+App+Control). On older Windows 11 builds, turning it **Off** may still lock the toggle until you reset/reinstall Windows; if you'd rather not change it on your main PC, you can play the Web version or use the Linux `.AppImage` instead 🐧).*
 
 #### 🐧 Running Natively on Linux (`.AppImage`)
 1. Download `TeoDiHocTre-2.5.0.AppImage` from **Releases**.
