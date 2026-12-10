@@ -125,14 +125,14 @@ const engine = new GameEngine({
         version: 'P2.5.1',
         items: {
           vi: [
-            'Tối ưu kiến trúc Engine (tách LevelLoader, TamperUI, ResultRenderer) & preload CSS màn kế tiếp mượt hơn',
-            'Thêm tính năng Xuất / Nhập file save.json trong ⚙️ Cài đặt (đồng bộ giữa Web và Desktop)',
-            'Nén tối ưu asset Màn 65, sửa lỗi hiển thị nút điều hướng trên màn BSOD / Màn 70 và vá các lỗi nhỏ'
+            'Thêm tính năng Xuất / Nhập file lưu (save.json) trong ⚙️ Cài đặt để mang tiến độ chơi qua lại giữa Web và bản PC',
+            'Tối ưu hiệu năng, giảm dung lượng tải game và chuyển màn mượt hơn',
+            'Sửa nhiều lỗi hiển thị giao diện và trau chuốt trải nghiệm ở các màn chơi'
           ],
           en: [
-            'Refactored Engine architecture (LevelLoader, TamperUI, ResultRenderer) & added next-level CSS prefetching',
-            'Added save.json Export / Import in ⚙️ Settings (compatible between Web and Desktop)',
-            'Optimized Level 65 assets, fixed nav visibility on BSOD / Level 70, and polished minor issues'
+            'Added Save Export / Import (save.json) in ⚙️ Settings to transfer progress between Web and Desktop',
+            'Optimized performance, reduced download size, and made level transitions smoother',
+            'Fixed UI display issues and polished gameplay experience across levels'
           ]
         }
       },
