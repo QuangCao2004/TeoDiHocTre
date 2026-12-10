@@ -10,10 +10,10 @@
 ## 1. Executive Summary & Contributors
 
 ### 1.1. Kiến trúc & Hiện trạng Mã nguồn
-* **Engine Layer (`engine/`, Zero-dependency Vanilla JS ES Modules):** Đã tách các module lõi (`GameEngine`, `ShellTemplate`, `ModalRenderer`, `MenuController`, `HintManager`, `SaveTransfer`, `Scene`, `Actor`, `Inventory`, `Timeline`, `TamperGuard`, `SoundSynth`, `Storage`, `EventBus`, `i18n`). `GameEngine.js` đã giảm từ **2,186 LOC** xuống **1,245 LOC**.
+* **Engine Layer (`engine/`, Zero-dependency Vanilla JS ES Modules):** Đã tách các module lõi (`GameEngine`, `ShellTemplate`, `ModalRenderer`, `MenuController`, `HintManager`, `SaveTransfer`, `ResultRenderer`, `TamperUI`, `LevelLoader`, `Scene`, `Actor`, `Inventory`, `Timeline`, `TamperGuard`, `SoundSynth`, `Storage`, `EventBus`, `i18n`). `GameEngine.js` đã giảm từ **2,186 LOC** xuống **503 LOC**.
 * **Content Layer (`v2/`, ~4.5 MB):** Giảm > 50% dung lượng (từ ~9.7 MB) sau khi tối ưu asset Màn 65. Gồm 71 màn chơi hoạt động, 11 scene SVG/Canvas, 21 nhân vật song ngữ `vi`/`en` (trừ character-lock `mr_john` và `cn_vlogger`).
 * **Desktop & CI/CD (`electron/` + GitHub Actions):** Đóng gói offline cho Windows (`.exe` NSIS/Portable) và Linux (`.AppImage`), lưu `save.json` an toàn (`atomic write` qua `.tmp`), tích hợp cổng kiểm tra tự động `npm run check` trước khi build.
-* **Tổng kết tiến độ:** Đã đóng **27 / 27** lỗi (Cycle 1 + Cycle 2) và hoàn thành **6 / 8** hạng mục Tech Debt & UX cốt lõi.
+* **Tổng kết tiến độ:** Đã đóng **27 / 27** lỗi (Cycle 1 + Cycle 2) và hoàn thành **7 / 8** hạng mục Tech Debt & UX cốt lõi.
 
 ### 1.2. Contributors & Authorship Matrix
 
@@ -33,7 +33,6 @@
 
 | ID | Priority | Hạng mục | Hiện trạng & Rủi ro | Đề xuất xử lý | Owner | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **AUD-01** | `P1` | **Hoàn tất tách `GameEngine.js`** | Đã giảm từ `2,186` → `1,245 LOC` (đã tách `ShellTemplate`, `ModalRenderer`, `MenuController`, `HintManager`, `SaveTransfer`). Phần còn lại gộp Tamper UI, Result Modal và Level Loader. | Tách thêm `ResultRenderer.js` / `TamperUI.js` để đưa `GameEngine.js` về `< 600 LOC` trước khi làm tính năng mới. | `Google Gemini` | `IN PROGRESS` |
 | **AUD-04** | `P2` | **Level Script kích thước lớn** | Các màn mới như `level66.js` (`2,064 LOC` + `967 CSS`), `level68.js` (`1,773 LOC`), `level67.js` (`1,376 LOC`) dồn toàn bộ minigame, dialogue và state machine vào 1 file duy nhất. | Áp dụng quy tắc `< 600 LOC/file` cho các màn từ Level 71+ (tách minigame/cutscene sang sub-module cùng thư mục). | `Wayne` | `PLANNED` |
 | **AUD-05** | `P3` | **Chốt hướng Legacy Levels** | `levelBonus` và `levelShowcase` vẫn nằm trong `v2/levels/` nhưng đang comment out *(đã dọn reference chết trong `AGENT.md` và ẩn `window.TrollKitDemo`)*. | Chuyển thành màn Secret mở khóa qua hệ thống Achievement (`FEAT-01`) hoặc xóa hẳn khỏi repo. | `Wayne` | `PLANNED` |
 
@@ -63,7 +62,7 @@
 | Sprint | Trọng tâm | Items | Mục tiêu đầu ra |
 | :--- | :--- | :--- | :--- |
 | **Sprint 1 — Core Gameplay Update (`P2.6.0`)** | Thành tựu + End Credits | `FEAT-01`, `FEAT-02`, `AUD-05` | Hoàn thiện trải nghiệm phá đảo Màn 70 với After-Credit + hệ thống săn Trophy/Secret Level. |
-| **Sprint 2 — Engine Hygiene & Audio** | Tách nốt Engine + Mixer | `AUD-01`, `FEAT-05` | `GameEngine.js` dưới 600 LOC; người chơi tùy chỉnh âm lượng BGM/SFX riêng biệt. |
+| **Sprint 2 — Engine Hygiene & Audio** | Audio Mixer | `FEAT-05` | Người chơi tùy chỉnh âm lượng BGM/SFX riêng biệt *(đã hoàn tất tách `GameEngine.js` tại `AUD-01`)*. |
 | **Sprint 3 — Content Expansion (`P2.7.0`)** | Mở rộng Level 71–80 | `AUD-04`, `FEAT-07` | Ra mắt cụm màn chơi mới tuân thủ cấu trúc module gọn nhẹ `< 600 LOC`. |
 
 ---
@@ -74,6 +73,7 @@
 
 | ID | Priority | Hạng mục | Tóm tắt xử lý | Executed By | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| **AUD-01** | `P1` | **Hoàn tất tách `GameEngine.js`** | Tách `ResultRenderer.js`, `TamperUI.js`, `LevelLoader.js` và `syncShellLocalization` trong `ShellTemplate.js`; đồng thời sửa lỗi thiếu import `HINT_COOLDOWN_SEC` khi bắt `hint_cheat`. Đưa `GameEngine.js` từ `2,186` → `1,245` → **`503 LOC`** (`< 600 LOC`). | `Google Gemini` | `DONE` |
 | **TECH-01** | `P1` | **Automated Smoke Test & CI Gate** *(gộp `AUD-02`)* | Tạo `scripts/check.mjs` (`npm run check`) kiểm tra cú pháp toàn bộ `.js`/`.mjs`, khớp version `package.json` ↔ `v2/main.js`, check trùng `id` trong `ALL_LEVELS`, check tồn tại asset URL; tích hợp vào `.github/workflows/build-desktop.yml`. | `Google Gemini` | `DONE` |
 | **AUD-03** | `P2` | **Tối ưu Asset nặng Màn 65** | Nén `author_fox_script.webp` (`3.2 MB` → `139.7 KB`, giữ RGBA trong suốt) và chuyển `bg_school_front.png` (`2.5 MB`) sang `.webp` (`274.6 KB`), giảm tổng dung lượng `v2/` xuống **4.5 MB**. | `Google Gemini` | `DONE` |
 | **FEAT-03** | `P1` | **Export / Import File Save** | Thêm `SaveTransfer.js` + UI Xuất/Nhập `save.json` trong mục **⚙️ Cài đặt**, tương thích trực tiếp schema Electron Desktop và có validate dữ liệu đầu vào. | `Google Gemini` | `DONE` |

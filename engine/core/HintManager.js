@@ -2,7 +2,7 @@ import { t, pick } from './i18n.js';
 import { escapeHtml } from './ShellTemplate.js';
 
 const HINT_COOLDOWN_MS = 10000;
-const HINT_COOLDOWN_SEC = HINT_COOLDOWN_MS / 1000;
+export const HINT_COOLDOWN_SEC = HINT_COOLDOWN_MS / 1000;
 const NATIVE_DATE = Date;
 const NATIVE_DATE_NOW = Date.now;
 
