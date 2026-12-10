@@ -1,7 +1,7 @@
 import { makeDraggable } from '../../shared/drag.js';
 
 const ASSET_URLS = {
-  bg: new URL('./bg_school_front.png', import.meta.url).href,
+  bg: new URL('./bg_school_front.webp', import.meta.url).href,
   teo: {
     starlight: new URL('./teo_confused.webp', import.meta.url).href,
     crying: new URL('./teo_cry.webp', import.meta.url).href,

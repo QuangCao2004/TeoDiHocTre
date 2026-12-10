@@ -20,7 +20,7 @@ Before reading code blindly, modifying levels, or writing character dialogue, re
 ### Check `material-for-agents/` First
 - Always check `material-for-agents/` first when asked to create a new level, scene, or character integration — drafts, HTML previews, and character prompt specs often live there.
 - Note: both `material-for-agents/` and `AGENT.md` are in `.gitignore` (local internal workspace). Runtime assets must live under `v2/assets/` or `v2/levels/` and be registered in `v2/main.js` (or `v2/assets/npcsAdapter.js`).
-- See `material-for-agents/CSS_PRELOAD_NOTE.md` for the planned CSS prefetch optimization note.
+- Planned CSS prefetch optimization (`FEAT-04`) is tracked in `agents-public/PROJECT_AUDIT_AND_BACKLOG.md`.
 
 ### Level & Code Conventions (`v2/levels/`)
 1. **Folder & ID format:** Place each level in `v2/levels/level<N>/level<N>.js` (exporting `level<N>`) and append it to `ALL_LEVELS` in `v2/main.js`. Keep `id: 'level_<N>'` consistent (it is the `localStorage` key `trollkit_teo_completed` — never rename old IDs without migrating in `v2/main.js`).
