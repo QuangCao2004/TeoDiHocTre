@@ -1,0 +1,187 @@
+/* Màn 73: Ngữ Pháp Siêu Cấp (Buffalo Grammar) */
+
+[data-level="level_73"] #m73-board {
+  position: absolute;
+  top: 66px;
+  left: 50%;
+  transform: translateX(-50%) scale(var(--tk-ui-scale, 1));
+  transform-origin: top center;
+  z-index: 25;
+  width: min(640px, 88vw);
+  background: rgba(255, 255, 255, 0.96);
+  border: 3px solid #0f172a;
+  border-radius: 16px;
+  box-shadow: 0 8px 0 rgba(15, 23, 42, 0.22);
+  padding: 10px 14px 12px;
+  pointer-events: auto;
+}
+
+[data-level="level_73"] .m73-board-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+[data-level="level_73"] .m73-board-title {
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #1e293b;
+  text-transform: uppercase;
+}
+
+[data-level="level_73"] .m73-board-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+[data-level="level_73"] .m73-btn {
+  border: 2.5px solid #0f172a;
+  border-radius: 10px;
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+[data-level="level_73"] .m73-btn:active {
+  transform: translateY(1px);
+}
+
+[data-level="level_73"] #m73-reset-btn {
+  background: #f1f5f9;
+  color: #334155;
+}
+
+[data-level="level_73"] #m73-reset-btn:hover {
+  background: #e2e8f0;
+}
+
+[data-level="level_73"] #m73-submit-btn {
+  background: #facc15;
+  color: #0f172a;
+}
+
+[data-level="level_73"] #m73-submit-btn:hover {
+  background: #fde047;
+}
+
+[data-level="level_73"] .m73-sentence-box {
+  min-height: 44px;
+  background: #f8fafc;
+  border: 2px dashed #94a3b8;
+  border-radius: 10px;
+  padding: 7px 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+[data-level="level_73"] .m73-sentence-box.is-win {
+  background: #dcfce7;
+  border: 2.5px solid #16a34a;
+}
+
+[data-level="level_73"] .m73-sentence-box.is-error {
+  background: #fee2e2;
+  border: 2.5px solid #dc2626;
+}
+
+[data-level="level_73"] .m73-placeholder {
+  font-size: 0.82rem;
+  color: #64748b;
+  font-style: italic;
+}
+
+[data-level="level_73"] .m73-word-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 8px;
+  border: 2px solid #0f172a;
+  font-size: 0.85rem;
+  font-weight: 800;
+  background: #e0f2fe;
+  color: #0f172a;
+  animation: m73ChipPop 0.22s cubic-bezier(0.22, 1.4, 0.36, 1);
+}
+
+[data-level="level_73"] .m73-word-chip.is-trap {
+  background: #fecaca;
+  color: #7f1d1d;
+}
+
+@keyframes m73ChipPop {
+  0% { transform: scale(0.65); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+[data-level="level_73"] .m73-meaning {
+  margin-top: 6px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #15803d;
+  display: none;
+}
+
+[data-level="level_73"] .m73-meaning.is-visible {
+  display: block;
+}
+
+/* Khu vực đàn trâu ở giữa sân */
+[data-level="level_73"] #m73-buffalo-stage {
+  position: absolute;
+  z-index: 12;
+  pointer-events: auto;
+  cursor: pointer;
+  overflow: visible;
+}
+
+[data-level="level_73"] .m73-buffalo {
+  position: absolute;
+  width: 126px;
+  height: 100px;
+  transform-origin: center bottom;
+  transition: transform 0.2s ease, filter 0.15s ease;
+  animation: m73BuffaloSpawn 0.32s cubic-bezier(0.22, 1.45, 0.36, 1);
+}
+
+[data-level="level_73"] #m73-buffalo-stage:hover .m73-buffalo {
+  filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.75));
+}
+
+[data-level="level_73"] .m73-buffalo svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+@keyframes m73BuffaloSpawn {
+  0% { transform: scale(0.35) translateY(18px); opacity: 0; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+[data-level="level_73"] #m73-buffalo-stage.is-charging .m73-buffalo {
+  animation: m73ChargeRight 1.05s cubic-bezier(0.32, 0, 0.75, 0.28) forwards;
+}
+
+@keyframes m73ChargeRight {
+  0% { transform: translate(0, 0) scale(1); }
+  20% { transform: translate(-18px, -6px) rotate(-6deg) scale(1.06); }
+  100% { transform: translate(1120px, -16px) rotate(4deg) scale(0.96); }
+}
+
+[data-level="level_73"] #m73-buffalo-stage.is-ramming-teo .m73-buffalo {
+  animation: m73ChargeLeft 0.75s cubic-bezier(0.32, 0, 0.75, 0.28) forwards;
+}
+
+@keyframes m73ChargeLeft {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-420px, 8px) rotate(-10deg) scale(1.05); }
+}

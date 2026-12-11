@@ -1,0 +1,62 @@
+/* Takedown Placeholder Level */
+
+.tk-placeholder-banner {
+  position: absolute;
+  top: 68px;
+  left: 50%;
+  transform: translateX(-50%) scale(var(--tk-ui-scale, 1));
+  transform-origin: top center;
+  z-index: 25;
+  width: min(560px, 88vw);
+  background: rgba(254, 249, 195, 0.97);
+  border: 3px solid #0f172a;
+  border-radius: 16px;
+  box-shadow: 0 8px 0 rgba(15, 23, 42, 0.22);
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: auto;
+}
+
+.tk-placeholder-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.tk-placeholder-title {
+  font-size: 0.88rem;
+  font-weight: 900;
+  color: #991b1b;
+  letter-spacing: 0.02em;
+}
+
+.tk-placeholder-desc {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #334155;
+  line-height: 1.35;
+}
+
+.tk-placeholder-btn {
+  flex-shrink: 0;
+  border: 2.5px solid #0f172a;
+  border-radius: 10px;
+  background: #facc15;
+  color: #0f172a;
+  padding: 7px 12px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.tk-placeholder-btn:hover {
+  background: #fde047;
+}
+
+.tk-placeholder-btn:active {
+  transform: translateY(1px);
+}
