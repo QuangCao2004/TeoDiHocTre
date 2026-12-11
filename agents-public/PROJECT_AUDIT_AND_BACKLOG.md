@@ -33,7 +33,7 @@
 
 | ID | Priority | Hạng mục | Hiện trạng & Rủi ro | Đề xuất xử lý | Owner | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **AUD-04** | `P2` | **Level Script kích thước lớn** | Các màn mới như `level66.js` (`2,064 LOC` + `967 CSS`), `level68.js` (`1,773 LOC`), `level67.js` (`1,376 LOC`) dồn toàn bộ minigame, dialogue và state machine vào 1 file duy nhất. | Áp dụng quy tắc `< 600 LOC/file` cho các màn từ Level 71+ (tách minigame/cutscene sang sub-module cùng thư mục). | `Wayne` | `PLANNED` |
+| **AUD-04** | `P2` | **Level Script kích thước lớn** | Các màn mới như `level66.js` (`2,064 LOC` + `967 CSS`), `level68.js` (`1,773 LOC`), `level67.js` (`1,376 LOC`) dồn toàn bộ minigame, dialogue và state machine vào 1 file duy nhất. | Khuyến khích tách minigame, SVG asset, hoặc hotspot phức tạp sang sub-module cùng thư mục từ Level 71+ để dễ bảo trì (linh hoạt theo độ phức tạp, không ép cứng giới hạn dòng). | `Wayne` | `PLANNED` |
 
 ---
 
@@ -60,7 +60,7 @@
 | :--- | :--- | :--- | :--- |
 | **Sprint 1 — Core Gameplay Update (`P2.6.0`)** | Thành tựu + End Credits | `FEAT-01`, `FEAT-02` | Hoàn thiện trải nghiệm phá đảo Màn 70 với After-Credit + hệ thống săn Trophy/Achievement. |
 | **Sprint 2 — Engine Hygiene & Audio** | Audio Mixer | `FEAT-05` | Người chơi tùy chỉnh âm lượng BGM/SFX riêng biệt *(đã hoàn tất tách `GameEngine.js` tại `AUD-01`)*. |
-| **Sprint 3 — Content Expansion (`P2.7.0`)** | Mở rộng Level 71–80 | `AUD-04`, `FEAT-07` | Ra mắt cụm màn chơi mới tuân thủ cấu trúc module gọn nhẹ `< 600 LOC`. |
+| **Sprint 3 — Content Expansion (`P2.7.0`)** | Mở rộng Level 71–80 | `AUD-04`, `FEAT-07` | Ra mắt cụm màn chơi mới với cấu trúc sub-module gọn nhẹ, linh hoạt. |
 
 ---
 

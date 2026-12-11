@@ -1,0 +1,65 @@
+/* Màn 72: Quà Tặng Từ Anh Quốc (Mr. John & Cybernet Hỏa Long) */
+
+[data-level="level_72"] .m72-gift-bag {
+  position: absolute;
+  z-index: 11;
+  display: none;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+[data-level="level_72"] .m72-gift-bag:hover {
+  transform: translateY(-3px) scale(1.08);
+  filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.9));
+}
+
+[data-level="level_72"] .m72-gift-bag.is-pranked {
+  filter: drop-shadow(0 0 12px rgba(239, 68, 68, 0.85));
+}
+
+[data-level="level_72"] .m72-gift-bag svg,
+[data-level="level_72"] #m72-prank-box svg,
+[data-level="level_72"] #m72-explosion svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+[data-level="level_72"] #m72-prank-box {
+  position: absolute;
+  z-index: 9;
+  display: none;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.16s ease, filter 0.16s ease;
+}
+
+[data-level="level_72"] #m72-prank-box:hover {
+  transform: scale(1.1) rotate(-4deg);
+  filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.95));
+}
+
+[data-level="level_72"] #m72-explosion {
+  position: absolute;
+  z-index: 25;
+  display: none;
+  pointer-events: none;
+  animation: m72BoomPop 0.45s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
+}
+
+@keyframes m72BoomPop {
+  0% {
+    transform: scale(0.2) rotate(-12deg);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.15) rotate(4deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}

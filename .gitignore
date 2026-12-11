@@ -2,3 +2,5 @@
 release.sh
 node_modules/
 dist/
+.agents
+/graphify-out
