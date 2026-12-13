@@ -70,6 +70,70 @@ export function buildStageShellHtml({ menuConfig, title, muted, debugEnabled }) 
         <div class="tk-continue-prompt">${t('continue.prompt')}</div>
 
         <div class="tk-main-menu">
+          <div class="tk-menu-bg" aria-hidden="true">
+            <svg class="tk-menu-bg-svg" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+              <!-- Morning sunbeams -->
+              <g class="tk-menu-sun" transform="translate(150, 128)">
+                <g class="tk-menu-sunrays" stroke="rgba(254, 240, 138, 0.32)" stroke-width="18" stroke-linecap="round">
+                  <line x1="0" y1="-112" x2="0" y2="-76" />
+                  <line x1="0" y1="76" x2="0" y2="112" />
+                  <line x1="-112" y1="0" x2="-76" y2="0" />
+                  <line x1="76" y1="0" x2="112" y2="0" />
+                  <line x1="-79" y1="-79" x2="-54" y2="-54" />
+                  <line x1="54" y1="54" x2="79" y2="79" />
+                  <line x1="79" y1="-79" x2="54" y2="-54" />
+                  <line x1="-54" y1="54" x2="-79" y2="79" />
+                </g>
+                <circle r="56" fill="#fef08a" opacity="0.45" />
+                <circle r="40" fill="#fde047" stroke="#f59e0b" stroke-width="4" />
+              </g>
+              <!-- Drifting clouds -->
+              <g class="tk-menu-cloud tk-menu-cloud-a" fill="#ffffff" opacity="0.9">
+                <path d="M90 120 h110 a24 24 0 0 0 -8 -46 a32 32 0 0 0 -58 -10 a22 22 0 0 0 -36 18 a20 20 0 0 0 -8 38 Z" />
+              </g>
+              <g class="tk-menu-cloud tk-menu-cloud-b" fill="#ffffff" opacity="0.82">
+                <path d="M880 150 h130 a26 26 0 0 0 -10 -50 a36 36 0 0 0 -64 -12 a24 24 0 0 0 -46 18 a22 22 0 0 0 -10 44 Z" />
+              </g>
+              <g class="tk-menu-cloud tk-menu-cloud-c" fill="#ffffff" opacity="0.7">
+                <path d="M460 88 h92 a19 19 0 0 0 -6 -36 a26 26 0 0 0 -48 -8 a18 18 0 0 0 -30 14 a16 16 0 0 0 -8 30 Z" />
+              </g>
+              <!-- Birds -->
+              <g fill="none" stroke="rgba(15, 23, 42, 0.32)" stroke-width="3" stroke-linecap="round">
+                <path d="M980 218 q10 -10 20 0 q10 -10 20 0" />
+                <path d="M1038 196 q8 -8 16 0 q8 -8 16 0" />
+                <path d="M292 220 q9 -9 18 0 q9 -9 18 0" />
+              </g>
+              <!-- Distant hills & lawn -->
+              <path d="M0 530 Q260 460 540 520 T1060 505 T1280 535 V720 H0 Z" fill="#6ee7b7" opacity="0.55" />
+              <rect x="0" y="532" width="1280" height="188" fill="#4ade80" />
+              <rect x="0" y="532" width="1280" height="10" fill="#22c55e" opacity="0.55" />
+              <!-- Subtle distant school fence silhouette -->
+              <g fill="rgba(15, 23, 42, 0.1)" transform="translate(0, 488)">
+                <rect x="0" y="34" width="1280" height="10" />
+                <rect x="70" y="6" width="10" height="38" rx="4" />
+                <rect x="115" y="6" width="10" height="38" rx="4" />
+                <rect x="160" y="6" width="10" height="38" rx="4" />
+                <rect x="205" y="6" width="10" height="38" rx="4" />
+                <rect x="1055" y="6" width="10" height="38" rx="4" />
+                <rect x="1100" y="6" width="10" height="38" rx="4" />
+                <rect x="1145" y="6" width="10" height="38" rx="4" />
+                <rect x="1190" y="6" width="10" height="38" rx="4" />
+              </g>
+              <!-- Stylized trees on sides -->
+              <g opacity="0.88">
+                <rect x="128" y="486" width="18" height="58" rx="4" fill="#92400e" stroke="#0f172a" stroke-width="3" />
+                <circle cx="137" cy="462" r="42" fill="#22c55e" stroke="#0f172a" stroke-width="3.5" />
+                <circle cx="112" cy="472" r="28" fill="#16a34a" stroke="#0f172a" stroke-width="3" />
+                <circle cx="162" cy="472" r="26" fill="#4ade80" stroke="#0f172a" stroke-width="3" />
+              </g>
+              <g opacity="0.88">
+                <rect x="1126" y="482" width="18" height="62" rx="4" fill="#92400e" stroke="#0f172a" stroke-width="3" />
+                <circle cx="1135" cy="458" r="44" fill="#22c55e" stroke="#0f172a" stroke-width="3.5" />
+                <circle cx="1108" cy="468" r="28" fill="#4ade80" stroke="#0f172a" stroke-width="3" />
+                <circle cx="1162" cy="468" r="28" fill="#16a34a" stroke="#0f172a" stroke-width="3" />
+              </g>
+            </svg>
+          </div>
           <div class="tk-menu-card">
             <div class="tk-menu-kicker">${escapeHtml(pick(menuConfig?.kicker) || t('menu.defaultKicker'))}</div>
             <h1 class="tk-menu-title">${escapeHtml(pick(menuConfig?.title) || title)}</h1>
@@ -78,9 +142,11 @@ export function buildStageShellHtml({ menuConfig, title, muted, debugEnabled }) 
             <div class="tk-menu-progress"></div>
             <div class="tk-menu-actions">
               <button type="button" class="tk-btn tk-btn-primary tk-menu-btn-main tk-menu-play">${t('menu.play')}</button>
-              <button type="button" class="tk-btn tk-menu-levels" style="justify-content:center;">${t('menu.levels')}</button>
-              <div class="tk-menu-sub-actions">
+              <div class="tk-menu-secondary-row">
+                <button type="button" class="tk-btn tk-menu-levels">${t('menu.levels')}</button>
                 <button type="button" class="tk-btn tk-menu-achievements">${t('menu.achievements')}</button>
+              </div>
+              <div class="tk-menu-sub-actions">
                 <button type="button" class="tk-btn tk-menu-characters">${t('menu.characters')}</button>
                 <button type="button" class="tk-btn tk-menu-settings">${t('menu.settings')}</button>
                 <button type="button" class="tk-btn tk-menu-guide">${t('menu.guide')}</button>

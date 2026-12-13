@@ -38,12 +38,12 @@ export const level56 = {
   },
   hints: [
     {
-      vi: 'Cả 3 hệ điều hành PC đều cần phối hợp ngoài khung (và đừng bấm vào nút bẫy):\n• 🐧 Linux: Hỏi Bác Bảo Vệ lấy mật khẩu sudo.\n• 🪟 Windows: Active Hours chặn Restart ban ngày — thử chỉnh đồng hồ góc phải!\n• 🍎 macOS: Tìm ảnh dìm trong Thùng Rác & làm Thầy mở AirDrop trên iPad!\n• 📱 Mobile: Không hỗ trợ điện thoại!',
-      en: 'Each PC OS requires external clues (avoid the trap buttons):\n• 🐧 Linux: Ask the Guard for the sudo password.\n• 🪟 Windows: Active Hours block daytime Restarts—adjust the corner clock!\n• 🍎 macOS: Grab the meme from Trash & get The Principal to enable AirDrop!\n• 📱 Mobile: Phones are unsupported!'
+      vi: 'Cả 3 hệ điều hành PC đều cần phối hợp ngoài khung (và đừng bấm vào nút bẫy):\n• 🐧 Linux: Hỏi Bác Bảo Vệ lấy mật khẩu sudo.\n• 🪟 Windows: Active Hours chặn Restart ban ngày — thử chỉnh đồng hồ góc phải!\n• 🍎 macOS: Tìm ảnh dìm trong Thùng Rác & làm Thầy mở AirDrop trên iPad!\n• 📱 Mobile: Game không hỗ trợ mobile — nhưng ráng lì chạm nút né thử xem! 🤡',
+      en: 'Each PC OS requires external clues (avoid the trap buttons):\n• 🐧 Linux: Ask the Guard for the sudo password.\n• 🪟 Windows: Active Hours block daytime Restarts—adjust the corner clock!\n• 🍎 macOS: Grab the meme from Trash & get The Principal to enable AirDrop!\n• 📱 Mobile: Mobile is unsupported—but try stubbornly chasing the dodging button! 🤡'
     },
     {
-      vi: 'Cách qua:\n• 🐧 Linux: Mở sudo ./bypass-gate.sh → bấm Bác Bảo Vệ lấy "archbtw" → gõ "archbtw".\n• 🪟 Windows: Bấm Đồng hồ ⏰ 07:30 góc phải để tua sang 23:59 (hết Active Hours) → bấm Ép Windows Update.\n• 🍎 macOS: Lục Thùng Rác lấy Anh_Dim_Thay.png → bấm Thầy để thầy bật AirDrop "Mọi người" → bấm AirDrop.\n• 📱 Mobile: Kết cục bị Thầy tịch thu máy!',
-      en: 'Exact steps:\n• 🐧 Linux: Run sudo ./bypass-gate.sh → ask Guard for "archbtw" → type "archbtw".\n• 🪟 Windows: Click the ⏰ 07:30 clock badge to jump to 23:59 (outside Active Hours) → Force Windows Update.\n• 🍎 macOS: Search Trash Can for meme → click Principal so he turns AirDrop "Everyone" on → send AirDrop.\n• 📱 Mobile: Confiscated phone ending!'
+      vi: 'Cách qua:\n• 🐧 Linux: Mở sudo ./bypass-gate.sh → bấm Bác Bảo Vệ lấy "archbtw" → gõ "archbtw".\n• 🪟 Windows: Bấm Đồng hồ ⏰ 07:30 góc phải để tua sang 23:59 (hết Active Hours) → bấm Ép Windows Update.\n• 🍎 macOS: Lục Thùng Rác lấy Anh_Dim_Thay.png → bấm Thầy để thầy bật AirDrop "Mọi người" → bấm AirDrop.\n• 📱 Mobile: Ráng chạm nút đỏ né ngón tay đủ 4 lần là được cho qua (kèm ăn cà khịa)! 🤡',
+      en: 'Exact steps:\n• 🐧 Linux: Run sudo ./bypass-gate.sh → ask Guard for "archbtw" → type "archbtw".\n• 🪟 Windows: Click the ⏰ 07:30 clock badge to jump to 23:59 (outside Active Hours) → Force Windows Update.\n• 🍎 macOS: Search Trash Can for meme → click Principal so he turns AirDrop "Everyone" on → send AirDrop.\n• 📱 Mobile: Stubbornly tap the dodging red button 4 times to pass (with bonus roasting)! 🤡'
     },
     {
       text: {
@@ -76,7 +76,7 @@ export const level56 = {
           }
           return [{ el: '#m56-mac-airdrop-btn', label: ctx.L('3️⃣ AirDrop thẳng vào iPad của Thầy!', '3️⃣ AirDrop Principal\'s iPad!') }];
         }
-        return [{ el: '.tk-btn-menu', label: ctx.L('🏠 Không hỗ trợ Mobile — bấm Menu để thoát!', '🏠 Mobile unsupported — tap Menu to exit!') }];
+        return [{ el: '#m56-mobile-dodge-btn', label: ctx.L('📱 Ráng chạm nút đỏ đủ 4 lần để qua (và ăn cà khịa)!', '📱 Tap the dodging button 4 times to pass (and get roasted)!') }];
       }
     }
   ],
@@ -868,30 +868,53 @@ export const level56 = {
           const taunts = [
             L('📱 Trượt rồi (1/4)! Ngón tay che mất nút rồi kìa, ai biểu chơi trên điện thoại!! 🤡', '📱 Missed (1/4)! Thumb blocked the button—why play on a phone?! 🤡'),
             L('📱 Lại hụt (2/4)! Màn hình bé tí ráng lết đi đâu đây?! 🤏🤡', '📱 Dodged again (2/4)! Tiny screen chaos! 🤏🤡'),
-            L('🔋 Pin còn 1% (3/4)! Đã bảo không hỗ trợ điện thoại mà vẫn lì — bấm cái nữa là ăn tịch thu máy đó!! 🚨', '🔋 1% Battery (3/4)! One more stubborn tap and your phone is confiscated!! 🚨')
+            L('🔋 Pin còn 1% (3/4)! Đã bảo không hỗ trợ điện thoại mà vẫn lì — chạm thêm cái nữa xem nào!! 🤡📱', '🔋 1% Battery (3/4)! Still stubborn on an unsupported phone—one more tap!! 🤡📱')
           ];
           mobLog.textContent = taunts[dodgeCount - 1];
           teo.setMood(dodgeCount === 3 ? 'panic' : 'confused', taunts[dodgeCount - 1]);
           if (dodgeCount === 2) {
             principal.setMood('troll', L('Bấm trượt nữa rồi hả? Màn hình điện thoại nhỏ quá mà 🤡📱', 'Missed again? That phone screen is way too tiny 🤡📱'));
           } else if (dodgeCount === 3) {
-            guard.setMood('stare', L('... (Cảnh báo lần cuối rồi đó cháu, thầy sắp rút thước tịch thu máy rồi... 🗿📱)', '... (Last warning, Principal is about to confiscate that phone... 🗿📱)'));
+            guard.setMood('stare', L('... (Cố chấp thêm phát nữa là thầy chịu thua luôn đó cháu... 🗿📱)', '... (One more stubborn tap and Principal just gives up... 🗿📱)'));
           }
           return;
         }
 
-        // Lần cố chấp thứ 4 -> Thầy Hiệu Trưởng tịch thu điện thoại!
+        // Lần cố chấp thứ 4 -> Cho qua màn luôn nhưng CÀ KHỊA cực gắt!
+        busy = true;
         dodgeBtn.classList.remove('show');
-        sfx.zap();
-        ctx.shakeStage(280);
-        principal.setMood('rage', L('BẮT QUẢ TANG SỬ DỤNG ĐIỆN THOẠI DI ĐỘNG TRƯỚC CỔNG TRƯỜNG!! TỊCH THU MÁY, MỜI PHỤ HUYNH!! 📱📏🤡', 'CAUGHT USING A CELL PHONE AT THE SCHOOL GATE!! PHONE CONFISCATED, CALLING YOUR PARENTS!! 📱📏🤡'));
-        guard.setMood('stare', L('... (Đã cảnh báo từ đầu là game không hỗ trợ điện thoại rồi... tịch thu là chuẩn bài 🗿📱)', '... (Warned from the start that phones aren\'t supported... deserved confiscation 🗿📱)'));
-        teo.setMood('cry', L('Huhu mất luôn cái điện thoại vì cố chấp chơi game PC trên mobile!! 😭📱', 'Boohoo lost my phone for stubbornly playing a PC game on mobile!! 😭📱'));
-        failImmediate(
-          1100,
-          L('📱 BỊ TỊCH THU ĐIỆN THOẠI!', '📱 PHONE CONFISCATED!'),
-          L('Game không hỗ trợ Mobile! Chạm cố chấp tới lần 4 nên bị Thầy tịch thu máy — hãy chơi trên PC nhé 🤡📱', 'Phones aren\'t supported! Confiscated after 4 stubborn taps—play on PC for a real route 🤡📱')
+        sfx.win();
+        ctx.scene.setState('gateOpen', true);
+        principal.setMood(
+          'dizzy',
+          L(
+            'Thôi bó tay với độ lì của em rồi!! Mở cổng cho qua luôn đấy, nhưng game đã không hỗ trợ mobile rồi còn ráng chơi mobile nha!! 🤡📱',
+            'Fine, I give up!! Gate’s open—but seriously, this game doesn’t even support mobile and you still played it on a phone!! 🤡📱'
+          )
         );
+        guard.setMood(
+          'blank',
+          L(
+            '... (Nể độ lì thật... không hỗ trợ điện thoại mà vẫn ráng chơi bằng được... 🗿📱)',
+            '... (Respect the stubbornness... unsupported phone and you still brute-forced it... 🗿📱)'
+          )
+        );
+        teo.setMood(
+          'troll',
+          L(
+            'Hehe qua màn rồi!! Kệ game không hỗ trợ mobile, tay to là cân hết!! 📱🤡',
+            'Hehe cleared it!! Unsupported mobile? Doesn’t matter, pure willpower wins!! 📱🤡'
+          )
+        );
+        ctx.run(async () => {
+          await enterGateAndVanish(true);
+          winLevel56(
+            L(
+              'Qua màn bình thường đấy — cơ mà cà khịa nhẹ: game đã KHÔNG HỖ TRỢ MOBILE rồi còn ráng chơi mobile!! 🤡📱',
+              'You still cleared the level—but let’s be clear: this game does NOT support mobile and you STILL played it on a phone!! 🤡📱'
+            )
+          );
+        });
       };
 
       ctx.on(dodgeBtn, 'click', e => {
@@ -908,15 +931,15 @@ export const level56 = {
       });
       teo.onClick(() => {
         if (busy || ctx.isFinished()) return;
-        teo.say(L('Chơi trên điện thoại là chỉ có kẹt cứng ở màn 56 này thôi bạn ơi, mở PC lên đi!! 📱🤡', 'Playing on a phone traps you right here—switch to PC!! 📱🤡'));
+        teo.say(L('Game không hỗ trợ mobile đâu nha, nhưng lì chạm nút đỏ vài phát chắc Thầy nản cho qua luôn đó!! 📱🤡', 'Mobile isn’t supported, though if you keep stubbornly tapping that red button Principal might just give up!! 📱🤡'));
       });
       principal.onClick(() => {
         if (busy || ctx.isFinished()) return;
-        principal.say(L('Mang điện thoại tới cổng trường hả?! Cứ ráng chạm vào cái nút đỏ kia xem thầy có tịch thu không!! 📱📏', 'Brought a phone to the gate?! Keep tapping that red button and watch me confiscate it!! 📱📏'));
+        principal.say(L('Mang điện thoại tới cổng trường hả?! Cứ ráng chạm vào cái nút đỏ kia đi xem thầy chịu nổi mấy lần!! 📱📏', 'Brought a phone to the gate?! Keep tapping that red button and see how fast I lose my patience!! 📱📏'));
       });
       guard.onClick(() => {
         if (busy || ctx.isFinished()) return;
-        guard.say(L('Tui dặn trước rồi đó, game PC mà cứ cầm điện thoại bấm hoài là Thầy tịch thu máy ráng chịu nha 🗿📱', 'Told you so—keep tapping on a phone and The Principal is gonna confiscate it 🗿📱'));
+        guard.say(L('Game PC mà cứ cầm điện thoại bấm hoài... lì quá chắc chút Thầy cũng phải mở cổng cho qua thôi 🗿📱', 'Playing a PC game on a phone... keep at it and Principal will probably just let you in out of pity 🗿📱'));
       });
     }
 

@@ -806,8 +806,8 @@ html, body {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 24px 16px;
-  background: linear-gradient(180deg, #38bdf8 0%, #7dd3fc 52%, #bae6fd 72%, #86efac 72%, #4ade80 100%);
+  padding: 20px 16px;
+  background: linear-gradient(180deg, #0ea5e9 0%, #38bdf8 34%, #bae6fd 72%, #86efac 72%, #4ade80 100%);
   overflow: hidden;
 }
 
@@ -815,18 +815,65 @@ html, body {
   display: flex;
 }
 
+.tk-menu-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.tk-menu-bg-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.tk-menu-sunrays {
+  transform-origin: center;
+  animation: tkMenuSpin 32s linear infinite;
+}
+
+.tk-menu-cloud-a {
+  animation: tkMenuDrift 26s ease-in-out infinite alternate;
+}
+
+.tk-menu-cloud-b {
+  animation: tkMenuDrift 34s ease-in-out infinite alternate-reverse;
+}
+
+.tk-menu-cloud-c {
+  animation: tkMenuDrift 22s ease-in-out infinite alternate;
+}
+
+@keyframes tkMenuSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes tkMenuDrift {
+  from { transform: translateX(-18px); }
+  to { transform: translateX(28px); }
+}
+
+@keyframes tkMenuCastBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
 .tk-menu-card {
   position: relative;
-  width: min(680px, 94cqw);
+  z-index: 2;
+  width: min(560px, 94cqw);
   transform-origin: center center;
   transform: scale(min(1, var(--tk-ui-scale, 1)));
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(255, 255, 255, 0.97);
   color: #0f172a;
   border: 4px solid #0f172a;
   border-radius: 26px;
-  padding: 26px 28px 24px;
+  padding: 22px 26px 22px;
   text-align: center;
-  box-shadow: 0 20px 44px rgba(15, 23, 42, 0.28), 7px 7px 0 #0f172a;
+  box-shadow: 0 22px 48px rgba(15, 23, 42, 0.3), 8px 8px 0 #0f172a;
 }
 
 .tk-menu-kicker {
@@ -841,97 +888,200 @@ html, body {
   letter-spacing: 0.04em;
   box-shadow: 2px 2px 0 #0f172a;
   margin-bottom: 8px;
+  transform: rotate(-1.4deg);
 }
 
 .tk-menu-title {
   margin: 0 0 6px;
-  font-size: clamp(1.7rem, 4vw, 2.4rem);
+  font-size: clamp(1.85rem, 4.1vw, 2.5rem);
   font-weight: 900;
   color: #0f172a;
   letter-spacing: -0.02em;
+  text-shadow: 2px 2px 0 #fef08a;
 }
 
 .tk-menu-subtitle {
-  margin: 0 0 14px;
-  font-size: 0.95rem;
+  margin: 0 0 12px;
+  font-size: 0.93rem;
   color: #475569;
   font-weight: 600;
 }
 
 .tk-menu-cast {
+  position: relative;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: clamp(8px, 2.5vw, 22px);
-  height: clamp(110px, 16vh, 148px);
-  margin: 6px auto 16px;
-  padding: 8px 12px 2px;
-  background: linear-gradient(180deg, #e0f2fe 0%, #f0f9ff 72%, #cbd5e1 72%, #94a3b8 100%);
+  gap: clamp(12px, 3vw, 28px);
+  height: clamp(114px, 16vh, 148px);
+  margin: 4px auto 14px;
+  padding: 10px 18px 0;
+  background:
+    radial-gradient(circle at 18% 24%, rgba(254, 240, 138, 0.5), transparent 28%),
+    linear-gradient(180deg, #bae6fd 0%, #e0f2fe 68%, #cbd5e1 68%, #94a3b8 100%);
   border: 3px solid #0f172a;
   border-radius: 18px;
   overflow: hidden;
+  box-shadow: inset 0 -4px 0 rgba(15, 23, 42, 0.14);
 }
 
 .tk-menu-cast-item {
-  width: clamp(72px, 10vw, 102px);
+  position: relative;
+  width: clamp(78px, 10vw, 104px);
   height: 100%;
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  transition: transform 0.18s ease;
+  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+  animation: tkMenuCastBob 2.6s ease-in-out var(--tk-cast-delay, 0s) infinite;
   cursor: pointer;
 }
 
+/* Frame bust-only Security Guard cleanly on a mini booth ledge */
+.tk-menu-cast-item[data-actor="guard"] {
+  align-items: flex-end;
+  padding-bottom: 18px;
+}
+
+.tk-menu-cast-item[data-actor="guard"]::before {
+  content: 'BẢO VỆ';
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 82px;
+  height: 22px;
+  line-height: 18px;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: #0f172a;
+  background: #facc15;
+  border: 2.5px solid #0f172a;
+  border-bottom: 0;
+  border-radius: 7px 7px 0 0;
+}
+
 .tk-menu-cast-item:hover {
-  transform: translateY(-6px) scale(1.06);
+  animation-play-state: paused;
+  transform: translateY(-7px) scale(1.07);
 }
 
 .tk-menu-cast-item svg {
+  position: relative;
+  z-index: 1;
   max-height: 100%;
   width: auto;
 }
 
 .tk-menu-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 14px;
+}
+
+.tk-menu-progress-label {
   font-size: 0.84rem;
   font-weight: 800;
   color: #0369a1;
-  margin-bottom: 14px;
+}
+
+.tk-menu-progress-track {
+  width: 100%;
+  max-width: 420px;
+  height: 11px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  border: 2.5px solid #0f172a;
+  overflow: hidden;
+}
+
+.tk-menu-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #38bdf8, #0ea5e9);
+  transition: width 0.35s ease;
+}
+
+.tk-menu-progress-fill.is-complete {
+  background: linear-gradient(90deg, #22c55e, #facc15);
 }
 
 .tk-menu-actions {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  max-width: 340px;
+  width: 100%;
+  max-width: 460px;
   margin: 0 auto;
 }
 
 .tk-menu-btn-main {
   justify-content: center;
-  font-size: 1.05rem;
-  padding: 11px 18px;
+  font-size: 1.08rem;
+  padding: 12px 18px;
   border-width: 3px;
   border-radius: 14px;
-  box-shadow: 3px 3px 0 #0f172a;
+  box-shadow: 0 4px 0 #0f172a;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
 }
 
-.tk-menu-sub-actions {
+.tk-menu-btn-main:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #0f172a;
+  filter: brightness(1.03);
+}
+
+.tk-menu-btn-main:active {
+  transform: translateY(2px);
+  box-shadow: 0 2px 0 #0f172a;
+}
+
+.tk-menu-secondary-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px;
 }
 
-.tk-menu-sub-actions .tk-btn {
+.tk-menu-secondary-row .tk-btn {
   justify-content: center;
-  padding: 9px 12px;
-  font-size: 0.92rem;
+  padding: 10px 12px;
+  font-size: 0.94rem;
+  font-weight: 800;
   border-width: 2.5px;
   border-radius: 12px;
-  box-shadow: 3px 3px 0 #0f172a;
+  box-shadow: 0 3px 0 #0f172a;
+}
+
+.tk-menu-levels {
+  background: #e0f2fe;
+}
+
+.tk-menu-levels:hover {
+  background: #bae6fd;
+}
+
+.tk-menu-sub-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.tk-menu-sub-actions .tk-btn {
+  justify-content: center;
+  padding: 8px 8px;
+  font-size: 0.85rem;
+  border-width: 2.5px;
+  border-radius: 12px;
+  box-shadow: 0 3px 0 #0f172a;
+  white-space: nowrap;
 }
 
 .tk-menu-version {
   position: absolute;
+  z-index: 3;
   right: 16px;
   bottom: 14px;
   transform-origin: bottom right;
@@ -956,6 +1106,7 @@ html, body {
 
 .tk-menu-contact {
   position: absolute;
+  z-index: 3;
   left: 16px;
   bottom: 14px;
   transform-origin: bottom left;
@@ -1693,12 +1844,22 @@ html, body {
 
 /* Achievements Button, Modal & Toast */
 .tk-menu-achievements {
-  grid-column: 1 / -1;
   background: #fef08a;
+  gap: 6px;
 }
 
 .tk-menu-achievements:hover {
   background: #fde047;
+}
+
+.tk-menu-ach-count {
+  display: inline-block;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: #0f172a;
+  color: #fde047;
+  font-size: 0.75rem;
+  font-weight: 900;
 }
 
 .tk-achievements-card {

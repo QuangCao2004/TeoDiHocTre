@@ -153,5 +153,32 @@ export const ACHIEVEMENTS = [
         <path d="M27 45q5 3 10 0" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
       </svg>
     `
+  },
+  {
+    id: 'fnf_rhythm_god',
+    levelId: 'level_77',
+    hidden: false,
+    name: {
+      vi: 'Ngón Tay Vàng Cổng Trường',
+      en: 'Arrow-Key Rhythm God'
+    },
+    unlockedDesc: {
+      vi: 'Không thèm rút loa Bảo Vệ, dùng 4 phím mũi tên cổ đại gánh trọn 1 phút Mod Spam Ballistic Thước Gỗ khiến Thầy Hiệu Trưởng hoang mang mở cổng luôn! 🎤🔥',
+      en: 'Ignored the Speaker Plug and cleared the full 1-minute Ballistic Ruler Spam Mod using only vintage Arrow Keys, leaving the Principal too shook to lock the gate! 🎤🔥'
+    },
+    lockedDesc: {
+      vi: 'Rút loa Bảo Vệ thì dễ rồi... nhưng có ai đủ trình bấm Mũi Tên qua hết 1 phút Mod Spam ở Màn 77 không? 🎤🔥',
+      en: 'Unplugging the Guard’s speaker is easy... but can anyone actually clear the full 1-minute Spam Mod in Level 77?! 🎤🔥'
+    },
+    svg: `
+      <svg viewBox="0 0 64 64" width="48" height="48" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="32" cy="34" r="21" fill="#1e293b" stroke="#0f172a" stroke-width="3"/>
+        <path d="M13 24C16 11 48 11 51 24Z" fill="#ef4444" stroke="#0f172a" stroke-width="3"/>
+        <path d="M43 20l13 3-2 5-12-3Z" fill="#1d4ed8" stroke="#0f172a" stroke-width="2.2"/>
+        <rect x="28" y="34" width="8" height="17" rx="3" fill="#94a3b8" stroke="#0f172a" stroke-width="2.5"/>
+        <circle cx="32" cy="31" r="7.5" fill="#fde047" stroke="#0f172a" stroke-width="2.5"/>
+        <path d="M12 42l5-5v10ZM52 42l-5-5v10Z" fill="#38bdf8" stroke="#0f172a" stroke-width="1.8"/>
+      </svg>
+    `
   }
 ];

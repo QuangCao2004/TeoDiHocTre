@@ -12,8 +12,8 @@ export const level71 = {
   styles: [new URL('./level71.css', import.meta.url).href],
   category: 'academic',
   title: {
-    vi: 'Màn 71: Động Cơ Vĩnh Cửu 🧲',
-    en: 'Level 71: Infinite Energy Express 🧲'
+    vi: 'Màn 71: Động Cơ Vĩnh Cửu',
+    en: 'Level 71: Infinite Energy Express'
   },
   hint: {
     vi: 'Tiết Vật Lý thực hành: Thầy bảo xe không động cơ thì mãi đứng im... nhưng Tèo vừa đọc được giáo án "Năng Lượng Vĩnh Cửu" cực kỳ uy tín trên mạng 🤡🧲',

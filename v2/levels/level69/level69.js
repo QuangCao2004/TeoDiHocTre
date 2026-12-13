@@ -1,4 +1,5 @@
 import { observeStageLayout, worldToStage } from '../../shared/layout.js';
+import { createBsodOverlay } from '../../shared/ui.js';
 
 export const level69 = {
   id: 'level_69',
@@ -239,14 +240,53 @@ export const level69 = {
         )
       }
     ];
+    const bsod = createBsodOverlay(ctx, {
+      title: L(
+        'FATAL ERROR: CAO_TAC_GIA_PATIENCE_OVERFLOW',
+        'FATAL ERROR: AUTHOR_FOX_PATIENCE_OVERFLOW'
+      ),
+      codeHtml: `
+        Error Code: 0x00000069 (ERR_NHAY_QUA_MUC)<br>
+        Module: AuthorFox_Level69_Banner.js<br>
+        ${L(
+          'Reason: Cong mo san khong chiu vo, bam choc Cao toi 9 lan (chui lan 3) lam sap nguon game...',
+          'Reason: Gate was wide open, yet you poked Author Fox 9 times (3rd rage) and crashed the game...'
+        )}
+      `
+    });
+
     let foxIdx = 0;
+    let foxRageCount = 0;
+    let foxBsodTriggered = false;
     fox.onClick(() => {
-      if (ctx.isFinished()) return;
+      if (won || foxBsodTriggered || ctx.isFinished()) return;
       const line = foxLines[foxIdx];
       foxIdx = (foxIdx + 1) % foxLines.length;
       sfx.blip();
       fox.setMood(line.mood, line.text);
       fox.shake(260);
+
+      if (line.mood === 'rage') {
+        foxRageCount += 1;
+        if (foxRageCount >= 3) {
+          foxBsodTriggered = true;
+          ctx.finish();
+          ctx.run(async () => {
+            sfx.zap();
+            await ctx.shakeStage(360);
+            await ctx.wait(900);
+            sfx.lose();
+            bsod.show();
+            ctx.lose(
+              L('💻 BSOD: Bị Cáo Cho Sập Nguồn!', '💻 BSOD: Crashed by Author Fox!'),
+              L(
+                'Bấm nhây 9 lần khiến Cáo Tác Giả chửi tới lần thứ 3 rồi sập nguồn ném thẳng Màn Hình Xanh (0x00000069) vào mặt! Lần sau vô thẳng cổng trường đi nha 🦊🤡',
+                'You poked Author Fox 9 times and made him snap 3 times—instant Blue Screen (0x00000069) for being too stubborn! Just walk through the open gate next time 🦊🤡'
+              )
+            );
+          });
+        }
+      }
     });
 
     const principalLines = [

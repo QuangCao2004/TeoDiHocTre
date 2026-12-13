@@ -8,8 +8,8 @@ export const level72 = {
   styles: [new URL('./level72.css', import.meta.url).href],
   category: 'craft',
   title: {
-    vi: 'Màn 72: Quà Tặng Từ Anh Quốc 🎁',
-    en: 'Level 72: British Gift Exchange 🎁'
+    vi: 'Màn 72: Quà Tặng Từ Anh Quốc',
+    en: 'Level 72: British Gift Exchange'
   },
   hint: {
     vi: 'Thầy Hiệu Trưởng đang háo hức chờ quà "tôn trọng cấp trên" từ Mr. John... còn Mr. John thì đang cày Google trong Tiệm Net Hỏa Long chưa chịu ra 🤡🎁',

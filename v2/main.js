@@ -88,6 +88,8 @@ import { level70 } from './levels/level70/level70.js';
 import { level71 } from './levels/level71/level71.js';
 import { level72 } from './levels/level72/level72.js';
 import { level73 } from './levels/level73/level73.js';
+import { level74 } from './levels/level74/level74.js';
+import { level77 } from './levels/level77/level77.js';
 // TEMP PREVIEW: comment out after checking
 // import { levelPlaceholderPreview } from './levels/placeholder/placeholderPreview.js';
 
@@ -431,7 +433,9 @@ const ALL_LEVELS = [
   level70,
   level71,
   level72,
-  level73
+  level73,
+  level74,
+  level77
   // TEMP PREVIEW: comment out after checking
   // levelPlaceholderPreview
 ];

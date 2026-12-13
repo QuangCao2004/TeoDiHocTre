@@ -257,11 +257,13 @@ export class MenuController {
     if (!castEl) return;
     const castIds = engine._menuConfig?.cast || ['teo', 'guard', 'principal', 'author_fox'];
     castEl.innerHTML = '';
-    castIds.forEach(id => {
+    castIds.forEach((id, idx) => {
       const bp = engine._actors.get(id);
       if (!bp?.svg) return;
       const wrap = document.createElement('div');
       wrap.className = 'tk-menu-cast-item';
+      wrap.dataset.actor = id;
+      wrap.style.setProperty('--tk-cast-delay', `${(idx * 0.35).toFixed(2)}s`);
       wrap.innerHTML = bp.svg;
       wrap.addEventListener('click', () => {
         engine.sfx.blip();
@@ -313,10 +315,28 @@ export class MenuController {
     const done = engine._getCompletedSet();
     const total = engine._levels.length;
     const doneCount = engine._levels.filter(l => done.has(l.id)).length;
-    setTxt(
-      '.tk-menu-progress',
-      doneCount > 0 ? t('menu.progressDone', { done: doneCount, total }) : t('menu.progressStart', { total })
-    );
+    const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+    const progressEl = mainMenuEl.querySelector('.tk-menu-progress');
+    if (progressEl) {
+      const labelText =
+        doneCount > 0 ? t('menu.progressDone', { done: doneCount, total }) : t('menu.progressStart', { total });
+      const completeCls = total > 0 && doneCount === total ? ' is-complete' : '';
+      progressEl.innerHTML = `
+        <div class="tk-menu-progress-label">${escapeHtml(labelText)}</div>
+        <div class="tk-menu-progress-track" aria-hidden="true">
+          <div class="tk-menu-progress-fill${completeCls}" style="width:${pct}%"></div>
+        </div>
+      `;
+    }
+
+    const achBtn = mainMenuEl.querySelector('.tk-menu-achievements');
+    if (achBtn && engine._achievements) {
+      const { unlocked, total: achTotal } = engine._achievements.getProgress();
+      const baseLabel = t('menu.achievements');
+      achBtn.innerHTML = achTotal > 0
+        ? `${escapeHtml(baseLabel)} <span class="tk-menu-ach-count">${unlocked}/${achTotal}</span>`
+        : escapeHtml(baseLabel);
+    }
 
     const playBtn = mainMenuEl.querySelector('.tk-menu-play');
     if (playBtn) {

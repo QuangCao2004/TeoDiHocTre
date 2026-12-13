@@ -33,8 +33,8 @@ export const level73 = {
   styles: [new URL('./level73.css', import.meta.url).href],
   category: 'academic',
   title: {
-    vi: 'Màn 73: Ngữ Pháp Siêu Cấp 🐃',
-    en: 'Level 73: Buffalo Grammar 🐃'
+    vi: 'Màn 73: Ngữ Pháp Siêu Cấp',
+    en: 'Level 73: Buffalo Grammar'
   },
   hint: {
     vi: '07:15! Thầy Hiệu Trưởng bắt Tèo ghép một câu tiếng Anh đúng ngữ pháp thì mới chịu mở cổng trường... 🤡🐃',
